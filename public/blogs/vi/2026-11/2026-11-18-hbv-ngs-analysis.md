@@ -3,7 +3,7 @@ slug: hbv-ngs-analysis-guide
 title: "Hướng dẫn phân tích hệ gen HBV bằng giải trình tự NGS"
 description: "HBV có bốn dạng hệ gen, bốn ORF chồng lấp và một gốc tọa độ tùy ý. Bài viết giải thích sinh học cần biết trước khi map read ngắn, cách xử lý hệ gen vòng tròn, gọi consensus và dựng cây phát sinh, dùng một bộ dữ liệu công khai làm ví dụ."
 authors: [vieomics]
-tags: [hbv, viral-genomics, bioinformatics]
+tags: [HBV, viral-genomics, bioinformatics]
 image: ./imgs/hbv-ngs-analysis-guide-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"

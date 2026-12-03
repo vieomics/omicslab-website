@@ -199,6 +199,7 @@ export const vi: Dictionary = {
     decline: "Từ chối",
   },
   common: {
+    tags: "Thẻ",
     share: "Chia sẻ",
     shareFacebook: "Chia sẻ lên Facebook",
     shareLinkedIn: "Chia sẻ lên LinkedIn",

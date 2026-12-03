@@ -37,7 +37,7 @@ const SingleBlog = ({
 
       <div className="flex flex-1 flex-col px-3 pt-5 pb-2">
         {tag && (
-          <span className="mb-4 inline-flex w-fit rounded-lg bg-ink/[0.06] px-3 py-1.5 text-[11px] font-semibold tracking-[0.12em] uppercase text-ink">
+          <span className="mb-4 inline-flex w-fit items-center gap-0.5 rounded-md bg-[#e4e4e4] px-3 py-1.5 text-xs font-semibold tracking-[0.02em] normal-case text-ink/80">
             {tag}
           </span>
         )}

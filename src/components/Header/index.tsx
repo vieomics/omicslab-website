@@ -206,7 +206,6 @@ const Header = ({ dict, locale, translatedSlugs }: HeaderProps) => {
 
             <LanguageSwitcher
               locale={locale}
-              label={dict.nav.switchTo}
               ariaLabel={dict.nav.languageSwitcher}
               translatedSlugs={translatedSlugs}
               className="inline-flex"

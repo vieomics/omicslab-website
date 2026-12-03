@@ -199,6 +199,7 @@ export const en = {
     decline: "Decline",
   },
   common: {
+    tags: "Tags",
     share: "Share",
     shareFacebook: "Share on Facebook",
     shareLinkedIn: "Share on LinkedIn",

@@ -158,10 +158,10 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setSelectedTag(null)}
-            className={`micro-label border px-4 py-2.5 transition-colors ${
+            className={`rounded-md px-3 py-2 text-xs font-semibold normal-case transition-colors ${
               selectedTag === null
-                ? "border-ink bg-ink text-paper-light"
-                : "border-line bg-paper-light text-muted hover:border-ink hover:text-ink"
+                ? "bg-ink text-paper-light"
+                : "bg-[#e4e4e4] text-ink/75 hover:bg-[#d8d8d8] hover:text-ink"
             }`}
           >
             {dict.common.all}
@@ -170,10 +170,10 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
             <button
               key={tag}
               onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
-              className={`micro-label border px-4 py-2.5 transition-colors ${
+              className={`rounded-md px-3 py-2 text-xs font-semibold normal-case transition-colors ${
                 selectedTag === tag
-                  ? "border-ink bg-ink text-paper-light"
-                  : "border-line bg-paper-light text-muted hover:border-ink hover:text-ink"
+                  ? "bg-ink text-paper-light"
+                  : "bg-[#e4e4e4] text-ink/75 hover:bg-[#d8d8d8] hover:text-ink"
               }`}
             >
               {tag}

@@ -5,7 +5,7 @@ description: "Omicslab now runs GPU instances on GreenNode. Basecalling ONT raw 
 series: Oxford Nanopore on Omicslab
 seriesOrder: 1
 authors: [vieomics]
-tags: [nanopore, gpu, basecalling, platform]
+tags: [nanopore, GPU, basecalling, platform]
 image: ./imgs/nanopore-gpu-dorado-basecalling-cover.jpg
 ---
 

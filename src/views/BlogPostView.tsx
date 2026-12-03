@@ -177,6 +177,24 @@ export default function BlogPostView({
                   className="blog-details px-6 py-10 sm:px-10"
                   dangerouslySetInnerHTML={{ __html: content }}
                 ></div>
+                {tags.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-3 border-t border-line px-6 py-6 sm:px-10">
+                    <span className="text-sm font-semibold text-ink">
+                      {dict.common.tags}
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {tags.map((tag) => (
+                        <Link
+                          key={tag}
+                          href={`${localizePath("/blogs", locale)}?tag=${encodeURIComponent(tag)}`}
+                          className="inline-flex items-center rounded-md bg-[#e4e4e4] px-3 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:bg-[#d8d8d8] hover:text-ink"
+                        >
+                          {tag}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             </article>
 

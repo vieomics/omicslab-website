@@ -5,7 +5,7 @@ description: "Cấu hình pipeline Nextflow cho SLURM, tinh chỉnh CPU và bộ
 series: Variant Calling from Bash to Production
 seriesOrder: 3
 authors: [vieomics]
-tags: [variant-calling, hpc]
+tags: [variant-calling, HPC]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part3-cover.jpg
 ---
 

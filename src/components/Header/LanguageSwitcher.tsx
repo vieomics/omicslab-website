@@ -7,7 +7,6 @@ import { switchLocalePath } from "@/i18n/paths";
 
 interface LanguageSwitcherProps {
   locale: Locale;
-  label: string;
   ariaLabel: string;
   translatedSlugs: string[];
   className?: string;
@@ -15,7 +14,6 @@ interface LanguageSwitcherProps {
 
 export default function LanguageSwitcher({
   locale,
-  label,
   ariaLabel,
   translatedSlugs,
   className = "",
@@ -28,11 +26,11 @@ export default function LanguageSwitcher({
     <Link
       href={href}
       aria-label={ariaLabel}
-      className={`flex items-center gap-2 border border-white/25 px-3 py-2 text-[10px] font-bold tracking-[0.14em] text-white uppercase transition-colors hover:border-accent ${className}`}
+      className={`inline-flex h-9 w-[68px] items-center justify-center gap-1.5 rounded-full border border-white/25 text-[11px] font-bold tracking-[0.12em] text-white uppercase transition-colors hover:border-accent ${className}`}
     >
       <svg
-        width="16"
-        height="16"
+        width="14"
+        height="14"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -43,7 +41,7 @@ export default function LanguageSwitcher({
         <path d="M2 12h20" />
         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>
-      <span className="hidden sm:inline">{label}</span>
+      {target.toUpperCase()}
     </Link>
   );
 }
