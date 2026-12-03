@@ -42,6 +42,10 @@ Script chạy trên Python 3.10 có thể hành xử khác trên 3.12, và khác
 *Bảng 1 — Tập con Python đảm nhiệm phần lớn công việc tin sinh học, và lỗi mà mỗi mục thường ngăn được.*
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [python-for-biologists](https://github.com/vieomics/solutions/tree/main/python-for-biologists). Repo stream FASTQ và tính GC từng read bằng generator — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Đang xây quy trình cho nhóm?** Omicslab vận hành và tài liệu hóa pipeline cho dự án riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

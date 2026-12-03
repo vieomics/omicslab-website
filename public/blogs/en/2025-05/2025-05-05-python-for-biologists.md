@@ -42,6 +42,10 @@ A script that runs on Python 3.10 may behave differently on 3.12, and the differ
 *Table 1 — The Python subset that carries most bioinformatics work, and the mistake each item tends to prevent.*
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [python-for-biologists](https://github.com/vieomics/solutions/tree/main/python-for-biologists). It streams a FASTQ and computes per-read GC with a generator — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Building a team workflow?** Omicslab runs and documents pipelines for private projects. [Contact us](/contact) to discuss scope.
 :::
 
