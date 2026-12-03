@@ -1,0 +1,57 @@
+---
+slug: duplication-rate
+title: "Đọc trùng lặp: tỉ lệ duplication đo được gì và khi nào cần xử lý"
+description: "Đọc trùng lặp đến từ đâu, tỉ lệ duplication cho và không cho biết điều gì về thư viện, và khi nào việc đánh dấu hay loại bỏ duplicate thay đổi kết quả."
+authors: [vieomics]
+tags: [duplicates, sequencing-qc, read-qc, article]
+image: ./imgs/duplication-rate-cover.jpg
+---
+
+:::info
+Tỉ lệ duplication xuất hiện trong gần mọi báo cáo QC giải trình tự, nhưng lại được đọc theo nhiều cách: như một lỗi của thư viện, như thước đo độ sâu giải trình tự, hoặc như một artifact cần loại bỏ. Không cách nào trong số đó chính xác khi đứng riêng. Tỉ lệ này là một chỉ báo gián tiếp cho độ phức tạp của thư viện, giá trị kỳ vọng phụ thuộc vào loại thư viện, và quyết định đi kèm thường là đánh dấu duplicate thay vì xóa chúng.
+:::
+
+<!--truncate-->
+
+## Đọc trùng lặp đến từ đâu
+
+Hai đọc được gọi là duplicate khi được kết luận là bắt nguồn từ cùng một fragment gốc. Đường phổ biến nhất là PCR: trong quá trình khuếch đại thư viện, một fragment được sao chép nhiều lần, và mỗi bản sao được giải trình tự riêng. Đường thứ hai là duplicate quang học (optical duplicate), khi các cụm kế cận trên flow cell đến từ cùng một template và được đánh dấu theo tọa độ vật lý của chúng.
+
+Cả hai đường đều tạo ra các đọc có tọa độ ánh xạ giống hoặc gần giống nhau. Các công cụ dựa trên alignment như Picard MarkDuplicates hay sambamba vì thế suy ra duplicate từ vị trí và hướng ánh xạ, không phải từ độ giống trình tự — hai fragment thật sự khác nhau có thể trùng ngẫu nhiên, nhất là trên genome nhỏ.
+
+## Tỉ lệ duplication đo được gì
+
+Tỉ lệ duplication, thực chất, là ước lượng về số phân tử mà thư viện chứa so với độ sâu giải trình tự. Tỉ lệ thấp cho thấy thư viện có đủ các fragment phân biệt nên máy hiếm khi đọc cùng một phân tử hai lần. Tỉ lệ cao cho thấy thư viện được khuếch đại mạnh, khởi đầu từ ít vật liệu, hoặc đơn giản được giải trình tự sâu hơn mức độ phức tạp cho phép.
+
+Cách hiểu đó cũng đặt ra giới hạn. Tỉ lệ này ít nói về độ chính xác từng base: một đọc duplicate không dễ sai hơn đọc độc lập, nó chỉ không phải là bằng chứng độc lập thêm. Và vì tỉ lệ phụ thuộc vào cả thư viện lẫn độ sâu, so sánh tỉ lệ giữa các mẫu có độ sâu khác nhau chỉ là so sánh gần đúng.
+
+## Khi nào cần xử lý
+
+Với phần lớn phân tích germline trên genome toàn bộ, duplicate được đánh dấu và loại khỏi bước gọi biến thể thay vì xóa khỏi tệp — quy trình thực hành chuẩn GATK được DePristo và cộng sự mô tả đánh dấu duplicate ở bước này và giữ nguyên phần còn lại của alignment. Với panel đích và thư viện amplicon, tỉ lệ duplicate cao là điều được kỳ vọng, và việc loại mọi coordinate-duplicate có thể xóa mất cả tín hiệu, vì nhiều fragment có cùng vị trí bắt đầu theo thiết kế.
+
+Khi câu hỏi là phát hiện biến thể tần suất thấp hay đếm phân tử, đánh dấu theo tọa độ không đủ, và unique molecular identifier (UMI) được dùng để gắn nhãn phân tử gốc trước khi khuếch đại; nghiên cứu của Kivioja và cộng sự là nền tảng cho cách đếm này. Vì vậy, xử lý duplicate là hệ quả của thiết kế thí nghiệm, không phải một tham số cố định.
+
+| Loại thư viện | Tỉ lệ thường gặp | Cách xử lý thông thường |
+|---|---|---|
+| Genome toàn bộ, độ sâu thấp | Thấp | Đánh dấu và bỏ qua khi gọi biến thể |
+| Whole exome / capture đích | Trung bình đến cao | Đánh dấu; diễn giải cùng thiết kế capture |
+| Panel amplicon | Rất cao | Không deduplicate chỉ theo tọa độ |
+| Thư viện gắn UMI | Báo cáo sau consensus theo UMI | Collapse theo UMI, không theo tọa độ |
+
+*Bảng 1 — Hành vi duplicate kỳ vọng và cách xử lý theo từng loại thư viện phổ biến.*
+
+## Trên nền tảng
+
+`nf-core/sarek` đánh dấu duplicate bằng GATK MarkDuplicates trong bước tiền xử lý và đưa các chỉ số kết quả vào tóm tắt MultiQC; bước này cũng có thể dùng làm điểm vào quy trình với `--step markduplicates`. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), nên các chỉ số duplicate có sẵn trong báo cáo chạy trước khi bước gọi biến thể diễn ra.
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
+
+## Tài liệu tham khảo
+
+- DePristo và cộng sự (2011), *Nature Genetics* — [doi:10.1038/ng.806](https://doi.org/10.1038/ng.806)
+- Kivioja và cộng sự (2012), *Nature Methods* — [doi:10.1038/nmeth.1778](https://doi.org/10.1038/nmeth.1778)
+- Tarasov và cộng sự (2015), *Bioinformatics* — [doi:10.1093/bioinformatics/btv098](https://doi.org/10.1093/bioinformatics/btv098)
+- Li và cộng sự (2009), *Bioinformatics* — [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)
+- `nf-core/sarek` — [nf-co.re/sarek](https://nf-co.re/sarek)

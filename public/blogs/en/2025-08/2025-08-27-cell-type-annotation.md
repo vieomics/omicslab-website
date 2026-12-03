@@ -1,0 +1,71 @@
+---
+slug: cell-type-annotation
+title: "Annotating cell types: markers, references and uncertainty"
+description: "Cell-type labels come from marker genes, reference atlases or both. This post describes how each source is used, where they disagree, and how to report labels that are only partly supported."
+tags: [single-cell, cell-type-annotation, article]
+authors: [vieomics]
+image: ./imgs/cell-type-annotation-cover.jpg
+---
+
+:::info
+A cell-type label is a short claim about a cell's identity, inferred from a transcriptome that was measured incompletely. Annotation usually combines marker genes with a reference atlas, and the two sources can disagree without either being wrong. Because labels are reused in every downstream figure and in the text of a paper, it matters how much evidence stands behind them. This post describes the common annotation routes, the situations where they fail, and how we report labels that are uncertain.
+:::
+
+## What a label asserts
+
+Clustering returns communities in a graph; it does not return identities. The label attached to a cluster asserts that these cells share a programme with a named population, usually one defined in another tissue, another species or another laboratory. That assertion has a granularity: T cell, CD4 T cell and CD4 memory T cell are three different claims, and the data often support only the first.
+
+The transcriptome also varies continuously within many lineages. A cluster boundary placed through a continuum of states will produce two labels where the underlying biology has one, and the markers that separate them may be cell-cycle or stress genes rather than lineage genes.
+
+## Marker-based annotation
+
+Marker-based annotation rests on genes whose expression is reasonably specific to a population. A dot plot of a few canonical markers across clusters is the usual first view, and it is more informative than a list of top differentially expressed genes because it shows both the fraction of cells expressing and the mean level.
+
+Single markers are weak evidence. *PTPRC* marks leukocytes but not their subsets, *EPCAM* marks epithelial cells but is lost in some tumours, and *COL1A1* marks fibroblasts but also appears in activated stromal cells of other origins. We require a combination of positive markers, the absence of markers for competing populations, and consistency across donors before accepting a label. A cluster positive for two lineage programmes is more likely a doublet or a mixed neighbourhood than a novel hybrid.
+
+## Reference-based transfer
+
+Reference methods map each cell onto an annotated atlas and return the best-matching label with a score. SingleR correlates a cell's expression with reference cell types and reports the top labels (Aran et al., 2019); Azimuth and CellTypist use models trained on large atlases, and Seurat's label transfer anchors a query dataset to a reference (Stuart et al., 2019; Domínguez Conde et al., 2022).
+
+Transfer is fast and reproducible, and it fails in a characteristic way: a population absent from the reference is still assigned to the nearest label present. An atlas of blood will call tissue macrophages something blood-like. The confidence score helps, but low confidence also appears for genuine cells that are simply transitional.
+
+A benchmark of automatic annotation methods reported wide variation between tools on the same data, with no method best across datasets (Abdelaal et al., 2019). That result argues for using transfer as one line of evidence rather than as the annotation.
+
+## Where annotation goes wrong
+
+Three technical problems produce confident wrong labels. Ambient RNA adds transcripts from lysed neighbours, so a cluster can appear positive for a marker it never expressed. Doublets combine two programmes and can resemble an intermediate or a rare type. Dissociation stress induces *FOS*, *JUN* and heat-shock genes in every cell that survives the procedure, and those genes then dominate the markers of whichever cluster was most affected.
+
+Resolution is the fourth. Splitting a cluster at higher resolution usually yields subtypes whose differences are real but small, and naming them after a published subtype overstates what a single dataset can show.
+
+| Evidence | Supports | Does not establish |
+|---|---|---|
+| Canonical markers | Lineage assignment | Subtype identity |
+| Reference transfer | Consistency with an atlas | Identity of novel populations |
+| Differentially expressed genes | Distinction between clusters | Biological meaning of the split |
+| Spatial or protein data | Location and protein-level identity | Function |
+
+*Table 1 — What each line of annotation evidence can and cannot establish.*
+
+## Reporting uncertain labels
+
+We prefer a hierarchical label with an explicit level: `T cell` when the subtype is unclear, `T cell (CD8, activated)` when the markers support it. Unassigned clusters stay unassigned and are described by their markers rather than given a name that a reader will over-interpret. Where a reference is used, we report which atlas and version, the fraction of cells above the confidence threshold, and the labels that the reference could not supply.
+
+For a figure, a marker table with expression values per cluster is more useful than a coloured UMAP alone, because the reader can check the claim. Where a subtype label matters for the conclusion, we confirm it with an independent modality — protein, spatial location or a targeted assay — rather than with a second clustering run on the same cells.
+
+## On the platform
+
+Annotation starts from the count matrix and quality-control outputs produced by `nf-core/scrnaseq`, which handles barcode processing, alignment and per-sample metrics for 10x and similar chemistries ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). The labelling itself is run separately, with the reference atlas and the marker panel recorded so that the labels can be re-derived.
+
+:::info
+**Have your own data?** Omicslab runs single-cell analyses on private datasets. [Contact us](/contact) to discuss scope.
+:::
+
+## References
+
+- Stuart T, Butler A, Hoffman P, et al. Comprehensive integration of single-cell data. *Cell.* 2019;177(7):1888–1902. [doi:10.1016/j.cell.2019.05.031](https://doi.org/10.1016/j.cell.2019.05.031)
+- Aran D, Looney AP, Liu L, et al. Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage. *Nat Immunol.* 2019;20:163–172. [doi:10.1038/s41590-018-0276-y](https://doi.org/10.1038/s41590-018-0276-y)
+- Domínguez Conde C, Xu C, Jarvis LB, et al. Cross-tissue immune cell analysis reveals tissue-specific features in humans. *Science.* 2022;376:eabl5197. [doi:10.1126/science.abl5197](https://doi.org/10.1126/science.abl5197)
+- Abdelaal T, Michielsen L, Cats D, et al. A comparison of automatic cell identification methods for single-cell RNA sequencing data. *Genome Biol.* 2019;20:194. [doi:10.1186/s13059-019-1795-z](https://doi.org/10.1186/s13059-019-1795-z)
+- Heumos L, Schaar AC, Lance C, et al. Best practices for single-cell analysis across modalities. *Nat Rev Genet.* 2023;24:550–572. [doi:10.1038/s41576-023-00586-w](https://doi.org/10.1038/s41576-023-00586-w)
+
+- Cover image: [Immunohistochemistry of kappa and lambda in normal tonsil germinal center](https://commons.wikimedia.org/wiki/File:Immunohistochemistry_of_kappa_and_lambda_in_normal_tonsil_germinal_center.png) — Mikael Häggström, Wikimedia Commons, CC0

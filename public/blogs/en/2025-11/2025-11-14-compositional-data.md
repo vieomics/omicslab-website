@@ -1,0 +1,60 @@
+---
+slug: compositional-data
+title: "Compositional data: why relative abundance needs care"
+description: "Sequencing counts add up to a fixed total, so a relative abundance is not an independent measurement. The constraint creates spurious correlations and changes what a differential abundance test can mean."
+authors: [vieomics]
+tags: [statistics, compositional-data, article]
+image: ./imgs/compositional-data-cover.jpg
+---
+
+:::info
+Sequencing-based abundance data are compositional: the counts for all features in a sample add up to a fixed total, so a proportion or relative abundance is not an independent measurement. When one taxon or gene rises, the others must fall in relative terms even if their absolute abundance is unchanged. This constraint is a property of the data, not a defect of one normalization method, and it changes which correlations and differences can be interpreted.
+:::
+
+## The simplex constraint
+
+Relative abundances lie on a simplex: each value is non-negative and the values sum to a fixed total. Only ratios between features are identified, not their absolute amounts. A correlation between two proportions can therefore be negative even when the underlying absolute abundances are unrelated, because both are divided by the same total. The more the total varies between samples, the more strongly the constraint shapes the observed correlation. This is why a correlation matrix computed directly on relative abundances can suggest ecological relationships that are artefacts of the closure.
+
+## Normalization does not remove the constraint
+
+Rarefaction, total-sum scaling and median-of-ratios normalization each change the scale of the data, but none removes the fact that only relative information is present. Rarefaction equalises sampling depth and discards reads; total-sum scaling leaves proportions; median-of-ratios estimates size factors from features assumed to be mostly unchanged, an assumption that can fail during a bloom or a strong treatment. Log-ratio transformations such as the centred log-ratio (CLR) and the isometric log-ratio (ILR) move the data into a space where standard multivariate methods are better behaved, but zeros need an explicit model and the result depends on that choice.
+
+## Spurious correlations and differential abundance
+
+The compositional nature of the data is central to the critique by Gloor et al. (2017): correlations between relative abundances are constrained, and a change in one feature propagates to all others. Differential abundance methods differ in how they address this. ALDEx2 uses Monte Carlo Dirichlet sampling and CLR; ANCOM and ANCOM-BC use log ratios and, in the latter, a bias correction; LinDA models log-transformed counts with a reference. These methods rest on different assumptions and can disagree on the same table. A taxon called by one method and not another is information about robustness, not a nuisance to be averaged away.
+
+## A workable routine
+
+Inspect library depth and the distribution of proportions before choosing a method. Use a ratio-based normalization rather than raw proportions, handle zeros with a stated approach, and use CLR or ILR coordinates for multivariate analysis such as ordination or clustering. Run at least two differential abundance methods with different assumptions and report where they agree. Keep the feature table and the code, and describe the transformation in the methods. If the conclusion depends on the zero-handling step, that dependence belongs in the results.
+
+## What relative data can and cannot say
+
+Relative data can support statements about composition: this taxon forms a larger share of the community in one group than another. They cannot, without additional measurements, support statements about absolute abundance. Establishing absolute changes may require spike-in controls, quantitative PCR, flow cytometry or an independent measure of total biomass. For 16S data, copy-number variation and primer bias add further limits. When total biomass differs between groups, proportions can move while every absolute abundance stays the same, or stay stable while absolute amounts change in parallel.
+
+| Approach | What it does | Main caveat |
+|---|---|---|
+| Rarefaction | Equalises sampling depth | Discards reads; data remain compositional |
+| Total-sum scaling | Divides counts by library size | Proportions remain constrained |
+| Median-of-ratios | Estimates size factors from mostly unchanged features | The assumption can fail |
+| CLR | Log ratio to the geometric mean | Zeros need a model |
+| ILR / ANCOM-BC | Log-ratio coordinates or bias correction | Model assumptions differ |
+
+*Table 1 — Common ways of handling sequencing abundance data and the limitation each one leaves in place.*
+
+## On the platform
+
+The `nf-core/ampliseq` pipeline ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)) produces amplicon sequence variant tables and taxonomic assignments from 16S or ITS data. The compositional analysis that follows is a separate decision: the pipeline supplies the table, not the interpretation.
+
+:::info
+**Planning a study?** Omicslab helps with design, power and analysis on private data. [Contact us](/contact) to discuss scope.
+:::
+
+## References
+
+1. Aitchison, J. (1982). The statistical analysis of compositional data. *Journal of the Royal Statistical Society: Series B*, 44, 139–177. https://doi.org/10.1111/j.2517-6161.1982.tb01195.x
+2. Gloor, G. B., Macklaim, J. M., Pawlowsky-Glahn, V. & Egozcue, J. J. (2017). Microbiome datasets are compositional: and this is not optional. *Frontiers in Microbiology*, 8, 2224. https://doi.org/10.3389/fmicb.2017.02224
+3. Fernandes, A. D. et al. (2014). Unifying the analysis of high-throughput sequencing datasets: characterizing RNA-seq, 16S rRNA gene sequencing and selective growth experiments by compositional data analysis. *Microbiome*, 2, 15. https://doi.org/10.1186/2049-2618-2-15
+4. Lin, H. & Peddada, S. D. (2020). Analysis of compositions of microbiomes with bias correction. *Nature Communications*, 11, 3514. https://doi.org/10.1038/s41467-020-17041-7
+5. Quinn, T. P., Erb, I., Gloor, G. & Notredame, C. (2019). A field guide for the compositional analysis of any-omics data. *GigaScience*, 8, giz107. https://doi.org/10.1093/gigascience/giz107
+
+- Cover image: [Box of Marbles](https://commons.wikimedia.org/wiki/File:Box_of_Marbles.jpg) — Saral Shots, Wikimedia Commons, CC0
