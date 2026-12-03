@@ -25,6 +25,8 @@ A variant database is not a verdict. ClinVar collects clinical assertions, dbSNP
 | gnomAD | How common is the allele in large populations? | Whether it is pathogenic in a rare-disease context |
 | COSMIC | Has it been seen in tumours? | Whether it is driver or passenger in your sample |
 
+*Table 1 — What each variant database answers, and what it does not.*
+
 ## How to read them together
 
 A germline interpretation usually starts with frequency: an allele that is common in the population is unlikely to explain a rare Mendelian disease. Frequency is then combined with consequence, segregation and clinical assertions. ACMG/AMP defines the evidence categories and the combination rules [4]; the databases supply evidence for a few of those categories, not the classification itself.

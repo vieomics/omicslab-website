@@ -25,6 +25,8 @@ Cơ sở dữ liệu biến thể không phải phán quyết. ClinVar tập h�
 | gnomAD | Allele này phổ biến đến đâu trong quần thể lớn? | Có gây bệnh trong bối cảnh bệnh hiếm hay không |
 | COSMIC | Đã thấy trong khối u nào? | Là driver hay passenger trong mẫu của bạn |
 
+*Bảng 1 — Mỗi cơ sở dữ liệu trả lời câu hỏi nào, và không trả lời điều gì.*
+
 ## Cách đọc cùng nhau
 
 Giải thích germline thường bắt đầu bằng tần suất: một allele phổ biến khó giải thích bệnh Mendelian hiếm. Sau đó kết hợp hậu quả, phân ly và khẳng định lâm sàng. ACMG/AMP định nghĩa các nhóm bằng chứng và quy tắc kết hợp [4]; cơ sở dữ liệu cung cấp bằng chứng cho một vài nhóm, không phải phân loại cuối cùng.
