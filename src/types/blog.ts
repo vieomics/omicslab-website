@@ -9,6 +9,7 @@ export type Author = {
     linkedin?: string;
     github?: string;
     scholar?: string;
+    orcid?: string;
   };
 };
 
@@ -21,5 +22,8 @@ export type Blog = {
   date?: string;
   author?: string;
   tags?: string[];
+  readingTime?: string | number;
+  category?: string;
+  comingSoon?: boolean;
   authorData?: Author | null;
 };

@@ -5,8 +5,8 @@ description: "How the ten-step bash workflow from Part 1 was rewritten as Nextfl
 series: Variant Calling from Bash to Production
 seriesOrder: 2
 authors: [vieomics]
-tags: [variant-calling, nextflow]
-image: ./imgs/variant_calling.png
+tags: [variant-calling, nextflow, how-to]
+image: ./imgs/gatk-variant-calling-bash-to-nextflow-validation-part2-cover.png
 ---
 
 In [Part 1](/en/blogs/gatk-variant-calling-bash-workflow-pixi-part1), we built a ten-step GATK variant calling pipeline in bash. That approach works well for small batches of samples, but it becomes awkward when the number of samples grows. This post rewrites the same steps as Nextflow processes, runs them inside containers, and then checks — with checksums — that the two implementations produce equivalent output.

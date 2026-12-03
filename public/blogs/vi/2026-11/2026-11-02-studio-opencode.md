@@ -3,8 +3,8 @@ slug: studio-opencode-credential-broker
 title: "Studio + OpenCode: cấp quyền cho coding agent mà không đưa token cho nó"
 description: "Credential broker trong Studio giữ API token, platform token và Git token ngoài agent. OpenCode là coding agent; nó chỉ làm việc trong phạm vi quyền của token. Hiện dùng model miễn phí; sắp tới Vieomics làm việc với provider LLM tại Việt Nam và full sandbox."
 authors: [vieomics]
-tags: [platform, ai, security]
-image: ./imgs/cover-studio-opencode.svg
+tags: [platform, AI, security, how-to]
+image: ./imgs/studio-opencode-credential-broker-cover.jpg
 ---
 
 :::info

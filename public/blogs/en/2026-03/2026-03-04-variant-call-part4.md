@@ -5,8 +5,8 @@ description: "Linting a Nextflow workflow for consistent conventions, adding nf-
 series: Variant Calling from Bash to Production
 seriesOrder: 4
 authors: [vieomics]
-tags: [variant-calling, nextflow]
-image: ./imgs/part4.png
+tags: [variant-calling, nextflow, how-to]
+image: ./imgs/gatk-variant-calling-production-slurm-optimization-part4-cover.png
 ---
 
 In [Part 3](/en/blogs/gatk-variant-calling-production-slurm-optimization-part3), we had a pipeline that runs on a cluster. What was still missing was a way to check, automatically, that the pipeline keeps producing the same results. This post covers linting and testing: why they matter and how to set them up.

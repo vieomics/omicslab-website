@@ -13,6 +13,47 @@ import rehypeStringify from "rehype-stringify";
 import { visit } from "unist-util-visit";
 
 /**
+ * Table captions are written after the table ("*Table 1 — ...*"). Move that
+ * paragraph above the table and mark it, so the caption reads as a title.
+ */
+function rehypeMoveTableCaptions() {
+  return (tree: any) => {
+    const textOf = (node: any): string => {
+      if (!node) return "";
+      return (node.value ?? "") + (node.children ?? []).map(textOf).join("");
+    };
+
+    const walk = (node: any) => {
+      if (!node || !Array.isArray(node.children)) return;
+
+      for (let index = 0; index < node.children.length; index += 1) {
+        const child = node.children[index];
+
+        if (child?.tagName === "table") {
+          const next = node.children[index + 1];
+          const caption =
+            next?.tagName === "p" ? textOf(next).trim() : "";
+
+          if (/^(Bảng|Table)\b/i.test(caption)) {
+            next.properties = {
+              ...(next.properties ?? {}),
+              className: ["table-caption"],
+            };
+            node.children.splice(index + 1, 1);
+            node.children.splice(index, 0, next);
+            index += 1;
+          }
+        } else {
+          walk(child);
+        }
+      }
+    };
+
+    walk(tree);
+  };
+}
+
+/**
  * Wrap each table in a scroll container. Tables with 5+ columns are allowed
  * to grow to their content width and scroll horizontally, instead of being
  * squeezed to 100% and wrapping every cell.
@@ -146,7 +187,7 @@ const processor = (unified() as any)
         node.data.hName = "div";
         node.data.hProperties = {
           className: `admonition admonition-${type} my-4`,
-          style: `border-left: 4px solid ${config.border}; background-color: #fafafa; padding-bottom: 1px`,
+          "data-admonition-type": type,
           "data-admonition-title": title,
         };
       }
@@ -170,9 +211,31 @@ function addLinkUnderline(html: string): string {
   );
 }
 
+/**
+ * Captions are authored after the table ("*Table 1 — ...*"). Move that
+ * paragraph above the table wrapper so it reads as a title.
+ */
+function moveTableCaptions(html: string): string {
+  const caption = String.raw`<p><em>((?:Bảng|Table)\b[\s\S]*?)<\/em><\/p>`;
+  const wrapped = new RegExp(
+    `(<div class="table-wrap[^"]*">\\s*<table[\\s\\S]*?<\\/table>\\s*<\\/div>)\\s*${caption}`,
+    "g",
+  );
+  const bare = new RegExp(
+    `(<table[\\s\\S]*?<\\/table>)\\s*${caption}`,
+    "g",
+  );
+  return html
+    .replace(
+      wrapped,
+      '<p class="table-caption"><em>$2</em></p>\n$1',
+    )
+    .replace(bare, '<p class="table-caption"><em>$2</em></p>\n$1');
+}
+
 export default async function markdownToHtml(
   markdown: string,
 ): Promise<string> {
   const result = await processor.process(markdown);
-  return addLinkUnderline(result.toString());
+  return addLinkUnderline(moveTableCaptions(result.toString()));
 }

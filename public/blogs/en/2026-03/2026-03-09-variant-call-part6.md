@@ -5,8 +5,8 @@ description: "A benchmark of two minimal germline workflows — fastp → bwa-me
 series: Variant Calling from Bash to Production
 seriesOrder: 6
 authors: [vieomics]
-tags: [variant-calling, nextflow]
-image: ./imgs/gatk-variant-calling-production-slurm-optimization-part6.png
+tags: [variant-calling, nextflow, how-to]
+image: ./imgs/gatk-variant-calling-production-slurm-optimization-part6-cover.png
 ---
 
 In many bioinformatics projects, pipelines tend to grow: more preprocessing steps, more tools, more layers of abstraction. It is reasonable to ask whether all of that is required for a single-sample germline analysis. As part of the GIAB HG002 benchmarking introduced in [Part 5](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5), we compared two minimal workflows against the full nf-core/sarek pipeline. In our tests, the minimal workflows reached SNP and INDEL accuracy close to sarek's — above 99% F1 on HG002.

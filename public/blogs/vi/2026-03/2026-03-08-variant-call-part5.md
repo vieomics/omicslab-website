@@ -5,8 +5,8 @@ description: "Chạy nf-core/sarek trên mẫu GIAB HG002, chấm điểm DeepVa
 series: Variant Calling from Bash to Production
 seriesOrder: 5
 authors: [vieomics]
-tags: [variant-calling, nextflow]
-image: ./imgs/gatk-variant-calling-production-slurm-optimization-part5.png
+tags: [variant-calling, nextflow, how-to]
+image: ./imgs/gatk-variant-calling-production-slurm-optimization-part5-cover.jpg
 ---
 
 Trong suốt chuỗi bài, chúng ta đã xem xét cách một workflow gọi biến thể được xây dựng, chuyển đổi và tối ưu. Điều quan trọng cuối cùng, tuy nhiên, không phải là công cụ hiện đại đến mức nào mà là kết quả gọi biến thể có đứng vững khi đối chiếu với một bộ tham chiếu hay không. Trong bài này, chúng tôi benchmark một số công cụ gọi biến thể trên mẫu HG002 của Genome in a Bottle (GIAB) bằng `nf-core/sarek`, rồi chấm điểm kết quả bằng `hap.py` so với truth set của NIST. Các con số thu được cho SNP và indel tương đồng với những gì được báo cáo trong bài công bố của sarek, với recall và precision trên 99% ở phần lớn công cụ.

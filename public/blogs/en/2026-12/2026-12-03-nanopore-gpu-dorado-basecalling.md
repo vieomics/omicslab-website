@@ -1,18 +1,17 @@
 ---
 slug: nanopore-gpu-dorado-basecalling
-title: "Oxford Nanopore on Omicslab (Part 1): GPU instances and a Dorado basecalling run"
+title: "Oxford Nanopore on Omicslab: GPU instances and a Dorado basecalling run"
 description: "Omicslab now runs GPU instances on GreenNode. Basecalling ONT raw data is the step a CPU instance cannot match — a 36 GB 16S dataset took one A40 or a cheaper 2080 Ti, for about 15,000–20,000 VND."
 series: Oxford Nanopore on Omicslab
 seriesOrder: 1
 authors: [vieomics]
-tags: [nanopore, gpu, basecalling, platform]
-image: ./imgs/nanopore-gpu-cover.png
+tags: [nanopore, GPU, basecalling, platform, article, custom-solutions]
+image: ./imgs/nanopore-gpu-dorado-basecalling-cover.jpg
 ---
 
-![GPU instances and a Dorado basecalling run on the Omicslab platform](./imgs/nanopore-gpu-cover.png)
 
 :::info
-**TLDR.** Omicslab now supports GPU instances on GreenNode, selectable in the same launch screen as CPU jobs and priced by region and instance type. Basecalling ONT raw signal is the step where a CPU instance cannot compare: a 36 GB 16S dataset costs about 15,000 VND on a 2080 Ti or 20,000 VND on a faster A40, with the ONT report as the result.
+Omicslab now supports GPU instances on GreenNode, selectable in the same launch screen as CPU jobs and priced by region and instance type. Basecalling ONT raw signal is the step where a CPU instance cannot compare: a 36 GB 16S dataset costs about 15,000 VND on a 2080 Ti or 20,000 VND on a faster A40, with the ONT report as the result.
 :::
 
 ## 1. GPU instances on the Omicslab platform
@@ -28,6 +27,8 @@ GPU is an instance family in the launch screen you already use. Pick the family,
 | DGX H100 | 80 GB | HCM-1B | Large-scale training and HPC |
 | DGX H200 | 141 GB | HCM-1B | The largest models |
 | RTX 5090 | 32 GB | HCM-1B | Newest-generation 32 GB |
+
+*Table 1 — GPU models offered at the time of writing.*
 
 ![The Omicslab launch screen with the GPU instance family selected: GPU model picker, instance table, time limit and root disk](./imgs/omicslab-gpu-launch.png)
 
@@ -60,10 +61,6 @@ If you already have ONT data, or are about to buy a device: buy the sequencer, p
 Working on your own data from your own device also keeps you inside ONT's research licence; offering the software to others as a paid service is a separate arrangement.
 
 **Need a custom workflow?** Omicslab builds and customises ONT pipelines at an affordable price. [Contact us](/contact) for a consultation.
-
-## Next
-
-Part 2 will classify the communities from these reads and compare them with the expected composition.
 
 ## References
 

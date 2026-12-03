@@ -272,8 +272,8 @@
 */
 .blog-details,
 .blog-details p {
-  margin-bottom: 2rem;
-  font-size: 1.0625rem;
+  margin-bottom: 1.75rem;
+  font-size: 1.125rem;
   line-height: 1.85;
   color: #2b2b2b;
 }
@@ -312,28 +312,36 @@
   margin-top: 0.75rem;
 }
 
+.blog-details h1,
+.blog-details h2,
+.blog-details h3 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
 .blog-details h1 {
-  margin-bottom: 2rem;
-  font-size: clamp(34px, 4.5vw, 54px);
-  font-weight: 800;
-  line-height: 1.05;
-  text-transform: uppercase;
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .blog-details h2 {
-  margin-bottom: 1.75rem;
-  font-size: clamp(28px, 3.6vw, 42px);
-  font-weight: 800;
-  line-height: 1.08;
-  text-transform: uppercase;
+  margin-top: 3rem;
+  margin-bottom: 1.25rem;
+  font-size: clamp(24px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .blog-details h3 {
-  margin-bottom: 1.25rem;
-  font-size: clamp(22px, 2.4vw, 28px);
-  font-weight: 700;
-  line-height: 1.15;
-  text-transform: uppercase;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
 :lang(vi) .blog-details h1,
@@ -373,49 +381,102 @@
   margin: 2rem 0;
   width: 100%;
   border: 1px solid var(--color-line);
+  border-radius: 8px;
+}
+
+.blog-details figure {
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .blog-details figure img {
   margin: 0;
+  border-radius: 8px;
 }
 
 .blog-details figcaption {
   margin-top: 0.75rem;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--color-ink);
+}
+
+/* Captions written as an italic-only paragraph ("Figure 1 — ...") sit
+   under an image and read as supporting text, not body copy. */
+.blog-details p:has(> em:only-child) {
+  margin-top: -0.75rem;
+  margin-bottom: 1.75rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-ink);
 }
 
 .blog-details table {
   margin-bottom: 2rem;
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.95rem;
 }
 
-.blog-details table th {
-  border: 1px solid var(--color-line);
-  background-color: var(--color-paper-light);
-  padding: 12px 16px;
+.blog-details table thead th {
+  border: 0;
+  background-color: #2b3245;
+  color: #ffffff;
+  padding: 14px 18px;
   text-align: left;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .blog-details table td {
-  border: 1px solid var(--color-line);
-  padding: 12px 16px;
+  border: 0;
+  padding: 14px 18px;
+  color: #2b2b2b;
 }
 
-.blog-details table tr:nth-child(even) {
-  background-color: rgb(0 0 0 / 0.02);
+.blog-details table tbody tr:nth-child(odd) {
+  background-color: #eef1f6;
+}
+
+.blog-details table tbody tr:nth-child(even) {
+  background-color: #e2e7f0;
+}
+
+.blog-details table thead th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.blog-details table thead th:last-child {
+  border-top-right-radius: 10px;
+}
+
+.blog-details table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 10px;
+}
+
+.blog-details table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 10px;
 }
 
 /* Tables scroll horizontally instead of squeezing every cell. */
+.blog-details p.table-caption,
+.blog-details p.table-caption:has(> em:only-child) {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}
+
+
 .blog-details .table-wrap {
   margin-bottom: 2rem;
   overflow-x: auto;
@@ -465,11 +526,27 @@
   Admonitions — monochrome modules with a rule accent and micro-label.
 */
 .blog-details .admonition {
-  margin: 1.75rem 0;
-  border: 1px solid var(--color-line);
-  border-left: 3px solid var(--color-ink);
-  background-color: var(--color-paper-light);
-  padding: 18px 20px 2px;
+  margin: 1.5rem 0;
+  border: 0;
+  border-left: 4px solid #b3b3b3;
+  border-radius: 12px;
+  background-color: #f2f2f2;
+  padding: 1rem 1.25rem 1rem 1.5rem;
+  line-height: 1.7;
+}
+
+.blog-details .admonition p,
+.blog-details .admonition li {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.blog-details .admonition p {
+  margin-bottom: 0.75rem;
+}
+
+.blog-details .admonition li + li {
+  margin-top: 0.4rem;
 }
 
 .blog-details .admonition::before {
@@ -485,7 +562,15 @@
 
 .blog-details .admonition[data-admonition-type="note"],
 .blog-details .admonition[data-admonition-type="info"] {
-  border-left-color: #9a9a9a;
+  border-left-color: #b3b3b3;
+  background-color: #f2f2f2;
+}
+
+/* The info/note blocks open with their own summary sentence, so the
+   generated label above them is redundant. */
+.blog-details .admonition[data-admonition-type="note"]::before,
+.blog-details .admonition[data-admonition-type="info"]::before {
+  display: none;
 }
 
 .blog-details .admonition[data-admonition-type="tip"] {
@@ -508,6 +593,10 @@
 .blog-details .admonition-title {
   margin-bottom: 8px;
   font-weight: 700;
+}
+
+.blog-details .admonition > *:last-child {
+  margin-bottom: 0;
 }
 
 /*

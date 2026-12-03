@@ -5,8 +5,8 @@ description: "Running nf-core/sarek on the GIAB HG002 sample, scoring DeepVarian
 series: Variant Calling from Bash to Production
 seriesOrder: 5
 authors: [vieomics]
-tags: [variant-calling, nextflow]
-image: ./imgs/gatk-variant-calling-production-slurm-optimization-part5.png
+tags: [variant-calling, nextflow, how-to]
+image: ./imgs/gatk-variant-calling-production-slurm-optimization-part5-cover.jpg
 ---
 
 Throughout this series we have looked at how a variant calling workflow can be built, migrated and optimised. What matters at the end, however, is not how modern the tooling is but whether the calls hold up against a reference. In this post we benchmark several variant callers on the Genome in a Bottle (GIAB) HG002 sample using `nf-core/sarek`, and score the results with `hap.py` against the NIST truth set. The numbers we obtained for SNP and indel calling were consistent with those reported in the sarek publication, with recall and precision above 99% for most tools.

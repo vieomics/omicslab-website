@@ -5,8 +5,8 @@ description: "A practical starting point for germline variant calling: a ten-ste
 series: Variant Calling from Bash to Production
 seriesOrder: 1
 authors: [vieomics]
-tags: [variant-calling, nextflow]
-image: ./imgs/variant_calling.png
+tags: [variant-calling, nextflow, how-to]
+image: ./imgs/gatk-variant-calling-bash-workflow-pixi-part1-cover.png
 ---
 
 This post is a practical starting point for a germline variant calling workflow. It begins with a straightforward approach: bash scripts, plus a reproducible environment managed by Pixi. Later posts in the series look at moving the same workflow to Nextflow, where optimization, customization and additional tooling can be considered.

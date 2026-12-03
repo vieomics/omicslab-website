@@ -19,6 +19,8 @@ const Blog = () => {
     "title",
     "date",
     "excerpt",
+    "readingTime",
+    "comingSoon",
     "coverImage",
     "slug",
     "tags",

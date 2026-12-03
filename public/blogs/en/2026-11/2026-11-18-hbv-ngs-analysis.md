@@ -3,8 +3,8 @@ slug: hbv-ngs-analysis-guide
 title: "A practical guide to HBV genome analysis with NGS"
 description: "HBV has four genome forms, four overlapping ORFs and an arbitrary coordinate origin. This guide covers the biology to know before mapping short reads, how to handle the circular genome, call a consensus and build a phylogeny, using a public dataset as a worked example."
 authors: [vieomics]
-tags: [hbv, viral-genomics, bioinformatics]
-image: ./imgs/cover-hbv-genome-biology.png
+tags: [HBV, viral-genomics, bioinformatics, article]
+image: ./imgs/hbv-ngs-analysis-guide-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"
   - "https://doi.org/10.1136/gutjnl-2015-309809"

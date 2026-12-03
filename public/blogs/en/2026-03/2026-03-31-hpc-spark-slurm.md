@@ -3,8 +3,8 @@ slug: hpc-spark-slurm-reproducible-cluster
 title: "Running Spark clusters on SLURM: a reproducible setup with Pixi and sparkhpc"
 description: "How to set up reproducible Apache Spark clusters on a SLURM HPC cluster using Pixi for environment management and sparkhpc for orchestration, based on the gkit Spark-on-SLURM implementation."
 authors: [vieomics]
-tags: [hpc]
-image: ./imgs/hpc-spark-slurm-reproducible-cluster.png
+tags: [HPC, how-to]
+image: ./imgs/hpc-spark-slurm-reproducible-cluster-cover.png
 ---
 
 Running distributed Spark workloads on HPC clusters is a common task in bioinformatics and data science. Integrating Spark with SLURM, the dominant HPC job scheduler, takes some care: compute resources must be allocated through SLURM, a Spark master has to be started, worker processes coordinated, and dependencies such as Java, PySpark and Python made available on every node. This post describes a reproducible way to run Spark clusters on SLURM using **Pixi** for environment management and **sparkhpc** for orchestration, based on the gkit Spark-on-SLURM implementation.

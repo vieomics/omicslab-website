@@ -3,8 +3,8 @@ slug: giab-pilot-study-benchmark-development
 title: "Nghiên cứu thí điểm GIAB: cách xây dựng bộ chuẩn độ tin cậy cao cho NA12878"
 description: "Bài điểm lại nghiên cứu thí điểm nền tảng năm 2014 của Zook et al., với 14 bộ dữ liệu từ năm nền tảng giải trình tự, nhằm xác lập bộ chuẩn SNP và indel độ tin cậy cao cho mẫu tham chiếu NA12878."
 authors: [vieomics]
-tags: [variant-calling, testing]
-image: ./imgs/giab-pilot-study-benchmark-development.png
+tags: [variant-calling, testing, article, custom-solutions]
+image: ./imgs/giab-pilot-study-benchmark-development-cover.jpg
 ---
 
 Genome in a Bottle (GIAB) được dùng rộng rãi như một nguồn chuẩn trong genomics lâm sàng và nghiên cứu, nhưng lý do phương pháp luận đằng sau các call set tham chiếu của dự án thường ít được bàn tới hơn chính các call set đó. Bài viết này điểm lại nghiên cứu thí điểm nền tảng năm 2014 của Zook et al., công trình đã thiết lập hạ tầng kỹ thuật và chiến lược tích hợp mà các bản phát hành GIAB sau này tiếp tục kế thừa.
@@ -230,6 +230,10 @@ create_report <vcf_file> \
 
 ![IGV Report Example](./imgs/giab_ps_igv.png)
 _Hình: một báo cáo IGV ví dụ thể hiện các track alignment đa nền tảng để rà soát biến thể có hệ thống. Trực quan hóa trên trình duyệt giúp đánh giá nhanh mức ủng hộ biến thể giữa các công nghệ._
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab xây dựng và tuỳ chỉnh các phân tích này cho dữ liệu riêng. [Liên hệ](/contact) để trao đổi về trường hợp của bạn.
+:::
 
 ## Tài liệu tham khảo
 

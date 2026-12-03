@@ -5,8 +5,8 @@ description: "Cách các block tham chiếu của gVCF và joint genotyping hỗ
 series: Variant Calling from Bash to Production
 seriesOrder: 11
 authors: [vieomics]
-tags: [variant-calling, genomics]
-image: ./imgs/gvcf-population-scale-genotyping.png
+tags: [variant-calling, genomics, how-to]
+image: ./imgs/gvcf-population-scale-genotyping-cover.png
 ---
 
 Gọi biến thể quy mô quần thể là một bước quan trọng trong xây dựng các dự án hệ gen quần thể. Gọi biến thể đơn mẫu đã được thiết lập vững chắc, nhưng mở rộng joint genotyping lên hàng nghìn mẫu WGS đặt ra thách thức về hiệu năng, lưu trữ và cập nhật tăng dần. Trong bài này, chúng tôi tìm hiểu các hướng tiếp cận joint variant calling dựa trên gVCF, đánh giá các lựa chọn có khả năng mở rộng bằng công cụ mã nguồn mở hiện đại, và thảo luận những cân nhắc kiến trúc thực tế cho các dự án genomics quy mô quần thể.

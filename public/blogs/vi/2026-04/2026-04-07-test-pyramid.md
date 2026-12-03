@@ -3,8 +3,8 @@ slug: test-type-in-bioinformatics
 title: "Kiểm thử trong bioinformatics: vì sao chạy mã với dữ liệu đầu vào là chưa đủ"
 description: "Một pipeline chạy không lỗi chưa chắc đã cho kết quả đúng. Bài viết này mô tả các tầng kiểm thử giúp phát hiện thay đổi tham số âm thầm, dữ liệu hỏng và lỗi ở trường hợp biên trong workflow bioinformatics."
 authors: [vieomics]
-tags: [testing]
-image: ./imgs/test-type-in-bioinformatics.png
+tags: [testing, how-to]
+image: ./imgs/test-type-in-bioinformatics-cover.png
 ---
 
 Trong [Phần 2 của chuỗi CI/CD](/blogs/how-to-version-control-git-bioinformatics-part-2), chúng tôi đã trình bày cách thiết lập kiểm thử tự động với `make test-e2e` — chạy workflow với dữ liệu kiểm thử và kiểm tra xem nó có tạo ra kết quả hay không. Nếu script chạy mà không sập, ta dễ kết luận rằng mọi thứ đều ổn. Điều đáng bận tâm là một pipeline chạy thành công chưa chắc đã tạo ra kết quả đúng.

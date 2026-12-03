@@ -233,6 +233,17 @@ export function getPostBySlug(
         authors: data.authors,
       };
     }
+    if (field === "excerpt") {
+      items[field] = data.description ?? "";
+    }
+    if (field === "readingTime") {
+      const words = content
+        .replace(/```[\s\S]*?```/g, " ")
+        .replace(/[#>*_`[\]()|-]/g, " ")
+        .split(/\s+/)
+        .filter(Boolean).length;
+      items[field] = String(Math.max(1, Math.round(words / 200)));
+    }
     if (
       typeof data[field] !== "undefined" &&
       !["slug", "date", "authors", "tags", "image"].includes(field)

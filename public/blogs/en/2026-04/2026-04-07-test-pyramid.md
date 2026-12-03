@@ -3,8 +3,8 @@ slug: test-type-in-bioinformatics
 title: "Testing in bioinformatics: why running code with input data is not enough"
 description: "A pipeline that runs without errors does not necessarily produce correct results. This post describes the layers of testing that help catch silent parameter changes, data corruption, and edge-case failures in bioinformatics workflows."
 authors: [vieomics]
-tags: [testing]
-image: ./imgs/test-type-in-bioinformatics.png
+tags: [testing, how-to]
+image: ./imgs/test-type-in-bioinformatics-cover.png
 ---
 
 In [Part 2 of our CI/CD series](/en/blogs/how-to-version-control-git-bioinformatics-part-2), we showed how to set up automated testing with `make test-e2e`—running a workflow with test data and checking that it produces results. If the script runs without crashing, it is tempting to conclude that everything works. The uncomfortable part is that a pipeline which runs successfully does not necessarily produce correct results.

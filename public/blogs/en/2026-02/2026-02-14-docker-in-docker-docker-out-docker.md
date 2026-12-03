@@ -3,8 +3,8 @@ slug: docker-out-docker-bioinformatics-web-apps
 title: "Docker out of Docker: running interactive web applications for data analysis"
 description: "How to run RStudio, JupyterLab, and Code Server in containers and let them spawn additional containerized tools through the host Docker socket, with the security and permission caveats."
 authors: [vieomics]
-tags: [containers]
-image: ./imgs/intro.png
+tags: [containers, how-to]
+image: ./imgs/docker-out-docker-bioinformatics-web-apps-cover.png
 ---
 
 Running interactive web applications such as RStudio, JupyterLab, and Code Server in containers is a common way to provide reproducible analysis environments. These applications often need to spawn additional containerized tools from within. **Docker out of Docker (DooD)** addresses this by letting a container access the host's Docker daemon. This post describes how to set up DooD for interactive web applications and the trade-offs involved.

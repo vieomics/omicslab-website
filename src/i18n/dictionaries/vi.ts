@@ -174,8 +174,11 @@ export const vi: Dictionary = {
     pipelinesSoftwares: "Giải pháp tùy chỉnh",
     metagenomics: "Metagenomics",
     methylation: "DNA methylation",
-    variants: "WGS, WES, Cohort variants",
+    variants: "Biến thể",
     blog: "Blog",
+    blogHowTos: "Hướng dẫn",
+    blogArticles: "Bài viết",
+    blogProducts: "Sản phẩm",
     docs: "Tài liệu",
     mobileMenu: "Menu di động",
     languageSwitcher: "Chuyển ngôn ngữ",
@@ -199,6 +202,12 @@ export const vi: Dictionary = {
     decline: "Từ chối",
   },
   common: {
+    comingSoon: "Sắp ra mắt",
+    clear: "Xóa",
+    tags: "Thẻ",
+    share: "Chia sẻ",
+    shareFacebook: "Chia sẻ lên Facebook",
+    shareLinkedIn: "Chia sẻ lên LinkedIn",
     home: "Trang chủ",
     all: "Tất cả",
     noPosts: "Không tìm thấy bài viết phù hợp với tiêu chí của bạn.",
@@ -514,6 +523,10 @@ export const vi: Dictionary = {
     searchInfrastructure: "Tìm kiếm bài viết hạ tầng...",
     terminologyNote:
       "Bioinformatics có rất nhiều thuật ngữ chuyên ngành. Các thuật ngữ được giữ nguyên tiếng Anh để bảo toàn trọn vẹn ý nghĩa gốc.",
+    paginationLabel: "Phân trang",
+    paginationPrevious: "Trước",
+    readingTimeSuffix: "phút đọc",
+    paginationNext: "Sau",
     guides: {
       title: "Hướng dẫn hạ tầng",
       paragraph:

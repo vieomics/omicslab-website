@@ -3,8 +3,8 @@ slug: building-commercial-software-ai-era
 title: "Phần mềm thương mại trong kỷ nguyên AI: kiến trúc, giấy phép và những gì nên giữ lại"
 description: "AI làm việc triển khai trở nên rẻ; phần bền vững của phần mềm thương mại là ý tưởng, dữ liệu, giấy phép và bằng chứng. Một hướng dẫn ngắn về kiến trúc, cấp phép, kiểm định và những gì nên giữ lại."
 authors: [vieomics]
-tags: [commercial-software, software-licensing, data-governance, validation]
-image: ./imgs/commercial-software-cover.png
+tags: [commercial-software, software-licensing, data-governance, validation, article]
+image: ./imgs/building-commercial-software-ai-era-cover.jpg
 citations:
   - "https://creativecommons.org/licenses/by-nc-sa/4.0/"
   - "https://creativecommons.org/licenses/by-nc-nd/4.0/"
@@ -12,10 +12,9 @@ citations:
   - "https://opensource.org/osd"
 ---
 
-![Phần mềm thương mại trong kỷ nguyên AI: xây sản phẩm, không chỉ xây pipeline](./imgs/commercial-software-cover.png)
 
 :::info
-**TLDR.** AI đang làm việc triển khai trở nên rất nhanh, nên ý tưởng quan trọng hơn code. Công bố mọi thứ kèm mã nguồn mở từng là cách tốt để chứng minh phương pháp; giờ reverse engineering cũng nhanh, nên chiến lược đó có rủi ro. Theo mình, hãy giữ phần quan trọng ở trong — dữ liệu và ý tưởng thuật toán cốt lõi — và đăng ký nhãn hiệu/bằng sáng chế tại đúng thị trường.
+AI đang làm việc triển khai trở nên rất nhanh, nên ý tưởng quan trọng hơn code. Công bố mọi thứ kèm mã nguồn mở từng là cách tốt để chứng minh phương pháp; giờ reverse engineering cũng nhanh, nên chiến lược đó có rủi ro. Theo mình, hãy giữ phần quan trọng ở trong — dữ liệu và ý tưởng thuật toán cốt lõi — và đăng ký nhãn hiệu/bằng sáng chế tại đúng thị trường.
 :::
 
 ## 1. Sản phẩm là kết quả, không phải pipeline

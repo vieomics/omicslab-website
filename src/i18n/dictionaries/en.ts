@@ -174,8 +174,11 @@ export const en = {
     pipelinesSoftwares: "Custom Solutions",
     metagenomics: "Metagenomics",
     methylation: "DNA methylation",
-    variants: "WGS, WES, cohort variants",
+    variants: "Variants",
     blog: "Blog",
+    blogHowTos: "How Tos",
+    blogArticles: "Articles",
+    blogProducts: "Products",
     docs: "Docs",
     mobileMenu: "Mobile Menu",
     languageSwitcher: "Switch language",
@@ -199,6 +202,12 @@ export const en = {
     decline: "Decline",
   },
   common: {
+    comingSoon: "Coming soon",
+    clear: "Clear",
+    tags: "Tags",
+    share: "Share",
+    shareFacebook: "Share on Facebook",
+    shareLinkedIn: "Share on LinkedIn",
     home: "Home",
     all: "All",
     noPosts: "No posts found matching your criteria.",
@@ -512,6 +521,10 @@ export const en = {
     searchInfrastructure: "Search infrastructure blogs...",
     terminologyNote:
       "Bioinformatics has a lot of specialized terminology. Technical terms are kept in English so their original meaning is preserved.",
+    paginationLabel: "Pagination",
+    paginationPrevious: "Previous",
+    readingTimeSuffix: "min read",
+    paginationNext: "Next",
     guides: {
       title: "Infrastructure Guides",
       paragraph:

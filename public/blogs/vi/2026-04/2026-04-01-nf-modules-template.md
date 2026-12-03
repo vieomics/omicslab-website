@@ -3,8 +3,8 @@ slug: nf-modules-template-copier-ci-cd
 title: "Xây dựng template module Nextflow với Copier, CI/CD và nf-test"
 description: "Cách nf-modules-template tạo khung nhất quán cho repository module Nextflow bằng Copier, đảm bảo chất lượng mã qua pre-commit hook và chạy kiểm thử song song nhờ sharding của nf-test."
 authors: [vieomics]
-tags: [nextflow, ci-cd]
-image: ./imgs/nf-modules-template-copier-ci-cd.png
+tags: [nextflow, CI-CD, how-to]
+image: ./imgs/nf-modules-template-copier-ci-cd-cover.png
 ---
 
 Duy trì một thư viện module Nextflow dùng lại được là bài toán thường gặp với các nhóm bioinformatics. Nếu thiếu một cấu trúc nhất quán, quy ước chất lượng mã và kiểm thử tự động, module sẽ khó chia sẻ, khó xác thực và khó tích hợp vào pipeline. **nf-modules-template** giải quyết điều này bằng một template dùng **Copier** để tạo khung repository module, **GitHub Actions** cho CI/CD, **pre-commit hook** cho chất lượng mã và **nf-test** kèm sharding để kiểm thử module. Bài viết này mô tả cách các phần đó khớp với nhau.

@@ -5,8 +5,8 @@ description: "A benchmark of five short-read SV callers (Manta, TIDDIT, Delly, S
 series: Variant Calling from Bash to Production
 seriesOrder: 10
 authors: [vieomics]
-tags: [variant-calling]
-image: ./imgs/structural-variant-calling-short-reads-challenges.png
+tags: [variant-calling, how-to]
+image: ./imgs/structural-variant-calling-short-reads-challenges-cover.png
 ---
 
 Structural variants (SVs) are large-scale genomic alterations (≥50 bp) including deletions, duplications, inversions, and translocations. While short-read sequencing made SNP and small indel detection routine, **structural variant calling remains a significant challenge**. This post explores SV calling tools for germline samples with 30X short reads, benchmarks five commonly used callers (Manta, TIDDIT, Delly, Smoove, CNVnator), and describes limitations in both the detection tools and the evaluation methods. In our benchmark, the best-performing tool (Manta) reached only 36.8% precision when evaluated with Truvari, while a 2019 benchmark study using a different evaluation method reported more than 80% precision for similar callers — a difference that highlights the complexity and ambiguity inherent in SV analysis.

@@ -5,8 +5,8 @@ description: "Lint workflow Nextflow để giữ quy ước nhất quán, thêm 
 series: Variant Calling from Bash to Production
 seriesOrder: 4
 authors: [vieomics]
-tags: [variant-calling, nextflow]
-image: ./imgs/part4.png
+tags: [variant-calling, nextflow, how-to]
+image: ./imgs/gatk-variant-calling-production-slurm-optimization-part4-cover.png
 ---
 
 Ở [Phần 3](/blogs/gatk-variant-calling-production-slurm-optimization-part3), chúng ta đã có một pipeline chạy được trên cluster. Điều còn thiếu là một cách tự động kiểm tra rằng pipeline vẫn cho ra kết quả như trước. Bài này bàn về lint và kiểm thử: vì sao chúng quan trọng và cách thiết lập.

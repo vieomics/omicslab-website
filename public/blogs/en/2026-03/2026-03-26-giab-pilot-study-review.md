@@ -3,8 +3,8 @@ slug: giab-pilot-study-benchmark-development
 title: "The GIAB pilot study: how a high-confidence benchmark for NA12878 was built"
 description: "A review of the foundational 2014 GIAB pilot study by Zook et al., which combined 14 datasets across five sequencing platforms to define a high-confidence SNP and indel benchmark for the NA12878 reference material."
 authors: [vieomics]
-tags: [variant-calling, testing]
-image: ./imgs/giab-pilot-study-benchmark-development.png
+tags: [variant-calling, testing, article, custom-solutions]
+image: ./imgs/giab-pilot-study-benchmark-development-cover.jpg
 ---
 
 The Genome in a Bottle (GIAB) Consortium is widely used as a benchmark resource in clinical and research genomics, yet the methodological reasoning behind its reference call sets is less commonly discussed than the call sets themselves. This review looks at the foundational 2014 pilot study by Zook et al., which established the technical infrastructure and integration strategy that later GIAB releases have continued to build on.
@@ -230,6 +230,10 @@ create_report <vcf_file> \
 
 ![IGV Report Example](./imgs/giab_ps_igv.png)
 _Figure: an example IGV report showing multi-platform alignment tracks for systematic variant review. Browser-based visualization makes it faster to assess variant support across technologies._
+
+:::info
+**Have your own data?** Omicslab builds and customises these analyses for private datasets. [Contact us](/contact) to discuss your case.
+:::
 
 ## References
 

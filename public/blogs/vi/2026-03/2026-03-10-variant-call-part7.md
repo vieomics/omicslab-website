@@ -5,8 +5,8 @@ description: "Proof of concept cho nghiên cứu về chú giải biến thể: 
 series: Variant Calling from Bash to Production
 seriesOrder: 7
 authors: [vieomics]
-tags: [variant-calling, nextflow]
-image: ./imgs/gatk-variant-calling-production-slurm-optimization-part7.png
+tags: [variant-calling, nextflow, how-to]
+image: ./imgs/gatk-variant-calling-production-slurm-optimization-part7-cover.jpg
 ---
 
 Sau khi gọi biến thể với độ chính xác đã báo cáo ở phần benchmark trước, bước tiếp theo là chú giải biến thể — tìm hiểu mỗi biến thể cho biết điều gì về mẫu. Các phương pháp chú giải có thể chia thành hai nhóm lớn: (1) dùng công cụ tính toán để dự đoán hậu quả chức năng của biến thể, và (2) đối chiếu với các cơ sở dữ liệu về hậu quả biến thể đã biết. Bài này mô tả một proof of concept cho mục đích nghiên cứu, kết hợp cả hai hướng trong pipeline.
