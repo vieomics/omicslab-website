@@ -39,6 +39,8 @@ Basecalling needs no custom code. Register the ready-made workflow `epi2me-labs/
 
 The 2080 Ti is the best price: about **15,000 VND** for the 36 GB dataset. The A40 is faster at about **20,000 VND**. For a 16S run of six samples, either is inexpensive — choose by turnaround, not by price.
 
+For a non-technical user, that setup is the hard part: installing an NVIDIA driver and CUDA, then getting a workflow and the right model to run. On Omicslab it is drag and drop — pick the instance, fill the form, launch. No driver to install and no code to write, because the GPU image comes with the driver and CUDA already on it. Teams that need to automate the same runs at industrial scale can use the SDK and keep the same workflow.
+
 ![The Run Analysis parameters for wf-basecalling: input pointing at the pod5 folder in the workspace bucket, outdir in the bucket, output_fmt fastq and basecaller_cfg set to the HAC R10.4.1 model](./imgs/omicslab-run-parameters.png)
 
 *Figure 2 — The parameters for the run. Data comes from the workspace bucket and goes back to it; only the tool parameters are typed.*

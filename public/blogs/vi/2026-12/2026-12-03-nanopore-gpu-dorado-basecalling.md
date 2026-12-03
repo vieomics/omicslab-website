@@ -39,6 +39,8 @@ Basecalling không cần viết code. Đăng ký workflow có sẵn `epi2me-labs
 
 2080 Ti là lựa chọn rẻ nhất: khoảng **15.000 VND** cho bộ dữ liệu 36 GB. A40 nhanh hơn với khoảng **20.000 VND**. Với một lượt 16S sáu mẫu, cả hai đều rẻ — nên chọn theo thời gian chờ, không phải theo giá.
 
+Với người không chuyên, phần khó lại là khâu cài đặt: cài driver NVIDIA và CUDA, rồi làm cho workflow chạy đúng với mô hình phù hợp. Trên Omicslab việc đó thành kéo–thả — chọn instance, điền biểu mẫu, khởi chạy. Không phải cài driver và không phải viết code, vì ảnh GPU đã có sẵn driver và CUDA. Nhóm cần tự động hoá những lượt chạy đó ở quy mô công nghiệp có thể dùng SDK và giữ nguyên workflow.
+
 ![Tham số của wf-basecalling trong biểu mẫu chạy phân tích: input trỏ tới thư mục pod5 trong bucket, outdir trong bucket, output_fmt là fastq và basecaller_cfg là mô hình HAC R10.4.1](./imgs/omicslab-run-parameters.png)
 
 *Hình 2 — Các tham số của lượt chạy. Dữ liệu vào từ bucket của workspace và ghi kết quả về đó; chỉ các tham số công cụ được nhập tay.*
