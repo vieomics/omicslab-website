@@ -46,6 +46,10 @@ Filter features for a reason that does not use the group comparison, such as min
 The `nf-core/differentialabundance` pipeline ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) reports adjusted p-values from DESeq2 or limma and carries the design formula through the sample sheet. The correction method and threshold remain analysis decisions that should be stated in the methods.
 
 :::info
+**Reproduce it.** The runnable simulation is in the solutions repository: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations). It compares raw p-values with Benjamini–Hochberg on 1000 simulated tests — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Planning a study?** Omicslab helps with design, power and analysis on private data. [Contact us](/contact) to discuss scope.
 :::
 

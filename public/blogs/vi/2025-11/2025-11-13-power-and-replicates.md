@@ -41,6 +41,10 @@ Thiết kế bắt cặp hoặc chia khối loại bỏ biến thiên giữa cá
 *Bảng 1 — Loại lặp nào làm giảm mỗi nguồn biến thiên.*
 
 :::info
+**Tái lập.** Mô phỏng chạy được nằm trong kho solutions: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations). Repo so sánh p-value thô với Benjamini–Hochberg trên 1000 phép thử mô phỏng — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Đang lên kế hoạch nghiên cứu?** Omicslab hỗ trợ thiết kế, power và phân tích trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

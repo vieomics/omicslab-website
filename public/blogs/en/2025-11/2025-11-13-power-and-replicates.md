@@ -41,6 +41,10 @@ Paired or blocked designs remove between-subject variation from the comparison a
 *Table 1 — Which kind of replication reduces each source of variation.*
 
 :::info
+**Reproduce it.** The runnable simulation is in the solutions repository: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations). It compares raw p-values with Benjamini–Hochberg on 1000 simulated tests — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Planning a study?** Omicslab helps with design, power and analysis on private data. [Contact us](/contact) to discuss scope.
 :::
 

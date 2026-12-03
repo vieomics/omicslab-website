@@ -46,6 +46,10 @@ Lọc đặc trưng vì một lý do không dùng đến so sánh nhóm, chẳng
 Pipeline `nf-core/differentialabundance` ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) báo cáo p-value đã hiệu chỉnh từ DESeq2 hoặc limma và mang công thức thiết kế theo samplesheet. Phương pháp hiệu chỉnh và ngưỡng vẫn là quyết định phân tích cần được nêu trong phần phương pháp.
 
 :::info
+**Tái lập.** Mô phỏng chạy được nằm trong kho solutions: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations). Repo so sánh p-value thô với Benjamini–Hochberg trên 1000 phép thử mô phỏng — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Đang lên kế hoạch nghiên cứu?** Omicslab hỗ trợ thiết kế, power và phân tích trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
