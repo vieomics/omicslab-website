@@ -45,6 +45,10 @@ When the question is low-frequency variant detection or molecule counting, coord
 `nf-core/sarek` marks duplicates with GATK MarkDuplicates during preprocessing and reports the resulting metrics in the MultiQC summary; the step can also be used as an entry point with `--step markduplicates`. The pipeline, its parameters and its containers are described at [nf-co.re/sarek](https://nf-co.re/sarek). On Omicslab it runs as an Analysis job, so the duplicate metrics are available in the run report before variant calling proceeds.
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [duplication-markdup](https://github.com/vieomics/solutions/tree/main/duplication-markdup). It writes 100 read pairs plus 100 exact copies and marks duplicates with samtools — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 

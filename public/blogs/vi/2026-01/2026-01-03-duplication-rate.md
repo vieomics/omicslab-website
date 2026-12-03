@@ -45,6 +45,10 @@ Khi câu hỏi là phát hiện biến thể tần suất thấp hay đếm phâ
 `nf-core/sarek` đánh dấu duplicate bằng GATK MarkDuplicates trong bước tiền xử lý và đưa các chỉ số kết quả vào tóm tắt MultiQC; bước này cũng có thể dùng làm điểm vào quy trình với `--step markduplicates`. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), nên các chỉ số duplicate có sẵn trong báo cáo chạy trước khi bước gọi biến thể diễn ra.
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [duplication-markdup](https://github.com/vieomics/solutions/tree/main/duplication-markdup). Repo tạo 100 cặp read và 100 bản sao y hệt, rồi đánh dấu duplicate bằng samtools — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
