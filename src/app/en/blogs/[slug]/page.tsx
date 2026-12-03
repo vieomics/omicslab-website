@@ -74,6 +74,7 @@ export default async function Post({ params }: Props) {
     "description",
     "tags",
     "citations",
+    "readingTime",
   ]);
 
   if (!post) {
@@ -134,6 +135,7 @@ export default async function Post({ params }: Props) {
       updated={(post.updated as string) || undefined}
       tags={(post.tags as string[]) || []}
       citations={(post.citations as string[]) || []}
+      readingTime={Number(post.readingTime) || 0}
       headings={headings}
       relatedPosts={relatedPosts}
       translationSlug={getPostTranslation("en", slug)}
