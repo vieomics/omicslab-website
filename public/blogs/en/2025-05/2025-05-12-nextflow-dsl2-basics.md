@@ -1,0 +1,55 @@
+---
+slug: nextflow-dsl2-basics
+title: "Nextflow DSL2: modules, channels and processes"
+description: "DSL2 lets a Nextflow pipeline be assembled from modules, processes and channels instead of one long script. This post covers the structure, the channel patterns we rely on and the failures we see most often."
+tags: [nextflow, dsl2, article]
+authors: [vieomics]
+image: ./imgs/nextflow-dsl2-basics-cover.jpg
+---
+
+:::info
+Nextflow's DSL2 syntax lets a pipeline be written as a set of modules rather than a single script. A process wraps one command, a channel carries values between processes, and a workflow declares how they connect. The structure makes a pipeline easier to read and reuse, but it does not enforce sensible resource requests, pinned containers or input validation; those remain explicit choices.
+:::
+
+## Processes wrap one command
+
+A process should run one tool or one bounded step. Its inputs and outputs are declared as channels, while directives such as `cpus`, `memory`, `container` and `publishDir` describe the task. Small processes are easier to test, and Nextflow can cache each one independently. When a single process runs three tools in sequence, a failure at the third discards the work of the first two, and the cache cannot be reused after a change to any of them.
+
+## Channels carry the data flow
+
+Channels are the edges of the graph. A value channel carries one item, such as a reference genome path; a queue channel carries one item per sample. Operators such as `map`, `join`, `groupTuple` and `collect` reshape them. Many failures that look like command errors are channel errors: a key mismatch in a `join` yields an empty channel, and an empty channel can make a process run zero times without failing the run. We inspect channel contents explicitly when a pipeline finishes suspiciously quickly.
+
+## Modules and subworkflows
+
+A module is a file with one process, included into a workflow with `include { FASTQC } from './modules/fastqc'`. A subworkflow groups several modules under a named step. nf-core maintains a large collection of modules and subworkflows with a common interface: a `meta` map, input files and a versions channel. Reusing them saves writing wrappers, but the pinned revision matters, because module interfaces change and an unpinned include can behave differently after an update.
+
+## Configuration belongs outside the script
+
+Settings that vary between a laptop and a cluster belong in `nextflow.config` profiles. Container, executor, queue and resource defaults can then change without editing process code. A `nextflow_schema.json` catches missing or malformed parameters before the first task starts. We still keep a parameters file for each run, because command-line flags are easy to lose and hard to quote in a methods section.
+
+## What goes wrong in practice
+
+Recurring problems include a process writing to a path that `publishDir` also manages, two processes sharing a tag and overwriting outputs, a container referenced as `latest`, and resource requests that do not match the tool. A process may ask for four CPUs while the tool uses one, or ask for too little memory and be killed by the executor. `-resume` helps only when inputs, script and container are unchanged, which is another reason to reference images by digest.
+
+| Construct | Role | Common mistake |
+|---|---|---|
+| Process | One command with declared inputs, outputs and resources | Several tools in one script block |
+| Channel | Carries values or files between processes | Assuming an empty input stops the run |
+| Module | Reusable process file with a stable interface | Including a moving revision |
+| Workflow | Declares connections and subworkflows | Hiding configuration inside the script |
+
+*Table 1 — The four DSL2 constructs we use, and the mistake each one invites.*
+
+## On the platform
+
+The [nf-core modules catalogue](https://nf-co.re/modules) is a useful reference for process interfaces, and the [nf-core pipeline collection](https://nf-co.re/pipelines) shows how modules are assembled into complete workflows. Omicslab runs nf-core and custom DSL2 pipelines as CPU or GPU jobs, with container images pinned for each run.
+
+:::info
+**Running pipelines at scale?** Omicslab hosts CPU and GPU runs with pinned versions and manifests. [Contact us](/contact) to discuss scope.
+:::
+
+## References
+
+- Di Tommaso P, Chatzou M, Floden EW, et al. Nextflow enables reproducible computational workflows. *Nat Biotechnol.* 2017;35(4):316–319. [doi:10.1038/nbt.3820](https://doi.org/10.1038/nbt.3820)
+- Ewels PA, Peltzer A, Fillinger S, et al. The nf-core framework for community-curated bioinformatics pipelines. *Nat Biotechnol.* 2020;38(3):276–278. [doi:10.1038/s41587-020-0439-x](https://doi.org/10.1038/s41587-020-0439-x)
+- Nextflow documentation. DSL2 syntax. [nextflow.io/docs/latest/dsl2.html](https://www.nextflow.io/docs/latest/dsl2.html)

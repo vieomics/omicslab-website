@@ -1,0 +1,68 @@
+---
+slug: scrna-workflow-10x
+title: "Quy trình single-cell 10x từ đầu đến cuối"
+description: "Một lượt single-cell dựa trên droplet đi từ phân ly tế bào, gắn barcode, căn chỉnh, lọc đến loại doublet. Bài viết đi theo từng bước, những lựa chọn ở mỗi bước và ma trận còn lại sau cùng."
+tags: [single-cell, workflow, article]
+authors: [vieomics]
+image: ./imgs/scrna-workflow-10x-cover.jpg
+---
+
+:::info
+Một lượt 10x bắt đầu từ huyền dịch tế bào và kết thúc bằng ma trận đếm thưa, và mọi thứ ở giữa là chuỗi lựa chọn về tế bào nào và phân tử nào sống sót. Các bước được ghi trong hướng dẫn của bộ kit, nhưng lựa chọn không trung tính: quy trình phân ly, một thiết lập căn chỉnh hay một ngưỡng lọc đều có thể làm thay đổi quần thể nào xuất hiện ở cuối. Bài viết đi theo quy trình đúng thứ tự thường chạy và ghi lại mỗi bước ràng buộc phân tích về điều gì.
+:::
+
+## Phân ly và xử lý mẫu
+
+Thư viện đo những gì sống sót qua bước phân ly, không phải những gì có trong mô. Tiêu hóa bằng trypsin hay collagenase cắt protein bề mặt, và phản ứng stress do quá trình này gây ra thêm các transcript immediate-early như *FOS* và *JUN* vào nhiều loại tế bào cùng lúc. Tế bào lớn hoặc dễ vỡ — adipocyte, neuron, nhiều tế bào biểu mô — bị mất hoặc hiện diện dưới mức thực tế, và mức mất không đều giữa các donor.
+
+Ngưỡng độ sống là quy ước chứ không phải nguyên tắc. Huyền dịch đạt 70% độ sống vẫn mang mảnh vụn và RNA tự do, về sau xuất hiện như tín hiệu nền trong mọi giọt. Tách nhân tránh được phiên mã do phân ly, nhưng thư viện từ nhân đại diện thiếu transcript tế bào chất và ty thể, và có thể bỏ sót những loại tế bào khó giải phóng nhân. Dù chọn hướng nào, giữ các donor tách biệt trong suốt quá trình xử lý và chỉ gộp ở mức kết quả sẽ bảo toàn cấu trúc donor mà các thống kê về sau phụ thuộc vào.
+
+## Gắn barcode và tạo thư viện
+
+Trong thiết bị droplet, một tế bào và một hạt gel gặp nhau trong nhũ tương dầu. Hạt mang oligonucleotide với barcode tế bào 16 nucleotide định danh giọt, và mã định danh phân tử duy nhất định danh phân tử được giữ lại. Phiên mã ngược gắn trình tự transcript, và thư viện 3′ chỉ đọc một đầu của mỗi phân tử. Sau giải trình tự, các read cùng barcode được gộp thành một tế bào và cùng mã định danh thành một phân tử (Zheng và cộng sự, 2017).
+
+Phiên bản hóa học quy định danh sách barcode, cấu trúc read và số tế bào mà lượt chạy có thể phục vụ. Trộn các phiên bản hóa học trong cùng một batch tạo khác biệt kỹ thuật có thể tồn tại đến bước phân cụm. Cell hashing, khi mỗi donor nhận một thẻ kháng thể riêng, cho phép nhiều mẫu trên một kênh và cung cấp tín hiệu độc lập để phát hiện doublet.
+
+## Căn chỉnh và đếm
+
+Đếm cần một chú giải tham chiếu, và file GTF quy định gene nào có thể được đếm. Cell Ranger, STARsolo và Kallisto|Bustools khác nhau ở cách gán read, cách xử lý read mơ hồ và việc có tính read intron hay không. Tính cả intron làm tăng số đếm ở mẫu tách nhân và mẫu có ít RNA tế bào chất, đổi lại quan hệ giữa số đếm và mRNA trưởng thành cũng khác đi.
+
+Ma trận đã lọc của pipeline là phán đoán tế bào của chính pipeline, dựa trên thứ hạng barcode và một mục tiêu danh nghĩa. Đó là ranh giới tính toán, không phải bằng chứng rằng mọi barcode được giữ đều chứa một tế bào nguyên vẹn. Giữ ma trận thô bên cạnh ma trận đã lọc cho phép xem lại ranh giới này về sau.
+
+## Kiểm soát chất lượng và loại doublet
+
+Giọt rỗng là bộ lọc đầu tiên. EmptyDrops so sánh profile biểu hiện của từng barcode với profile nền ước lượng từ chính lượt chạy, nhờ đó phân biệt tế bào ít read với giọt chỉ chứa RNA tự do (Lun và cộng sự, 2019). Tiếp theo là các ngưỡng theo tế bào cho tổng UMI, số gene phát hiện và tỉ lệ ty thể; các ngưỡng này phụ thuộc mô: mức cắt ty thể 10–20% là phổ biến, trong khi mô giàu tế bào chuyển hóa mạnh có thể cần ngưỡng rộng hơn.
+
+Doublet là giọt nhận hai tế bào. Tỉ lệ tăng theo số tế bào nạp vào, và bảng của nhà sản xuất đưa ra khoảng 7–8% khi nhắm 10.000 tế bào. Scrublet và DoubletFinder mô hình hóa hoặc mô phỏng doublet rồi cho điểm từng barcode. Không công cụ nào loại bỏ hết, và loại bỏ quá tay sẽ xóa cả trạng thái chuyển tiếp thật lẫn thể lai.
+
+## Ma trận có và không có gì
+
+Ma trận chứa số đếm tương đối theo tế bào và gene. Nó không chứa số bản phiên mã trong tế bào, hàm lượng protein, vị trí trong mô hay lịch sử của tế bào. Nhãn cụm tính về sau mô tả các cộng đồng trong đồ thị lân cận, và so sánh giữa các điều kiện vẫn cần lặp sinh học thay vì thêm tế bào từ một donor.
+
+| Giai đoạn | Đầu ra | Lựa chọn đi tiếp |
+|---|---|---|
+| Phân ly | Huyền dịch tế bào hoặc nhân | Transcript stress, loại tế bào bị mất |
+| Gắn barcode | Thư viện 3′ gộp | Hóa học, đa hợp, tỉ lệ doublet |
+| Căn chỉnh | Số đếm theo tế bào | Chú giải, xử lý intron |
+| Kiểm soát chất lượng | Ma trận đã lọc | Barcode nào định nghĩa bộ dữ liệu |
+| Loại doublet | Ma trận đã làm sạch | Độ tinh sạch cụm, trạng thái trung gian |
+
+*Bảng 1 — Năm giai đoạn của một lượt droplet và lựa chọn mà mỗi giai đoạn để lại trong ma trận.*
+
+## Trên nền tảng
+
+`nf-core/scrnaseq` bao nửa đầu của quy trình này cho 10x và các hóa học tương đương, với Cell Ranger, STARsolo hoặc Kallisto|Bustools làm backend và bộ đầu ra kiểm soát chất lượng chuẩn ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Chuẩn hóa, phân cụm và chú giải được chạy riêng, vì những lựa chọn đó thay đổi thường xuyên hơn pipeline và phụ thuộc vào câu hỏi.
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy phân tích single-cell trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
+
+## Tài liệu tham khảo
+
+- Zheng GXY, Terry JM, Belgrader P và cộng sự (2017), *Nature Communications* 8:14049 — [doi:10.1038/ncomms14049](https://doi.org/10.1038/ncomms14049)
+- Wolf FA, Angerer P, Theis FJ (2018), *Genome Biology* 19:15 — [doi:10.1186/s13059-017-1382-0](https://doi.org/10.1186/s13059-017-1382-0)
+- Luecken MD, Theis FJ (2019), *Molecular Systems Biology* 15:e8746 — [doi:10.15252/msb.20188746](https://doi.org/10.15252/msb.20188746)
+- Heumos L, Schaar AC, Lance C và cộng sự (2023), *Nature Reviews Genetics* 24:550–572 — [doi:10.1038/s41576-023-00586-w](https://doi.org/10.1038/s41576-023-00586-w)
+- Lun ATL, Riesenfeld S, Andrews T và cộng sự (2019), *Genome Biology* 20:63 — [doi:10.1186/s13059-019-1662-y](https://doi.org/10.1186/s13059-019-1662-y)
+
+- Ảnh bìa: [Lab on a Chip](https://commons.wikimedia.org/wiki/File:Lab_on_a_Chip_%287788250170%29.jpg) — National Institute of Standards and Technology, Wikimedia Commons, Public domain
