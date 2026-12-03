@@ -20,7 +20,7 @@ export default function BlogListView({
 }: BlogListViewProps) {
   return (
     <section className="section-pad">
-      <div className="page-width">
+      <div className="page-width mx-auto max-w-[1240px]">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-6">
           <span className="eyebrow text-muted">
             <span className="eyebrow-line" />

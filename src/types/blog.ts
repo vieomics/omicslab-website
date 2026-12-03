@@ -21,5 +21,6 @@ export type Blog = {
   date?: string;
   author?: string;
   tags?: string[];
+  readingTime?: string | number;
   authorData?: Author | null;
 };

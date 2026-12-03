@@ -24,11 +24,20 @@ interface BlogListProps {
   locale: Locale;
 }
 
+const PAGE_SIZE = 9;
+
 const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
   const [fuse, setFuse] = useState<Fuse<SearchIndexItem> | null>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const appliedUrlTags = useRef(false);
+
+  // A new filter starts a new list, so the pagination goes back to page 1.
+  useEffect(() => {
+    setPage(1);
+  }, [selectedTag, searchQuery]);
 
   // Deep links such as /blogs?tag=nf-core open the list already filtered. The
   // site is a static export, so the query string can only be read in the
@@ -101,8 +110,20 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
     });
   }, [posts, selectedTag, normalizedQuery, matchedSlugs]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const visiblePosts = filteredPosts.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE,
+  );
+
+  const goToPage = (next: number) => {
+    setPage(next);
+    listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
-    <div>
+    <div ref={listRef}>
       <div className="mb-10 flex flex-col gap-6 border-b border-line pb-8">
         <div className="relative w-full lg:w-80">
           <input
@@ -165,11 +186,56 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
       </div>
 
       {filteredPosts.length > 0 ? (
-        <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
-          {filteredPosts.map((blog, i) => (
-            <SingleBlog key={i} blog={blog} dict={dict} locale={locale} />
-          ))}
-        </div>
+        <>
+          <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
+            {visiblePosts.map((blog, i) => (
+              <SingleBlog key={i} blog={blog} dict={dict} locale={locale} />
+            ))}
+          </div>
+
+          {totalPages > 1 && (
+            <nav
+              aria-label={dict.blogPage.paginationLabel}
+              className="mt-14 flex flex-wrap items-center justify-center gap-2"
+            >
+              <button
+                type="button"
+                onClick={() => goToPage(currentPage - 1)}
+                disabled={currentPage === 1}
+                className="micro-label rounded-full border border-line px-5 py-2.5 text-muted transition-colors hover:border-ink hover:text-ink disabled:pointer-events-none disabled:opacity-40"
+              >
+                {dict.blogPage.paginationPrevious}
+              </button>
+
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map(
+                (number) => (
+                  <button
+                    key={number}
+                    type="button"
+                    onClick={() => goToPage(number)}
+                    aria-current={number === currentPage ? "page" : undefined}
+                    className={`micro-label h-11 w-11 rounded-full border transition-colors ${
+                      number === currentPage
+                        ? "border-ink bg-ink text-paper-light"
+                        : "border-line text-muted hover:border-ink hover:text-ink"
+                    }`}
+                  >
+                    {number}
+                  </button>
+                ),
+              )}
+
+              <button
+                type="button"
+                onClick={() => goToPage(currentPage + 1)}
+                disabled={currentPage === totalPages}
+                className="micro-label rounded-full border border-line px-5 py-2.5 text-muted transition-colors hover:border-ink hover:text-ink disabled:pointer-events-none disabled:opacity-40"
+              >
+                {dict.blogPage.paginationNext}
+              </button>
+            </nav>
+          )}
+        </>
       ) : (
         <div className="border border-line bg-paper-light py-16 text-center">
           <p className="micro-label text-muted">{dict.common.noPosts}</p>

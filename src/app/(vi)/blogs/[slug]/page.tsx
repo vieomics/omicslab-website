@@ -84,6 +84,7 @@ export default async function Post({ params }: Props) {
     "title",
     "date",
     "excerpt",
+    "readingTime",
     "coverImage",
     "slug",
     "author",

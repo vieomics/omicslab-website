@@ -514,6 +514,10 @@ export const vi: Dictionary = {
     searchInfrastructure: "Tìm kiếm bài viết hạ tầng...",
     terminologyNote:
       "Bioinformatics có rất nhiều thuật ngữ chuyên ngành. Các thuật ngữ được giữ nguyên tiếng Anh để bảo toàn trọn vẹn ý nghĩa gốc.",
+    paginationLabel: "Phân trang",
+    paginationPrevious: "Trước",
+    readingTimeSuffix: "phút đọc",
+    paginationNext: "Sau",
     guides: {
       title: "Hướng dẫn hạ tầng",
       paragraph:

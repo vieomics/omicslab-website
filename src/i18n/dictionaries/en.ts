@@ -512,6 +512,10 @@ export const en = {
     searchInfrastructure: "Search infrastructure blogs...",
     terminologyNote:
       "Bioinformatics has a lot of specialized terminology. Technical terms are kept in English so their original meaning is preserved.",
+    paginationLabel: "Pagination",
+    paginationPrevious: "Previous",
+    readingTimeSuffix: "min read",
+    paginationNext: "Next",
     guides: {
       title: "Infrastructure Guides",
       paragraph:
