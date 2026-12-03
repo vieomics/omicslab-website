@@ -37,6 +37,10 @@ BUSCO ước tính độ đầy đủ từ tập gene bảo tồn theo dòng ti�
 Có thể chạy lắp ráp cùng kiểm soát chất lượng bằng [nf-core/bacass](https://nf-co.re/bacass), quy trình có QUAST và BUSCO trong luồng chuẩn. Trên Omicslab, quy trình chạy như tác vụ phân tích, chỉ số và bộ lắp ráp lưu cạnh nhau để so sánh giữa các lần chạy.
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast). Repo tạo reference 5 kb và bản nháp hai contig với lỗi đã biết, rồi chạy QUAST — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy các phân tích này trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

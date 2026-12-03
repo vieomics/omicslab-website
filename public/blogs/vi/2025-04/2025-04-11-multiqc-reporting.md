@@ -41,6 +41,10 @@ MultiQC gom những con số mà các công cụ lựa chọn báo cáo, và m�
 [nf-core/rnaseq](https://nf-co.re/rnaseq) xuất báo cáo MultiQC là một trong những kết quả cuối, nên các phần mức read và ánh xạ mô tả ở đây có sẵn cùng với các bảng đếm mà không cần bước phụ. Trên Omicslab, báo cáo về cùng kết quả của tác vụ phân tích (Analysis job), kèm phiên bản của mọi công cụ đã tạo ra các biểu đồ trong đó.
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting). Repo chạy fastp trên read tạo sẵn và tổng hợp JSON bằng MultiQC — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

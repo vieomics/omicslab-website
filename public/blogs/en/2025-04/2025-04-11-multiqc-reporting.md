@@ -41,6 +41,10 @@ MultiQC aggregates the numbers the tools chose to report, and several things wor
 [nf-core/rnaseq](https://nf-co.re/rnaseq) emits its MultiQC report as one of the final outputs, so the read-level and alignment sections described here are available alongside the count tables without extra steps. On Omicslab the report arrives with the Analysis job results, together with the versions of every tool that produced its plots.
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting). It runs fastp on generated reads and aggregates the JSON with MultiQC — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
