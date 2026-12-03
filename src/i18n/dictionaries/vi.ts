@@ -199,6 +199,9 @@ export const vi: Dictionary = {
     decline: "Từ chối",
   },
   common: {
+    share: "Chia sẻ",
+    shareFacebook: "Chia sẻ lên Facebook",
+    shareLinkedIn: "Chia sẻ lên LinkedIn",
     home: "Trang chủ",
     all: "Tất cả",
     noPosts: "Không tìm thấy bài viết phù hợp với tiêu chí của bạn.",

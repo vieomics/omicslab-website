@@ -1,6 +1,6 @@
 ---
 slug: nanopore-gpu-dorado-basecalling
-title: "Oxford Nanopore trên Omicslab (Phần 1): GPU và một lượt basecalling bằng Dorado"
+title: "Oxford Nanopore trên Omicslab: GPU và một lượt basecalling bằng Dorado"
 description: "Omicslab hiện chạy được instance GPU trên GreenNode. Basecalling dữ liệu thô của ONT là bước instance CPU không so được — bộ dữ liệu 16S 36 GB tốn khoảng 15.000–20.000 VND trên 2080 Ti hoặc A40."
 series: Oxford Nanopore trên Omicslab
 seriesOrder: 1
@@ -9,10 +9,9 @@ tags: [nanopore, gpu, basecalling, platform]
 image: ./imgs/nanopore-gpu-dorado-basecalling-cover.jpg
 ---
 
-![GPU và một lượt basecalling bằng Dorado trên nền tảng Omicslab](./imgs/nanopore-gpu-cover.png)
 
 :::info
-**Tóm tắt.** Omicslab hiện hỗ trợ instance GPU trên GreenNode, chọn được ngay trong màn hình khởi chạy vốn dùng cho job CPU và giá thay đổi theo region và loại máy. Basecalling tín hiệu thô của ONT là bước mà instance CPU không so được: bộ dữ liệu 16S 36 GB tốn khoảng 15.000 VND trên 2080 Ti, hoặc 20.000 VND trên A40 nhanh hơn, và kết quả là báo cáo của ONT.
+Omicslab hiện hỗ trợ instance GPU trên GreenNode, chọn được ngay trong màn hình khởi chạy vốn dùng cho job CPU và giá thay đổi theo region và loại máy. Basecalling tín hiệu thô của ONT là bước mà instance CPU không so được: bộ dữ liệu 16S 36 GB tốn khoảng 15.000 VND trên 2080 Ti, hoặc 20.000 VND trên A40 nhanh hơn, và kết quả là báo cáo của ONT.
 :::
 
 ## 1. GPU trên nền tảng Omicslab
@@ -28,6 +27,8 @@ GPU là một họ instance trong màn hình khởi chạy bạn vẫn dùng. Ch
 | DGX H100 | 80 GB | HCM-1B | Huấn luyện quy mô lớn và HPC |
 | DGX H200 | 141 GB | HCM-1B | Các mô hình lớn nhất |
 | RTX 5090 | 32 GB | HCM-1B | Tác vụ 32 GB thế hệ mới |
+
+*Bảng 1 — Các mô hình GPU đang được cung cấp tại thời điểm viết bài.*
 
 ![Màn hình khởi chạy với họ instance GPU: bảng chọn mô hình GPU, bảng instance, giới hạn thời gian và đĩa gốc](./imgs/omicslab-gpu-launch.png)
 
@@ -60,10 +61,6 @@ Nếu bạn đã có dữ liệu ONT, hoặc sắp mua máy: mua máy giải tr�
 Chạy dữ liệu của mình trên thiết bị của mình cũng giữ bạn trong phạm vi giấy phép nghiên cứu của ONT; cung cấp phần mềm cho người khác như dịch vụ thu phí là một thoả thuận riêng.
 
 **Cần workflow riêng?** Omicslab xây dựng và tuỳ chỉnh pipeline ONT với chi phí hợp lý. [Liên hệ](/contact) để được tư vấn.
-
-## Tiếp theo
-
-Phần 2 sẽ phân loại các quần xã từ những read này và so với thành phần kỳ vọng.
 
 ## Tài liệu tham khảo
 

@@ -109,7 +109,7 @@ const TableOfContents = ({ headings, title }: TableOfContentsProps) => {
   };
 
   return (
-    <div className="sticky top-24 border border-line bg-paper-light p-6">
+    <div className="sticky top-24 rounded-2xl border border-line bg-paper-light p-6">
       <h3 className="micro-label mb-4 text-muted">{title}</h3>
       <nav
         ref={navRef}
@@ -132,7 +132,7 @@ const TableOfContents = ({ headings, title }: TableOfContentsProps) => {
                 e.preventDefault();
                 handleClick(heading.id);
               }}
-              className={`block border-l-2 py-1 text-sm leading-snug transition-colors ${
+              className={`block border-l-2 py-1.5 text-base leading-snug transition-colors ${
                 heading.level === 2 ? "pl-3" : "pl-6"
               } ${
                 isActive

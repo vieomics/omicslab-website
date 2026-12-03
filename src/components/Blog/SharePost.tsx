@@ -1,19 +1,32 @@
-import Link from "next/link";
 
-const SharePost = () => {
+interface SharePostProps {
+  url: string;
+  title: string;
+  facebookLabel: string;
+  linkedinLabel: string;
+}
+
+const SharePost = ({
+  url,
+  title,
+  facebookLabel,
+  linkedinLabel,
+}: SharePostProps) => {
+  const encoded = encodeURIComponent(url);
+  const facebook = `https://www.facebook.com/sharer/sharer.php?u=${encoded}`;
+  const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encoded}`;
+
   return (
-    <div className="flex items-center gap-3">
-      <Link
-        href="/#"
-        className="flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors hover:border-ink hover:bg-paper"
+    <div className="flex items-center gap-2">
+      <a
+        href={facebook}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={facebookLabel}
+        title={facebookLabel}
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink hover:bg-paper"
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 32 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <path
             d="M0 16C0 7.16344 7.16344 0 16 0C24.8366 0 32 7.16344 32 16C32 24.8366 24.8366 32 16 32C7.16344 32 0 24.8366 0 16Z"
             fill="currentColor"
@@ -23,37 +36,17 @@ const SharePost = () => {
             fill="#fafafa"
           />
         </svg>
-      </Link>
-      <Link
-        href="/#"
-        className="flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors hover:border-ink hover:bg-paper"
+      </a>
+
+      <a
+        href={linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={linkedinLabel}
+        title={linkedinLabel}
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-ink transition-colors hover:border-ink hover:bg-paper"
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 32 33"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M32 16.7347C32 25.5713 24.8366 32.7347 16 32.7347C7.16344 32.7347 0 25.5713 0 16.7347C0 7.89818 7.16344 0.734741 16 0.734741C24.8366 0.734741 32 7.89818 32 16.7347ZM23.6036 12.8349C24.3771 12.7431 25.1147 12.5375 25.8004 12.2334C25.2878 13.0004 24.6395 13.6738 23.8917 14.2128C23.8991 14.3765 23.9028 14.5417 23.9028 14.7074C23.9028 19.7617 20.0558 25.5892 13.0213 25.5892C10.8616 25.5892 8.85088 24.9563 7.15927 23.8708C7.45789 23.9064 7.76307 23.9244 8.07111 23.9244C9.8634 23.9244 11.5122 23.3132 12.8214 22.2873C11.1474 22.2562 9.73534 21.1504 9.24876 19.6313C9.48206 19.6758 9.72136 19.6995 9.96836 19.6995C10.3166 19.6995 10.6552 19.653 10.9757 19.5652C9.22651 19.2141 7.90768 17.6685 7.90768 15.8154C7.90768 15.7995 7.90768 15.7832 7.90796 15.767C8.42335 16.0542 9.01346 16.2262 9.64007 16.2458C8.61444 15.5602 7.93876 14.3891 7.93876 13.0625C7.93876 12.3618 8.12758 11.7044 8.45672 11.1396C10.3431 13.4541 13.1613 14.9766 16.3398 15.1361C16.2742 14.856 16.2402 14.5642 16.2402 14.2644C16.2402 12.1527 17.953 10.44 20.0647 10.44C21.1653 10.44 22.1593 10.9043 22.8569 11.6473C23.7277 11.4759 24.5466 11.1579 25.2856 10.7195C24.9995 11.6131 24.3934 12.3618 23.6036 12.8349Z"
-            fill="currentColor"
-          />
-        </svg>
-      </Link>
-      <Link
-        href="/#"
-        className="flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors hover:border-ink hover:bg-paper"
-      >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 33 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
+        <svg width="18" height="18" viewBox="0 0 33 32" fill="none" aria-hidden="true">
           <path
             fillRule="evenodd"
             clipRule="evenodd"
@@ -61,7 +54,7 @@ const SharePost = () => {
             fill="currentColor"
           />
         </svg>
-      </Link>
+      </a>
     </div>
   );
 };

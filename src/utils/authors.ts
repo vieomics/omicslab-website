@@ -12,6 +12,7 @@ export type Author = {
     linkedin?: string;
     github?: string;
     scholar?: string;
+    orcid?: string;
   };
 };
 
@@ -26,7 +27,7 @@ function parseSimpleYaml(content: string): AuthorsData {
   let currentKey = "";
   let currentAuthor: Partial<Author> = {};
   let inSocials = false;
-  let socialsObj: { linkedin?: string; github?: string; scholar?: string } = {};
+  let socialsObj: { linkedin?: string; github?: string; scholar?: string; orcid?: string } = {};
 
   function flushCurrent() {
     if (currentKey && currentAuthor.name) {
@@ -65,6 +66,7 @@ function parseSimpleYaml(content: string): AuthorsData {
       if (key.trim() === "linkedin") socialsObj.linkedin = value;
       if (key.trim() === "github") socialsObj.github = value;
       if (key.trim() === "scholar") socialsObj.scholar = value;
+      if (key.trim() === "orcid") socialsObj.orcid = value;
       continue;
     }
 

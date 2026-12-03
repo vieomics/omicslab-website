@@ -12,10 +12,9 @@ citations:
   - "https://opensource.org/osd"
 ---
 
-![Commercial software in the AI era: build the product, not just the pipeline](./imgs/commercial-software-cover.png)
 
 :::info
-**TLDR.** AI is making implementation very fast, so the idea matters more than the code. Publishing everything with open source used to be a good way to prove a method; now reverse engineering is quick, so that strategy carries risk. In my opinion, keep the important parts internal — the data and the key algorithm idea — and register the trademark/patent in the right market.
+AI is making implementation very fast, so the idea matters more than the code. Publishing everything with open source used to be a good way to prove a method; now reverse engineering is quick, so that strategy carries risk. In my opinion, keep the important parts internal — the data and the key algorithm idea — and register the trademark/patent in the right market.
 :::
 
 ## 1. The product is a result, not a pipeline

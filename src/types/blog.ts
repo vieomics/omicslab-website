@@ -9,6 +9,7 @@ export type Author = {
     linkedin?: string;
     github?: string;
     scholar?: string;
+    orcid?: string;
   };
 };
 

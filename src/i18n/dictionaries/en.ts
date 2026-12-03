@@ -199,6 +199,9 @@ export const en = {
     decline: "Decline",
   },
   common: {
+    share: "Share",
+    shareFacebook: "Share on Facebook",
+    shareLinkedIn: "Share on LinkedIn",
     home: "Home",
     all: "All",
     noPosts: "No posts found matching your criteria.",

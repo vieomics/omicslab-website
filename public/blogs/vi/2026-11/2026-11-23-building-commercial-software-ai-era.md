@@ -12,10 +12,9 @@ citations:
   - "https://opensource.org/osd"
 ---
 
-![Phần mềm thương mại trong kỷ nguyên AI: xây sản phẩm, không chỉ xây pipeline](./imgs/commercial-software-cover.png)
 
 :::info
-**TLDR.** AI đang làm việc triển khai trở nên rất nhanh, nên ý tưởng quan trọng hơn code. Công bố mọi thứ kèm mã nguồn mở từng là cách tốt để chứng minh phương pháp; giờ reverse engineering cũng nhanh, nên chiến lược đó có rủi ro. Theo mình, hãy giữ phần quan trọng ở trong — dữ liệu và ý tưởng thuật toán cốt lõi — và đăng ký nhãn hiệu/bằng sáng chế tại đúng thị trường.
+AI đang làm việc triển khai trở nên rất nhanh, nên ý tưởng quan trọng hơn code. Công bố mọi thứ kèm mã nguồn mở từng là cách tốt để chứng minh phương pháp; giờ reverse engineering cũng nhanh, nên chiến lược đó có rủi ro. Theo mình, hãy giữ phần quan trọng ở trong — dữ liệu và ý tưởng thuật toán cốt lõi — và đăng ký nhãn hiệu/bằng sáng chế tại đúng thị trường.
 :::
 
 ## 1. Sản phẩm là kết quả, không phải pipeline

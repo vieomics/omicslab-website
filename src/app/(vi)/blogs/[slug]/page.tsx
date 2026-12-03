@@ -131,6 +131,11 @@ export default async function Post({ params }: Props) {
           ? `https://github.com/${authorData.socials.github}`
           : null
       }
+      authorOrcid={
+        authorData?.socials?.orcid
+          ? `https://orcid.org/${authorData.socials.orcid}`
+          : null
+      }
       date={(post.date as string) || new Date().toISOString()}
       updated={(post.updated as string) || undefined}
       tags={(post.tags as string[]) || []}
