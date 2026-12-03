@@ -4,7 +4,7 @@ title: "Customizing nf-core modules: a domain-specific variant calling library"
 description: "How the gianglabs/nf-modules repository extends nf-core with organization-specific modules and subworkflows for variant discovery, and how its testing and CI/CD strategy differs from the standard nf-core approach."
 authors: [vieomics]
 tags: [nf-core, nextflow]
-image: ./imgs/customize-nf-core-modules-gianglabs.png
+image: ./imgs/customize-nf-core-modules-gianglabs-cover.png
 ---
 
 While nf-core provides a well-maintained library of Nextflow modules for bioinformatics, organizations often need domain-specific variants tailored to their analysis pipelines and computational infrastructure. The **gianglabs/nf-modules** repository is one example: it extends the nf-core framework by combining shared nf-core modules with custom, organization-specific modules focused on genomic data processing, particularly variant discovery and annotation. This post looks at how the gianglabs implementation differs from standard nf-core modules—in its module variants, domain-focused subworkflows, and adapted CI/CD practices.

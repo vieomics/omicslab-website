@@ -4,7 +4,7 @@ title: "Reading HBV NGS results: coverage, variants and phylogeny"
 description: "High coverage is not enough; N is not a gap; 1,942 SNPs are not 1,942 mutations; a recombination signal is not a breakpoint. This guide walks through each number in a public HBV dataset and separates observations from hypotheses."
 authors: [vieomics]
 tags: [hbv, viral-genomics, variant-calling]
-image: ./imgs/cover-hbv-reading-results.png
+image: ./imgs/reading-hbv-ngs-results-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"
   - "https://doi.org/10.1136/gutjnl-2015-309809"

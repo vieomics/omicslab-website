@@ -4,7 +4,7 @@ title: "Nghiên cứu thí điểm GIAB: cách xây dựng bộ chuẩn độ ti
 description: "Bài điểm lại nghiên cứu thí điểm nền tảng năm 2014 của Zook et al., với 14 bộ dữ liệu từ năm nền tảng giải trình tự, nhằm xác lập bộ chuẩn SNP và indel độ tin cậy cao cho mẫu tham chiếu NA12878."
 authors: [vieomics]
 tags: [variant-calling, testing]
-image: ./imgs/giab-pilot-study-benchmark-development.png
+image: ./imgs/giab-pilot-study-benchmark-development-cover.jpg
 ---
 
 Genome in a Bottle (GIAB) được dùng rộng rãi như một nguồn chuẩn trong genomics lâm sàng và nghiên cứu, nhưng lý do phương pháp luận đằng sau các call set tham chiếu của dự án thường ít được bàn tới hơn chính các call set đó. Bài viết này điểm lại nghiên cứu thí điểm nền tảng năm 2014 của Zook et al., công trình đã thiết lập hạ tầng kỹ thuật và chiến lược tích hợp mà các bản phát hành GIAB sau này tiếp tục kế thừa.

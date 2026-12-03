@@ -6,7 +6,7 @@ series: Oxford Nanopore trên Omicslab
 seriesOrder: 1
 authors: [vieomics]
 tags: [nanopore, gpu, basecalling, platform]
-image: ./imgs/nanopore-gpu-cover.png
+image: ./imgs/nanopore-gpu-dorado-basecalling-cover.jpg
 ---
 
 ![GPU và một lượt basecalling bằng Dorado trên nền tảng Omicslab](./imgs/nanopore-gpu-cover.png)

@@ -6,7 +6,7 @@ series: Variant Calling from Bash to Production
 seriesOrder: 7
 authors: [vieomics]
 tags: [variant-calling, nextflow]
-image: ./imgs/gatk-variant-calling-production-slurm-optimization-part7.png
+image: ./imgs/gatk-variant-calling-production-slurm-optimization-part7-cover.jpg
 ---
 
 After calling variants with the accuracy reported in the previous benchmark, the next step is variant annotation — working out what each variant implies for the sample. Annotation approaches fall broadly into two groups: (1) computational prediction of a variant's functional effect, and (2) cross-referencing against databases of known variant effects. This post describes a research proof of concept that combines both in the pipeline.

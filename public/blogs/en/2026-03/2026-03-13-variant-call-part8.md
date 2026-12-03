@@ -6,7 +6,7 @@ series: Variant Calling from Bash to Production
 seriesOrder: 8
 authors: [vieomics]
 tags: [variant-calling]
-image: ./imgs/gatk-variant-calling-production-slurm-optimization-part8.png
+image: ./imgs/gatk-variant-calling-production-slurm-optimization-part8-cover.png
 ---
 
 Structural variants (SVs) — deletions, insertions, duplications, inversions, and translocations — are large genomic alterations (typically ≥50 bp) that play a major role in disease but are harder to detect than SNPs or small indels. In this post we benchmark **Manta**, the SV caller integrated in nf-core/sarek, against the GIAB HG002 truth set using **Truvari**, and look at why short-read SV calling remains a difficult problem.

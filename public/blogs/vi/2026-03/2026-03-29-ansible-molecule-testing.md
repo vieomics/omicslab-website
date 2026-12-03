@@ -4,7 +4,7 @@ title: "Kiểm thử playbook Ansible cho HPC bằng Molecule: từ Vagrant th�
 description: "Cách chuyển quy trình kiểm thử playbook Ansible cho HPC từ chạy Vagrant thủ công sang Molecule với Docker, rồi tích hợp vào GitHub Actions CI/CD, lấy ví dụ là việc dựng cụm Slurm."
 authors: [vieomics]
 tags: [hpc, testing]
-image: ./imgs/hpc-ansible-molecule-playbook-testing.png
+image: ./imgs/hpc-ansible-molecule-playbook-testing-cover.png
 ---
 
 Kiểm thử playbook Ansible cho cụm HPC không hề đơn giản. Cách làm thủ công với Vagrant vẫn dùng được, nhưng gỡ lỗi trên cả node controller lẫn worker tốn thời gian ở mỗi vòng lặp. Molecule cung cấp một khung kiểm thử tự động, có thể lặp lại, giúp xác thực cấu hình của playbook trước khi triển khai. Bài viết này trình bày cách chúng tôi chuyển từ kiểm thử Vagrant thủ công sang Molecule, rồi tích hợp vào GitHub Actions CI/CD, lấy ví dụ là việc dựng cụm Slurm.

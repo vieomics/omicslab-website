@@ -4,7 +4,7 @@ title: "Mang pipeline từ GitHub lên Omicslab: chỉ cần đúng schema"
 description: "Bash, Snakemake hay Nextflow — nếu repo có schema.json và entrypoint trong omicslab/, nền tảng dựng biểu mẫu, chạy job và trả kết quả. Ví dụ với hai pipeline QC của Vieomics."
 authors: [vieomics]
 tags: [platform, pipelines]
-image: ./imgs/cover-pipeline-integration.svg
+image: ./imgs/integrate-github-pipeline-schema-cover.png
 ---
 
 :::info

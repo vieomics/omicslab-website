@@ -6,7 +6,7 @@ series: Variant Calling from Bash to Production
 seriesOrder: 9
 authors: [vieomics]
 tags: [variant-calling, hpc]
-image: ./imgs/storage-cost-optimization-cram-format.png
+image: ./imgs/storage-cost-optimization-cram-format-cover.png
 ---
 
 Whole Genome Sequencing (WGS) projects generate large amounts of data. While analysis costs are significant, storage costs often become the dominant expense over time. The challenge is to preserve raw data and alignments for potential re-analysis with new tools without paying for unlimited storage. This post looks at how the CRAM format helps: in our chr22 subset it reduced alignment storage by about 45% compared with BAM, while keeping lossless compression and the ability to re-align. On the newer version, [**nf-germline-short-read-variant-calling**](https://github.com/nttg8100/nf-germline-short-read-variant-calling) supports CRAM output for lower storage cost and easier re-analysis.

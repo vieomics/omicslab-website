@@ -6,7 +6,7 @@ series: Variant Calling from Bash to Production
 seriesOrder: 10
 authors: [vieomics]
 tags: [variant-calling]
-image: ./imgs/structural-variant-calling-short-reads-challenges.png
+image: ./imgs/structural-variant-calling-short-reads-challenges-cover.png
 ---
 
 Biến thể cấu trúc (SV) là những biến đổi hệ gen quy mô lớn (≥50 bp) gồm mất đoạn, nhân đoạn, đảo đoạn và chuyển đoạn. Trong khi giải trình tự short read đã đưa việc phát hiện SNP và indel nhỏ vào quy trình thường lệ, **gọi biến thể cấu trúc vẫn là một thách thức lớn**. Bài này tìm hiểu các công cụ gọi SV cho mẫu germline với short read 30X, benchmark năm công cụ thường dùng (Manta, TIDDIT, Delly, Smoove, CNVnator), và mô tả những hạn chế ở cả công cụ phát hiện lẫn phương pháp đánh giá. Trong benchmark của chúng tôi, công cụ đạt kết quả tốt nhất (Manta) chỉ đạt precision 36,8% khi đánh giá bằng Truvari, trong khi một nghiên cứu benchmark năm 2019 dùng phương pháp đánh giá khác báo cáo precision trên 80% cho các công cụ tương tự — khác biệt này cho thấy độ phức tạp và tính mơ hồ vốn có của phân tích SV.

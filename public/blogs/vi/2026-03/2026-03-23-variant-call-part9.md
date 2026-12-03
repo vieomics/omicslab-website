@@ -6,7 +6,7 @@ series: Variant Calling from Bash to Production
 seriesOrder: 9
 authors: [vieomics]
 tags: [variant-calling, hpc]
-image: ./imgs/storage-cost-optimization-cram-format.png
+image: ./imgs/storage-cost-optimization-cram-format-cover.png
 ---
 
 Các dự án giải trình tự toàn hệ gen (WGS) tạo ra lượng dữ liệu lớn. Chi phí phân tích đã đáng kể, nhưng theo thời gian chi phí lưu trữ thường trở thành khoản chi lớn nhất. Thách thức là giữ lại dữ liệu thô và dữ liệu align để có thể phân tích lại bằng công cụ mới, mà không phải trả cho dung lượng lưu trữ vô hạn. Bài này xem xét cách định dạng CRAM hỗ trợ việc đó: trên subset chr22 của chúng tôi, CRAM giảm dung lượng lưu trữ alignment khoảng 45% so với BAM, trong khi vẫn nén lossless và cho phép align lại. Ở phiên bản mới, [**nf-germline-short-read-variant-calling**](https://github.com/nttg8100/nf-germline-short-read-variant-calling) hỗ trợ xuất file CRAM để giảm chi phí lưu trữ và thuận tiện phân tích lại.

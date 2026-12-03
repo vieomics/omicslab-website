@@ -4,7 +4,7 @@ title: "Building a Nextflow module template with Copier, CI/CD, and nf-test"
 description: "How the nf-modules-template scaffolds consistent Nextflow module repositories with Copier, enforces code quality through pre-commit hooks, and runs tests in parallel with nf-test sharding."
 authors: [vieomics]
 tags: [nextflow, ci-cd]
-image: ./imgs/nf-modules-template-copier-ci-cd.png
+image: ./imgs/nf-modules-template-copier-ci-cd-cover.png
 ---
 
 Maintaining a library of reusable Nextflow modules is a recurring challenge for bioinformatics teams. Without a consistent structure, code-quality conventions and automated testing, modules become difficult to share, validate and integrate into pipelines. The **nf-modules-template** addresses this by providing a template that uses **Copier** to scaffold module repositories, **GitHub Actions** for CI/CD, **pre-commit hooks** for code quality, and **nf-test** with sharding for module testing. This post describes how these pieces fit together.

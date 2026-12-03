@@ -4,7 +4,7 @@ title: "Đọc kết quả phân tích HBV từ dữ liệu NGS: coverage, biế
 description: "Coverage cao chưa chắc đã đủ; N không phải gap; 1.942 SNP không phải 1.942 đột biến; tín hiệu tái tổ hợp không phải breakpoint. Bài viết đi qua từng con số trong một bộ dữ liệu HBV công khai và chỉ rõ đâu là quan sát, đâu là giả thuyết."
 authors: [vieomics]
 tags: [hbv, viral-genomics, variant-calling]
-image: ./imgs/cover-hbv-reading-results.png
+image: ./imgs/reading-hbv-ngs-results-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"
   - "https://doi.org/10.1136/gutjnl-2015-309809"

@@ -6,7 +6,7 @@ series: Variant Calling from Bash to Production
 seriesOrder: 11
 authors: [vieomics]
 tags: [variant-calling, genomics]
-image: ./imgs/gvcf-population-scale-genotyping.png
+image: ./imgs/gvcf-population-scale-genotyping-cover.png
 ---
 
 Population-scale variant calling is a critical step in building genomic population projects. Single-sample variant calling is well established, but scaling joint genotyping to thousands of WGS samples introduces challenges in performance, storage, and incremental updates. In this post we look at gVCF-based joint variant calling approaches, evaluate scalable options with modern open-source tools, and discuss practical architecture considerations for population-scale genomics projects.

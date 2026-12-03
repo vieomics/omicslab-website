@@ -4,7 +4,7 @@ title: "Tùy biến module nf-core: thư viện gọi biến thể đặc thù c
 description: "Cách repository gianglabs/nf-modules mở rộng nf-core bằng các module và subworkflow đặc thù tổ chức cho việc phát hiện biến thể, và cách chiến lược kiểm thử, CI/CD của nó khác với cách tiếp cận nf-core tiêu chuẩn."
 authors: [vieomics]
 tags: [nf-core, nextflow]
-image: ./imgs/customize-nf-core-modules-gianglabs.png
+image: ./imgs/customize-nf-core-modules-gianglabs-cover.png
 ---
 
 nf-core cung cấp một thư viện module Nextflow được duy trì tốt cho bioinformatics, nhưng các tổ chức thường cần những biến thể đặc thù cho lĩnh vực, phù hợp với pipeline phân tích và hạ tầng tính toán của mình. Repository **gianglabs/nf-modules** là một ví dụ: nó mở rộng khung nf-core bằng cách kết hợp các module nf-core dùng chung với những module tùy biến đặc thù tổ chức, tập trung vào xử lý dữ liệu hệ gen, đặc biệt là phát hiện và chú giải biến thể. Bài viết này xem xét cách bản triển khai gianglabs khác với module nf-core tiêu chuẩn — ở các biến thể module, subworkflow tập trung theo lĩnh vực và cách thích ứng trong CI/CD.

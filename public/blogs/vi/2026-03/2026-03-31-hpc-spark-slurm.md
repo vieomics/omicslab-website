@@ -4,7 +4,7 @@ title: "Chạy cụm Spark trên SLURM: thiết lập tái lập được với 
 description: "Cách thiết lập cụm Apache Spark tái lập được trên cụm HPC SLURM bằng Pixi để quản lý môi trường và sparkhpc để điều phối, dựa trên bản triển khai Spark-on-SLURM của gkit."
 authors: [vieomics]
 tags: [hpc]
-image: ./imgs/hpc-spark-slurm-reproducible-cluster.png
+image: ./imgs/hpc-spark-slurm-reproducible-cluster-cover.png
 ---
 
 Chạy khối lượng công việc Spark phân tán trên cụm HPC là công việc phổ biến trong bioinformatics và khoa học dữ liệu. Tích hợp Spark với SLURM, scheduler chiếm ưu thế trong HPC, đòi hỏi sự cẩn thận: tài nguyên tính toán phải được cấp qua SLURM, một Spark master cần được khởi động, các worker phải được điều phối, và những phụ thuộc như Java, PySpark, Python phải sẵn có trên mọi node. Bài viết này mô tả một cách tái lập được để chạy cụm Spark trên SLURM với **Pixi** quản lý môi trường và **sparkhpc** điều phối, dựa trên bản triển khai Spark-on-SLURM của gkit.

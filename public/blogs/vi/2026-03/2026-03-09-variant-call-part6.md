@@ -6,7 +6,7 @@ series: Variant Calling from Bash to Production
 seriesOrder: 6
 authors: [vieomics]
 tags: [variant-calling, nextflow]
-image: ./imgs/gatk-variant-calling-production-slurm-optimization-part6.png
+image: ./imgs/gatk-variant-calling-production-slurm-optimization-part6-cover.png
 ---
 
 Trong nhiều dự án bioinformatics, pipeline có xu hướng phình ra: thêm bước tiền xử lý, thêm công cụ, thêm tầng trừu tượng. Một câu hỏi hợp lý là liệu tất cả những thứ đó có thực sự cần thiết cho một phân tích germline đơn mẫu hay không. Trong phần benchmark HG002 của GIAB đã giới thiệu ở [Phần 5](/blogs/gatk-variant-calling-production-slurm-optimization-part5), chúng tôi so sánh hai workflow tối giản với pipeline nf-core/sarek đầy đủ. Trong các lần chạy của mình, hai workflow tối giản đạt độ chính xác SNP và INDEL gần với sarek — trên 99% F1 đối với HG002.
