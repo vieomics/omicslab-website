@@ -3,7 +3,7 @@ slug: integrate-github-pipeline-schema
 title: "From GitHub to Omicslab: a pipeline only needs the right schema"
 description: "Bash, Snakemake or Nextflow — if the repo has a schema.json and an entrypoint in omicslab/, the platform builds the form, runs the job and returns the results. Illustrated with two Vieomics QC pipelines."
 authors: [vieomics]
-tags: [platform, pipelines]
+tags: [platform, pipelines, article]
 image: ./imgs/integrate-github-pipeline-schema-cover.png
 ---
 

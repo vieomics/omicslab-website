@@ -3,7 +3,7 @@ slug: reading-hbv-ngs-results
 title: "Đọc kết quả phân tích HBV từ dữ liệu NGS: coverage, biến thể và cây phát sinh"
 description: "Coverage cao chưa chắc đã đủ; N không phải gap; 1.942 SNP không phải 1.942 đột biến; tín hiệu tái tổ hợp không phải breakpoint. Bài viết đi qua từng con số trong một bộ dữ liệu HBV công khai và chỉ rõ đâu là quan sát, đâu là giả thuyết."
 authors: [vieomics]
-tags: [HBV, viral-genomics, variant-calling]
+tags: [HBV, viral-genomics, variant-calling, article, custom-solutions]
 image: ./imgs/reading-hbv-ngs-results-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"
@@ -132,6 +132,10 @@ Vì vậy, kết luận phù hợp là: bộ dữ liệu có tín hiệu cần k
 Toàn bộ phân tích có thể tái lập trên nền tảng Omicslab. Bước upstream `nf-core/viralrecon` chạy như một analysis job; các bước alignment, phylogeny và variant annotation chạy trong môi trường `pixi` ghim phiên bản. Input công khai, kết quả tham chiếu và manifest nằm trong [repo vieomics/solutions](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis); workspace có thể mở lại để xem dữ liệu và kết quả.
 
 Nếu bạn muốn áp dụng cho dữ liệu của mình, hãy bắt đầu từ [bài hướng dẫn phân tích](/blogs/hbv-ngs-analysis-guide), sau đó giữ nguyên các bước kiểm tra chất lượng, xử lý vòng và báo cáo coverage.
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab xây dựng và tuỳ chỉnh các phân tích này cho dữ liệu riêng. [Liên hệ](/contact) để trao đổi về trường hợp của bạn.
+:::
 
 ## Tài liệu tham khảo
 

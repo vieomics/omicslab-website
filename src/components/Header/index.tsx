@@ -37,6 +37,12 @@ const Header = ({ dict, locale, translatedSlugs }: HeaderProps) => {
     }
   };
 
+  // Desktop pointer devices open the submenu on hover; touch and keyboard
+  // keep the click behaviour.
+  const canHover = () =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
   // Close the open submenu when the reader clicks anywhere outside it
   // (page content, logo, language switcher) or presses Escape.
   useEffect(() => {
@@ -111,6 +117,13 @@ const Header = ({ dict, locale, translatedSlugs }: HeaderProps) => {
                             : ""
                         }`}
                       >
+                        {menuItem.svg && (
+                          <span
+                            aria-hidden="true"
+                            className="mr-2 inline-flex h-6 w-6 shrink-0 items-center justify-center text-ink [&>svg]:h-full [&>svg]:w-full"
+                            dangerouslySetInnerHTML={{ __html: menuItem.svg }}
+                          />
+                        )}
                         {menuItem.title}
                       </Link>
                     </li>
@@ -119,6 +132,8 @@ const Header = ({ dict, locale, translatedSlugs }: HeaderProps) => {
                       className="group relative"
                       key={index}
                       ref={openIndex === index ? openSubmenuRef : null}
+                      onMouseEnter={() => canHover() && setOpenIndex(index)}
+                      onMouseLeave={() => canHover() && setOpenIndex(-1)}
                     >
                       <button
                         onClick={() => handleSubmenu(index)}
@@ -154,7 +169,7 @@ const Header = ({ dict, locale, translatedSlugs }: HeaderProps) => {
                       <div
                         className={`${
                           openIndex === index ? "block" : "hidden"
-                        } border-line lg:border-line lg:bg-paper-light mt-1 border-l pl-4 lg:absolute lg:top-full lg:left-0 lg:mt-0 lg:min-w-[280px] lg:border lg:py-3 lg:pl-0`}
+                        } border-line lg:border-line lg:bg-paper-light mt-1 border-l pl-4 lg:absolute lg:top-full lg:left-0 lg:mt-0 lg:min-w-[200px] lg:border lg:py-3 lg:pl-0`}
                       >
                         {menuItem?.submenu?.map((submenuItem, i) => (
                           <div key={i}>
@@ -165,12 +180,21 @@ const Header = ({ dict, locale, translatedSlugs }: HeaderProps) => {
                                   : "#"
                               }
                               onClick={closeMenus}
-                              className={`block px-4 py-2.5 text-sm transition-colors ${
+                              className={`flex items-center gap-2.5 px-4 py-2 text-sm transition-colors ${
                                 currentPath === submenuItem.path
                                   ? "text-ink"
                                   : "text-muted hover:text-ink"
                               }`}
                             >
+                              {submenuItem.svg && (
+                                <span
+                                  aria-hidden="true"
+                                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center text-ink [&>svg]:h-full [&>svg]:w-full"
+                                  dangerouslySetInnerHTML={{
+                                    __html: submenuItem.svg,
+                                  }}
+                                />
+                              )}
                               {submenuItem.title}
                             </Link>
                             {submenuItem.submenu && (

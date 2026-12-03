@@ -5,7 +5,7 @@ description: "How the ten-step bash workflow from Part 1 was rewritten as Nextfl
 series: Variant Calling from Bash to Production
 seriesOrder: 2
 authors: [vieomics]
-tags: [variant-calling, nextflow]
+tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-bash-to-nextflow-validation-part2-cover.png
 ---
 

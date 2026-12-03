@@ -5,7 +5,7 @@ description: "A practical starting point for germline variant calling: a ten-ste
 series: Variant Calling from Bash to Production
 seriesOrder: 1
 authors: [vieomics]
-tags: [variant-calling, nextflow]
+tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-bash-workflow-pixi-part1-cover.png
 ---
 

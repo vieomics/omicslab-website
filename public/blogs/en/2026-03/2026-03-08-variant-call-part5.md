@@ -5,7 +5,7 @@ description: "Running nf-core/sarek on the GIAB HG002 sample, scoring DeepVarian
 series: Variant Calling from Bash to Production
 seriesOrder: 5
 authors: [vieomics]
-tags: [variant-calling, nextflow]
+tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part5-cover.jpg
 ---
 

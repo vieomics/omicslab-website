@@ -5,7 +5,7 @@ description: "How gVCF reference blocks and joint genotyping support cohort-scal
 series: Variant Calling from Bash to Production
 seriesOrder: 11
 authors: [vieomics]
-tags: [variant-calling, genomics]
+tags: [variant-calling, genomics, how-to]
 image: ./imgs/gvcf-population-scale-genotyping-cover.png
 ---
 

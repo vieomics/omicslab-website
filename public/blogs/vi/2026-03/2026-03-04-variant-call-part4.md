@@ -5,7 +5,7 @@ description: "Lint workflow Nextflow để giữ quy ước nhất quán, thêm 
 series: Variant Calling from Bash to Production
 seriesOrder: 4
 authors: [vieomics]
-tags: [variant-calling, nextflow]
+tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part4-cover.png
 ---
 

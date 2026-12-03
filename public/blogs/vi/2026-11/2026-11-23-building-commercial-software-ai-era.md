@@ -3,7 +3,7 @@ slug: building-commercial-software-ai-era
 title: "Phần mềm thương mại trong kỷ nguyên AI: kiến trúc, giấy phép và những gì nên giữ lại"
 description: "AI làm việc triển khai trở nên rẻ; phần bền vững của phần mềm thương mại là ý tưởng, dữ liệu, giấy phép và bằng chứng. Một hướng dẫn ngắn về kiến trúc, cấp phép, kiểm định và những gì nên giữ lại."
 authors: [vieomics]
-tags: [commercial-software, software-licensing, data-governance, validation]
+tags: [commercial-software, software-licensing, data-governance, validation, article]
 image: ./imgs/building-commercial-software-ai-era-cover.jpg
 citations:
   - "https://creativecommons.org/licenses/by-nc-sa/4.0/"

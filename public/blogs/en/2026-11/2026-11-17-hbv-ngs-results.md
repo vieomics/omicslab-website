@@ -3,7 +3,7 @@ slug: reading-hbv-ngs-results
 title: "Reading HBV NGS results: coverage, variants and phylogeny"
 description: "High coverage is not enough; N is not a gap; 1,942 SNPs are not 1,942 mutations; a recombination signal is not a breakpoint. This guide walks through each number in a public HBV dataset and separates observations from hypotheses."
 authors: [vieomics]
-tags: [HBV, viral-genomics, variant-calling]
+tags: [HBV, viral-genomics, variant-calling, article, custom-solutions]
 image: ./imgs/reading-hbv-ngs-results-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"
@@ -132,6 +132,10 @@ A reasonable conclusion is: the dataset contains a signal worth following up, no
 The full analysis can be reproduced on the Omicslab platform. The upstream `nf-core/viralrecon` step runs as an analysis job; the alignment, phylogeny and variant annotation steps run in a version-pinned `pixi` environment. Public inputs, reference results and manifests are in the [vieomics/solutions repository](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis); the workspace can be reopened to inspect the data and results.
 
 If you want to apply it to your own data, start with [the analysis guide](/en/blogs/hbv-ngs-analysis-guide), then keep the quality-control, circular-mapping and coverage-reporting checks.
+
+:::info
+**Have your own data?** Omicslab builds and customises these analyses for private datasets. [Contact us](/contact) to discuss your case.
+:::
 
 ## References
 

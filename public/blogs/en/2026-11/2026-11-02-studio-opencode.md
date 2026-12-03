@@ -3,7 +3,7 @@ slug: studio-opencode-credential-broker
 title: "Studio + OpenCode: giving a coding agent permissions without handing it the token"
 description: "A credential broker in Studio keeps API tokens, platform tokens and Git tokens outside the agent. OpenCode is the coding agent; it works only within the permissions of the token. Start with a free model today; Vieomics is working with an LLM provider in Vietnam and a full sandbox next."
 authors: [vieomics]
-tags: [platform, AI, security]
+tags: [platform, AI, security, how-to]
 image: ./imgs/studio-opencode-credential-broker-cover.jpg
 ---
 

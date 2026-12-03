@@ -5,7 +5,7 @@ description: "Cách workflow bash mười bước ở Phần 1 được viết l
 series: Variant Calling from Bash to Production
 seriesOrder: 2
 authors: [vieomics]
-tags: [variant-calling, nextflow]
+tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-bash-to-nextflow-validation-part2-cover.png
 ---
 

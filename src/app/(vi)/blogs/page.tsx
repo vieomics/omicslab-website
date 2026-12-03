@@ -20,6 +20,7 @@ const Blog = () => {
     "date",
     "excerpt",
     "readingTime",
+    "comingSoon",
     "coverImage",
     "slug",
     "tags",

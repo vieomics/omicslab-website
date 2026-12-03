@@ -5,7 +5,7 @@ description: "Benchmark năm công cụ gọi SV từ short read (Manta, TIDDIT,
 series: Variant Calling from Bash to Production
 seriesOrder: 10
 authors: [vieomics]
-tags: [variant-calling]
+tags: [variant-calling, how-to]
 image: ./imgs/structural-variant-calling-short-reads-challenges-cover.png
 ---
 

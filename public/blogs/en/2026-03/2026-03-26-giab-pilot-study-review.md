@@ -3,7 +3,7 @@ slug: giab-pilot-study-benchmark-development
 title: "The GIAB pilot study: how a high-confidence benchmark for NA12878 was built"
 description: "A review of the foundational 2014 GIAB pilot study by Zook et al., which combined 14 datasets across five sequencing platforms to define a high-confidence SNP and indel benchmark for the NA12878 reference material."
 authors: [vieomics]
-tags: [variant-calling, testing]
+tags: [variant-calling, testing, article, custom-solutions]
 image: ./imgs/giab-pilot-study-benchmark-development-cover.jpg
 ---
 
@@ -230,6 +230,10 @@ create_report <vcf_file> \
 
 ![IGV Report Example](./imgs/giab_ps_igv.png)
 _Figure: an example IGV report showing multi-platform alignment tracks for systematic variant review. Browser-based visualization makes it faster to assess variant support across technologies._
+
+:::info
+**Have your own data?** Omicslab builds and customises these analyses for private datasets. [Contact us](/contact) to discuss your case.
+:::
 
 ## References
 

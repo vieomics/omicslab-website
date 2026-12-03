@@ -5,7 +5,7 @@ description: "Configuring the Nextflow pipeline for SLURM, tuning CPU and memory
 series: Variant Calling from Bash to Production
 seriesOrder: 3
 authors: [vieomics]
-tags: [variant-calling, HPC]
+tags: [variant-calling, HPC, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part3-cover.jpg
 ---
 

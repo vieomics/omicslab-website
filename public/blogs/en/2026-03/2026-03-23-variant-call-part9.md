@@ -5,7 +5,7 @@ description: "How CRAM reference-based compression reduced alignment storage by 
 series: Variant Calling from Bash to Production
 seriesOrder: 9
 authors: [vieomics]
-tags: [variant-calling, HPC]
+tags: [variant-calling, HPC, how-to]
 image: ./imgs/storage-cost-optimization-cram-format-cover.png
 ---
 

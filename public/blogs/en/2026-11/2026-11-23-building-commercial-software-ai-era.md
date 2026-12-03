@@ -3,7 +3,7 @@ slug: building-commercial-software-ai-era
 title: "Commercial software in the AI era: architecture, licences, and what to keep internal"
 description: "AI makes implementation cheap; the durable parts of commercial software are the idea, the data, the licence and the evidence. A short guide to architecture, licensing, validation and what to keep internal."
 authors: [vieomics]
-tags: [commercial-software, software-licensing, data-governance, validation]
+tags: [commercial-software, software-licensing, data-governance, validation, article]
 image: ./imgs/building-commercial-software-ai-era-cover.jpg
 citations:
   - "https://creativecommons.org/licenses/by-nc-sa/4.0/"

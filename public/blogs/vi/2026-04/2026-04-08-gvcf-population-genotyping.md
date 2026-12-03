@@ -5,7 +5,7 @@ description: "Cách các block tham chiếu của gVCF và joint genotyping hỗ
 series: Variant Calling from Bash to Production
 seriesOrder: 11
 authors: [vieomics]
-tags: [variant-calling, genomics]
+tags: [variant-calling, genomics, how-to]
 image: ./imgs/gvcf-population-scale-genotyping-cover.png
 ---
 

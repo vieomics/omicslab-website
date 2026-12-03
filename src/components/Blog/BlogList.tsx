@@ -6,6 +6,8 @@ import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
 import SingleBlog from "./SingleBlog";
 import Fuse from "fuse.js";
+import { localizePath } from "@/i18n/paths";
+import Link from "next/link";
 
 interface SearchIndexItem {
   slug: string;
@@ -38,6 +40,8 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
   useEffect(() => {
     setPage(1);
   }, [selectedTag, searchQuery]);
+
+
 
   // Deep links such as /blogs?tag=nf-core open the list already filtered. The
   // site is a static export, so the query string can only be read in the
@@ -110,6 +114,12 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
     });
   }, [posts, selectedTag, normalizedQuery, matchedSlugs]);
 
+  // Product and custom solutions are entry points, so they lead the list.
+  const orderedTags = [
+    ...["product", "custom-solutions"].filter((tag) => allTags.includes(tag)),
+    ...allTags.filter((tag) => !["product", "custom-solutions"].includes(tag)),
+  ];
+
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
   const visiblePosts = filteredPosts.slice(
@@ -125,35 +135,44 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
   return (
     <div ref={listRef}>
       <div className="mb-10 flex flex-col gap-6 border-b border-line pb-8">
-        <div className="relative w-full lg:w-80">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="relative w-full lg:w-80">
           <input
             type="text"
             placeholder={dict.blogPage.searchPlaceholder}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label={dict.blogPage.searchPlaceholder}
-            className="w-full border border-line bg-paper-light py-3 pr-10 pl-4 text-sm text-ink placeholder:text-muted"
+            className="w-full rounded-lg border border-line bg-paper-light py-3 pr-10 pl-4 text-sm text-ink placeholder:text-muted"
           />
-          <svg
-            className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted"
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="none"
+            <svg
+              className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-muted"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+            >
+              <path
+                d="M9 17A8 8 0 109 1a8 8 0 000 16z"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M19 19l-4.35-4.35"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+
+          <Link
+            href={localizePath("/blogs/topics", locale)}
+            className="btn-editorial btn-editorial-ghost min-h-0 rounded-lg px-4 py-3"
           >
-            <path
-              d="M9 17A8 8 0 109 1a8 8 0 000 16z"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-            <path
-              d="M19 19l-4.35-4.35"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-            />
-          </svg>
+            {dict.blogPage.topics.browseTopics}
+          </Link>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
@@ -166,7 +185,7 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
           >
             {dict.common.all}
           </button>
-          {allTags.map((tag) => (
+          {orderedTags.map((tag) => (
             <button
               key={tag}
               onClick={() => setSelectedTag(tag === selectedTag ? null : tag)}
@@ -180,6 +199,7 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
             </button>
           ))}
         </div>
+
         <p className="border-l-2 border-line pl-4 text-xs leading-relaxed text-muted">
           {dict.blogPage.terminologyNote}
         </p>

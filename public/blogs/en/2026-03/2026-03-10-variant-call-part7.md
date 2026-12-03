@@ -5,7 +5,7 @@ description: "A research proof of concept for variant annotation: normalizing ca
 series: Variant Calling from Bash to Production
 seriesOrder: 7
 authors: [vieomics]
-tags: [variant-calling, nextflow]
+tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part7-cover.jpg
 ---
 

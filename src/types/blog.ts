@@ -23,5 +23,7 @@ export type Blog = {
   author?: string;
   tags?: string[];
   readingTime?: string | number;
+  category?: string;
+  comingSoon?: boolean;
   authorData?: Author | null;
 };
