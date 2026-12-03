@@ -49,6 +49,10 @@ Cắt mạnh có cái giá. Loại bỏ đuôi dài làm thay đổi phân bố 
 `nf-core/rnaseq` chạy cắt adapter và lọc chất lượng ngay đầu quy trình, chọn công cụ bằng `--trimmer` (`fastp` hoặc `trim_galore`), và tạo báo cáo FastQC trước lẫn sau cắt, nên tác động của thông số hiển thị ngay trong cùng lần chạy. Pipeline, tham số và container được mô tả tại [nf-co.re/rnaseq](https://nf-co.re/rnaseq). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), và hành vi cắt trimming theo tham số của pipeline chứ không nằm ở một bước tiền xử lý ẩn.
 
 :::info
+**Tái lập.** Ví dụ chạy được của bài này nằm trong kho solutions: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp). Repo tạo read có adapter, cắt bằng fastp và báo cáo độ dài trước/sau — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

@@ -43,6 +43,10 @@ Reporting mean depth alone is where the common misreading starts: a doubling of 
 `nf-core/sarek` computes alignment summaries and per-base coverage profiles with samtools stats and mosdepth at the mark-duplicates and recalibration stages, and collects both into a MultiQC report, so mean depth and breadth are produced in the same run as the variant calls. The pipeline, its parameters and its containers are described at [nf-co.re/sarek](https://nf-co.re/sarek). On Omicslab these coverage summaries appear in the run's QC report, next to the duplication metrics discussed in the previous post.
 
 :::info
+**Reproduce it.** The runnable example behind this post is in the solutions repository: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth). It writes a 1 kb reference and 300 reads, then measures depth with mosdepth — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 

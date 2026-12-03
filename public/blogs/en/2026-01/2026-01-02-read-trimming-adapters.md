@@ -49,6 +49,10 @@ Aggressive trimming has costs. Removing long tails shifts the read-length distri
 `nf-core/rnaseq` runs adapter and quality trimming at the start of the workflow, with the trimmer selected by `--trimmer` (`fastp` or `trim_galore`) and FastQC reports produced before and after trimming, so the effect of the settings is visible in the same run. The pipeline, its parameters and its containers are described at [nf-co.re/rnaseq](https://nf-co.re/rnaseq). On Omicslab it runs as an Analysis job, and the trimming behaviour follows the pipeline parameters rather than a hidden pre-processing step.
 
 :::info
+**Reproduce it.** The runnable example behind this post is in the solutions repository: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp). It generates reads with an adapter, trims them with fastp and reports the length change — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 

@@ -43,6 +43,10 @@ Chỉ báo độ sâu trung bình là nơi cách hiểu sai phổ biến bắt �
 `nf-core/sarek` tính tóm tắt alignment và biểu đồ độ phủ từng base bằng samtools stats và mosdepth ở các bước mark-duplicates và recalibration, và gom cả hai vào báo cáo MultiQC, nên độ sâu trung bình và độ rộng phủ được tạo ra trong cùng lần chạy với kết quả gọi biến thể. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, các tóm tắt coverage này xuất hiện trong báo cáo QC của lần chạy, cạnh các chỉ số duplication đã bàn ở bài trước.
 
 :::info
+**Tái lập.** Ví dụ chạy được của bài này nằm trong kho solutions: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth). Repo tạo reference 1 kb và 300 read, rồi đo độ phủ bằng mosdepth — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
