@@ -1,0 +1,40 @@
+<svg width="1920" height="600" viewBox="0 0 1920 600" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Oxford Nanopore on Omicslab, Part 1: GPU instances and a Dorado basecalling run">
+  <rect width="1920" height="600" fill="#fafafa"/>
+  <line x1="0" y1="1" x2="1920" y2="1" stroke="#c6c6c6"/>
+  <line x1="0" y1="599" x2="1920" y2="599" stroke="#c6c6c6"/>
+  <line x1="1180" y1="0" x2="1180" y2="600" stroke="#e3e3e3"/>
+
+  <!-- Left: editorial typography -->
+  <text x="120" y="140" font-family="Inter, Arial, sans-serif" font-size="22" letter-spacing="7" fill="#6c6c6c">SERIES · OXFORD NANOPORE ON OMICSLAB · PART 1</text>
+  <rect x="120" y="172" width="120" height="6" fill="#111111"/>
+  <text x="120" y="290" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="96" font-weight="700" fill="#111111">GPU instances and a</text>
+  <text x="120" y="390" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="96" font-weight="700" fill="#111111">Dorado basecalling run</text>
+  <text x="120" y="490" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="96" font-weight="700" fill="#111111">on Omicslab</text>
+  <text x="120" y="548" font-family="Inter, Arial, sans-serif" font-size="20" letter-spacing="3" fill="#6c6c6c">36 GB POD5 · ONE FASTQ</text>
+
+  <!-- Right: launch rows -->
+  <text x="1230" y="140" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="4" fill="#6c6c6c">LAUNCH SCREEN</text>
+
+  <rect x="1230" y="164" width="560" height="46" fill="#ffffff" stroke="#e3e3e3" stroke-width="2"/>
+  <text x="1252" y="193" font-family="Inter, Arial, sans-serif" font-size="20" fill="#6c6c6c">Instance family</text>
+  <text x="1766" y="193" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" fill="#111111">GPU</text>
+
+  <rect x="1230" y="218" width="560" height="46" fill="#ffffff" stroke="#e3e3e3" stroke-width="2"/>
+  <text x="1252" y="247" font-family="Inter, Arial, sans-serif" font-size="20" fill="#6c6c6c">CPU platform</text>
+  <text x="1766" y="247" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" fill="#111111">GPU model</text>
+
+  <rect x="1230" y="272" width="560" height="60" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+  <circle cx="1258" cy="302" r="9" fill="#111111"/>
+  <text x="1284" y="296" font-family="Inter, Arial, sans-serif" font-size="18" fill="#111111">exact instance type</text>
+  <text x="1284" y="318" font-family="Inter, Arial, sans-serif" font-size="15" letter-spacing="1" fill="#6c6c6c">vCPU · RAM · GPU count · VRAM</text>
+  <text x="1766" y="308" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" fill="#111111">pinned</text>
+
+  <!-- Signal to bases -->
+  <text x="1230" y="386" font-family="Inter, Arial, sans-serif" font-size="16" letter-spacing="3" fill="#6c6c6c">SQUIGGLE</text>
+  <polyline points="1230,462 1250,436 1270,478 1290,418 1310,472 1330,440 1350,484 1370,430 1390,466 1410,444 1430,486 1450,434 1470,460 1490,448" stroke="#111111" stroke-width="4" fill="none"/>
+  <line x1="1520" y1="462" x2="1576" y2="462" stroke="#111111" stroke-width="4"/>
+  <polygon points="1576,455 1590,462 1576,469" fill="#111111"/>
+  <text x="1606" y="472" font-family="'Barlow Condensed', 'Arial Narrow', Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="6" fill="#111111">ACGTA</text>
+
+  <text x="1230" y="536" font-family="Inter, Arial, sans-serif" font-size="18" letter-spacing="2" fill="#6c6c6c">SIGNAL → BASES → FASTQ</text>
+</svg>
