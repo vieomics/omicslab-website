@@ -54,6 +54,10 @@ MultiQC tổng hợp đầu ra FastQC qua nhiều mẫu và nhiều công cụ, 
 `nf-core/rnaseq` chạy FastQC trên đọc thô và đọc đã cắt tỉa, thực hiện cắt adapter và cắt theo chất lượng, rồi tập hợp kết quả trong báo cáo MultiQC; quy trình và tham số được mô tả tại [nf-co.re/rnaseq](https://nf-co.re/rnaseq). `nf-core/sarek` áp dụng cùng các kiểm tra mức đọc trước căn chỉnh cho DNA. Trên Omicslab, báo cáo được tạo như một phần của tác vụ phân tích, nên hai góc nhìn trước và sau cắt tỉa luôn có cùng nhau.
 
 :::info
+**Tái lập.** Ví dụ chạy được của bài này nằm trong kho solutions: [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc). Repo tạo một FASTQ nhỏ, chạy FastQC và tổng hợp báo cáo bằng MultiQC — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

@@ -54,6 +54,10 @@ MultiQC aggregates FastQC output across samples and tools, which makes run-level
 `nf-core/rnaseq` runs FastQC on raw and trimmed reads, performs adapter and quality trimming, and collects the results in a MultiQC report; the workflow and its parameters are documented at [nf-co.re/rnaseq](https://nf-co.re/rnaseq). `nf-core/sarek` applies the same read-level checks before alignment for DNA. On Omicslab the report is produced as part of the Analysis job, so the pre-trimming and post-trimming views remain available together.
 
 :::info
+**Reproduce it.** The runnable example behind this post lives in the solutions repository: [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc). It generates a small FASTQ, runs FastQC and aggregates the report with MultiQC — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
