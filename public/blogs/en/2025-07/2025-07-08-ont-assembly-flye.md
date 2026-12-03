@@ -11,8 +11,6 @@ citations:
   - "https://doi.org/10.1371/journal.pcbi.1007339"
 ---
 
-![Nanopore reads span repeats, which is what makes a closed assembly possible](./imgs/ont-assembly-flye-cover.jpg)
-
 :::info
 Flye is a de novo assembler built for long reads. It uses the length of Nanopore reads to walk across repeats, then resolves the graph with coverage. The output is contigs, not a finished genome: polishing and quality control are part of the workflow, not optional extras.
 :::
@@ -35,6 +33,10 @@ Flye builds an assembly graph from overlaps, simplifies it, and outputs contigs 
 Long-read assembly is the right tool when the question depends on structure: closed bacterial genomes, plasmids, repeat expansions, or regions that short reads collapse. It is a poor fit for a quick species check, where a marker or a read-based classifier is cheaper.
 
 The practical workflow is short: basecall, filter by quality and length, assemble with Flye, polish, then evaluate. Each step is a container and can run as one Nextflow job; the expensive step is the assembly itself, and its memory use grows with the graph.
+
+## On the platform
+
+Long-read assembly is packaged in `nf-core/bacass`, which runs Flye for Nanopore input and polishing before assembly QC ([nf-co.re/bacass](https://nf-co.re/bacass)).
 
 :::info
 **Have Nanopore data?** Omicslab runs basecalling, assembly and polishing on GPU and CPU instances. [Contact us](/contact) to plan a run.

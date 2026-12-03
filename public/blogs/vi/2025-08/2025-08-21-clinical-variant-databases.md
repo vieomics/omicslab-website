@@ -12,8 +12,6 @@ citations:
   - "https://doi.org/10.1038/gim.2015.30"
 ---
 
-![Một bản ghi biến thể chỉ hữu ích bằng cơ sở dữ liệu đứng sau nó](./imgs/clinical-variant-databases-cover.jpg)
-
 :::info
 Cơ sở dữ liệu biến thể không phải phán quyết. ClinVar tập hợp khẳng định lâm sàng, dbSNP ghi nhận biến thể tồn tại, COSMIC ghi quan sát somatic và gnomAD đo tần suất quần thể. Mỗi cái trả lời một câu hỏi khác nhau, và trộn chúng là cách một đa hình lành tính trở thành sự cố.
 :::
@@ -42,6 +40,10 @@ Với somatic, thứ tự khác. Dữ liệu tumor-only không phân biệt germ
 - **Báo cáo bản dựng tham chiếu.** Toạ độ không có genome build là mơ hồ.
 
 Cơ sở dữ liệu thay đổi hàng tuần. Pipeline chú giải một lần rồi không chú giải lại sẽ lệch khỏi bằng chứng hiện hành, nên chú giải thường được chạy lại khi phát hành báo cáo mới.
+
+## Trên nền tảng
+
+Chú giải với các cơ sở dữ liệu này thường chạy qua `nf-core/sarek` cùng VEP hoặc snpEff, giữ phiên bản cơ sở dữ liệu trong manifest ([nf-co.re/sarek](https://nf-co.re/sarek)).
 
 :::info
 **Đang xây quy trình luận giải?** Omicslab chạy chú giải và báo cáo sẵn sàng review trên cohort riêng. [Liên hệ](/contact) để trao đổi.

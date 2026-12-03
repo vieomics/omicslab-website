@@ -11,8 +11,6 @@ citations:
   - "https://doi.org/10.1038/nbt.4235"
 ---
 
-![A GPU replaces the compute-heavy steps of a short-read pipeline](./imgs/nvidia-parabricks-gpu-ngs-cover.jpg)
-
 :::info
 Parabricks is a set of GPU implementations of standard short-read tools — alignment, duplicate marking, variant calling — designed to return the same results as their CPU counterparts. The gain is wall-clock time, not a different analysis. It helps most on cohorts, where the same pipeline runs hundreds of times.
 :::
@@ -43,6 +41,10 @@ It is less useful when the bottleneck is not compute: large transfers, queueing,
 GPU instances run the same launch flow as CPU jobs, and containers get the GPU passed through automatically. A cohort run can therefore keep its Nextflow workflow and swap the container image and the instance type; the practical difference is the estimate and the time limit.
 
 The trade-off is the same as any accelerator: the cheapest card may be slower per sample than a larger one, and a run that fits in one hour on CPU does not automatically need a GPU. Measure one representative sample first.
+
+## On the platform
+
+CPU and GPU runs use the same launch flow; the GPU pipeline itself is usually `nf-core/sarek`, which can be pointed at a GPU-enabled container for the alignment and calling steps ([nf-co.re/sarek](https://nf-co.re/sarek)).
 
 :::info
 **Comparing options?** Omicslab benchmarks and runs CPU and GPU variant-calling workflows on private data. [Contact us](/contact) to scope a comparison.

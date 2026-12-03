@@ -11,8 +11,6 @@ citations:
   - "https://doi.org/10.1038/s41587-019-0209-9"
 ---
 
-![The 16S gene is long enough to hold more resolution than a short amplicon captures](./imgs/16s-full-length-vs-short-read-cover.jpg)
-
 :::info
 Both methods sequence the same marker gene. A short amplicon reads one or two variable regions; full-length 16S reads the whole gene on Nanopore. The trade is resolution against error rate and cost — and the right choice depends on whether you need genus-level composition or species-level attribution.
 :::
@@ -38,6 +36,10 @@ Short-read amplicon data also benefits from a decade of tooling: DADA2 and simil
 - **Functional questions** → neither; use shotgun metagenomics.
 
 Whichever route, report the primers, the region, the classifier, the database version and the read counts after filtering. Those five items decide whether two studies are comparable.
+
+## On the platform
+
+Both designs are supported by `nf-core/ampliseq`, which handles primer trimming, ASV inference and taxonomic assignment for short and full-length amplicons ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
 
 :::info
 **Planning a microbiome study?** Omicslab runs amplicon and shotgun workflows on the platform, from raw reads to tables. [Contact us](/contact) to choose the design.

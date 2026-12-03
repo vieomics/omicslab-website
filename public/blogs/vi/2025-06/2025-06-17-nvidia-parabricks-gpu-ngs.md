@@ -11,8 +11,6 @@ citations:
   - "https://doi.org/10.1038/nbt.4235"
 ---
 
-![GPU thay phần tính toán nặng của pipeline short-read](./imgs/nvidia-parabricks-gpu-ngs-cover.jpg)
-
 :::info
 Parabricks là bộ công cụ short-read chạy trên GPU — căn chỉnh, đánh dấu duplicate, gọi biến thể — được thiết kế để cho kết quả giống bản CPU. Cái được là thời gian chạy, không phải một phân tích khác. Nó có lợi nhất với cohort, nơi cùng một pipeline chạy hàng trăm lần.
 :::
@@ -43,6 +41,10 @@ Vì phân tích không đổi, kiểm định so sánh tệp đầu ra chứ kh�
 Instance GPU dùng chung luồng khởi chạy với job CPU, và container được truyền GPU tự động. Một lượt cohort vì thế giữ nguyên workflow Nextflow, chỉ đổi image và loại máy; khác biệt thực tế là ước tính chi phí và giới hạn thời gian.
 
 Đánh đổi vẫn như mọi Accelerator: card rẻ nhất có thể chậm hơn trên mỗi mẫu so với card lớn, và một lượt chạy vừa một giờ trên CPU không tự động cần GPU. Hãy đo một mẫu đại diện trước.
+
+## Trên nền tảng
+
+Lượt chạy CPU và GPU dùng chung luồng khởi chạy; pipeline thường dùng là `nf-core/sarek`, có thể trỏ tới container bật GPU cho các bước căn chỉnh và gọi biến thể ([nf-co.re/sarek](https://nf-co.re/sarek)).
 
 :::info
 **Cần so sánh?** Omicslab benchmark và chạy workflow gọi biến thể trên CPU và GPU với dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

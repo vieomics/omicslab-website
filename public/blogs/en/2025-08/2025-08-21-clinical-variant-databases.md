@@ -12,8 +12,6 @@ citations:
   - "https://doi.org/10.1038/gim.2015.30"
 ---
 
-![A variant record is only as useful as the database behind it](./imgs/clinical-variant-databases-cover.jpg)
-
 :::info
 A variant database is not a verdict. ClinVar collects clinical assertions, dbSNP records that a variant exists, COSMIC collects somatic observations and gnomAD measures population frequency. Each answers a different question, and mixing them is how a benign polymorphism becomes an incident.
 :::
@@ -42,6 +40,10 @@ For somatic work the order changes. Tumour-only data cannot distinguish germline
 - **Report the reference build.** A coordinate without a genome build is ambiguous.
 
 Databases change weekly. A pipeline that annotates once and never re-annotates will drift from current evidence, which is why annotation is usually rerun when a report is reissued.
+
+## On the platform
+
+Annotation against these databases is routinely run through `nf-core/sarek` with VEP or snpEff, keeping the database versions in the run manifest ([nf-co.re/sarek](https://nf-co.re/sarek)).
 
 :::info
 **Building an interpretation workflow?** Omicslab runs annotation and review-ready reporting on private cohorts. [Contact us](/contact) to discuss the process.

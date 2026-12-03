@@ -11,8 +11,6 @@ citations:
   - "https://doi.org/10.1038/s41587-019-0209-9"
 ---
 
-![Gene 16S đủ dài để chứa nhiều thông tin hơn một amplicon ngắn nắm được](./imgs/16s-full-length-vs-short-read-cover.jpg)
-
 :::info
 Hai phương pháp giải trình tự cùng một gene đánh dấu. Amplicon ngắn đọc một hoặc hai vùng biến đổi; 16S toàn chiều dài đọc cả gene trên Nanopore. Đánh đổi là độ phân giải so với tỉ lệ lỗi và chi phí — và lựa chọn đúng phụ thuộc vào việc bạn cần thành phần đến chi hay đến loài.
 :::
@@ -38,6 +36,10 @@ Dữ liệu amplicon ngắn cũng được hưởng lợi từ một thập kỷ
 - **Câu hỏi chức năng** → không dùng cả hai; dùng shotgun metagenomics.
 
 Dù chọn hướng nào, hãy báo cáo mồi, vùng, bộ phân loại, phiên bản cơ sở dữ liệu và số read sau lọc. Năm mục đó quyết định hai nghiên cứu có so sánh được hay không.
+
+## Trên nền tảng
+
+Cả hai thiết kế đều dùng được `nf-core/ampliseq`, xử lý cắt mồi, suy luận ASV và gán taxon cho amplicon ngắn và toàn chiều dài ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
 
 :::info
 **Đang lên kế hoạch nghiên cứu microbiome?** Omicslab chạy amplicon và shotgun trên nền tảng, từ read thô đến bảng kết quả. [Liên hệ](/contact) để chọn thiết kế.

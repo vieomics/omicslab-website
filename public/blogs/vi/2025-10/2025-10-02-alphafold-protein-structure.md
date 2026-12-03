@@ -11,8 +11,6 @@ citations:
   - "https://doi.org/10.1093/nar/gkab1061"
 ---
 
-![Cấu trúc dự đoán là một mô hình kèm điểm tin cậy, không phải kết quả thực nghiệm](./imgs/alphafold-protein-structure-cover.jpg)
-
 :::info
 AlphaFold dự đoán cấu trúc protein từ trình tự và báo điểm tin cậy cho từng residue. Nó trả lời "hình dạng khả dĩ là gì" một cách nhanh và tái lập. Nó không đo động học, liên kết, hay ảnh hưởng của mọi đột biến, và không phải cấu trúc thực nghiệm.
 :::
@@ -41,6 +39,10 @@ Cơ sở dữ liệu AlphaFold Protein Structure Database phân phối mô hình
 Dùng cấu trúc để đặt câu hỏi tốt hơn, rồi trả lời bằng dữ liệu: bảo tồn, cơ sở dữ liệu domain, cấu trúc thực nghiệm nếu có, và — với biến thể — các nhóm bằng chứng ACMG/AMP thay vì một bức hình.
 
 Điểm tin cậy là một phần của kết quả. Báo cáo cấu trúc mà không kèm pLDDT giống như báo biến thể mà không kèm chất lượng.
+
+## Trên nền tảng
+
+Dự đoán cấu trúc được đóng gói trong `nf-core/proteinfold`, bao AlphaFold và các mô hình liên quan, ghi lại tham số theo từng lượt chạy ([nf-co.re/proteinfold](https://nf-co.re/proteinfold)).
 
 :::info
 **Đang làm việc với protein hoặc biến thể?** Omicslab xây các phân tích chú giải và cấu trúc trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

@@ -11,8 +11,6 @@ citations:
   - "https://doi.org/10.1093/nar/gkab1061"
 ---
 
-![A predicted structure is a model with a confidence score, not an experimental result](./imgs/alphafold-protein-structure-cover.jpg)
-
 :::info
 AlphaFold predicts a protein's structure from its sequence and reports a confidence score per residue. It answers "what shape is likely" quickly and reproducibly. It does not measure dynamics, binding or the effect of every mutation, and it is not an experimental structure.
 :::
@@ -41,6 +39,10 @@ The AlphaFold Protein Structure Database distributes precomputed models for a la
 Use the structure to ask better questions, then answer them with data: conservation, domain databases, experimental structures where available, and — for variants — the ACMG/AMP evidence categories rather than a picture.
 
 The confidence scores are part of the result. Reporting a structure without pLDDT is like reporting a variant without a quality score.
+
+## On the platform
+
+Structure prediction is packaged in `nf-core/proteinfold`, which wraps AlphaFold and related models and records the parameters with each run ([nf-co.re/proteinfold](https://nf-co.re/proteinfold)).
 
 :::info
 **Working with protein or variant data?** Omicslab builds annotation and structure-aware analyses on private datasets. [Contact us](/contact) to discuss scope.

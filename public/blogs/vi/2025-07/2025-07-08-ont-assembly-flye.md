@@ -11,8 +11,6 @@ citations:
   - "https://doi.org/10.1371/journal.pcbi.1007339"
 ---
 
-![Read Nanopore đi qua vùng lặp, và đó là điều giúp đóng được hệ gen](./imgs/ont-assembly-flye-cover.jpg)
-
 :::info
 Flye là trình lắp ráp de novo dành cho read dài. Nó dùng độ dài read Nanopore để băng qua vùng lặp rồi phân giải graph bằng độ phủ. Đầu ra là contig, không phải hệ gen hoàn chỉnh: polishing và kiểm định chất lượng là phần của quy trình, không phải tùy chọn.
 :::
@@ -35,6 +33,10 @@ Flye dựng graph từ overlap, đơn giản hóa rồi xuất contig [1]. Với
 Lắp ráp long-read phù hợp khi câu hỏi phụ thuộc vào cấu trúc: hệ gen vi khuẩn đóng, plasmid, vùng lặp mở rộng, hoặc những đoạn short-read làm sập. Nó không phù hợp cho một phép kiểm tra loài nhanh, nơi marker hoặc bộ phân loại read-based rẻ hơn.
 
 Quy trình thực tế ngắn: basecall, lọc theo chất lượng và độ dài, lắp ráp bằng Flye, polishing, rồi đánh giá. Mỗi bước là một container và có thể chạy trong một job Nextflow; bước tốn kém là lắp ráp, và bộ nhớ tăng theo graph.
+
+## Trên nền tảng
+
+Lắp ráp long-read được đóng gói trong `nf-core/bacass`, dùng Flye cho dữ liệu Nanopore và polishing trước bước kiểm định ([nf-co.re/bacass](https://nf-co.re/bacass)).
 
 :::info
 **Có dữ liệu Nanopore?** Omicslab chạy basecalling, lắp ráp và polishing trên instance GPU và CPU. [Liên hệ](/contact) để lên kế hoạch.
