@@ -675,6 +675,10 @@ zcat results/var/sample1/sample1_raw_variants.vcf.gz
 ## 5. Recap
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools). It writes a 2 kb reference and 30x reads with one planted SNP, then calls it with bcftools — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 Bash workflows with Pixi provide reproducible environments, but they have limitations:
 
 - Sequential execution, with no parallel sample processing.

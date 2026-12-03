@@ -675,6 +675,10 @@ zcat results/var/sample1/sample1_raw_variants.vcf.gz
 ## 5. Tóm tắt
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools). Repo tạo reference 2 kb và read 30x với một SNP đã cài sẵn, rồi gọi biến thể bằng bcftools — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 Workflow bash với Pixi cung cấp môi trường tái lập được, nhưng vẫn có những hạn chế:
 
 - Thực thi tuần tự, không xử lý song song nhiều mẫu.
