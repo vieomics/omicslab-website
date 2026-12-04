@@ -54,12 +54,48 @@ MultiQC aggregates FastQC output across samples and tools, which makes run-level
 `nf-core/rnaseq` runs FastQC on raw and trimmed reads, performs adapter and quality trimming, and collects the results in a MultiQC report; the workflow and its parameters are documented at [nf-co.re/rnaseq](https://nf-co.re/rnaseq). `nf-core/sarek` applies the same read-level checks before alignment for DNA. On Omicslab the report is produced as part of the Analysis job, so the pre-trimming and post-trimming views remain available together.
 
 :::info
-**Reproduce it.** The runnable example behind this post lives in the solutions repository: [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc). It generates a small FASTQ, runs FastQC and aggregates the report with MultiQC — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The example in the solutions repository generates its own reads, so there is nothing to download and the arithmetic is checkable. `bin/make_example.py` writes 400 reads of 75 bp; every tenth read carries the Illumina TruSeq adapter, and the base quality drops after position 20. FastQC measures each property separately and MultiQC collects the reports.
+
+![Workflow: generate a synthetic FASTQ, measure it with FastQC, aggregate with MultiQC](./imgs/read-qc-workflow.svg)
+
+*Figure — The three steps of the example. The FASTQ is generated, not downloaded, so the report is reproducible and the numbers can be checked by hand.*
+
+The first records of the generated file look like this — note the adapter in `example_0` and the quality string that starts high and falls:
+
+```text
+@example_0
+GCTAAAGACAATTACATAACATACACGTCAGCACGAAAGATCGGAAGAGCACACGTCTGAACTCCAGTCA
++
+GGGGGGGGGGGGGGGGGGGGGFEDCBA@?>=<;:9876543210/.-,+*)('&%$##############
+```
+
+Run it with the environment pinned in the repository:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/example.fastq
+fastqc --outdir results/fastqc data/example.fastq
+multiqc results --outdir results/multiqc --force
+```
+
+Expected output:
+
+```text
+results/fastqc/example_fastqc.html
+results/fastqc/example_fastqc.zip
+results/multiqc/multiqc_report.html
+```
+
+In the FastQC report, check three modules: **Per base sequence quality** (high at the start, falling towards the 3' end), **Adapter content** (a visible fraction from the injected reads) and **Sequence duplication** (low, because the inserts are random). MultiQC shows the same modules for the same sample; the difference is that it would show every sample in a run.
+
+The full example, including the generator and the exact task definitions, is at [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc).
 
 ## References
 

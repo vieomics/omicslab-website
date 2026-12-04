@@ -54,12 +54,48 @@ MultiQC tổng hợp đầu ra FastQC qua nhiều mẫu và nhiều công cụ, 
 `nf-core/rnaseq` chạy FastQC trên đọc thô và đọc đã cắt tỉa, thực hiện cắt adapter và cắt theo chất lượng, rồi tập hợp kết quả trong báo cáo MultiQC; quy trình và tham số được mô tả tại [nf-co.re/rnaseq](https://nf-co.re/rnaseq). `nf-core/sarek` áp dụng cùng các kiểm tra mức đọc trước căn chỉnh cho DNA. Trên Omicslab, báo cáo được tạo như một phần của tác vụ phân tích, nên hai góc nhìn trước và sau cắt tỉa luôn có cùng nhau.
 
 :::info
-**Tái lập.** Ví dụ chạy được của bài này nằm trong kho solutions: [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc). Repo tạo một FASTQ nhỏ, chạy FastQC và tổng hợp báo cáo bằng MultiQC — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Ví dụ trong kho solutions tự tạo read, nên không cần tải dữ liệu và có thể kiểm tra số liệu bằng tay. `bin/make_example.py` ghi 400 read dài 75 bp; cứ mười read thì một read mang adapter TruSeq của Illumina, và chất lượng base giảm sau vị trí 20. FastQC đo từng thuộc tính riêng, MultiQC thu các báo cáo lại.
+
+![Quy trình: tạo FASTQ tổng hợp, đo bằng FastQC, tổng hợp bằng MultiQC](./imgs/read-qc-workflow.svg)
+
+*Hình — Ba bước của ví dụ. FASTQ được tạo chứ không tải về, nên báo cáo tái lập được và các con số kiểm tra được bằng tay.*
+
+Các bản ghi đầu của tệp tạo ra trông như sau — chú ý adapter trong `example_0` và chuỗi chất lượng bắt đầu cao rồi giảm:
+
+```text
+@example_0
+GCTAAAGACAATTACATAACATACACGTCAGCACGAAAGATCGGAAGAGCACACGTCTGAACTCCAGTCA
++
+GGGGGGGGGGGGGGGGGGGGGFEDCBA@?>=<;:9876543210/.-,+*)('&%$##############
+```
+
+Chạy bằng môi trường đã ghim trong repo:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/example.fastq
+fastqc --outdir results/fastqc data/example.fastq
+multiqc results --outdir results/multiqc --force
+```
+
+Đầu ra dự kiến:
+
+```text
+results/fastqc/example_fastqc.html
+results/fastqc/example_fastqc.zip
+results/multiqc/multiqc_report.html
+```
+
+Trong báo cáo FastQC, xem ba module: **Per base sequence quality** (cao ở đầu, giảm về cuối 3'), **Adapter content** (phần adapter thấy được từ các read đã cài) và **Sequence duplication** (thấp, vì đoạn chèn là ngẫu nhiên). MultiQC hiển thị đúng các module đó cho cùng mẫu; khác biệt là nó sẽ hiển thị mọi mẫu trong một lượt chạy.
+
+Ví dụ đầy đủ, gồm generator và định nghĩa task, nằm tại [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc).
 
 ## Tài liệu tham khảo
 
