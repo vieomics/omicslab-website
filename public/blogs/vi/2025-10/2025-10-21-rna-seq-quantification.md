@@ -15,6 +15,10 @@ image: ./imgs/rna-seq-quantification-cover.jpg
 
 Aligner như STAR hoặc HISAT2 đặt từng read lên hệ gen tham chiếu, tách read qua điểm nối exon khi cần. Một công cụ đếm riêng như featureCounts hoặc HTSeq sau đó gán read cho gene theo một quy tắc cố định: read chồng lên nhiều gene có thể bị bỏ hoặc vẫn được gán, read paired có thể đếm một hoặc hai lần (Anders và cộng sự, 2015). Những quy tắc này không trung tính: một bảng đếm dựng với thiết lập khác là một bảng khác.
 
+![RNA-seq từ gene đến count: phiên mã và cắt ghép in vivo, cắt đoạn, phiên mã ngược và giải trình tự in vitro, rồi căn chỉnh read về chuỗi hệ gen và dựng lại các biến thể điểm nối A và B in silico](./imgs/rna-seq-read-alignment.png)
+
+*Hình 1 — Con đường mà một số đếm đi qua alignment: gene được phiên mã và cắt ghép, mRNA bị cắt đoạn, chuyển thành cDNA và giải trình tự, rồi các read được căn chỉnh về chuỗi hệ gen, nơi chúng dựng lại các biến thể điểm nối mà quy tắc đếm sau đó gán cho gene. Cắt từ Hình 4 của Lowe, Shirley, Bleackley, Dolan và Shafee, "Transcriptomics technologies", *PLOS Computational Biology* 13(5):e1005457 (2017), qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transcriptomics_technologies_-_journal_pcbi.1005457.pdf), giấy phép CC BY 4.0; kết xuất ở 300 dpi từ tệp PDF và cắt lấy phần hình, không thay đổi gì khác.*
+
 ## Đếm mà không cần alignment đầy đủ
 
 Selective alignment chấm điểm read trực tiếp trên transcriptome và dùng bước kỳ vọng–cực đại để chia các fragment dùng chung giữa những isoform. Salmon và kallisto đưa cách làm này vào thực hành thường quy, và việc hiệu chỉnh thiên lệch GC cùng thành phần trình tự cải thiện mức đồng thuận với số đếm từ alignment (Bray và cộng sự, 2016; Patro và cộng sự, 2017). Cái giá là phụ thuộc vào chú giải: bản phiên mã không có trong index thì không định lượng được, và index cần có decoy để các fragment hệ gen không gán được không làm phồng ước lượng.

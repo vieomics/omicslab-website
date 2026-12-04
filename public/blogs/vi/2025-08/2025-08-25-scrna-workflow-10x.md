@@ -21,6 +21,10 @@ Ngưỡng độ sống là quy ước chứ không phải nguyên tắc. Huyền
 
 Trong thiết bị droplet, một tế bào và một hạt gel gặp nhau trong nhũ tương dầu. Hạt mang oligonucleotide với barcode tế bào 16 nucleotide định danh giọt, và mã định danh phân tử duy nhất định danh phân tử được giữ lại. Phiên mã ngược gắn trình tự transcript, và thư viện 3′ chỉ đọc một đầu của mỗi phân tử. Sau giải trình tự, các read cùng barcode được gộp thành một tế bào và cùng mã định danh thành một phân tử (Zheng và cộng sự, 2017).
 
+![Microfluidics dựa trên giọt: tế bào và hạt mang barcode đi vào kênh, dầu tách dòng thành những giọt, mỗi giọt mang một tế bào cùng một hạt](./imgs/droplet-microfluidics-barcoding.png)
+
+*Hình 1 — Bước nhũ tương: tế bào và hạt gel mang barcode bị dòng dầu tách thành những giọt riêng, nên mỗi giọt giữ một tế bào bên cạnh một hạt, và các oligonucleotide trên hạt đó ghi barcode tế bào lên mọi thứ mà giọt giữ lại. Sơ đồ: [Microfluidics Diagram (NIH BioArt 739 - 791379)](https://commons.wikimedia.org/wiki/File:Microfluidics_Diagram_%28NIH_BioArt_739_-_791379%29.png), Ryan Kissinger / NIAID, Wikimedia Commons, thuộc phạm vi công cộng; thu nhỏ còn 1280 px, không thay đổi gì khác.*
+
 Phiên bản hóa học quy định danh sách barcode, cấu trúc read và số tế bào mà lượt chạy có thể phục vụ. Trộn các phiên bản hóa học trong cùng một batch tạo khác biệt kỹ thuật có thể tồn tại đến bước phân cụm. Cell hashing, khi mỗi donor nhận một thẻ kháng thể riêng, cho phép nhiều mẫu trên một kênh và cung cấp tín hiệu độc lập để phát hiện doublet.
 
 ## Căn chỉnh và đếm
@@ -38,6 +42,10 @@ Doublet là giọt nhận hai tế bào. Tỉ lệ tăng theo số tế bào n�
 ## Ma trận có và không có gì
 
 Ma trận chứa số đếm tương đối theo tế bào và gene. Nó không chứa số bản phiên mã trong tế bào, hàm lượng protein, vị trí trong mô hay lịch sử của tế bào. Nhãn cụm tính về sau mô tả các cộng đồng trong đồ thị lân cận, và so sánh giữa các điều kiện vẫn cần lặp sinh học thay vì thêm tế bào từ một donor.
+
+![UMAP của dữ liệu single-cell: các cụm điểm nhiều màu, mỗi điểm là một tế bào và mỗi màu là nhóm tế bào ngồi gần nhau trong embedding](./imgs/single-cell-umap-clusters.png)
+
+*Hình 2 — Ma trận sau khi được nhúng vào không gian hai chiều: mỗi điểm là một tế bào, mỗi màu là một cộng đồng tế bào có biểu hiện tương tự, và chính những cộng đồng đó — chứ không phải từng con số đếm — là thứ mà một nhãn cụm gọi tên. Ví dụ UMAP của Yuki T. Okamura, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Example_UMAP_plot_of_single-cell_data.png), giấy phép CC0; thu nhỏ còn 1400 px và giảm bảng màu còn 256 màu, không thay đổi gì khác.*
 
 | Giai đoạn | Đầu ra | Lựa chọn đi tiếp |
 |---|---|---|

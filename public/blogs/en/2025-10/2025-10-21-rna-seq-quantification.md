@@ -15,6 +15,10 @@ Quantification turns reads into a number per gene or per transcript, and every s
 
 An aligner such as STAR or HISAT2 places each read on the reference, splitting it across exon junctions where needed. A separate counter, such as featureCounts or HTSeq, then assigns reads to genes using a fixed rule: reads overlapping several genes may be discarded or assigned, and paired reads may be counted once or twice (Anders et al., 2015). These rules are not neutral: a table built with different settings is a different table.
 
+![RNA-seq from gene to counts: transcription and splicing in vivo, fragmentation, reverse transcription and sequencing in vitro, then alignment of the reads to the genome sequence and reconstruction of splice variants A and B in silico](./imgs/rna-seq-read-alignment.png)
+
+*Figure 1 — The route an alignment-based count travels: a gene is transcribed and spliced, the mRNA is fragmented, converted to cDNA and sequenced, and the reads are aligned back to the genome sequence, where they rebuild the splice variants that the counting rule then assigns to genes. Cropped from Fig 4 of Lowe, Shirley, Bleackley, Dolan and Shafee, "Transcriptomics technologies", *PLOS Computational Biology* 13(5):e1005457 (2017), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Transcriptomics_technologies_-_journal_pcbi.1005457.pdf), CC BY 4.0; rendered at 300 dpi from the PDF and cropped to the figure, no other change.*
+
 ## Counting without a full alignment
 
 Selective alignment scores reads against the transcriptome directly and uses an expectation-maximisation step to distribute fragments shared between isoforms. Salmon and kallisto made this fast enough to be routine, and bias correction for GC and sequence content improved agreement with alignment-based counts (Bray et al., 2016; Patro et al., 2017). The price is dependence on the annotation: a transcript absent from the index cannot be quantified, and a decoy-aware index is needed so that unassigned genomic fragments do not inflate estimates.

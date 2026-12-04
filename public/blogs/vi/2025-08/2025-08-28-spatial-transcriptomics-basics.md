@@ -21,7 +21,15 @@ Tọa độ không trung tính. Nó được xác định bởi lát mô đặt 
 
 Phương pháp dựa trên mảng, mà quy trình phiên mã không gian ban đầu là nguyên mẫu, đặt lát mô lên lam mang đầu dò thu giữ có barcode (Ståhl và cộng sự, 2016). Mỗi barcode định danh một điểm, và các điểm phủ lát mô theo bước cố định. 10x Visium dùng điểm khoảng 55 µm với khoảng cách tâm–tâm 100 µm, nên một điểm thường chứa vài tế bào và một lượng khoảng ngoại bào thay đổi. Phương pháp này đọc toàn bộ bộ phiên mã, nhờ đó tương thích với khối mô lưu trữ và với tham chiếu single-cell ghép cặp.
 
+![Sơ đồ phiên mã không gian dựa trên mảng: lưới điểm nhiều màu, mỗi điểm có barcode riêng; lát mô đặt lên các điểm có barcode trên lam kính; các read giải trình tự được ánh xạ về điểm xuất xứ](./imgs/spatial-array-capture-spots.png)
+
+*Hình 1 — Cả nhóm dựa trên mảng trong một tranh: mỗi điểm trên lam mang một barcode không gian riêng và hàng triệu bản sao của một đầu dò thu giữ, lát mô đặt thẳng lên trên, và các read từ mỗi điểm được ánh xạ về đúng vị trí nó bị thu giữ. Sơ đồ: [Spatial transcriptomics ii](https://commons.wikimedia.org/wiki/File:Spatial_transcriptomics_ii.png), James Chell, Wikimedia Commons, giấy phép CC BY-SA 4.0; không thay đổi gì.*
+
 Phương pháp dựa trên hình ảnh — MERFISH, seqFISH+, Xenium, CosMx và các nền tảng tương tự — lai đầu dò đánh dấu trong lát mô và đọc bằng kính hiển vi. Chúng phân giải từng phân tử, và thường từng tế bào, nhưng chỉ đo một bộ gene chọn trước, từ vài trăm đến vài nghìn. Một mảng toàn bộ phiên mã và một bộ 300 gene trả lời các câu hỏi khác nhau, và không cái nào bao trùm cái kia.
+
+![Bốn cơ chế của phiên mã không gian: lai địa điểm tại chỗ với các vòng giải mã, giải trình tự tại chỗ bằng mồi padlock và khuếch đại vòng lặp, mã barcode không gian tại chỗ trên lam, và vi cắt theo dõi kèm khuếch đại PCR](./imgs/spatial-method-families.png)
+
+*Hình 2 — Hai nhóm phương pháp đặt cạnh nhau: lai địa điểm tại chỗ và giải trình tự tại chỗ đọc vị trí bằng kính hiển vi sau khi mồi đã liên kết, còn mã barcode không gian tại chỗ và vi cắt theo dõi ghi nhận vị trí trước khi vật liệu tới máy giải trình tự. Từ Miyamoto, Shimagami, Kumanogoh và Nishide, "Spatial transcriptomics in autoimmune rheumatic disease", *Inflammation and Regeneration* 45 (2025), qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mechanisms_of_representative_spatial_transcriptomics_methods.webp), giấy phép CC BY 4.0; đổi từ WebP sang PNG, thu nhỏ còn 1600 px và giảm bảng màu còn 256 màu, không thay đổi gì khác.*
 
 | Nhóm | Đơn vị đo | Số gene | Ràng buộc chính |
 |---|---|---|---|

@@ -21,6 +21,10 @@ Viability gates are conventional rather than principled. A suspension at 70% via
 
 In a droplet instrument, a cell and a gel bead meet in an oil emulsion. The bead carries oligonucleotides with a 16-nucleotide cell barcode, which names the droplet, and a unique molecular identifier, which names the captured molecule. Reverse transcription adds the transcript sequence, and the 3′ assay reads one end of each molecule. After sequencing, reads sharing a barcode are collapsed into a cell and reads sharing a UMI into one molecule (Zheng et al., 2017).
 
+![Droplet-based microfluidics: cells and barcoded beads enter a channel, oil pinches the flow into droplets, and each droplet carries one cell together with one bead](./imgs/droplet-microfluidics-barcoding.png)
+
+*Figure 1 — The emulsion step: cells and barcoded gel beads are focused by oil into separate droplets, so each droplet holds one cell next to one bead, and the oligonucleotides on that bead write the cell barcode onto whatever the droplet captures. Diagram: [Microfluidics Diagram (NIH BioArt 739 - 791379)](https://commons.wikimedia.org/wiki/File:Microfluidics_Diagram_%28NIH_BioArt_739_-_791379%29.png), Ryan Kissinger / NIAID, Wikimedia Commons, public domain; resized to 1280 px wide, otherwise unchanged.*
+
 The chemistry version sets the barcode whitelist, the read structure and the number of cells the run can address. Mixing chemistries within a batch introduces a technical difference that can survive into clustering. Cell hashing, in which each donor receives a distinct antibody tag, allows several samples per channel and gives an independent signal for doublets.
 
 ## Alignment and counting
@@ -38,6 +42,10 @@ Doublets are droplets that received two cells. Their rate rises with the number 
 ## What the matrix does and does not contain
 
 The matrix holds relative counts per cell and gene. It does not hold the number of transcripts in the cell, the protein content, the position in the tissue or the history of the cell. Cluster labels computed later describe communities in a neighbourhood graph, and a comparison between conditions still needs biological replicates rather than more cells from one donor.
+
+![UMAP of single-cell data: coloured clusters of points, each point one cell and each colour a group of cells that sit close together in the embedding](./imgs/single-cell-umap-clusters.png)
+
+*Figure 2 — What the matrix becomes once it is embedded: each point is one cell, each colour a community of cells with similar expression, and those communities — not the individual counts — are what a cluster label names. Example UMAP plot by Yuki T. Okamura, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Example_UMAP_plot_of_single-cell_data.png), CC0; resized to 1400 px and reduced to a 256-colour palette, otherwise unchanged.*
 
 | Stage | Output | Decision carried forward |
 |---|---|---|

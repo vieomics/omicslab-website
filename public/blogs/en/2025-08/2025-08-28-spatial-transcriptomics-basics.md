@@ -21,7 +21,15 @@ The coordinate is not neutral. It is defined by the section that was placed on t
 
 Array-based methods, of which the original spatial transcriptomics protocol is the prototype, place a tissue section on a slide carrying barcoded capture probes (Ståhl et al., 2016). Each barcode identifies a spot, and the spots tile the section at a fixed pitch. 10x Visium uses spots of about 55 µm with a 100 µm centre-to-centre distance, so a single spot usually contains several cells and a variable amount of extracellular space. The assay reads the whole transcriptome, which makes it compatible with archival blocks and with a matched single-cell reference.
 
+![Schematic of array-based spatial transcriptomics: a grid of coloured spots each with a unique barcode, a tissue section laid over the barcoded spots on a glass slide, and sequencing reads mapped back to the spot of origin](./imgs/spatial-array-capture-spots.png)
+
+*Figure 1 — The array family in one picture: every spot on the slide carries its own spatial barcode and millions of copies of a capture primer, the tissue section sits directly on top of them, and the reads from each spot are mapped back to the position they were captured from. Diagram: [Spatial transcriptomics ii](https://commons.wikimedia.org/wiki/File:Spatial_transcriptomics_ii.png), James Chell, Wikimedia Commons, CC BY-SA 4.0; unchanged.*
+
 Imaging-based methods — MERFISH, seqFISH+, Xenium, CosMx and related platforms — hybridise labelled probes in the section and read them by microscopy. They resolve individual molecules, and often individual cells, but they measure a panel chosen in advance, from a few hundred to a few thousand genes. A whole-transcriptome array and a 300-gene imaging panel answer different questions, and neither is a superset of the other.
+
+![Four spatial transcriptomics mechanisms: in situ hybridisation with decoding rounds, in situ sequencing by padlock probes and rolling circle amplification, in situ spatial barcoding on a slide, and micro-dissection followed by PCR](./imgs/spatial-method-families.png)
+
+*Figure 2 — The two families side by side: in situ hybridisation and in situ sequencing read position by microscopy after probe binding, while in situ spatial barcoding and micro-dissection record position before the material reaches the sequencer. From Miyamoto, Shimagami, Kumanogoh and Nishide, "Spatial transcriptomics in autoimmune rheumatic disease", *Inflammation and Regeneration* 45 (2025), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mechanisms_of_representative_spatial_transcriptomics_methods.webp), CC BY 4.0; converted from WebP to PNG, resized to 1600 px wide and reduced to a 256-colour palette, otherwise unchanged.*
 
 | Family | Unit of measurement | Genes | Main constraint |
 |---|---|---|---|
