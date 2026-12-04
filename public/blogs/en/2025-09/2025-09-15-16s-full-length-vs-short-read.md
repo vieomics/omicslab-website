@@ -42,12 +42,37 @@ Whichever route, report the primers, the region, the classifier, the database ve
 Both designs are supported by `nf-core/ampliseq`, which handles primer trimming, ASV inference and taxonomic assignment for short and full-length amplicons ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats). It generates full-length amplicons and reports length and N50 with seqkit — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Planning a microbiome study?** Omicslab runs amplicon and shotgun workflows on the platform, from raw reads to tables. [Contact us](/contact) to choose the design.
 :::
+
+## Reproduce it
+
+Length statistics are the first check before any classification decision. The example writes 50 full-length amplicons and asks `seqkit stats` for the summary, which is the same command you would run on a real run.
+
+![Workflow: amplicons through seqkit stats to length and N50](./imgs/16s-workflow.svg)
+
+*Figure — N50 answers a narrower question than the classifier: did the run produce full-length amplicons at all?*
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/amplicons.fasta
+seqkit stats -a data/amplicons.fasta
+```
+
+Expected summary (columns trimmed):
+
+```text
+num_seqs  sum_len  min_len  avg_len  max_len  N50
+50        68,408   1,206    1,368.2  1,589    1,347
+```
+
+The synthetic sequences are random, so GC is near 50% and there are no gaps; on real data the same command exposes fragmentation, short reads and length distributions that a classification table hides.
+
+Full example: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats).
 
 ## References
 

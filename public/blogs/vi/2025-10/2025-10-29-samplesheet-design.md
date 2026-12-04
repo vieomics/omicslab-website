@@ -49,12 +49,50 @@ Phần mềm bảng tính thêm những kiểu lỗi riêng. Tên gene như *MAR
 Omicslab chạy các pipeline nf-core, và sample sheet của chúng được kiểm tra trước khi khởi chạy. Sheet được lưu cùng lần chạy, nên liên kết giữa tệp và thiết kế vẫn còn sau phân tích. Với dự án mới, bắt đầu từ các cột đã được pipeline ghi tài liệu thường nhanh hơn tự tạo một định dạng nội bộ.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [samplesheet-validation](https://github.com/vieomics/solutions/tree/main/samplesheet-validation). Repo tạo samplesheet có lỗi cố ý và validator trả mã lỗi — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab hỗ trợ tổ chức, lưu trữ và archive dữ liệu genomics. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Validator là script nhỏ nhưng mã hoá đúng các kiểm tra cần thiết: cột bắt buộc, tên mẫu duy nhất, đủ cặp read, và tệp có thật. Samplesheet ví dụ có một dòng đúng và ba lỗi thường gặp.
+
+![Quy trình: samplesheet, validator, báo cáo và mã lỗi](./imgs/samplesheet-workflow.svg)
+
+*Hình — Giá trị nằm ở mã thoát: pipeline nên dừng ở đây, không phải ba giờ sau.*
+
+Samplesheet:
+
+```text
+sample,fastq_1,fastq_2,condition
+S1,S1_R1.fastq.gz,S1_R2.fastq.gz,control
+S1,S1b_R1.fastq.gz,S1b_R2.fastq.gz,treated
+S2,S2_R1.fastq.gz,,treated
+,S3_R1.fastq.gz,S3_R2.fastq.gz,control
+```
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/samplesheet.csv
+python bin/validate.py data/samplesheet.csv --root data
+```
+
+Dự kiến:
+
+```text
+8 problem(s):
+- line 2: file not found: S1_R1.fastq.gz
+- line 3: duplicate sample S1
+- line 4: only one mate given for S2
+- line 5: empty sample name
+```
+
+Bốn trong tám lỗi là tệp thiếu vì ví dụ không tạo FASTQ. Bốn lỗi còn lại thuộc về samplesheet. Sửa xong, script in `samplesheet ok`.
+
+Ví dụ đầy đủ: [samplesheet-validation](https://github.com/vieomics/solutions/tree/main/samplesheet-validation).
 
 ## Tài liệu tham khảo
 

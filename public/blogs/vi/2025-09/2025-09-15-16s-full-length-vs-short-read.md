@@ -42,12 +42,37 @@ Dù chọn hướng nào, hãy báo cáo mồi, vùng, bộ phân loại, phiên
 Cả hai thiết kế đều dùng được `nf-core/ampliseq`, xử lý cắt mồi, suy luận ASV và gán taxon cho amplicon ngắn và toàn chiều dài ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats). Repo tạo amplicon toàn chiều dài và báo độ dài, N50 bằng seqkit — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Đang lên kế hoạch nghiên cứu microbiome?** Omicslab chạy amplicon và shotgun trên nền tảng, từ read thô đến bảng kết quả. [Liên hệ](/contact) để chọn thiết kế.
 :::
+
+## Tái lập
+
+Thống kê độ dài là bước kiểm tra đầu tiên trước mọi quyết định phân loại. Ví dụ tạo 50 amplicon toàn chiều dài và hỏi `seqkit stats`, đúng câu lệnh sẽ chạy trên dữ liệu thật.
+
+![Quy trình: amplicon qua seqkit stats tới độ dài và N50](./imgs/16s-workflow.svg)
+
+*Hình — N50 trả lời câu hỏi hẹp hơn bộ phân loại: lượt chạy có tạo ra amplicon toàn chiều dài không?*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/amplicons.fasta
+seqkit stats -a data/amplicons.fasta
+```
+
+Tóm tắt dự kiến (bỏ bớt cột):
+
+```text
+num_seqs  sum_len  min_len  avg_len  max_len  N50
+50        68,408   1,206    1,368.2  1,589    1,347
+```
+
+Trình tự tổng hợp là ngẫu nhiên nên GC gần 50% và không có gap; trên dữ liệu thật, cùng câu lệnh phơi ra sự phân mảnh, read ngắn và phân bố độ dài mà bảng phân loại che mất.
+
+Ví dụ đầy đủ: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats).
 
 ## Tài liệu tham khảo
 

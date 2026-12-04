@@ -56,12 +56,37 @@ Chúng tôi dùng ASV cho công việc mới, vì bảng tái lập được và
 Bước khử nhiễu và bảng feature được tạo bởi [nf-core/ampliseq](https://nf-co.re/ampliseq), quy trình hỗ trợ DADA2 và hiện thực các bước lọc, khử nhiễu và loại chimera thành những giai đoạn có thể cấu hình. Trên Omicslab, tham số và bảng feature kèm theo được lưu cùng lần chạy, để có thể kiểm tra lại định nghĩa đơn vị phía sau một hình.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats). Repo báo độ dài amplicon và N50, bước kiểm tra đầu tiên trước khi quyết định OTU/ASV — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích microbiome trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Thống kê độ dài là bước kiểm tra đầu tiên trước mọi quyết định phân loại. Ví dụ tạo 50 amplicon toàn chiều dài và hỏi `seqkit stats`, đúng câu lệnh sẽ chạy trên dữ liệu thật.
+
+![Quy trình: amplicon qua seqkit stats tới độ dài và N50](./imgs/16s-workflow.svg)
+
+*Hình — N50 trả lời câu hỏi hẹp hơn bộ phân loại: lượt chạy có tạo ra amplicon toàn chiều dài không?*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/amplicons.fasta
+seqkit stats -a data/amplicons.fasta
+```
+
+Tóm tắt dự kiến (bỏ bớt cột):
+
+```text
+num_seqs  sum_len  min_len  avg_len  max_len  N50
+50        68,408   1,206    1,368.2  1,589    1,347
+```
+
+Trình tự tổng hợp là ngẫu nhiên nên GC gần 50% và không có gap; trên dữ liệu thật, cùng câu lệnh phơi ra sự phân mảnh, read ngắn và phân bố độ dài mà bảng phân loại che mất.
+
+Ví dụ đầy đủ: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats).
 
 ## Tài liệu tham khảo
 

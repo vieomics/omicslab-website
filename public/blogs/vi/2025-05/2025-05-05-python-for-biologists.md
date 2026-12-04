@@ -42,12 +42,39 @@ Script chạy trên Python 3.10 có thể hành xử khác trên 3.12, và khác
 *Bảng 1 — Tập con Python đảm nhiệm phần lớn công việc tin sinh học, và lỗi mà mỗi mục thường ngăn được.*
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [python-for-biologists](https://github.com/vieomics/solutions/tree/main/python-for-biologists). Repo stream FASTQ và tính GC từng read bằng generator — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Đang xây quy trình cho nhóm?** Omicslab vận hành và tài liệu hóa pipeline cho dự án riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Script cố tình ngắn: một generator đọc FASTQ từng bản ghi, một hàm tính GC, đầu ra là TSV mở được bằng mọi công cụ. Read tạo ra có hai nhóm GC, nên bảng có quy luật để kiểm tra.
+
+![Quy trình: bản ghi FASTQ qua generator tới bảng GC](./imgs/python-workflow.svg)
+
+*Hình — Generator là toàn bộ ý tưởng: bản ghi được yield, không lưu cả tệp.*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/reads.fastq
+python bin/gc.py data/reads.fastq > results/gc.tsv
+```
+
+Các dòng đầu dự kiến:
+
+```text
+read    length  gc
+read_0  100     0.320
+read_1  100     0.670
+read_2  100     0.280
+```
+
+Read chẵn quanh 0.30, read lẻ quanh 0.60 vì generator dùng hai độ lệch GC. Nếu tệp của bạn cho một cột phẳng, độ lệch không nằm trong dữ liệu — kiểm tra generator trước script.
+
+Ví dụ đầy đủ: [python-for-biologists](https://github.com/vieomics/solutions/tree/main/python-for-biologists).
 
 ## Tài liệu tham khảo
 

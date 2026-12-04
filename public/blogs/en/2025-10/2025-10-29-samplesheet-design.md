@@ -49,12 +49,50 @@ Spreadsheet software adds its own failure modes. Gene names such as *MARCH1* and
 Omicslab runs nf-core pipelines, and their sample sheets are validated before launch. The sheet is stored with the run, so the link between files and design remains after the analysis. Starting from the pipeline's documented columns is usually faster than inventing a local format.
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [samplesheet-validation](https://github.com/vieomics/solutions/tree/main/samplesheet-validation). It writes a samplesheet with deliberate mistakes and a validator that exits non-zero — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab helps teams structure, store and archive genomic data. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The validator is a small script, but it encodes the checks that matter: required columns, unique sample names, paired files present, and files that actually exist. The example sheet contains one valid row and three typical mistakes.
+
+![Workflow: samplesheet, validator, report and non-zero exit](./imgs/samplesheet-workflow.svg)
+
+*Figure — The value is the exit code: a pipeline should stop here, not three hours later.*
+
+The sheet:
+
+```text
+sample,fastq_1,fastq_2,condition
+S1,S1_R1.fastq.gz,S1_R2.fastq.gz,control
+S1,S1b_R1.fastq.gz,S1b_R2.fastq.gz,treated
+S2,S2_R1.fastq.gz,,treated
+,S3_R1.fastq.gz,S3_R2.fastq.gz,control
+```
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/samplesheet.csv
+python bin/validate.py data/samplesheet.csv --root data
+```
+
+Expected:
+
+```text
+8 problem(s):
+- line 2: file not found: S1_R1.fastq.gz
+- line 3: duplicate sample S1
+- line 4: only one mate given for S2
+- line 5: empty sample name
+```
+
+Four of the eight are missing files because the example does not create FASTQs. The other four are the sheet's own errors. Fix them and the script prints `samplesheet ok`.
+
+Full example: [samplesheet-validation](https://github.com/vieomics/solutions/tree/main/samplesheet-validation).
 
 ## References
 

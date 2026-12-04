@@ -56,12 +56,37 @@ We use ASVs for new work, because the table is reproducible and comparable, and 
 Amplicon denoising and feature tables are produced by [nf-core/ampliseq](https://nf-co.re/ampliseq), which supports DADA2 and implements the filtering, denoising and chimera removal steps as configurable stages. On Omicslab the parameters and the resulting feature table are stored with the run, so the unit definition behind a figure can be checked later.
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats). It reports amplicon length and N50, the first check before any OTU/ASV decision — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs microbiome analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+Length statistics are the first check before any classification decision. The example writes 50 full-length amplicons and asks `seqkit stats` for the summary, which is the same command you would run on a real run.
+
+![Workflow: amplicons through seqkit stats to length and N50](./imgs/16s-workflow.svg)
+
+*Figure — N50 answers a narrower question than the classifier: did the run produce full-length amplicons at all?*
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/amplicons.fasta
+seqkit stats -a data/amplicons.fasta
+```
+
+Expected summary (columns trimmed):
+
+```text
+num_seqs  sum_len  min_len  avg_len  max_len  N50
+50        68,408   1,206    1,368.2  1,589    1,347
+```
+
+The synthetic sequences are random, so GC is near 50% and there are no gaps; on real data the same command exposes fragmentation, short reads and length distributions that a classification table hides.
+
+Full example: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats).
 
 ## References
 

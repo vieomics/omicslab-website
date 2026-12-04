@@ -42,12 +42,39 @@ A script that runs on Python 3.10 may behave differently on 3.12, and the differ
 *Table 1 — The Python subset that carries most bioinformatics work, and the mistake each item tends to prevent.*
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [python-for-biologists](https://github.com/vieomics/solutions/tree/main/python-for-biologists). It streams a FASTQ and computes per-read GC with a generator — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Building a team workflow?** Omicslab runs and documents pipelines for private projects. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The script is short on purpose: a generator reads the FASTQ one record at a time, a function computes GC, and the output is a TSV you can open in any tool. The generated reads have two GC classes, so the table has a pattern to check.
+
+![Workflow: FASTQ records through a generator to a GC table](./imgs/python-workflow.svg)
+
+*Figure — The generator is the whole idea: records are yielded, not stored.*
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/reads.fastq
+python bin/gc.py data/reads.fastq > results/gc.tsv
+```
+
+Expected first rows:
+
+```text
+read    length  gc
+read_0  100     0.320
+read_1  100     0.670
+read_2  100     0.280
+```
+
+Even reads sit near 0.30 and odd reads near 0.60 because the generator uses two GC biases. If your own file produces a flat column, the bias is not in the data — check the generator before the script.
+
+Full example: [python-for-biologists](https://github.com/vieomics/solutions/tree/main/python-for-biologists).
 
 ## References
 
