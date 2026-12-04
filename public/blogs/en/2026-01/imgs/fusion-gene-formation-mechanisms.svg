@@ -1,0 +1,182 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 740" width="820" height="740" font-family="Arial, Helvetica, sans-serif">
+  <rect width="820" height="740" fill="white"/>
+
+  <defs>
+    <!-- Arrow marker for translocation -->
+    <marker id="arr" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#111"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== DELETION ==================== -->
+  <switch><text x="410" y="30" text-anchor="middle" font-size="20" font-weight="bold" id="trsvg16-uk" systemLanguage="uk"><tspan id="trsvg1-uk">&#x414;&#x435;&#x43B;&#x435;&#x446;&#x456;&#x44F;</tspan></text><text x="410" y="30" text-anchor="middle" font-size="20" font-weight="bold" id="trsvg16"><tspan id="trsvg1">Deletion</tspan></text></switch>
+
+  <!-- Initial State: G1 G2 [G3 G4 - R1 R2] R3 R4 -->
+  <g transform="translate(100, 45)">
+    <line x1="0" y1="20" x2="620" y2="20" stroke="#222" stroke-width="2.5"/>
+    
+    <!-- Green Gene (G1, G2, G3, G4) -->
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="55" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <!-- Cut 1 after G2 -->
+    <switch><text x="85" y="4" font-size="18" id="trsvg17-uk" systemLanguage="uk"><tspan id="trsvg2-uk">&#x2702;</tspan></text><text x="85" y="4" font-size="18" id="trsvg17"><tspan id="trsvg2">&#x2702;</tspan></text></switch>
+    <rect x="110" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="145" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+
+    <!-- Deleted Region Indicator -->
+    <switch><text x="310" y="28" font-size="26" font-weight="bold" fill="#cc0000" text-anchor="middle" id="trsvg18-uk" systemLanguage="uk"><tspan id="trsvg3-uk">&#x2715;</tspan></text><text x="310" y="28" font-size="26" font-weight="bold" fill="#cc0000" text-anchor="middle" id="trsvg18"><tspan id="trsvg3">&#x2715;</tspan></text></switch>
+
+    <!-- Red Gene (R1, R2, R3, R4) -->
+    <rect x="420" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="455" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <!-- Cut 2 before R3 -->
+    <switch><text x="485" y="4" font-size="18" id="trsvg19-uk" systemLanguage="uk"><tspan id="trsvg4-uk">&#x2702;</tspan></text><text x="485" y="4" font-size="18" id="trsvg19"><tspan id="trsvg4">&#x2702;</tspan></text></switch>
+    <rect x="510" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="545" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+  </g>
+
+  <!-- Result: G1 G2 - R3 R4 -->
+  <g transform="translate(260, 105)">
+    <line x1="0" y1="20" x2="200" y2="20" stroke="#222" stroke-width="2.5"/>
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="55" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <!-- Directly fused to R3, R4 -->
+    <rect x="90" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="125" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+  </g>
+
+
+  <!-- ==================== TRANSLOCATION ==================== -->
+  <switch><text x="410" y="195" text-anchor="middle" font-size="20" font-weight="bold" id="trsvg20-uk" systemLanguage="uk"><tspan id="trsvg5-uk">&#x422;&#x440;&#x430;&#x43D;&#x441;&#x43B;&#x43E;&#x43A;&#x430;&#x446;&#x456;&#x44F;</tspan></text><text x="410" y="195" text-anchor="middle" font-size="20" font-weight="bold" id="trsvg20"><tspan id="trsvg5">Translocation</tspan></text></switch>
+
+  <!-- Chromosome 1: G1 G2 | G3 G4 -->
+  <g transform="translate(100, 210)">
+    <line x1="0" y1="20" x2="200" y2="20" stroke="#222" stroke-width="2.5"/>
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="55" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <!-- Cut -->
+    <switch><text x="85" y="4" font-size="18" id="trsvg21-uk" systemLanguage="uk"><tspan id="trsvg6-uk">&#x2702;</tspan></text><text x="85" y="4" font-size="18" id="trsvg21"><tspan id="trsvg6">&#x2702;</tspan></text></switch>
+    <rect x="110" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="145" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+  </g>
+
+  <!-- Chromosome 2: R1 | R2 R3 | R4 -->
+  <g transform="translate(440, 210)">
+    <line x1="0" y1="20" x2="220" y2="20" stroke="#222" stroke-width="2.5"/>
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <!-- Cut 1 -->
+    <switch><text x="50" y="4" font-size="18" id="trsvg22-uk" systemLanguage="uk"><tspan id="trsvg7-uk">&#x2702;</tspan></text><text x="50" y="4" font-size="18" id="trsvg22"><tspan id="trsvg7">&#x2702;</tspan></text></switch>
+    <rect x="75" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="110" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <!-- Cut 2 -->
+    <switch><text x="140" y="4" font-size="18" id="trsvg23-uk" systemLanguage="uk"><tspan id="trsvg8-uk">&#x2702;</tspan></text><text x="140" y="4" font-size="18" id="trsvg23"><tspan id="trsvg8">&#x2702;</tspan></text></switch>
+    <rect x="165" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+
+    <!-- Insertion Arrow -->
+    <path d="M 100 40 Q 30 75 -245 40" fill="none" stroke="#111" stroke-width="2" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Result: G1 G2 - R2 R3 - G3 G4 -->
+  <g transform="translate(200, 280)">
+    <line x1="0" y1="20" x2="270" y2="20" stroke="#222" stroke-width="2.5"/>
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="55" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <!-- Translocated Red Exons R2, R3 -->
+    <rect x="90" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="125" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <!-- Continued Green Exons G3, G4 -->
+    <rect x="160" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="195" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+  </g>
+
+
+  <!-- ==================== TANDEM DUPLICATION ==================== -->
+  <switch><text x="410" y="370" text-anchor="middle" font-size="20" font-weight="bold" id="trsvg24-uk" systemLanguage="uk"><tspan id="trsvg9-uk">&#x422;&#x430;&#x43D;&#x434;&#x435;&#x43C;&#x43D;&#x430; &#x434;&#x443;&#x43F;&#x43B;&#x456;&#x43A;&#x430;&#x446;&#x456;&#x44F;</tspan></text><text x="410" y="370" text-anchor="middle" font-size="20" font-weight="bold" id="trsvg24"><tspan id="trsvg9">Tandem duplication</tspan></text></switch>
+
+  <!-- Strand 1 & 2 during unequal crossover -->
+  <g transform="translate(200, 385)">
+    <line x1="0" y1="20" x2="220" y2="20" stroke="#222" stroke-width="2.5"/>
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="55" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <switch><text x="85" y="4" font-size="18" id="trsvg25-uk" systemLanguage="uk"><tspan id="trsvg10-uk">&#x2702;</tspan></text><text x="85" y="4" font-size="18" id="trsvg25"><tspan id="trsvg10">&#x2702;</tspan></text></switch>
+    <rect x="110" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="145" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+  </g>
+
+  <g transform="translate(200, 420)">
+    <line x1="0" y1="20" x2="220" y2="20" stroke="#222" stroke-width="2.5"/>
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="55" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <switch><text x="98" y="46" font-size="22" font-weight="bold" text-anchor="middle" id="trsvg26-uk" systemLanguage="uk"><tspan id="trsvg11-uk">+</tspan></text><text x="98" y="46" font-size="22" font-weight="bold" text-anchor="middle" id="trsvg26"><tspan id="trsvg11">+</tspan></text></switch>
+    <rect x="110" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="145" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+  </g>
+
+  <!-- Result: [R1 R2 - G1 G2] - [R1 R2 - G1 G2] -->
+  <g transform="translate(180, 490)">
+    <line x1="0" y1="20" x2="340" y2="20" stroke="#222" stroke-width="2.5"/>
+    <!-- Copy 1 -->
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="55" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="90" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="125" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <!-- Copy 2 (Tandem Repeat) -->
+    <rect x="160" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="195" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="230" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="265" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+  </g>
+
+
+  <!-- ==================== INVERSION ==================== -->
+  <switch><text x="410" y="580" text-anchor="middle" font-size="20" font-weight="bold" id="trsvg27-uk" systemLanguage="uk"><tspan id="trsvg12-uk">&#x406;&#x43D;&#x432;&#x435;&#x440;&#x441;&#x456;&#x44F;</tspan></text><text x="410" y="580" text-anchor="middle" font-size="20" font-weight="bold" id="trsvg27"><tspan id="trsvg12">Inversion</tspan></text></switch>
+
+  <!-- Initial State: G1 | G2 G3 G4 R1 R2 R3 | R4 -->
+  <g transform="translate(100, 600)">
+    <line x1="0" y1="20" x2="620" y2="20" stroke="#222" stroke-width="2.5"/>
+    
+    <!-- G1 -->
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <!-- Cut 1 after G1 -->
+    <switch><text x="50" y="4" font-size="18" id="trsvg28-uk" systemLanguage="uk"><tspan id="trsvg13-uk">&#x2702;</tspan></text><text x="50" y="4" font-size="18" id="trsvg28"><tspan id="trsvg13">&#x2702;</tspan></text></switch>
+
+    <!-- Segment to be inverted: G2, G3, G4, R1, R2, R3 -->
+    <rect x="75" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="110" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="145" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+
+    <polygon points="185,20 197,13 197,27" fill="#111"/>
+    <switch><text x="310" y="52" font-size="26" text-anchor="middle" id="trsvg29-uk" systemLanguage="uk"><tspan id="trsvg14-uk">&#x21BB;</tspan></text><text x="310" y="52" font-size="26" text-anchor="middle" id="trsvg29"><tspan id="trsvg14">&#x21BB;</tspan></text></switch>
+    <polygon points="435,20 423,13 423,27" fill="#111"/>
+
+    <rect x="450" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="485" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="520" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+
+    <!-- Cut 2 before R4 -->
+    <switch><text x="550" y="4" font-size="18" id="trsvg30-uk" systemLanguage="uk"><tspan id="trsvg15-uk">&#x2702;</tspan></text><text x="550" y="4" font-size="18" id="trsvg30"><tspan id="trsvg15">&#x2702;</tspan></text></switch>
+    <!-- R4 -->
+    <rect x="575" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+  </g>
+
+  <!-- Result: G1 | R3 R2 R1 G4 G3 G2 | R4 -->
+  <g transform="translate(100, 675)">
+    <line x1="0" y1="20" x2="330" y2="20" stroke="#222" stroke-width="2.5"/>
+    
+    <!-- G1 -->
+    <rect x="20" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+
+    <!-- Inverted sequence: R3, R2, R1, G4, G3, G2 -->
+    <rect x="75" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="110" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+    <rect x="145" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+
+    <rect x="180" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="215" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+    <rect x="250" y="6" width="25" height="28" rx="2" fill="#00a800" stroke="#111"/>
+
+    <!-- R4 -->
+    <rect x="285" y="6" width="25" height="28" rx="2" fill="#e60000" stroke="#111"/>
+  </g>
+</svg>

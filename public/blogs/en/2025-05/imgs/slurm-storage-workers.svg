@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="780" viewBox="0 0 1400 780" role="img">
+  <title>Shared storage and four Slurm workers</title>
+  <desc>Four array tasks run on four workers, each mounting the same home, NAS and cloud paths, reading FASTQ files and writing QC output back to shared storage.</desc>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6c6c6c"/>
+    </marker>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M9,0 L9,6 L0,3 z" fill="#6c6c6c"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="780" fill="#ffffff"/>
+
+  <!-- storage band -->
+  <rect x="40" y="40" width="1320" height="215" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="700" y="78" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#111111">Shared storage — the same paths on every node</text>
+
+  <rect x="70" y="100" width="380" height="125" rx="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="260" y="132" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">Login node and controller</text>
+  <text x="260" y="160" font-family="Inter, Arial, sans-serif" font-size="16" font-style="italic" text-anchor="middle" fill="#555555">sbatch --array=1-4</text>
+  <text x="260" y="188" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333333">controller-login-01:/home/</text>
+  <text x="260" y="212" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#666666">dispatches tasks; no heavy compute</text>
+
+  <rect x="490" y="100" width="380" height="125" rx="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="680" y="132" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">NAS</text>
+  <text x="680" y="160" font-family="Inter, Arial, sans-serif" font-size="16" font-style="italic" text-anchor="middle" fill="#555555">nas:/data-nas/</text>
+  <text x="680" y="188" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333333">project/ · scratch/</text>
+  <text x="680" y="212" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#666666">FASTQ in, qc/ out</text>
+
+  <rect x="910" y="100" width="380" height="125" rx="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="1100" y="132" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">Cloud object store</text>
+  <text x="1100" y="160" font-family="Inter, Arial, sans-serif" font-size="16" font-style="italic" text-anchor="middle" fill="#555555">s3://omicslab/…</text>
+  <text x="1100" y="188" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333333">public images and shared inputs</text>
+  <text x="1100" y="212" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#666666">read from any node</text>
+
+  <!-- data arrows -->
+  <line x1="195" y1="255" x2="195" y2="360" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+  <line x1="525" y1="255" x2="525" y2="360" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+  <line x1="855" y1="255" x2="855" y2="360" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+  <line x1="1185" y1="255" x2="1185" y2="360" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+
+  <!-- workers -->
+  <rect x="40" y="360" width="310" height="250" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="195" y="400" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#111111">worker-01</text>
+  <text x="195" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-style="italic" text-anchor="middle" fill="#555555">slurmd</text>
+  <rect x="70" y="448" width="250" height="62" rx="10" fill="#eef4ea" stroke="#b9c9b0" stroke-width="1.6"/>
+  <text x="195" y="474" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#111111">task 1 · sample_1</text>
+  <text x="195" y="496" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555">FastQC · 2 CPU · 4 GB</text>
+  <text x="195" y="540" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">mounts: home · nas · cloud</text>
+  <text x="195" y="566" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">writes qc/sample_1/</text>
+
+  <rect x="370" y="360" width="310" height="250" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="525" y="400" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#111111">worker-02</text>
+  <text x="525" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-style="italic" text-anchor="middle" fill="#555555">slurmd</text>
+  <rect x="400" y="448" width="250" height="62" rx="10" fill="#eef4ea" stroke="#b9c9b0" stroke-width="1.6"/>
+  <text x="525" y="474" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#111111">task 2 · sample_2</text>
+  <text x="525" y="496" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555">FastQC · 2 CPU · 4 GB</text>
+  <text x="525" y="540" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">mounts: home · nas · cloud</text>
+  <text x="525" y="566" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">writes qc/sample_2/</text>
+
+  <rect x="700" y="360" width="310" height="250" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="855" y="400" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#111111">worker-03</text>
+  <text x="855" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-style="italic" text-anchor="middle" fill="#555555">slurmd</text>
+  <rect x="730" y="448" width="250" height="62" rx="10" fill="#eef4ea" stroke="#b9c9b0" stroke-width="1.6"/>
+  <text x="855" y="474" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#111111">task 3 · sample_3</text>
+  <text x="855" y="496" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555">FastQC · 2 CPU · 4 GB</text>
+  <text x="855" y="540" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">mounts: home · nas · cloud</text>
+  <text x="855" y="566" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">writes qc/sample_3/</text>
+
+  <rect x="1030" y="360" width="310" height="250" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="1185" y="400" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#111111">worker-04</text>
+  <text x="1185" y="426" font-family="Inter, Arial, sans-serif" font-size="15" font-style="italic" text-anchor="middle" fill="#555555">slurmd</text>
+  <rect x="1060" y="448" width="250" height="62" rx="10" fill="#eef4ea" stroke="#b9c9b0" stroke-width="1.6"/>
+  <text x="1185" y="474" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#111111">task 4 · sample_4</text>
+  <text x="1185" y="496" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555">FastQC · 2 CPU · 4 GB</text>
+  <text x="1185" y="540" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">mounts: home · nas · cloud</text>
+  <text x="1185" y="566" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#333333">writes qc/sample_4/</text>
+
+  <!-- multiqc -->
+  <rect x="370" y="640" width="660" height="70" rx="14" fill="#eef4ea" stroke="#b9c9b0" stroke-width="2"/>
+  <text x="700" y="670" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#111111">MultiQC · afterok</text>
+  <text x="700" y="694" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555">reads qc/ from the NAS and writes one report back to it</text>
+
+  <text x="700" y="750" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#555555">Four tasks, four workers, one shared view of the data. Add more samples and the scheduler places the next tasks as capacity frees.</text>
+</svg>

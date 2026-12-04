@@ -9,7 +9,7 @@ tags: [variant-calling, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part8-cover.png
 ---
 
-Structural variants (SVs) — deletions, insertions, duplications, inversions, and translocations — are large genomic alterations (typically ≥50 bp) that play a major role in disease but are harder to detect than SNPs or small indels. In this post we benchmark **Manta**, the SV caller integrated in nf-core/sarek, against the GIAB HG002 truth set using **Truvari**, and look at why short-read SV calling remains a difficult problem.
+Structural variants (SVs) — deletions, insertions, duplications, inversions, and translocations — are large genomic alterations (typically ≥50 bp) that play a major role in disease but are harder to detect than SNPs or small indels. In this post **Manta**, the SV caller integrated in nf-core/sarek, is benchmarked against the GIAB HG002 truth set using **Truvari**, and the reasons why short-read SV calling remains a difficult problem are examined.
 
 <!--truncate-->
 
@@ -25,7 +25,7 @@ Structural variants (SVs) — deletions, insertions, duplications, inversions, a
 - **[Part 3](/en/blogs/gatk-variant-calling-production-slurm-optimization-part3)**: From bash to Nextflow
 - **[Part 4](/en/blogs/gatk-variant-calling-production-slurm-optimization-part4)**: Containerized execution and reproducibility
 - **[Part 5](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5)**: Benchmarking germline variant calling with nf-core/sarek
-- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Do we need a complex pipeline for high-quality variant calling?
+- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Is a complex pipeline needed for high-quality variant calling?
 - **[Part 7](/en/blogs/gatk-variant-calling-production-slurm-optimization-part7)**: Variant annotation with SnpEff and Ensembl VEP
 - **Part 8 (This Post)**: Structural variant calling — a short-read benchmark
 - **[Part 9](/en/blogs/storage-cost-optimization-cram-format)**: Storage cost optimization with CRAM
@@ -238,6 +238,10 @@ The low recall (7.88%) reflects the limitations of short-read SV detection:
 - **The main bottleneck is sensitivity**, not precision — most real SVs were not detectable from short reads alone in this experiment.
 - For clinical-grade SV detection, **long-read sequencing (PacBio HiFi, Oxford Nanopore)** is often required, or combining short-read callers with optical mapping technologies.
 :::
+
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
 
 ## References
 

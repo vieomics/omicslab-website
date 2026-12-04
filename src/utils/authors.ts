@@ -6,6 +6,7 @@ export type Author = {
   title: string;
   url: string;
   image_url: string;
+  wall?: string;
   page: boolean;
   email: string;
   socials: {
@@ -79,6 +80,7 @@ function parseSimpleYaml(content: string): AuthorsData {
       if (key === "title") currentAuthor.title = value;
       if (key === "url") currentAuthor.url = value;
       if (key === "image_url") currentAuthor.image_url = value;
+      if (key === "wall") currentAuthor.wall = value;
       if (key === "page") currentAuthor.page = value === "true";
       if (key === "email") currentAuthor.email = value;
     }

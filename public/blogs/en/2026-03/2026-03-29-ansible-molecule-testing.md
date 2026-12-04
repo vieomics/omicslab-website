@@ -3,11 +3,11 @@ slug: hpc-ansible-molecule-playbook-testing
 title: "Testing Ansible playbooks for HPC with Molecule: from manual Vagrant to CI/CD"
 description: "How to move an HPC Ansible playbook test workflow from manual Vagrant runs to Molecule with Docker, and then to GitHub Actions CI/CD, using a Slurm cluster build as the example."
 authors: [vieomics]
-tags: [HPC, testing, how-to]
+tags: [HPC, reproducibility, how-to]
 image: ./imgs/hpc-ansible-molecule-playbook-testing-cover.png
 ---
 
-Testing Ansible playbooks for HPC clusters is not straightforward. A manual approach using Vagrant works, but debugging issues across controller and worker nodes takes time on every iteration. Molecule offers a repeatable, automated framework that validates a playbook's configuration before deployment. This post describes how we moved from manual Vagrant testing to Molecule, and then into GitHub Actions CI/CD, using a Slurm cluster build as the example.
+Testing Ansible playbooks for HPC clusters is not straightforward. A manual approach using Vagrant works, but debugging issues across controller and worker nodes takes time on every iteration. Molecule offers a repeatable, automated framework that validates a playbook's configuration before deployment. This post describes the move from manual Vagrant testing to Molecule, and then into GitHub Actions CI/CD, using a Slurm cluster build as the example.
 
 <!--truncate-->
 
@@ -58,7 +58,7 @@ molecule test
 # 5. Cleans up containers
 ```
 
-**Benefits we observed:**
+**Benefits observed:**
 - Faster feedback: less than 10 minutes instead of 30+ minutes
 - Automated verification of critical system state
 - Regressions are caught in pull requests before merging

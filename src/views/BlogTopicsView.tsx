@@ -2,6 +2,7 @@ import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
 import { formatDate } from "@/i18n/date";
 import { localizePath } from "@/i18n/paths";
+import { tagLabel } from "@/utils/tagLabel";
 import Link from "next/link";
 
 export interface TopicPost {
@@ -73,7 +74,7 @@ export default function BlogTopicsView({ dict, locale, posts }: BlogTopicsViewPr
         {groups.map((group) => (
           <section key={group.tag} className="rule-top mb-16 pt-8">
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="display-md text-ink">{group.tag}</h2>
+              <h2 className="display-md text-ink">{tagLabel(group.tag, locale)}</h2>
               <span className="micro-label text-muted">
                 {group.posts.length} {t.postsSuffix}
               </span>

@@ -108,6 +108,13 @@ export default function getMenuData(dict: Dictionary): Menu[] {
           newTab: false,
         },
         {
+          id: 74,
+          title: dict.nav.blogFundamentals,
+          path: "/blogs?tag=fundamental",
+          svg: TABLER_ICONS["book-2"],
+          newTab: false,
+        },
+        {
           id: 73,
           title: dict.nav.blogProducts,
           path: "/blogs?tag=product",

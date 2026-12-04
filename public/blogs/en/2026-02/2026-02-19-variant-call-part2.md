@@ -9,7 +9,7 @@ tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-bash-to-nextflow-validation-part2-cover.png
 ---
 
-In [Part 1](/en/blogs/gatk-variant-calling-bash-workflow-pixi-part1), we built a ten-step GATK variant calling pipeline in bash. That approach works well for small batches of samples, but it becomes awkward when the number of samples grows. This post rewrites the same steps as Nextflow processes, runs them inside containers, and then checks — with checksums — that the two implementations produce equivalent output.
+In [Part 1](/en/blogs/gatk-variant-calling-bash-workflow-pixi-part1), a ten-step GATK variant calling pipeline was built in bash. That approach works well for small batches of samples, but it becomes awkward when the number of samples grows. This post rewrites the same steps as Nextflow processes, runs them inside containers, and then checks — with checksums — that the two implementations produce equivalent output.
 
 > **Repository**: the code for this tutorial lives in the [nf-germline-short-read-variant-calling](https://github.com/nttg8100/nf-germline-short-read-variant-calling/tree/0.1.0/) repository, with separate directories for the bash (`bash-gatk`) and Nextflow (`nextflow-gatk`) implementations.
 
@@ -645,7 +645,7 @@ nextflow run main.nf --input samplesheet.csv -resume
 
 ### 3.8 Connecting modules
 
-A pipeline is a chain of tools in which the output of one step feeds the next. Let us extend the example with `trimgalore` and `bwa` modules.
+A pipeline is a chain of tools in which the output of one step feeds the next. The example is extended here with `trimgalore` and `bwa` modules.
 
 :::info
 **What changed?**
@@ -1338,6 +1338,10 @@ The output is shown below. The same comparison can be repeated for the remaining
 :::info
 Working with a workflow orchestrator is more tractable once the mechanisms behind it are understood: `template`, `container` and `configuration`.
 :::
+
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
 
 ## References
 

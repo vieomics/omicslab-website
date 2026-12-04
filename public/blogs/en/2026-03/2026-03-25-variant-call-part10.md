@@ -9,7 +9,7 @@ tags: [variant-calling, how-to]
 image: ./imgs/structural-variant-calling-short-reads-challenges-cover.png
 ---
 
-Structural variants (SVs) are large-scale genomic alterations (≥50 bp) including deletions, duplications, inversions, and translocations. While short-read sequencing made SNP and small indel detection routine, **structural variant calling remains a significant challenge**. This post explores SV calling tools for germline samples with 30X short reads, benchmarks five commonly used callers (Manta, TIDDIT, Delly, Smoove, CNVnator), and describes limitations in both the detection tools and the evaluation methods. In our benchmark, the best-performing tool (Manta) reached only 36.8% precision when evaluated with Truvari, while a 2019 benchmark study using a different evaluation method reported more than 80% precision for similar callers — a difference that highlights the complexity and ambiguity inherent in SV analysis.
+Structural variants (SVs) are large-scale genomic alterations (≥50 bp) including deletions, duplications, inversions, and translocations. While short-read sequencing made SNP and small indel detection routine, **structural variant calling remains a significant challenge**. This post explores SV calling tools for germline samples with 30X short reads, benchmarks five commonly used callers (Manta, TIDDIT, Delly, Smoove, CNVnator), and describes limitations in both the detection tools and the evaluation methods. In the benchmark reported here, the best-performing tool (Manta) reached only 36.8% precision when evaluated with Truvari, while a 2019 benchmark study using a different evaluation method reported more than 80% precision for similar callers — a difference that highlights the complexity and ambiguity inherent in SV analysis.
 
 <!--truncate-->
 
@@ -27,7 +27,7 @@ Structural variants (SVs) are large-scale genomic alterations (≥50 bp) includi
 - **[Part 3](/en/blogs/gatk-variant-calling-production-slurm-optimization-part3)**: From bash to Nextflow
 - **[Part 4](/en/blogs/gatk-variant-calling-production-slurm-optimization-part4)**: Containerized execution and reproducibility
 - **[Part 5](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5)**: Benchmarking germline variant calling with nf-core/sarek
-- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Do we need a complex pipeline for high-quality variant calling?
+- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Is a complex pipeline needed for high-quality variant calling?
 - **[Part 7](/en/blogs/gatk-variant-calling-production-slurm-optimization-part7)**: Variant annotation with SnpEff and Ensembl VEP
 - **[Part 8](/en/blogs/gatk-variant-calling-production-slurm-optimization-part8)**: Structural variant calling — a short-read benchmark
 - **[Part 9](/en/blogs/storage-cost-optimization-cram-format)**: Storage cost optimization with CRAM
@@ -262,7 +262,7 @@ results/structural_variants/
 - **Confidence regions:** ~2.66 Gb of genome with confident SV calls
 - **Reference:** hg19/GRCh37 coordinates
 
-**Challenge:** Our pipeline calls variants in GRCh38, but the GIAB truth set is in hg19 coordinates.
+**Challenge:** The pipeline calls variants in GRCh38, but the GIAB truth set is in hg19 coordinates.
 
 **Solution:** Use CrossMap to lift over called variants from hg38 to hg19:
 
@@ -566,6 +566,10 @@ This post explored the challenges of structural variant calling with short-read 
 
 **The Bottom Line:**
 Short-read structural variant calling remains a challenging problem in genomics. While tools such as Manta provide clinically useful results, the field is increasingly moving toward long-read sequencing for comprehensive SV detection. For now, users should understand the limitations, apply appropriate quality filters, and validate important findings.
+
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
 
 ## References
 

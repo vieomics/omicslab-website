@@ -3,7 +3,7 @@ slug: hbv-ngs-analysis-guide
 title: "A practical guide to HBV genome analysis with NGS"
 description: "HBV has four genome forms, four overlapping ORFs and an arbitrary coordinate origin. This guide covers the biology to know before mapping short reads, how to handle the circular genome, call a consensus and build a phylogeny, using a public dataset as a worked example."
 authors: [vieomics]
-tags: [HBV, viral-genomics, bioinformatics, article]
+tags: [genomics, article]
 image: ./imgs/hbv-ngs-analysis-guide-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"
@@ -51,7 +51,7 @@ The coordinate origin is a second trap. Position 1 in NC_003977.2 is not a biolo
 
 ## Putting a circular genome on a linear reference
 
-There are several ways to handle a circular genome. In this example we use a simple, checkable approach: append the first 500 bp of the reference to its 3′ end, producing a 3,682 bp reference. Reads that cross the origin then align in one piece across the junction. After mapping, every position is projected modulo 3,182 back to the original coordinate system.
+There are several ways to handle a circular genome. In this example, a simple, checkable approach is used: the first 500 bp of the reference are appended to its 3′ end, producing a 3,682 bp reference. Reads that cross the origin then align in one piece across the junction. After mapping, every position is projected modulo 3,182 back to the original coordinate system.
 
 ![Circular mapping: a read crossing the origin and projection modulo 3,182](./imgs/hbv-circular-mapping.png)
 
@@ -87,7 +87,7 @@ This matters for samples with low coverage. In the example, B575/2014 is 34.9% `
 
 ## Phylogeny: a hypothesis about relationships
 
-We aligned the five consensus genomes with ten public genomes using MAFFT and built a tree with IQ-TREE 2. The alignment has 3,221 columns, 845 variable sites and 535 parsimony-informative sites. Thirty-nine columns have more than 50% gaps, concentrated in two blocks; we kept them rather than trimming, so those regions should be treated as uncertain.
+The five consensus genomes were aligned with ten public genomes using MAFFT, and a tree was built with IQ-TREE 2. The alignment has 3,221 columns, 845 variable sites and 535 parsimony-informative sites. Thirty-nine columns have more than 50% gaps, concentrated in two blocks; they were kept rather than trimmed, so those regions should be treated as uncertain.
 
 IQ-TREE selected TVM+F+I+G4 and ran 1,000 UFBoot and 1,000 SH-aLRT replicates. In the displayed tree, the three genotype A samples form a clade with the A2 reference KJ854710.1 (100/100); the two genotype D samples fall in the D clade with NC_003977.2 and the Brazilian D references, but the D pair itself has only 28.5/61 support, consistent with the missing data in B364/2014. The B/C clade has 97.4/92 support; E and F provide outgroup context.
 
@@ -107,6 +107,67 @@ The example dataset contains five samples from PRJNA659786 (Brazil; three genoty
 | Incomplete genomes | B575/2014, B364/2014 |
 
 The numbers are explained in [the second post](/en/blogs/reading-hbv-ngs-results): why 1,942 SNPs are not 1,942 mutations, why `N` is not a gap, and why a recombination signal is not a breakpoint.
+
+## Practice
+
+The [solutions repository](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis) contains everything needed to run the same workflow end to end: a samplesheet with five public FASTQ pairs, the viralrecon config with the HBV reference, the curated public genomes, and the committed reference results to compare against. The reads stay in the public bucket, so there is nothing large to download first.
+
+![HBV practice workflow: public FASTQ pairs, prepared workspace inputs, nf-core/viralrecon, MAFFT/IQ-TREE 2, summary figures](./imgs/hbv-practice-workflow.svg)
+
+*Figure — The practice path. The heavy nf-core step runs as a platform analysis job; the alignment, phylogeny and figures run interactively from the pinned pixi environment.*
+
+Prepare the inputs in your own workspace (the public workspace is read-only):
+
+```bash
+omx download -r analysis/PRJNA659786 prepared \
+  -w c669cc81-d096-4679-a9a2-03329167b71f -y
+
+omx upload prepared analysis/PRJNA659786 -w "$WORKSPACE" -y
+```
+
+Launch `nf-core/viralrecon` as an analysis job with the pinned manifest (8 CPU / 16 GB / 20 GB / 2 h), then download its results:
+
+```bash
+pixi shell -e sdk
+```
+
+```bash
+export OMICSLAB_TOKEN='<token>'
+export WORKSPACE='<workspace-uuid>'
+
+omx ws analysis config upload manifests/viralrecon.hbv.omxa.json \
+  --key analysis/PRJNA659786/viralrecon.omxa.json -w "$WORKSPACE"
+
+omx ws analysis config launch analysis/PRJNA659786/viralrecon.omxa.json \
+  -w "$WORKSPACE"
+
+omx download "viralrecon/hbv/results" results/viralrecon \
+  -w "$WORKSPACE" -y
+```
+
+For the downstream steps, install the pinned environment and combine the five consensus genomes with the ten public genomes into `results/downstream/all_hbv_sequences.fasta` (Step 1 of the README does this with Biopython), then align and build the tree:
+
+```bash
+pixi install
+pixi shell
+```
+
+```bash
+mafft --auto --reorder results/downstream/all_hbv_sequences.fasta \
+  > results/downstream/hbv_alignment.fasta
+
+iqtree2 -s results/downstream/hbv_alignment.fasta \
+  -m MFP -B 1000 --alrt 1000 -nt AUTO -redo -quiet \
+  --prefix results/downstream/hbv_phylogeny
+```
+
+The platform run also collects a MultiQC report with the fastp, Bowtie2 and BCFtools summaries for all five samples:
+
+![MultiQC report from the reference viralrecon run: fastp filtered reads per sample](./imgs/hbv-practice-multiqc.png)
+
+*Figure — The MultiQC report of the reference run. The fastp section shows reads before and after trimming for each sample; the variant-calling sections summarise the BCFtools calls.*
+
+For the committed alignment the workflow prints 15 sequences, 3,221 columns, 845 variable sites, 535 parsimony-informative sites, 0.73% gaps and 3.48% `N`; the tree figure is written to `results/figures/phylogenetic_tree.png`. The full walkthrough, including the consensus-combination script and the tree-drawing code, is in the [hbv-genome-short-read-analysis](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis) README.
 
 ## Reproduce and access
 

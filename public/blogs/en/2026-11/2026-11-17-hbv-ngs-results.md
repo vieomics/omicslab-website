@@ -3,7 +3,7 @@ slug: reading-hbv-ngs-results
 title: "Reading HBV NGS results: coverage, variants and phylogeny"
 description: "High coverage is not enough; N is not a gap; 1,942 SNPs are not 1,942 mutations; a recombination signal is not a breakpoint. This guide walks through each number in a public HBV dataset and separates observations from hypotheses."
 authors: [vieomics]
-tags: [HBV, viral-genomics, variant-calling, article, custom-solutions]
+tags: [genomics, variant-calling, article, custom-solutions]
 image: ./imgs/reading-hbv-ngs-results-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"
@@ -126,6 +126,33 @@ A reasonable conclusion is: the dataset contains a signal worth following up, no
 5. **Read the tree support.** Low support and missing data must be stated; a tree is not a transmission chain.
 6. **Treat recombination as a hypothesis.** Check population structure, missing data and gap-rich regions before interpreting.
 7. **State the limits of the dataset.** Five samples and a curated reference panel do not represent global HBV.
+
+## Practice
+
+You can check the numbers in this post against the committed results without rerunning anything: no reads are downloaded and no pipeline runs. Clone the repository and read the two summary tables and the tree file directly:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/hbv-genome-short-read-analysis
+```
+
+Coverage breadth and consensus `N` come from `results/downstream/sample_summary.tsv`; the variant totals against NC_003977.2 come from `results/downstream/variant_summary.tsv`; the branch support labels are stored in the tree file itself:
+
+```bash
+cut -f1,4,7 results/downstream/sample_summary.tsv
+cut -f1,8 results/downstream/variant_summary.tsv
+grep -o "100/100\|97.4/92\|28.5/61" results/downstream/hbv_phylogeny.treefile | sort | uniq -c
+```
+
+What the commands print on the committed results:
+
+| Check | Expected value |
+|---|---|
+| Breadth ≥10× / `N` | B2719/2015 100.0% / 0.0%; B575/2014 65.1% / 34.9%; the other samples between 83.1% and 99.5% |
+| Variants vs NC_003977.2 | 660, 571, 481, 123, 107 per sample — 1,942 in total, indel column 0 |
+| Tree support | six `100/100` labels (including the A clade and the monophyletic B and C), one `97.4/92` (B/C clade) and one `28.5/61` (the D pair) |
+
+*Table — What each check should print on the committed results. All three files are part of the [hbv-genome-short-read-analysis](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis) repository, so every number quoted in this post can be traced back to a file.*
 
 ## Reproduce and access
 

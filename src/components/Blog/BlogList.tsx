@@ -7,6 +7,7 @@ import { Locale } from "@/i18n/config";
 import SingleBlog from "./SingleBlog";
 import Fuse from "fuse.js";
 import { localizePath } from "@/i18n/paths";
+import { tagLabel } from "@/utils/tagLabel";
 import Link from "next/link";
 
 interface SearchIndexItem {
@@ -114,10 +115,24 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
     });
   }, [posts, selectedTag, normalizedQuery, matchedSlugs]);
 
-  // Product and custom solutions are entry points, so they lead the list.
+  // Counts are per locale and come from the posts, so a tag never shows a
+  // number it cannot back. Product and custom solutions stay first.
+  const tagCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const post of posts) {
+      for (const tag of post.tags ?? []) {
+        counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [posts]);
+
+  const pinnedTags = ["product", "custom-solutions", "fundamental"];
   const orderedTags = [
-    ...["product", "custom-solutions"].filter((tag) => allTags.includes(tag)),
-    ...allTags.filter((tag) => !["product", "custom-solutions"].includes(tag)),
+    ...pinnedTags.filter((tag) => allTags.includes(tag)),
+    ...allTags
+      .filter((tag) => !pinnedTags.includes(tag))
+      .sort((a, b) => (tagCounts.get(b) ?? 0) - (tagCounts.get(a) ?? 0)),
   ];
 
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
@@ -195,7 +210,14 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
                   : "bg-[#e4e4e4] text-ink/75 hover:bg-[#d8d8d8] hover:text-ink"
               }`}
             >
-              {tag}
+              {tagLabel(tag, locale)}{" "}
+              <span
+                className={
+                  selectedTag === tag ? "text-paper-light/50" : "text-ink/40"
+                }
+              >
+                {tagCounts.get(tag) ?? 0}
+              </span>
             </button>
           ))}
         </div>

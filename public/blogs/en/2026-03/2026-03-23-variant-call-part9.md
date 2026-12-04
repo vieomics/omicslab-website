@@ -1,7 +1,7 @@
 ---
 slug: storage-cost-optimization-cram-format
 title: "Variant Calling (Part 9): Storage Cost Optimization with the CRAM Format"
-description: "How CRAM reference-based compression reduced alignment storage by about 45% versus BAM in our chr22 subset, and how the germline pipeline produces both BAM and CRAM outputs."
+description: "How CRAM reference-based compression reduced alignment storage by about 45% versus BAM on the chr22 subset, and how the germline pipeline produces both BAM and CRAM outputs."
 series: Variant Calling from Bash to Production
 seriesOrder: 9
 authors: [vieomics]
@@ -9,7 +9,7 @@ tags: [variant-calling, HPC, how-to]
 image: ./imgs/storage-cost-optimization-cram-format-cover.png
 ---
 
-Whole Genome Sequencing (WGS) projects generate large amounts of data. While analysis costs are significant, storage costs often become the dominant expense over time. The challenge is to preserve raw data and alignments for potential re-analysis with new tools without paying for unlimited storage. This post looks at how the CRAM format helps: in our chr22 subset it reduced alignment storage by about 45% compared with BAM, while keeping lossless compression and the ability to re-align. On the newer version, [**nf-germline-short-read-variant-calling**](https://github.com/nttg8100/nf-germline-short-read-variant-calling) supports CRAM output for lower storage cost and easier re-analysis.
+Whole Genome Sequencing (WGS) projects generate large amounts of data. While analysis costs are significant, storage costs often become the dominant expense over time. The challenge is to preserve raw data and alignments for potential re-analysis with new tools without paying for unlimited storage. This post looks at how the CRAM format helps: in the chr22 subset used here it reduced alignment storage by about 45% compared with BAM, while keeping lossless compression and the ability to re-align. On the newer version, [**nf-germline-short-read-variant-calling**](https://github.com/nttg8100/nf-germline-short-read-variant-calling) supports CRAM output for lower storage cost and easier re-analysis.
 
 <!--truncate-->
 
@@ -26,7 +26,7 @@ Whole Genome Sequencing (WGS) projects generate large amounts of data. While ana
 - **[Part 3](/en/blogs/gatk-variant-calling-production-slurm-optimization-part3)**: From bash to Nextflow
 - **[Part 4](/en/blogs/gatk-variant-calling-production-slurm-optimization-part4)**: Containerized execution and reproducibility
 - **[Part 5](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5)**: Benchmarking germline variant calling with nf-core/sarek
-- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Do we need a complex pipeline for high-quality variant calling?
+- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Is a complex pipeline needed for high-quality variant calling?
 - **[Part 7](/en/blogs/gatk-variant-calling-production-slurm-optimization-part7)**: Variant annotation with SnpEff and Ensembl VEP
 - **[Part 8](/en/blogs/gatk-variant-calling-production-slurm-optimization-part8)**: Structural variant calling — a short-read benchmark
 - **Part 9 (This Post)**: Storage cost optimization with CRAM
@@ -112,7 +112,7 @@ NM:i:0  MD:Z:148        MC:Z:148M      AS:i:148 XS:i:143        XA:Z:chr22,-1701
 - **FLAG:** `163` - paired-end, proper pair alignment
 - **Chromosome:** `chr22`
 - **Position:** `11016745` - genomic coordinate on chr22
-- **MAPQ:** `8` - mapping quality
+- **MAPQ:** `8` - mapping quality ([what MAPQ means](/en/blogs/mapping-quality-mapq))
 - **CIGAR:** `148M` - all 148 bases matched reference
 - **Sequence:** Full 148-base sequence stored (165 characters)
 - **Quality:** Quality score for each base (165 characters)
@@ -540,6 +540,10 @@ CRAM is a pragmatic option for genomic data storage challenges:
 5. **Standards:** GA4GH standard format supports long-term viability
 
 By implementing dual BAM/CRAM output, the pipeline keeps fast variant calling during active analysis and economical long-term archival. The savings figures depend on the tools, the data, and the storage service used, so they should be measured for each project.
+
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
 
 ## References
 

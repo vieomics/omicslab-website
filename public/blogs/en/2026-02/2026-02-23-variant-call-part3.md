@@ -9,7 +9,7 @@ tags: [variant-calling, HPC, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part3-cover.jpg
 ---
 
-In [Part 1](/en/blogs/gatk-variant-calling-bash-workflow-pixi-part1), we built a bash baseline. In [Part 2](/en/blogs/gatk-variant-calling-bash-to-nextflow-validation-part2), we moved it to Nextflow and checked the results with checksums. This post looks at running the same pipeline on an HPC cluster: configuring executors for clusters of different sizes, tuning resources per tool, replacing the slowest steps with faster alternatives (fastp and Spark-based GATK tools), and scaling the number of samples.
+In [Part 1](/en/blogs/gatk-variant-calling-bash-workflow-pixi-part1), a bash baseline was built. In [Part 2](/en/blogs/gatk-variant-calling-bash-to-nextflow-validation-part2), it was moved to Nextflow and the results were checked with checksums. This post looks at running the same pipeline on an HPC cluster: configuring executors for clusters of different sizes, tuning resources per tool, replacing the slowest steps with faster alternatives (fastp and Spark-based GATK tools), and scaling the number of samples.
 
 <!--truncate-->
 
@@ -31,7 +31,7 @@ The code for this tutorial is available in the [variant-calling-gatk-pipeline-be
 
 **Part 1** produced a working bash pipeline suitable for a small number of samples, with a runtime on the order of tens of minutes per sample.
 
-**Part 2** rewrote every step as a Nextflow process run inside Singularity containers, and validated the migration with MD5 checksums. In our local runs, a single sample completed in roughly three to four minutes.
+**Part 2** rewrote every step as a Nextflow process run inside Singularity containers, and validated the migration with MD5 checksums. In those local runs, a single sample completed in roughly three to four minutes.
 
 **Part 3 (this post)** turns to deployment: SLURM profiles for clusters of different sizes, per-tool resource allocation, replacing slower tools with faster equivalents, and scaling progressively from 1 to 10 to 100 samples. The expected outcome is that 100 samples complete in hours rather than days; the exact figure depends on the cluster and on queue behaviour, so it should be treated as an estimate rather than a guarantee.
 
@@ -351,7 +351,7 @@ profiles {
 
 ### 2.5 Process-specific SLURM directives
 
-FastQC is primarily single-threaded and I/O-bound. In our runs, giving it more resources, for example 8 CPUs and 16 GB of RAM, did not shorten its runtime. Adding CPUs or memory to FastQC, or similar tools, does not speed up processing of an individual sample. Running two samples with 8 CPUs each is not necessarily faster than running them with 2 CPUs each; a reasonable allocation is typically 1–2 CPUs and 2–4 GB of RAM per FastQC process.
+FastQC is primarily single-threaded and I/O-bound. In the runs recorded here, giving it more resources, for example 8 CPUs and 16 GB of RAM, did not shorten its runtime. Adding CPUs or memory to FastQC, or similar tools, does not speed up processing of an individual sample. Running two samples with 8 CPUs each is not necessarily faster than running them with 2 CPUs each; a reasonable allocation is typically 1–2 CPUs and 2–4 GB of RAM per FastQC process.
 
 For a fuller discussion, see [Bioinformatics cost optimization for input using Nextflow (Part 2)](/en/blogs/bioinformatics-computing-resource-optimization-part2).
 
@@ -397,7 +397,7 @@ withName: FASTQC {
 
 ### 3.1 Understanding pipeline bottlenecks
 
-In our Part 2 runs (roughly 3 minutes 38 seconds for a single sample), the time was distributed approximately as follows:
+In the Part 2 runs (roughly 3 minutes 38 seconds for a single sample), the time was distributed approximately as follows:
 
 | Step | Tool                               | Time | Bottleneck Type                  |
 | ---- | ---------------------------------- | ---- | -------------------------------- |
@@ -554,7 +554,7 @@ process BWA_MEM {
 
 #### Preprocessing aligned reads: GATK Spark
 
-`MarkDuplicates`, `BaseRecalibrator` and `ApplyBQSR` are single-threaded tools and, in our runs, took a noticeable share of the total time. GATK provides Spark-based equivalents that spread the work over several small tasks on a single node, which is often more efficient. The module below shows what changes.
+`MarkDuplicates`, `BaseRecalibrator` and `ApplyBQSR` are single-threaded tools and, in the runs recorded here, took a noticeable share of the total time. GATK provides Spark-based equivalents that spread the work over several small tasks on a single node, which is often more efficient. The module below shows what changes.
 
 :::info
 + Container: changed from `broadinstitute/gatk:4.6.1.0` to `quay.io/biocontainers/gatk4-spark:4.6.1.0--hdfd78af_0`.
@@ -790,6 +790,10 @@ Modular design is important for maintainability and reuse. Practices from projec
 ## 5. Repository
 
 All code and examples from this series: [variant-calling-gatk-pipeline-best-practice-from-scratch](https://github.com/nttg8100/variant-calling-gatk-pipeline-best-practice-from-scratch).
+
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
 
 ## References
 

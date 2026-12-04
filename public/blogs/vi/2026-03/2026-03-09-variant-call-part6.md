@@ -9,7 +9,7 @@ tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part6-cover.png
 ---
 
-Trong nhiều dự án bioinformatics, pipeline có xu hướng phình ra: thêm bước tiền xử lý, thêm công cụ, thêm tầng trừu tượng. Một câu hỏi hợp lý là liệu tất cả những thứ đó có thực sự cần thiết cho một phân tích germline đơn mẫu hay không. Trong phần benchmark HG002 của GIAB đã giới thiệu ở [Phần 5](/blogs/gatk-variant-calling-production-slurm-optimization-part5), chúng tôi so sánh hai workflow tối giản với pipeline nf-core/sarek đầy đủ. Trong các lần chạy của mình, hai workflow tối giản đạt độ chính xác SNP và INDEL gần với sarek — trên 99% F1 đối với HG002.
+Trong nhiều dự án bioinformatics, pipeline có xu hướng phình ra: thêm bước tiền xử lý, thêm công cụ, thêm tầng trừu tượng. Một câu hỏi hợp lý là liệu tất cả những thứ đó có thực sự cần thiết cho một phân tích germline đơn mẫu hay không. Trong phần benchmark HG002 của GIAB đã giới thiệu ở [Phần 5](/blogs/gatk-variant-calling-production-slurm-optimization-part5), hai workflow tối giản được so sánh với pipeline nf-core/sarek đầy đủ. Trong các lần chạy được ghi nhận ở đây, hai workflow tối giản đạt độ chính xác SNP và INDEL gần với sarek — trên 99% F1 đối với HG002.
 
 <!--truncate-->
 
@@ -543,9 +543,9 @@ nextflow run nf-germline-short-read-variant-calling \
 ```
 
 ## 3. Đánh giá
-Để đánh giá, chúng tôi dùng lại đúng thiết lập với HG002 từ GIAB trong bài trước về [**benchmark gọi biến thể germline với nf-core/sarek**](/blogs/gatk-variant-calling-production-slurm-optimization-part5).
+Để đánh giá, thiết lập với HG002 từ GIAB được dùng lại như trong bài trước về [**benchmark gọi biến thể germline với nf-core/sarek**](/blogs/gatk-variant-calling-production-slurm-optimization-part5).
 
-Benchmark trên GIAB HG002 cho thấy một workflow tối giản (FASTP → BWA-MEM2 → DeepVariant) đạt độ chính xác SNP và INDEL gần như tương đương pipeline nf-core/sarek đầy đủ. Với dữ liệu trong các lần chạy của chúng tôi, độ phức tạp của pipeline không dẫn đến hiệu năng tốt hơn cho gọi biến thể germline đơn mẫu.
+Benchmark trên GIAB HG002 cho thấy một workflow tối giản (FASTP → BWA-MEM2 → DeepVariant) đạt độ chính xác SNP và INDEL gần như tương đương pipeline nf-core/sarek đầy đủ. Với dữ liệu trong các lần chạy được ghi nhận ở đây, độ phức tạp của pipeline không dẫn đến hiệu năng tốt hơn cho gọi biến thể germline đơn mẫu.
 
 
 | Run               | Type  | Filter | TRUTH.TOTAL | TRUTH.TP | TRUTH.FN | QUERY.TOTAL | QUERY.FP | QUERY.UNK | FP.gt | FP.al | Recall   | Precision | Frac_NA  | F1_Score | TRUTH.TiTv | QUERY.TiTv | TRUTH.het/hom | QUERY.het/hom |
@@ -593,6 +593,10 @@ Thay đổi nhỏ về hiệu năng của workflow tối giản với FreeBayes:
 - Một workflow đơn giản, tuân theo khuyến nghị trong tài liệu công cụ, vẫn có thể cho kết quả gần với một pipeline lớn hơn trong benchmark này.
 :::
 
+
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
 
 ## Tài liệu tham khảo
 

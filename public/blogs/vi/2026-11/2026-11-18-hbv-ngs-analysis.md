@@ -3,7 +3,7 @@ slug: hbv-ngs-analysis-guide
 title: "Hướng dẫn phân tích hệ gen HBV bằng giải trình tự NGS"
 description: "HBV có bốn dạng hệ gen, bốn ORF chồng lấp và một gốc tọa độ tùy ý. Bài viết giải thích sinh học cần biết trước khi map read ngắn, cách xử lý hệ gen vòng tròn, gọi consensus và dựng cây phát sinh, dùng một bộ dữ liệu công khai làm ví dụ."
 authors: [vieomics]
-tags: [HBV, viral-genomics, bioinformatics, article]
+tags: [genomics, article]
 image: ./imgs/hbv-ngs-analysis-guide-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"
@@ -51,7 +51,7 @@ Gốc tọa độ cũng là một cái bẫy. Trong NC_003977.2, vị trí 1 kh�
 
 ## Đưa hệ gen vòng tròn vào một tham chiếu tuyến tính
 
-Có nhiều cách xử lý hệ gen vòng. Trong ví dụ này, chúng tôi dùng cách đơn giản và dễ kiểm tra: nối thêm 500 bp đầu của tham chiếu vào cuối tham chiếu, tạo thành một tham chiếu dài 3.682 bp. Read nào vắt qua gốc sẽ map được liền mạch qua điểm nối. Sau khi map, mọi vị trí được chiếu modulo 3.182 để quay về hệ tọa độ gốc.
+Có nhiều cách xử lý hệ gen vòng. Trong ví dụ này, cách đơn giản và dễ kiểm tra được dùng: nối thêm 500 bp đầu của tham chiếu vào cuối tham chiếu, tạo thành một tham chiếu dài 3.682 bp. Read nào vắt qua gốc sẽ map được liền mạch qua điểm nối. Sau khi map, mọi vị trí được chiếu modulo 3.182 để quay về hệ tọa độ gốc.
 
 ![Sơ đồ circular mapping: read vắt qua gốc và phép chiếu modulo 3.182](./imgs/hbv-circular-mapping.png)
 
@@ -87,7 +87,7 @@ Consensus trong ví dụ này là **consensus dựa trên tham chiếu**, không
 
 ## Cây phát sinh: một giả thuyết về quan hệ
 
-Với 5 consensus và 10 hệ gen công khai, chúng tôi align 15 trình tự bằng MAFFT và dựng cây bằng IQ-TREE 2. Alignment có 3.221 cột, 845 vị trí biến đổi và 535 vị trí mang tính informative theo parsimony. Ba mươi chín cột có hơn 50% gap, tập trung ở hai vùng; chúng tôi giữ lại thay vì cắt bỏ, nên vùng đó cần được xem là bất định.
+Với 5 consensus và 10 hệ gen công khai, 15 trình tự được align bằng MAFFT và cây được dựng bằng IQ-TREE 2. Alignment có 3.221 cột, 845 vị trí biến đổi và 535 vị trí mang tính informative theo parsimony. Ba mươi chín cột có hơn 50% gap, tập trung ở hai vùng; các cột này được giữ lại thay vì cắt bỏ, nên vùng đó cần được xem là bất định.
 
 IQ-TREE chọn model TVM+F+I+G4 và chạy 1.000 UFBoot cùng 1.000 SH-aLRT. Trong cây hiển thị, ba mẫu genotype A tạo thành một nhánh với tham chiếu A2 KJ854710.1 (100/100); hai mẫu genotype D nằm trong nhánh D với NC_003977.2 và các tham chiếu D Brazil, nhưng cặp D chỉ có support 28,5/61 — phù hợp với dữ liệu thiếu của B364/2014. Nhánh B/C có support 97,4/92; E và F làm outgroup.
 
@@ -107,6 +107,67 @@ Bộ dữ liệu ví dụ gồm năm mẫu từ PRJNA659786 (Brazil; ba genotype
 | Genome không hoàn chỉnh | B575/2014, B364/2014 |
 
 Các con số này được giải thích kỹ ở [bài thứ hai](/blogs/reading-hbv-ngs-results): vì sao 1.942 SNP không phải 1.942 đột biến, vì sao `N` không phải gap, và vì sao tín hiệu tái tổ hợp không phải breakpoint.
+
+## Thực hành
+
+Kho [solutions](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis) chứa đầy đủ mọi thứ cần để chạy cùng một quy trình từ đầu đến cuối: samplesheet với năm cặp FASTQ công khai, cấu hình viralrecon cùng tham chiếu HBV, mười hệ gen công khai đã chọn lọc, và kết quả tham chiếu đã commit để đối chiếu. Các read nằm trong bucket công khai, nên không cần tải trước dữ liệu lớn nào.
+
+![Quy trình thực hành HBV: cặp FASTQ công khai, input workspace, nf-core/viralrecon, MAFFT/IQ-TREE 2, hình tóm tắt](./imgs/hbv-practice-workflow.svg)
+
+*Hình — Lộ trình thực hành. Bước nf-core nặng chạy như một analysis job trên nền tảng; các bước alignment, phylogeny và hình vẽ chạy tương tác từ môi trường pixi ghim phiên bản.*
+
+Chuẩn bị input trong workspace của bạn (workspace công khai chỉ đọc):
+
+```bash
+omx download -r analysis/PRJNA659786 prepared \
+  -w c669cc81-d096-4679-a9a2-03329167b71f -y
+
+omx upload prepared analysis/PRJNA659786 -w "$WORKSPACE" -y
+```
+
+Khởi chạy `nf-core/viralrecon` như một analysis job bằng manifest đã ghim (8 CPU / 16 GB / 20 GB / 2 h), rồi tải kết quả về:
+
+```bash
+pixi shell -e sdk
+```
+
+```bash
+export OMICSLAB_TOKEN='<token>'
+export WORKSPACE='<workspace-uuid>'
+
+omx ws analysis config upload manifests/viralrecon.hbv.omxa.json \
+  --key analysis/PRJNA659786/viralrecon.omxa.json -w "$WORKSPACE"
+
+omx ws analysis config launch analysis/PRJNA659786/viralrecon.omxa.json \
+  -w "$WORKSPACE"
+
+omx download "viralrecon/hbv/results" results/viralrecon \
+  -w "$WORKSPACE" -y
+```
+
+Với các bước downstream, cài môi trường ghim phiên bản và gộp năm consensus với mười hệ gen công khai vào `results/downstream/all_hbv_sequences.fasta` (Bước 1 trong README làm việc này bằng Biopython), sau đó align và dựng cây:
+
+```bash
+pixi install
+pixi shell
+```
+
+```bash
+mafft --auto --reorder results/downstream/all_hbv_sequences.fasta \
+  > results/downstream/hbv_alignment.fasta
+
+iqtree2 -s results/downstream/hbv_alignment.fasta \
+  -m MFP -B 1000 --alrt 1000 -nt AUTO -redo -quiet \
+  --prefix results/downstream/hbv_phylogeny
+```
+
+Lần chạy trên nền tảng cũng thu một báo cáo MultiQC gồm tóm tắt fastp, Bowtie2 và BCFtools cho cả năm mẫu:
+
+![Báo cáo MultiQC của lần chạy viralrecon tham chiếu: fastp filtered reads theo từng mẫu](./imgs/hbv-practice-multiqc.png)
+
+*Hình — Báo cáo MultiQC của lần chạy tham chiếu. Phần fastp cho thấy read trước và sau cắt tỉa theo từng mẫu; các phần variant-calling tóm tắt kết quả BCFtools.*
+
+Với alignment đã commit, quy trình in ra 15 trình tự, 3.221 cột, 845 vị trí biến đổi, 535 vị trí parsimony-informative, 0,73% gap và 3,48% `N`; hình cây được ghi vào `results/figures/phylogenetic_tree.png`. Hướng dẫn đầy đủ, gồm script gộp consensus và code vẽ cây, nằm trong README của [hbv-genome-short-read-analysis](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis).
 
 ## Tái lập và truy cập
 

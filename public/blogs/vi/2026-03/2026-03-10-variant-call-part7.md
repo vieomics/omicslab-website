@@ -476,6 +476,10 @@ Workflow chú giải có thể được mở rộng để tích hợp thêm các
 Nền tảng này có thể được mở rộng thành các workflow genomics lâm sàng toàn diện hơn, trong khi vẫn duy trì khả năng tái lập và kiểm soát phiên bản qua containerization và các thực hành infrastructure-as-code.
 :::
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 1. SnpEff — https://pcingola.github.io/SnpEff/
 2. Ensembl VEP — https://www.ensembl.org/info/docs/tools/vep/index.html

@@ -3,7 +3,7 @@ slug: giab-pilot-study-benchmark-development
 title: "Nghiên cứu thí điểm GIAB: cách xây dựng bộ chuẩn độ tin cậy cao cho NA12878"
 description: "Bài điểm lại nghiên cứu thí điểm nền tảng năm 2014 của Zook et al., với 14 bộ dữ liệu từ năm nền tảng giải trình tự, nhằm xác lập bộ chuẩn SNP và indel độ tin cậy cao cho mẫu tham chiếu NA12878."
 authors: [vieomics]
-tags: [variant-calling, testing, article, custom-solutions]
+tags: [variant-calling, reproducibility, article, custom-solutions]
 image: ./imgs/giab-pilot-study-benchmark-development-cover.jpg
 ---
 
@@ -116,8 +116,8 @@ _Hình: minh họa sự mơ hồ trong biểu diễn. Một biến thể sinh h�
 Mỗi công nghệ giải trình tự cho thấy hồ sơ lỗi đặc trưng trong những ngữ cảnh hệ gen nhất định:
 
 - **Illumina**: lỗi thay thế đặc thù mạch lân cận motif GGT, quy cho vấn đề phasing cluster đã biết trong các phương pháp hóa học giải trình tự trước đây
-- **Không đồng nhất độ phủ**: thiên lệch GC và khác biệt hiệu quả capture phụ thuộc công nghệ tạo ra các vùng phủ thấp đặc thù nền tảng
-- **Mơ hồ mapping**: trình tự lặp lại và paralog khó mapping ở mức độ khác nhau giữa các công nghệ, tương quan với độ dài read và phân bố kích thước insert của paired-end
+- **Không đồng nhất độ phủ**: thiên lệch GC ([hàm lượng GC và thiên lệch PCR](/blogs/gc-content-pcr-bias)) và khác biệt hiệu quả capture phụ thuộc công nghệ tạo ra các vùng phủ thấp đặc thù nền tảng
+- **Mơ hồ mapping**: trình tự lặp lại và paralog khó mapping ở mức độ khác nhau giữa các công nghệ, tương quan với độ dài read và phân bố kích thước insert ([kích thước đoạn chèn](/blogs/insert-size)) của paired-end
 
 **Ví dụ**: trong dữ liệu Illumina, nghiên cứu quan sát các lời gọi thiên lệch mạch gần motif trinucleotide GGT. Những biến thể giả định này có allele balance méo lệch hệ thống và strand bias có hướng trong read paired-end — dấu hiệu của artifact giải trình tự hơn là đa hình thật.
 
@@ -190,7 +190,7 @@ Nghiên cứu cho thấy vật liệu tham chiếu được mô tả kỹ và kh
 
 ## 7. Một công cụ thực hành: kiểm tra biến thể đa nền tảng
 
-Vì bài báo gốc không phải truy cập mở, phần điểm lại trên chỉ đi được một phần chặng đường. Để áp dụng cùng cách lập luận vào thực tế, chúng tôi xây dựng một bộ công cụ genomics nhỏ dựa trên `igv-reports` cho việc trực quan hóa tương tác trên trình duyệt các lời gọi biến thể giữa nhiều bộ dữ liệu.
+Vì bài báo gốc không phải truy cập mở, phần điểm lại trên chỉ đi được một phần chặng đường. Để áp dụng cùng cách lập luận vào thực tế, một bộ công cụ genomics nhỏ đã được xây dựng dựa trên `igv-reports` cho việc trực quan hóa tương tác trên trình duyệt các lời gọi biến thể giữa nhiều bộ dữ liệu.
 
 Bộ công cụ tự động hóa việc trích xuất tập con BAM/VCF cho các vùng quan tâm và tạo báo cáo IGV tích hợp, giúp việc hiệu chỉnh thủ công nhanh các lời gọi mâu thuẫn trở nên thực tế hơn. Việc rà soát thủ công như vậy vẫn là bước thường quy trong phát triển benchmark và kiểm chứng biến thể.
 
@@ -234,6 +234,10 @@ _Hình: một báo cáo IGV ví dụ thể hiện các track alignment đa nền
 :::info
 **Bạn có dữ liệu riêng?** Omicslab xây dựng và tuỳ chỉnh các phân tích này cho dữ liệu riêng. [Liên hệ](/contact) để trao đổi về trường hợp của bạn.
 :::
+
+## Trên nền tảng
+
+`nf-variants` là bản production cho đầu vào exome và genome: mẫu normal, tumour, tumour-only và FFPE trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong một quy trình. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
 
 ## Tài liệu tham khảo
 

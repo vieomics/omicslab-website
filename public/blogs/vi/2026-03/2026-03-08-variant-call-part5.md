@@ -9,7 +9,7 @@ tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part5-cover.jpg
 ---
 
-Trong suốt chuỗi bài, chúng ta đã xem xét cách một workflow gọi biến thể được xây dựng, chuyển đổi và tối ưu. Điều quan trọng cuối cùng, tuy nhiên, không phải là công cụ hiện đại đến mức nào mà là kết quả gọi biến thể có đứng vững khi đối chiếu với một bộ tham chiếu hay không. Trong bài này, chúng tôi benchmark một số công cụ gọi biến thể trên mẫu HG002 của Genome in a Bottle (GIAB) bằng `nf-core/sarek`, rồi chấm điểm kết quả bằng `hap.py` so với truth set của NIST. Các con số thu được cho SNP và indel tương đồng với những gì được báo cáo trong bài công bố của sarek, với recall và precision trên 99% ở phần lớn công cụ.
+Trong suốt chuỗi bài, các phần trước đã xem xét cách một workflow gọi biến thể được xây dựng, chuyển đổi và tối ưu. Điều quan trọng cuối cùng, tuy nhiên, không phải là công cụ hiện đại đến mức nào mà là kết quả gọi biến thể có đứng vững khi đối chiếu với một bộ tham chiếu hay không. Trong bài này, một số công cụ gọi biến thể được benchmark trên mẫu HG002 của Genome in a Bottle (GIAB) bằng `nf-core/sarek`, rồi kết quả được chấm điểm bằng `hap.py` so với truth set của NIST. Các con số thu được cho SNP và indel tương đồng với những gì được báo cáo trong bài công bố của sarek, với recall và precision trên 99% ở phần lớn công cụ.
 
 <!--truncate-->
 
@@ -61,7 +61,7 @@ File truth VCF và file BED chứa vùng confident được dùng để so sánh
 
 ## 2. Chạy nf-core/sarek
 
-Chúng tôi cấp nhiều tài nguyên tính toán hơn để lần chạy hoàn thành sớm hơn, dùng cấu hình `customized_labels.config` dưới đây.
+Nhiều tài nguyên tính toán hơn được cấp để lần chạy hoàn thành sớm hơn, dùng cấu hình `customized_labels.config` dưới đây.
 
 ```groovy
 // HPC internet is quite slow, so we increase the pull timeout for singularity containers
@@ -270,7 +270,7 @@ benchmark/
 
 ### 3.2 Công cụ benchmark
 
-Ở đây chúng tôi dùng [hap.py](https://github.com/Illumina/hap.py) để benchmark kết quả gọi SNP và indel germline. Bài công bố gốc có tại https://www.nature.com/articles/s41587-019-0054-x.
+Ở đây [hap.py](https://github.com/Illumina/hap.py) được dùng để benchmark kết quả gọi SNP và indel germline. Bài công bố gốc có tại https://www.nature.com/articles/s41587-019-0054-x.
 
 Công cụ này làm gì:
 
@@ -500,7 +500,7 @@ Chạy script sẽ cho output được sắp xếp như sau:
 
 #### 3.3.3 Đọc kết quả
 
-Chúng tôi đã benchmark một số công cụ gọi biến thể được dùng phổ biến — **DeepVariant, FreeBayes, HaplotypeCaller, Strelka và Manta** — trên bộ dữ liệu **HG002**, đánh giá riêng **SNP và indel** bằng **recall, precision và F1 score**.
+Một số công cụ gọi biến thể được dùng phổ biến — **DeepVariant, FreeBayes, HaplotypeCaller, Strelka và Manta** — đã được benchmark trên bộ dữ liệu **HG002**, với **SNP và indel** được đánh giá riêng bằng **recall, precision và F1 score**.
 
 Trong các lần chạy này, **DeepVariant cho hiệu năng cân bằng nhất**, với **mức kết hợp recall và precision cao nhất** cho cả **SNP (F1 ≈ 0,996)** và **indel (F1 ≈ 0,992)**. **HaplotypeCaller** và **Strelka** cũng hoạt động tốt, với recall hoặc precision thấp hơn một chút tùy loại biến thể. **FreeBayes** đạt recall tương đương nhưng precision thấp hơn rõ rệt, cho thấy **nhiều dương tính giả hơn**.
 
@@ -546,6 +546,10 @@ Kết quả tổng hợp trong `merged_HG002_benchmark.csv` được hiển th�
 + Trong quá trình phát triển, pipeline cần được xem xét và benchmark với chuẩn vàng của chính nó.
 + Việc thêm bước không nhất thiết cải thiện kết quả, và có thể làm tăng chi phí tính toán; đây là chủ đề của một bài sau.
 :::
+
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
 
 ## Tài liệu tham khảo
 

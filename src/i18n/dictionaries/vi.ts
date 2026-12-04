@@ -178,6 +178,7 @@ export const vi: Dictionary = {
     blog: "Blog",
     blogHowTos: "Hướng dẫn",
     blogArticles: "Bài viết",
+    blogFundamentals: "Nền tảng",
     blogProducts: "Sản phẩm",
     docs: "Tài liệu",
     mobileMenu: "Menu di động",

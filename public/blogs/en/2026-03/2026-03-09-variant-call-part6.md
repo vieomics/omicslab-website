@@ -1,6 +1,6 @@
 ---
 slug: gatk-variant-calling-production-slurm-optimization-part6
-title: "Variant Calling (Part 6): Do we need a complex pipeline for high-quality variant calling?"
+title: "Variant Calling (Part 6): Is a complex pipeline needed for high-quality variant calling?"
 description: "A benchmark of two minimal germline workflows — fastp → bwa-mem2 → sambamba → freebayes and fastp → bwa-mem2 → deepvariant — against the GIAB HG002 truth set, compared with nf-core/sarek."
 series: Variant Calling from Bash to Production
 seriesOrder: 6
@@ -9,7 +9,7 @@ tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part6-cover.png
 ---
 
-In many bioinformatics projects, pipelines tend to grow: more preprocessing steps, more tools, more layers of abstraction. It is reasonable to ask whether all of that is required for a single-sample germline analysis. As part of the GIAB HG002 benchmarking introduced in [Part 5](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5), we compared two minimal workflows against the full nf-core/sarek pipeline. In our tests, the minimal workflows reached SNP and INDEL accuracy close to sarek's — above 99% F1 on HG002.
+In many bioinformatics projects, pipelines tend to grow: more preprocessing steps, more tools, more layers of abstraction. It is reasonable to ask whether all of that is required for a single-sample germline analysis. As part of the GIAB HG002 benchmarking introduced in [Part 5](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5), two minimal workflows were compared against the full nf-core/sarek pipeline. In the tests reported here, the minimal workflows reached SNP and INDEL accuracy close to sarek's — above 99% F1 on HG002.
 
 <!--truncate-->
 
@@ -25,7 +25,7 @@ In many bioinformatics projects, pipelines tend to grow: more preprocessing step
 - **[Part 3](/en/blogs/gatk-variant-calling-production-slurm-optimization-part3)**: From bash to Nextflow
 - **[Part 4](/en/blogs/gatk-variant-calling-production-slurm-optimization-part4)**: Containerized execution and reproducibility
 - **[Part 5](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5)**: Benchmarking germline variant calling with nf-core/sarek
-- **Part 6 (This Post)**: Do we need a complex pipeline for high-quality variant calling?
+- **Part 6 (This Post)**: Is a complex pipeline needed for high-quality variant calling?
 - **[Part 7](/en/blogs/gatk-variant-calling-production-slurm-optimization-part7)**: Variant annotation with SnpEff and Ensembl VEP
 - **[Part 8](/en/blogs/gatk-variant-calling-production-slurm-optimization-part8)**: Structural variant calling — a short-read benchmark
 - **[Part 9](/en/blogs/storage-cost-optimization-cram-format)**: Storage cost optimization with CRAM
@@ -545,7 +545,7 @@ nextflow run nf-germline-short-read-variant-calling \
 ## 3. Evaluation
 For evaluation, the same setup with HG002 from GIAB was reused from the previous post on [**benchmarking germline variant calling with nf-core/sarek**](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5).
 
-Benchmarking against GIAB HG002 shows that a minimal workflow (FASTP → BWA-MEM2 → DeepVariant) reaches essentially identical SNP and INDEL accuracy compared with the full nf-core/sarek pipeline. For single-sample germline variant calling in our tests, pipeline complexity did not translate into better performance.
+Benchmarking against GIAB HG002 shows that a minimal workflow (FASTP → BWA-MEM2 → DeepVariant) reaches essentially identical SNP and INDEL accuracy compared with the full nf-core/sarek pipeline. For single-sample germline variant calling in the tests reported here, pipeline complexity did not translate into better performance.
 
 
 | Run               | Type  | Filter | TRUTH.TOTAL | TRUTH.TP | TRUTH.FN | QUERY.TOTAL | QUERY.FP | QUERY.UNK | FP.gt | FP.al | Recall   | Precision | Frac_NA  | F1_Score | TRUTH.TiTv | QUERY.TiTv | TRUTH.het/hom | QUERY.het/hom |
@@ -593,6 +593,10 @@ A minor change in performance for the simple workflow with FreeBayes:
 - A simple workflow that follows the recommendations in the tool documentation can still produce results close to a larger pipeline in this benchmark.
 :::
 
+
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
 
 ## References
 

@@ -3,7 +3,7 @@ slug: giab-pilot-study-benchmark-development
 title: "The GIAB pilot study: how a high-confidence benchmark for NA12878 was built"
 description: "A review of the foundational 2014 GIAB pilot study by Zook et al., which combined 14 datasets across five sequencing platforms to define a high-confidence SNP and indel benchmark for the NA12878 reference material."
 authors: [vieomics]
-tags: [variant-calling, testing, article, custom-solutions]
+tags: [variant-calling, reproducibility, article, custom-solutions]
 image: ./imgs/giab-pilot-study-benchmark-development-cover.jpg
 ---
 
@@ -116,8 +116,8 @@ _Figure: illustration of representation ambiguity. A single biological variant c
 Each sequencing technology showed characteristic error profiles in particular genomic contexts:
 
 - **Illumina**: strand-specific substitution errors adjacent to GGT motifs, attributable to known cluster phasing issues in earlier sequencing chemistries
-- **Coverage heterogeneity**: technology-dependent GC bias and differences in capture efficiency produce platform-specific low-coverage regions
-- **Mapping ambiguity**: repetitive and paralogous sequence is harder to map for some technologies than others, and this correlates with read length and paired-end insert size distributions
+- **Coverage heterogeneity**: technology-dependent GC bias ([GC content and PCR bias](/en/blogs/gc-content-pcr-bias)) and differences in capture efficiency produce platform-specific low-coverage regions
+- **Mapping ambiguity**: repetitive and paralogous sequence is harder to map for some technologies than others, and this correlates with read length and paired-end insert size distributions ([insert size](/en/blogs/insert-size))
 
 **Example**: in the Illumina data, the study observed strand-biased calls near GGT trinucleotide motifs. These putative variants showed systematic allele balance distortions and directional strand bias in paired-end reads, which are hallmarks of sequencing artifacts rather than genuine polymorphisms.
 
@@ -190,7 +190,7 @@ The study showed that well-characterized, technology-agnostic reference material
 
 ## 7. A practical tool: multi-platform variant inspection
 
-Since the original publication is not open access, the review above can only go part of the way. To apply the same reasoning in practice, we built a small genomics toolkit around `igv-reports` for interactive browser-based visualization of variant calls across multiple datasets.
+Since the original publication is not open access, the review above can only go part of the way. To apply the same reasoning in practice, a small genomics toolkit was built around `igv-reports` for interactive browser-based visualization of variant calls across multiple datasets.
 
 The toolkit automates subsetting BAM/VCF files for regions of interest and generating integrated IGV reports, which makes rapid manual curation of discordant calls more practical. Manual review of this kind remains a routine step in benchmark development and variant validation.
 
@@ -234,6 +234,10 @@ _Figure: an example IGV report showing multi-platform alignment tracks for syste
 :::info
 **Have your own data?** Omicslab builds and customises these analyses for private datasets. [Contact us](/contact) to discuss your case.
 :::
+
+## On the platform
+
+`nf-variants` is the production counterpart for exome and genome inputs: normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in one workflow. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
 
 ## References
 

@@ -3,7 +3,7 @@ slug: reading-hbv-ngs-results
 title: "Đọc kết quả phân tích HBV từ dữ liệu NGS: coverage, biến thể và cây phát sinh"
 description: "Coverage cao chưa chắc đã đủ; N không phải gap; 1.942 SNP không phải 1.942 đột biến; tín hiệu tái tổ hợp không phải breakpoint. Bài viết đi qua từng con số trong một bộ dữ liệu HBV công khai và chỉ rõ đâu là quan sát, đâu là giả thuyết."
 authors: [vieomics]
-tags: [HBV, viral-genomics, variant-calling, article, custom-solutions]
+tags: [genomics, variant-calling, article, custom-solutions]
 image: ./imgs/reading-hbv-ngs-results-cover.jpg
 citations:
   - "https://doi.org/10.1128/MMBR.64.1.51-68.2000"
@@ -126,6 +126,33 @@ Vì vậy, kết luận phù hợp là: bộ dữ liệu có tín hiệu cần k
 5. **Đọc support của cây.** Support thấp và missing data phải được nói ra; cây không phải chuỗi lây truyền.
 6. **Coi tái tổ hợp là giả thuyết.** Kiểm tra cấu trúc quần thể, missing data và vùng gap-rich trước khi diễn giải.
 7. **Nói rõ giới hạn của bộ dữ liệu.** Năm mẫu và một panel tham chiếu chọn lọc không đại diện cho HBV toàn cầu.
+
+## Thực hành
+
+Bạn có thể kiểm tra các con số trong bài này với kết quả đã commit mà không cần chạy lại bất cứ thứ gì: không tải read, không chạy pipeline. Clone kho mã và đọc trực tiếp hai bảng summary cùng tệp cây:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/hbv-genome-short-read-analysis
+```
+
+Breadth coverage và `N` của consensus nằm trong `results/downstream/sample_summary.tsv`; tổng biến thể so với NC_003977.2 nằm trong `results/downstream/variant_summary.tsv`; nhãn support của nhánh được lưu ngay trong tệp cây:
+
+```bash
+cut -f1,4,7 results/downstream/sample_summary.tsv
+cut -f1,8 results/downstream/variant_summary.tsv
+grep -o "100/100\|97.4/92\|28.5/61" results/downstream/hbv_phylogeny.treefile | sort | uniq -c
+```
+
+Kết quả các lệnh này in ra trên bộ kết quả đã commit:
+
+| Kiểm tra | Giá trị kỳ vọng |
+|---|---|
+| Breadth ≥10× / `N` | B2719/2015 100,0% / 0,0%; B575/2014 65,1% / 34,9%; các mẫu còn lại trong khoảng 83,1%–99,5% |
+| Biến thể so với NC_003977.2 | 660, 571, 481, 123, 107 theo từng mẫu — tổng 1.942, cột indel bằng 0 |
+| Support của cây | sáu nhãn `100/100` (trong đó có nhánh A và hai nhánh B, C monophyletic), một `97.4/92` (nhánh B/C) và một `28.5/61` (cặp D) |
+
+*Bảng — Mỗi kiểm tra sẽ in ra gì trên bộ kết quả đã commit. Cả ba tệp đều nằm trong kho [hbv-genome-short-read-analysis](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis), nên mọi con số nêu trong bài đều truy về được một tệp cụ thể.*
 
 ## Tái lập và truy cập
 

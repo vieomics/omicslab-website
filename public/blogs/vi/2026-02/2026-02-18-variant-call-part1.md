@@ -57,7 +57,7 @@ Tham khảo: https://gatk.broadinstitute.org/hc/en-us/community/posts/3600776478
 
 ### 1.2 Dữ liệu
 
-Có nhiều bộ dữ liệu công khai để phát triển workflow gọi biến thể. Trong bài này, chúng tôi dùng bộ dữ liệu test nhỏ do [nf-core/sarek](https://github.com/nf-core/sarek) cung cấp, vốn được thiết kế cho việc prototype pipeline nhanh.
+Có nhiều bộ dữ liệu công khai để phát triển workflow gọi biến thể. Trong bài này, bộ dữ liệu test nhỏ do [nf-core/sarek](https://github.com/nf-core/sarek) cung cấp được sử dụng; bộ dữ liệu này vốn được thiết kế cho việc prototype pipeline nhanh.
 
 Trong quá trình phát triển, việc dùng một tập con dữ liệu đại diện và dễ quản lý là hữu ích. Các bộ dữ liệu như của sarek thường được tạo bằng cách trích ra các read raw align vào một vùng hệ gen cụ thể. Một cách làm là align các file FASTQ gốc vào hệ gen tham chiếu bằng một script bash ngắn, rồi chỉ giữ các read được map vào một vùng như `chr22:100,000-200,000`. Tương tự, hệ gen tham chiếu có thể được rút gọn còn `chr22:1-250,000`. Cách này giảm đáng kể kích thước dữ liệu đầu vào và tăng tốc kiểm thử, lặp lại. Sau khi workflow đã được kiểm chứng trên dữ liệu nhỏ, có thể chạy trên toàn bộ dữ liệu.
 
@@ -91,12 +91,12 @@ CTCCTCTCCTTCTACCTGCTGGGGTTGCTTGTCAGTAGCGGGCAAGGTCGGAGTGTTGCGCTTTATTGCATTTACTTTCC
 AGGAGTGGGCGCTTTATTGCATTTACTTTCCGTCCCCCTTCCACCCGGCCAAGAGAGGCAAAGAGGGAGGCCAGGAAGAATGAAATGAAAGAACTAAA
 ```
 
-FASTQ là định dạng chuẩn để lưu các read giải trình tự raw từ các nền tảng NGS. Mỗi read được biểu diễn bằng bốn dòng:
+[FASTQ](/blogs/fastq-format) là định dạng chuẩn để lưu các read giải trình tự raw từ các nền tảng NGS. Mỗi read được biểu diễn bằng bốn dòng:
 
 1. **Định danh trình tự** (bắt đầu bằng `@`): thông tin về read, ví dụ thiết bị, lần chạy và tọa độ.
 2. **Trình tự nucleotide**: các base DNA thực tế (A, T, C, G hoặc N).
 3. **Dòng phân cách** (bắt đầu bằng `+`): có thể lặp lại định danh hoặc chỉ là dấu cộng.
-4. **Điểm chất lượng**: điểm chất lượng Phred mã hóa theo ASCII cho từng base trong trình tự.
+4. **Điểm chất lượng**: điểm chất lượng Phred ([điểm Phred nghĩa là gì](/blogs/phred-quality-scores)) mã hóa theo ASCII cho từng base trong trình tự.
 
 **Ví dụ:**
 
@@ -129,7 +129,7 @@ wget https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomi
 head genome.fasta
 ```
 
-Mười dòng đầu tiên dưới đây chỉ cho thấy tham chiếu dưới dạng một trình tự A, T, C, G có thứ tự. So sánh bằng mắt một read với tham chiếu là không thực tế, nên chúng tôi dùng `bwa`, công cụ thực hiện việc so sánh nhanh hơn nhiều. Chuỗi bài giảng của Ben Langmead giải thích thuật toán đằng sau việc này: https://www.youtube.com/watch?v=6BJbEWyO_N0&list=PL2mpR0RYFQsADmYpW2YWBrXJZ_6EL_3nu&index=4
+Mười dòng đầu tiên dưới đây chỉ cho thấy tham chiếu dưới dạng một trình tự A, T, C, G có thứ tự. So sánh bằng mắt một read với tham chiếu là không thực tế, nên workflow dùng `bwa`, công cụ thực hiện việc so sánh nhanh hơn nhiều. Chuỗi bài giảng của Ben Langmead giải thích thuật toán đằng sau việc này: https://www.youtube.com/watch?v=6BJbEWyO_N0&list=PL2mpR0RYFQsADmYpW2YWBrXJZ_6EL_3nu&index=4
 
 ```bash
 >chr22
@@ -681,8 +681,58 @@ Workflow bash với Pixi cung cấp môi trường tái lập được, nhưng v
 - Phải quản lý trạng thái phân tích thủ công.
 - Khả năng mở rộng hạn chế cho triển khai tại chỗ, trên cloud hoặc HPC.
 
-Các framework quản lý workflow hiện đại như WDL, Snakemake, Galaxy và Nextflow giải quyết những hạn chế này. Trong bài tiếp theo, chúng tôi chuyển workflow bash này thành pipeline Nextflow để cải thiện tự động hóa và khả năng mở rộng.
+Các framework quản lý workflow hiện đại như WDL, Snakemake, Galaxy và Nextflow giải quyết những hạn chế này. Trong bài tiếp theo, workflow bash này được chuyển thành pipeline Nextflow để cải thiện tự động hóa và khả năng mở rộng.
 :::
+
+## Thực hành
+
+Ví dụ cài một SNP tại vị trí 1000 trên reference 2 kb và đưa nó vào mọi read phủ vị trí đó, khoảng 30x. Vì vậy phép gọi là kiểm tra câu lệnh và định dạng đầu ra, không phải kiểm tra độ nhạy của bộ gọi.
+
+![Quy trình: reference và read, mpileup và call, một bản ghi VCF](./imgs/variant-workflow.svg)
+
+*Hình — Một biến thể, độ phủ đầy đủ, không có vùng lặp: trường hợp đơn giản nhất vẫn dùng đúng mpileup và call.*
+
+Dữ liệu thử:
+
+```text
+>ref
+CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGA
+
+read_0  0  ref  1  60  100M  *  0  0  CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGAT
+```
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/variant-calling-bcftools
+pixi install
+pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
+# tương đương:
+samtools view -b data/reads.sam | samtools sort -o results/reads.bam
+samtools index results/reads.bam
+bcftools mpileup -f data/ref.fa results/reads.bam -Ou | bcftools call -mv -Ov -o results/calls.vcf
+bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t%QUAL\n' results/calls.vcf
+```
+
+Dự kiến:
+
+```text
+ref  1000  C  A  182.416
+```
+
+Một phép gọi germline thật cần read group ([@RG ghi gì](/blogs/read-groups)), đánh dấu duplicate, BQSR và mô hình genotype; không bước nào đổi hình dạng hai câu lệnh. Điều đổi là mức độ tin vào QUAL.
+
+Ví dụ đầy đủ: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools).
+
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
 
 ## Tài liệu tham khảo
 

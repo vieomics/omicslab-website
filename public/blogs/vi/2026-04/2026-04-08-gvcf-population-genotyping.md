@@ -9,11 +9,11 @@ tags: [variant-calling, genomics, how-to]
 image: ./imgs/gvcf-population-scale-genotyping-cover.png
 ---
 
-Gọi biến thể quy mô quần thể là một bước quan trọng trong xây dựng các dự án hệ gen quần thể. Gọi biến thể đơn mẫu đã được thiết lập vững chắc, nhưng mở rộng joint genotyping lên hàng nghìn mẫu WGS đặt ra thách thức về hiệu năng, lưu trữ và cập nhật tăng dần. Trong bài này, chúng tôi tìm hiểu các hướng tiếp cận joint variant calling dựa trên gVCF, đánh giá các lựa chọn có khả năng mở rộng bằng công cụ mã nguồn mở hiện đại, và thảo luận những cân nhắc kiến trúc thực tế cho các dự án genomics quy mô quần thể.
+Gọi biến thể quy mô quần thể là một bước quan trọng trong xây dựng các dự án hệ gen quần thể. Gọi biến thể đơn mẫu đã được thiết lập vững chắc, nhưng mở rộng joint genotyping lên hàng nghìn mẫu WGS đặt ra thách thức về hiệu năng, lưu trữ và cập nhật tăng dần. Bài viết này tìm hiểu các hướng tiếp cận joint variant calling dựa trên gVCF, đánh giá các lựa chọn có khả năng mở rộng bằng công cụ mã nguồn mở hiện đại, và thảo luận những cân nhắc kiến trúc thực tế cho các dự án genomics quy mô quần thể.
 
 <!--truncate-->
 
-Ở các [Phần 1-8](/blogs/gatk-variant-calling-production-slurm-optimization-part8) của chuỗi bài gọi biến thể, chúng tôi đã xây dựng một pipeline gọi biến thể germline short read hoàn chỉnh — từ reads thô đến chú giải biến thể bằng [**nf-germline-short-read-variant-calling**](https://github.com/gianglabs/nf-germline-short-read-variant-calling?tab=readme-ov-file). Ở [Phần 6](/blogs/gatk-variant-calling-production-slurm-optimization-part6), chúng tôi đã cho thấy các công cụ gọi biến thể hiện đại như **DeepVariant** có thể tạo file gVCF trực tiếp — file đầu ra nắm cả thông tin biến thể VÀ độ tin cậy tham chiếu.
+Ở các [Phần 1-8](/blogs/gatk-variant-calling-production-slurm-optimization-part8) của chuỗi bài gọi biến thể, một pipeline gọi biến thể germline short read hoàn chỉnh đã được xây dựng — từ reads thô đến chú giải biến thể bằng [**nf-germline-short-read-variant-calling**](https://github.com/gianglabs/nf-germline-short-read-variant-calling?tab=readme-ov-file). Ở [Phần 6](/blogs/gatk-variant-calling-production-slurm-optimization-part6), bài viết đã cho thấy các công cụ gọi biến thể hiện đại như **DeepVariant** có thể tạo file gVCF trực tiếp — file đầu ra nắm cả thông tin biến thể VÀ độ tin cậy tham chiếu.
 
 Nhưng còn một bước mà nhiều hướng dẫn bỏ qua: **làm thế nào để kết hợp hàng trăm hay hàng nghìn file gVCF này nhằm khám phá và so sánh biến thể giữa nhiều mẫu?** Và quan trọng hơn: **làm thế nào dùng thông tin cấp quần thể để cải thiện độ chính xác biến thể trong cohort?**
 
@@ -22,7 +22,7 @@ Bài viết này tìm hiểu hai khái niệm bổ trợ cho nhau:
 1. **Gộp gVCF (gVCF Combination)** → Tổng hợp các file gVCF để khám phá biến thể một cách có hệ thống giữa nhiều mẫu, hỗ trợ phân tích và phát hiện ở cấp quần thể
 2. **Joint Variant Calling** → Dùng thông tin quần thể toàn cohort để cải thiện độ chính xác kiểu gen, sửa lỗi của từng mẫu và tinh chỉnh điểm chất lượng biến thể
 
-Chúng tôi trình bày hành trình kỹ thuật từ file gVCF đơn mẫu (do DeepVariant hoặc GATK tạo) đến VCF nhiều mẫu quy mô quần thể bằng **DRAGEN gVCF Genotyper**, và cho thấy joint genotyping dùng tín hiệu quần thể để tinh chỉnh độ chính xác mà không cần gọi lại biến thể. Dữ liệu thực từ dự án 1000 Genomes được dùng cho các ví dụ.
+Bài viết trình bày hành trình kỹ thuật từ file gVCF đơn mẫu (do DeepVariant hoặc GATK tạo) đến VCF nhiều mẫu quy mô quần thể bằng **DRAGEN gVCF Genotyper**, và cho thấy joint genotyping dùng tín hiệu quần thể để tinh chỉnh độ chính xác mà không cần gọi lại biến thể. Dữ liệu thực từ dự án 1000 Genomes được dùng cho các ví dụ.
 
 :::info Bối cảnh chuỗi bài
 Đây là **Phần 11** của chuỗi bài Gọi biến thể:
@@ -70,7 +70,7 @@ Trước khi đi vào các workflow quy mô quần thể, cần làm rõ hai qu�
 
 ### 1.2. Điểm dừng trước đó: gVCF từ DeepVariant
 
-Ở Phần 6, pipeline **nf-germline-short-read-variant-calling** của chúng tôi tạo ra:
+Ở Phần 6, pipeline **nf-germline-short-read-variant-calling** tạo ra:
 
 **Đầu ra từng mẫu:**
 
@@ -667,6 +667,10 @@ GATK (Genome Analysis Toolkit) có xu hướng hiệu năng chậm hơn cho cả
 GLnexus hoạt động tốt cho joint genotyping, nhưng một hạn chế là khi thêm mẫu mới, cohort có thể cần được tính lại. Điều này có thể được cải thiện bằng các tính năng hoặc plugin chia mẫu thành lô, giữ lại chỉ số cohort trung gian và tổng hợp tăng dần khi có dữ liệu mới. Cách tiếp cận như vậy sẽ cải thiện khả năng mở rộng và giảm chi phí tính lại. GLnexus có thể được tích hợp vào các hệ thống workflow phổ biến như Nextflow, WDL hoặc Snakemake. Ngoài ra, từng file gVCF có thể được truy cập bằng HTSlib để đọc ngẫu nhiên các vùng hệ gen cụ thể, tránh phải tải toàn bộ file và cải thiện hiệu quả khi làm việc với các vùng được định nghĩa bằng BED.
 
 Nhìn chung, với khoảng hai kỹ sư toàn thời gian, hạ tầng tính toán phù hợp và dữ liệu giải trình tự thô chất lượng cao, một pipeline gọi biến thể WGS quy mô quần thể cho ít hơn 10.000 mẫu có thể được triển khai trong vòng chưa đầy một tháng.
+
+## Trên nền tảng
+
+`nf-variants` là bản production cho đầu vào exome và genome: mẫu normal, tumour, tumour-only và FFPE trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong một quy trình. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
 
 ## Tài liệu tham khảo
 

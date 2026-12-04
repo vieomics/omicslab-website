@@ -9,11 +9,11 @@ tags: [variant-calling, genomics, how-to]
 image: ./imgs/gvcf-population-scale-genotyping-cover.png
 ---
 
-Population-scale variant calling is a critical step in building genomic population projects. Single-sample variant calling is well established, but scaling joint genotyping to thousands of WGS samples introduces challenges in performance, storage, and incremental updates. In this post we look at gVCF-based joint variant calling approaches, evaluate scalable options with modern open-source tools, and discuss practical architecture considerations for population-scale genomics projects.
+Population-scale variant calling is a critical step in building genomic population projects. Single-sample variant calling is well established, but scaling joint genotyping to thousands of WGS samples introduces challenges in performance, storage, and incremental updates. This post examines gVCF-based joint variant calling approaches, evaluates scalable options with modern open-source tools, and discusses practical architecture considerations for population-scale genomics projects.
 
 <!--truncate-->
 
-In [Parts 1-8](/en/blogs/gatk-variant-calling-production-slurm-optimization-part8) of the variant calling series, we built a complete short-read germline variant calling pipeline — from raw reads through variant annotation using [**nf-germline-short-read-variant-calling**](https://github.com/gianglabs/nf-germline-short-read-variant-calling?tab=readme-ov-file). In [Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6), we showed that modern variant callers such as **DeepVariant** can produce gVCF files directly — output files that capture both variant AND reference confidence information.
+In [Parts 1-8](/en/blogs/gatk-variant-calling-production-slurm-optimization-part8) of the variant calling series, a complete short-read germline variant calling pipeline was built — from raw reads through variant annotation using [**nf-germline-short-read-variant-calling**](https://github.com/gianglabs/nf-germline-short-read-variant-calling?tab=readme-ov-file). In [Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6), the post showed that modern variant callers such as **DeepVariant** can produce gVCF files directly — output files that capture both variant AND reference confidence information.
 
 But there is a next step that many tutorials skip: **how do you combine hundreds or thousands of these gVCF files to explore and compare variants across multiple samples?** And more importantly, **how do you use population-level information to improve variant accuracy across your cohort?**
 
@@ -22,7 +22,7 @@ This article explores two complementary concepts:
 1. **gVCF Combination** → Aggregating gVCF files to systematically explore variants across multiple samples, enabling population-level analysis and discovery
 2. **Joint Variant Calling** → Using cohort-wide population information to improve genotype accuracy, correct individual sample errors, and refine variant quality scores
 
-We demonstrate the technical journey from single-sample gVCF files (created by DeepVariant or GATK) to a population-scale multi-sample VCF using **DRAGEN gVCF Genotyper**, and show how joint genotyping uses population signals to refine accuracy without re-calling variants. Real data from the 1000 Genomes Project is used for practical examples.
+This post demonstrates the technical journey from single-sample gVCF files (created by DeepVariant or GATK) to a population-scale multi-sample VCF using **DRAGEN gVCF Genotyper**, and shows how joint genotyping uses population signals to refine accuracy without re-calling variants. Real data from the 1000 Genomes Project is used for practical examples.
 
 :::info Series Context
 This is **Part 11** of the Variant Calling series:
@@ -41,7 +41,7 @@ This is **Part 11** of the Variant Calling series:
 - **[Part 3](/en/blogs/gatk-variant-calling-production-slurm-optimization-part3)**: From bash to Nextflow
 - **[Part 4](/en/blogs/gatk-variant-calling-production-slurm-optimization-part4)**: Containerized execution and reproducibility
 - **[Part 5](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5)**: Benchmarking germline variant calling with nf-core/sarek
-- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Do we need a complex pipeline for high-quality variant calling?
+- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Is a complex pipeline needed for high-quality variant calling?
 - **[Part 7](/en/blogs/gatk-variant-calling-production-slurm-optimization-part7)**: Variant annotation with SnpEff and Ensembl VEP
 - **[Part 8](/en/blogs/gatk-variant-calling-production-slurm-optimization-part8)**: Structural variant calling — a short-read benchmark
 - **[Part 9](/en/blogs/storage-cost-optimization-cram-format)**: Storage cost optimization with CRAM
@@ -68,9 +68,9 @@ Before diving into population-scale workflows, it is worth clarifying two distin
 - **Output**: Refined genotypes with improved quality scores leveraging population consensus
 - **Accuracy Improvement**: Significant—especially for low-confidence sites, rare variants, and low-coverage regions
 
-### 1.2. Where We Left Off: gVCF from DeepVariant
+### 1.2. Where the Previous Part Left Off: gVCF from DeepVariant
 
-In Part 6, our **nf-germline-short-read-variant-calling** pipeline produces:
+In Part 6, the **nf-germline-short-read-variant-calling** pipeline produces:
 
 **Per-sample outputs:**
 
@@ -99,7 +99,7 @@ sample-2/
 - Quality scores for non-variant positions
 - Complete genotype likelihoods per sample
 
-This richer information allows us to **systematically explore variants across samples**—comparing not just which variants each sample has, but also the confidence level at every genomic position.
+This richer information allows **systematic exploration of variants across samples**—comparing not just which variants each sample has, but also the confidence level at every genomic position.
 
 ### 1.3. Two-Stage Pipeline: Combination then Refinement
 
@@ -215,7 +215,7 @@ chr1    10045   .       A       <NON_REF>       .       PASS    END=10048       
 - `END=10025`: This reference block spans chr1:10004-10025
 - `GT:GQ:MIN_DP`: Genotype (0/0 = homozygous reference), Quality (GQ=3 = low confidence), Min depth in block
 
-**Now we know:** Sample NA21144 is confidently homozygous reference at chr1:10004-10025 with GQ=3 (low confidence) and chr1:10026 with GQ=15 (higher confidence).
+**What is now known:** Sample NA21144 is confidently homozygous reference at chr1:10004-10025 with GQ=3 (low confidence) and chr1:10026 with GQ=15 (higher confidence).
 
 #### 2.2.1. Understanding Genotype Quality (GQ) Calculation
 
@@ -432,7 +432,7 @@ chr22   10514143   .   G   A   17.92   PASS   AC=16;AN=1452;NS=3202;NS_GT=726;NS
 GT:GQ:AD:LPL:LAA  .:.:.:.:.   .:.:.:.:.   ...
 ```
 
-**What this tells us:**
+**What this shows:**
 
 - **AC=16, AN=1452**: 16 copies of A allele out of 1,452 total alleles genotyped
 - **NS=3202**: All 3,202 samples in the cohort
@@ -667,6 +667,10 @@ GATK (Genome Analysis Toolkit) tends to have slower performance for both single-
 GLnexus performs well for joint genotyping, but one limitation is that when new samples are added, the cohort may need to be recomputed. This could potentially be improved by introducing features or plugins that split samples into batches, preserve intermediate cohort metrics, and incrementally aggregate results as new data arrives. Such an approach would improve scalability and reduce recomputation costs. GLnexus can be integrated into common workflow systems such as Nextflow, WDL, or Snakemake. In addition, individual gVCF files can be accessed using HTSlib to enable random access to specific genomic regions, avoiding the need to download whole files and improving efficiency when working with BED-defined regions.
 
 Overall, with approximately two full-time engineers, adequate computing infrastructure, and high-quality raw sequencing data, a population-scale WGS variant calling pipeline for fewer than 10,000 samples could realistically be implemented in under one month.
+
+## On the platform
+
+`nf-variants` is the production counterpart for exome and genome inputs: normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in one workflow. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
 
 ## References
 

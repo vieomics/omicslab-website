@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img">
+  <title>Public network versus an air-gapped local network</title>
+  <desc>Users reach the public platform, Facebook and email over the internet. The OMX-1 sits on a local network with no wide-area connection, so users on the internet cannot reach it.</desc>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6c6c6c"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="620" fill="#ffffff"/>
+
+  <!-- LEFT -->
+  <rect x="40" y="50" width="520" height="520" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="300" y="92" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#111111">PUBLIC NETWORK</text>
+
+  <rect x="100" y="120" width="400" height="190" rx="14" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="300" y="150" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">public internet</text>
+
+  <rect x="125" y="166" width="350" height="38" rx="8" fill="#f2f2f2" stroke="#c9c9c9" stroke-width="1.2"/>
+  <text x="300" y="191" font-family="Inter, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#111111">Facebook</text>
+
+  <rect x="125" y="212" width="350" height="38" rx="8" fill="#f2f2f2" stroke="#c9c9c9" stroke-width="1.2"/>
+  <text x="300" y="237" font-family="Inter, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#111111">Email</text>
+
+  <rect x="125" y="258" width="350" height="38" rx="8" fill="#eef4ea" stroke="#b9c9b0" stroke-width="1.6"/>
+  <text x="300" y="283" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#111111">Omicslab public platform</text>
+
+  <!-- users -->
+  <g stroke="#111111" stroke-width="2.2" fill="none">
+    <circle cx="170" cy="380" r="12" fill="#111111" stroke="none"/>
+    <line x1="170" y1="392" x2="170" y2="428"/>
+    <line x1="152" y1="410" x2="188" y2="410"/>
+    <line x1="170" y1="428" x2="156" y2="452"/>
+    <line x1="170" y1="428" x2="184" y2="452"/>
+
+    <circle cx="300" cy="380" r="12" fill="#111111" stroke="none"/>
+    <line x1="300" y1="392" x2="300" y2="428"/>
+    <line x1="282" y1="410" x2="318" y2="410"/>
+    <line x1="300" y1="428" x2="286" y2="452"/>
+    <line x1="300" y1="428" x2="314" y2="452"/>
+
+    <circle cx="430" cy="380" r="12" fill="#111111" stroke="none"/>
+    <line x1="430" y1="392" x2="430" y2="428"/>
+    <line x1="412" y1="410" x2="448" y2="410"/>
+    <line x1="430" y1="428" x2="416" y2="452"/>
+    <line x1="430" y1="428" x2="444" y2="452"/>
+  </g>
+
+  <line x1="170" y1="368" x2="170" y2="316" stroke="#6c6c6c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+  <line x1="300" y1="368" x2="300" y2="316" stroke="#6c6c6c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+  <line x1="430" y1="368" x2="430" y2="316" stroke="#6c6c6c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+
+  <text x="300" y="502" font-family="Inter, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#111111">Anyone with an account can connect.</text>
+  <text x="300" y="528" font-family="Inter, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#555555">Shared, multi-tenant infrastructure.</text>
+
+  <!-- RIGHT -->
+  <rect x="640" y="50" width="520" height="520" rx="16" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="900" y="92" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#111111">PRIVATE NETWORK</text>
+
+  <rect x="670" y="130" width="460" height="340" rx="14" fill="#f7f7f7" stroke="#111111" stroke-width="1.6" stroke-dasharray="8 6"/>
+  <text x="900" y="158" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">local network (LAN)</text>
+
+  <!-- lab staff -->
+  <g stroke="#111111" stroke-width="2.2" fill="none">
+    <circle cx="720" cy="270" r="12" fill="#111111" stroke="none"/>
+    <line x1="720" y1="282" x2="720" y2="318"/>
+    <line x1="702" y1="300" x2="738" y2="300"/>
+    <line x1="720" y1="318" x2="706" y2="342"/>
+    <line x1="720" y1="318" x2="734" y2="342"/>
+
+    <circle cx="790" cy="270" r="12" fill="#111111" stroke="none"/>
+    <line x1="790" y1="282" x2="790" y2="318"/>
+    <line x1="772" y1="300" x2="808" y2="300"/>
+    <line x1="790" y1="318" x2="776" y2="342"/>
+    <line x1="790" y1="318" x2="804" y2="342"/>
+  </g>
+
+  <!-- switch -->
+  <rect x="850" y="288" width="80" height="44" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+  <text x="890" y="315" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#111111">switch</text>
+
+  <!-- OMX-1 -->
+  <rect x="960" y="240" width="145" height="150" rx="14" fill="#eef4ea" stroke="#b9c9b0" stroke-width="2"/>
+  <text x="1032" y="292" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#111111">OMX-1</text>
+  <text x="1032" y="322" font-family="Inter, Arial, sans-serif" font-size="16" font-style="italic" text-anchor="middle" fill="#555555">local HPC</text>
+  <text x="1032" y="346" font-family="Inter, Arial, sans-serif" font-size="16" font-style="italic" text-anchor="middle" fill="#555555">on site</text>
+
+  <line x1="810" y1="300" x2="848" y2="304" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="930" y1="308" x2="958" y2="308" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)"/>
+
+  <!-- no WAN -->
+  <line x1="560" y1="200" x2="668" y2="200" stroke="#6c6c6c" stroke-width="2" stroke-dasharray="7 6"/>
+  <line x1="600" y1="188" x2="628" y2="212" stroke="#b23a2f" stroke-width="4"/>
+  <line x1="628" y1="188" x2="600" y2="212" stroke="#b23a2f" stroke-width="4"/>
+  <text x="614" y="170" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#b23a2f" stroke="#ffffff" stroke-width="5" paint-order="stroke">no WAN</text>
+
+  <text x="900" y="510" font-family="Inter, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#111111">Local only. Public users cannot reach it.</text>
+  <text x="900" y="536" font-family="Inter, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#555555">No path from the internet to the data.</text>
+</svg>

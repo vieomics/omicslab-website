@@ -9,7 +9,7 @@ tags: [variant-calling, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part8-cover.png
 ---
 
-Biến thể cấu trúc (structural variant, SV) — mất đoạn, thêm đoạn, nhân đoạn, đảo đoạn và chuyển đoạn — là những biến đổi hệ gen quy mô lớn (thường ≥50 bp), đóng vai trò quan trọng trong bệnh học nhưng khó phát hiện hơn SNP hay indel nhỏ. Trong bài này, chúng tôi benchmark **Manta**, công cụ gọi SV tích hợp trong nf-core/sarek, trên bộ truth set GIAB HG002 với **Truvari**, và xem xét lý do gọi SV từ short read vẫn là một bài toán khó.
+Biến thể cấu trúc (structural variant, SV) — mất đoạn, thêm đoạn, nhân đoạn, đảo đoạn và chuyển đoạn — là những biến đổi hệ gen quy mô lớn (thường ≥50 bp), đóng vai trò quan trọng trong bệnh học nhưng khó phát hiện hơn SNP hay indel nhỏ. Trong bài này, **Manta**, công cụ gọi SV tích hợp trong nf-core/sarek, được benchmark trên bộ truth set GIAB HG002 với **Truvari**, và các lý do khiến gọi SV từ short read vẫn là một bài toán khó được xem xét.
 
 <!--truncate-->
 
@@ -238,6 +238,10 @@ Recall thấp (7,88%) phản ánh các hạn chế cố hữu của phát hiện
 - **Nút thắt chính là độ nhạy**, không phải precision — phần lớn SV thực không thể phát hiện chỉ từ short read trong thí nghiệm này.
 - Để phát hiện SV đạt mức lâm sàng, thường cần **giải trình tự long read (PacBio HiFi, Oxford Nanopore)**, hoặc kết hợp công cụ gọi SV từ short read với công nghệ optical mapping.
 :::
+
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
 
 ## Tài liệu tham khảo
 

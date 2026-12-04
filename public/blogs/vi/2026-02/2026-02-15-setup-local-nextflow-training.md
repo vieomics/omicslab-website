@@ -11,7 +11,7 @@ Một môi trường huấn luyện Nextflow dùng được cả trên laptop l�
 
 Hướng dẫn này trình bày cách khởi chạy code-server như một job Slurm, cách truy cập từ máy cục bộ qua một SSH tunnel, cách cài các extension VS Code cần thiết, và cách xác nhận rằng Nextflow, Singularity, nf-core và nf-test đã sẵn sàng.
 
-Để có phần giới thiệu về Pixi và quản lý gói, xem bài viết của chúng tôi về [Pixi, trình quản lý gói dựa trên conda](/blogs/pixi-is-new-conda-based-era).
+Để có phần giới thiệu về Pixi và quản lý gói, xem bài viết về [Pixi, trình quản lý gói dựa trên conda](/blogs/pixi-is-new-conda-based-era).
 
 <!--truncate-->
 
@@ -29,7 +29,7 @@ Code-server chạy VS Code trong trình duyệt, mang lại giao diện quen thu
 
 ### 1.2. Hiểu về Pixi
 
-Pixi là một trình quản lý gói có thể cài các công cụ như Nextflow và Singularity. Chi tiết thêm về Pixi có trong bài viết của chúng tôi về [Pixi, trình quản lý gói dựa trên conda](/blogs/pixi-is-new-conda-based-era).
+Pixi là một trình quản lý gói có thể cài các công cụ như Nextflow và Singularity. Chi tiết thêm về Pixi có trong bài viết về [Pixi, trình quản lý gói dựa trên conda](/blogs/pixi-is-new-conda-based-era).
 
 Trong hướng dẫn này, Pixi quản lý code-server, Nextflow, Singularity và các công cụ nf-core bên trong một job SLURM.
 

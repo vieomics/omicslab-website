@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg width="158.67mm" height="116.01mm" version="1.1" viewBox="0 0 158.67 116.01" xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+ <rect id="rect1088_17_" x="54.179" y="39.174" width="100.02" height="12.074" fill="#e6e7e8" style="stroke-width:.52917"/>
+ <rect id="rect1088-1_3_" x="54.179" y="52.441" width="100.02" height="10.499" fill="#f6f6f7" style="stroke-width:.52917"/>
+ <rect id="rect1088-1-7_3_" x="54.179" y="64.196" width="100.02" height="42.783" fill="#f6f6f7" style="stroke-width:.52917"/>
+ <rect id="rect1088_16_" x="18.077" y="39.174" width="25.455" height="12.074" fill="#e6e7e8" style="stroke-width:.52917"/>
+ <rect id="rect1088-1_2_" x="18.077" y="52.441" width="25.455" height="10.499" fill="#f6f6f7" style="stroke-width:.52917"/>
+ <rect id="rect1088-1-7_2_" x="18.077" y="64.196" width="25.455" height="42.783" fill="#f6f6f7" style="stroke-width:.52917"/>
+ <rect id="rect1162-7_1_" x="108.09" y="74.912" width="17.253" height="21.003" fill="#d3d5f2" style="stroke-width:.52917"/>
+ <line x1="113.86" x2="116.47" y1="79.36" y2="80.91" fill="none" stroke="#929497" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".34396"/>
+ <line x1="114.41" x2="116.93" y1="78.45" y2="79.95" fill="none" stroke="#929497" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".34396"/>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" fill="#929497" font-family="DejaVu Sans, sans-serif">
+  <text x="427.36731" y="325.22073" font-size="11.963px" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">HN</text>
+  <text x="451.12311" y="301.25592" font-size="11.963px" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">NH</text>
+  <text x="468.4025" y="305.23932" font-size="6.9744px" style="font-family:DejaVu Sans, sans-serif;font-size:6.9744px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:1.166">2</text>
+  <text x="412.7189" y="301.25592" font-size="11.963px" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">HN</text>
+ </g>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" fill="none" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".65">
+  <polyline transform="matrix(2,0,0,2,12.016,115.27)" points="214.55 100 214.55 94.678 219.23 91.854" stroke="#929497"/>
+  <g stroke="#d0d2d3">
+   <polyline transform="matrix(2,0,0,2,12.016,115.27)" points="210.16 128.82 214.64 126.02 221.56 129.94 225.67 127.98"/>
+   <line x1="453.24" x2="453.24" y1="374.15" y2="385.63"/>
+   <line x1="457.24" x2="457.24" y1="374.15" y2="385.63"/>
+  </g>
+ </g>
+ <g transform="matrix(.52917 0 0 .52917 2.936 30.147)">
+  <path d="m225.02 126.02c0.176 0.357-0.277 0.579-0.102 0.936 0.176 0.359 0.629 0.138 0.805 0.496 0.176 0.359-0.275 0.582-0.1 0.941 0.178 0.36 0.629 0.139 0.807 0.499 0.176 0.36-0.275 0.582-0.098 0.942" fill="none" stroke="#d0d2d3" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ </g>
+ <line x1="111.5" x2="110.41" y1="98.45" y2="97.93" fill="none" stroke="#d0d2d3" stroke-miterlimit="10" stroke-width=".17198"/>
+ <g transform="matrix(.52917 0 0 .52917 2.936 30.147)">
+  <path d="m204.2 126.35c-0.176 0.357-0.627 0.136-0.803 0.492-0.176 0.359 0.277 0.582 0.1 0.94-0.176 0.359-0.627 0.138-0.805 0.497-0.176 0.36 0.275 0.582 0.098 0.942-0.176 0.36-0.627 0.14-0.805 0.499" fill="none" stroke="#d0d2d3" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ </g>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" fill="#d0d2d3" font-family="DejaVu Sans, sans-serif" font-size="11.963px">
+  <text x="450.61731" y="396.09094" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">O</text>
+  <text x="423.28131" y="381.56732" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">N</text>
+  <text x="423.28131" y="391.68454" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">H</text>
+ </g>
+ <polyline transform="matrix(.52917 0 0 .52917 2.936 30.147)" points="221.33 106.95 221.33 114.62 214.61 118.36 214.6 126.02" fill="none" stroke="#929497" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".65"/>
+ <line x1="117.62" x2="120.06" y1="85.26" y2="86.74" fill="none" stroke="#929497" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".34396"/>
+ <rect id="rect1162-7-7-2_1_" x="22.367" y="75.004" width="17.434" height="21.003" fill="#d3d5f2" style="stroke-width:.52917"/>
+ <text x="29.496763" y="81.437462" fill="#929497" font-family="DejaVu Sans, sans-serif" font-size="11.963px" style="font-family:DejaVu Sans, sans-serif;font-size:3.1652px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.52917">NH</text>
+ <text x="34.068283" y="82.491402" fill="#929497" font-family="DejaVu Sans, sans-serif" font-size="6.9744px" style="font-family:DejaVu Sans, sans-serif;font-size:1.8453px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.3085">2</text>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" fill="none" stroke="#d0d2d3" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".65">
+  <polyline transform="matrix(2,0,0,2,12.016,115.27)" points="47.903 128.82 52.389 126.02 59.304 129.94 63.417 127.98"/>
+  <line x1="128.73" x2="128.73" y1="374.15" y2="385.63"/>
+  <line x1="132.73" x2="132.73" y1="374.15" y2="385.63"/>
+ </g>
+ <g transform="matrix(.52917 0 0 .52917 2.936 30.147)">
+  <path d="m62.769 126.02c0.176 0.357-0.275 0.578-0.101 0.936 0.176 0.359 0.627 0.138 0.803 0.496 0.177 0.359-0.274 0.582-0.098 0.941s0.628 0.139 0.805 0.499-0.274 0.582-0.098 0.942" fill="none" stroke="#d0d2d3" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ </g>
+ <line x1="25.632" x2="24.544" y1="98.45" y2="97.93" fill="none" stroke="#d0d2d3" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".17198"/>
+ <g transform="matrix(.52917 0 0 .52917 2.936 30.147)">
+  <path d="m41.94 126.35c-0.175 0.357-0.627 0.137-0.802 0.493-0.176 0.358 0.275 0.581 0.1 0.939-0.176 0.359-0.628 0.138-0.804 0.497-0.177 0.36 0.274 0.582 0.098 0.942s-0.628 0.14-0.805 0.499" fill="none" stroke="#d0d2d3" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ </g>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" fill="#d0d2d3" font-family="DejaVu Sans, sans-serif" font-size="11.963px">
+  <text x="126.1115" y="396.09094" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">O</text>
+  <text x="98.773499" y="381.56732" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">N</text>
+  <text x="98.773499" y="391.68454" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">H</text>
+ </g>
+ <polyline transform="matrix(.52917 0 0 .52917 2.936 30.147)" points="59.118 106.95 52.014 102.7 52.014 97.604" fill="none" stroke="#929497" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ <polyline transform="matrix(.52917 0 0 .52917 2.936 30.147)" points="52.389 126.02 52.399 118.36 59.118 114.62 59.118 106.95" fill="none" stroke="#929497" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".65"/>
+ <rect id="rect1162-7-7_1_" x="60.254" y="74.917" width="17.433" height="21.003" fill="#d3d5f2" style="stroke-width:.52917"/>
+ <text x="67.825676" y="81.437462" fill="#929497" font-family="DejaVu Sans, sans-serif" font-size="11.963px" style="font-family:DejaVu Sans, sans-serif;font-size:3.1652px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.52917">NH</text>
+ <text x="72.397202" y="82.491402" fill="#929497" font-family="DejaVu Sans, sans-serif" font-size="6.9744px" style="font-family:DejaVu Sans, sans-serif;font-size:1.8453px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.3085">2</text>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" fill="none" stroke="#d0d2d3" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".65">
+  <polyline transform="matrix(2,0,0,2,12.016,115.27)" points="120.34 128.82 124.82 126.02 131.74 129.94 135.85 127.98"/>
+  <line x1="273.6" x2="273.6" y1="374.15" y2="385.63"/>
+  <line x1="277.6" x2="277.6" y1="374.15" y2="385.63"/>
+ </g>
+ <g transform="matrix(.52917 0 0 .52917 2.936 30.147)">
+  <path d="m135.2 126.02c0.176 0.357-0.276 0.578-0.101 0.936 0.176 0.359 0.627 0.138 0.803 0.496 0.177 0.359-0.274 0.582-0.098 0.941s0.628 0.139 0.805 0.499-0.274 0.582-0.098 0.942" fill="none" stroke="#d0d2d3" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ </g>
+ <line x1="63.961" x2="62.873" y1="98.45" y2="97.93" fill="none" stroke="#d0d2d3" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".17198"/>
+ <g transform="matrix(.52917 0 0 .52917 2.936 30.147)">
+  <path d="m114.37 126.35c-0.175 0.357-0.627 0.137-0.802 0.493-0.176 0.358 0.275 0.581 0.1 0.939-0.176 0.359-0.628 0.138-0.804 0.497-0.177 0.36 0.274 0.582 0.098 0.942s-0.628 0.14-0.805 0.499" fill="none" stroke="#d0d2d3" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ </g>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" fill="#d0d2d3" font-family="DejaVu Sans, sans-serif" font-size="11.963px">
+  <text x="270.97668" y="396.09094" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">O</text>
+  <text x="243.6387" y="381.56732" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">N</text>
+  <text x="243.6387" y="391.68454" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">H</text>
+ </g>
+ <polyline transform="matrix(.52917 0 0 .52917 2.936 30.147)" points="131.55 106.95 124.45 102.7 124.45 97.604" fill="none" stroke="#929497" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ <polyline transform="matrix(.52917 0 0 .52917 2.936 30.147)" points="124.82 126.02 124.83 118.36 131.55 114.62 131.55 106.95" fill="none" stroke="#929497" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".65"/>
+ <rect id="rect1162-7-8_1_" x="131.94" y="74.621" width="17.301" height="21.249" fill="#d7f1d2" style="stroke-width:.52917"/>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" fill="none" stroke="#d0d2d3" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".65">
+  <polyline transform="matrix(2,0,0,2,12.016,115.27)" points="256.57 128.82 261.06 126.02 267.97 129.94 272.08 127.98"/>
+  <line x1="546.07" x2="546.07" y1="374.15" y2="385.63"/>
+  <line x1="550.06" x2="550.06" y1="374.15" y2="385.63"/>
+ </g>
+ <g transform="matrix(.52917 0 0 .52917 2.936 30.147)">
+  <path d="m271.44 126.02c0.176 0.357-0.275 0.578-0.1 0.936 0.176 0.359 0.627 0.138 0.803 0.496 0.176 0.36-0.275 0.582-0.098 0.941 0.176 0.36 0.627 0.139 0.805 0.499 0.176 0.36-0.275 0.582-0.098 0.942" fill="none" stroke="#d0d2d3" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ </g>
+ <line x1="136.05" x2="134.97" y1="98.45" y2="97.93" fill="none" stroke="#d0d2d3" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".17198"/>
+ <g transform="matrix(.52917 0 0 .52917 2.936 30.147)">
+  <path d="m250.61 126.35c-0.176 0.357-0.627 0.136-0.803 0.492-0.176 0.359 0.277 0.582 0.1 0.94-0.176 0.359-0.627 0.138-0.805 0.497-0.176 0.36 0.275 0.582 0.098 0.942-0.176 0.36-0.627 0.14-0.805 0.499" fill="none" stroke="#d0d2d3" stroke-linejoin="round" stroke-miterlimit="10" stroke-width=".65"/>
+ </g>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" fill="#d0d2d3" font-family="DejaVu Sans, sans-serif" font-size="11.963px">
+  <text x="543.44348" y="396.09094" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">O</text>
+  <text x="516.10547" y="381.56732" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">N</text>
+  <text x="516.10547" y="391.68454" style="font-family:DejaVu Sans, sans-serif;font-size:11.963px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">H</text>
+ </g>
+ <line x1="141.08" x2="139.04" y1="92.78" y2="91.64" fill="none" stroke="#929497" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".34396"/>
+ <text x="133.91103" y="91.970146" fill="#929497" font-family="DejaVu Sans, sans-serif" font-size="11.963px" style="font-family:DejaVu Sans, sans-serif;font-size:3.1652px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.52917">HO</text>
+ <polyline transform="matrix(.52917 0 0 .52917 2.936 30.147)" points="261.07 126.02 261.08 118.36 267.04 115.04" fill="none" stroke="#929497" stroke-linecap="round" stroke-miterlimit="10" stroke-width=".65"/>
+ <rect x="91.757" y="86.21" width="2.1722" height="2.1728" fill="#a6a8ab" style="stroke-width:.52917"/>
+ <polygon transform="matrix(.52917 0 0 .52917 2.936 30.147)" points="80.076 29.171 86.085 29.171 86.085 29.444 86.085 30.947 93.839 28.376 86.085 25.806 86.085 27.308 86.085 27.583 80.076 27.583"/>
+ <rect id="rect1088_15_" x="54.178" y="5.7326" width="100.02" height="12.534" fill="#f7f6be" style="stroke-width:.52916"/>
+ <rect id="rect1088_18_" x="80.549" y="18.266" width="23.871" height="16.819" fill="#faf7da" style="stroke-width:.52916"/>
+ <rect id="rect1088_19_" x="80.549" y="18.266" width="73.955" height="7.5516" fill="#faf7da" style="stroke-width:.52916"/>
+ <rect id="rect1088_20_" x="104.19" y="27.074" width="50.315" height="8.0094" fill="#fafaee" style="stroke-width:.52916"/>
+ <rect id="rect1088_14_" x="54.178" y="5.7326" width="25.972" height="29.353" fill="#f7f6be" style="stroke-width:.52916"/>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -76.012)" fill="none" stroke="#fff" stroke-miterlimit="10" stroke-width="3">
+  <line x1="303.2" x2="303.2" y1="308.96" y2="424.81"/>
+  <line x1="205.69" x2="205.69" y1="308.96" y2="424.81"/>
+  <line x1="394.94" x2="394.94" y1="356.33" y2="424.81"/>
+  <line x1="397.81" x2="583.66" y1="386.87" y2="386.87"/>
+  <line x1="305.36" x2="583.66" y1="356.33" y2="356.33"/>
+  <line x1="583.71" x2="583.71" y1="308.96" y2="424.81"/>
+  <line x1="491.48" x2="491.48" y1="384.87" y2="424.81"/>
+ </g>
+ <polyline transform="matrix(.52917 0 0 .52917 2.852 30.147)" points="45.799 14.796 45.799 12.01 60.588 12.01 60.588 14.796" fill="none" stroke="#231f20" stroke-miterlimit="10" stroke-width=".75" style="stroke:#000"/>
+ <text x="5.6888394" y="47.233791" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:3.8806px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458" xml:space="preserve"><tspan x="5.6888394" y="47.233791" style="stroke-width:.26458">DNA</tspan></text>
+ <text x="57.360981" y="9.8230152" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458" xml:space="preserve"><tspan x="57.360981" y="9.8230152" style="font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">Synonymous</tspan></text>
+ <text x="61.655869" y="13.922264" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458" xml:space="preserve"><tspan x="61.655869" y="13.922264" style="font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">/ Silent</tspan></text>
+ <text x="103.64911" y="11.976316" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458" xml:space="preserve"><tspan x="103.64911" y="11.976316" style="font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">Non-synonymous</tspan></text>
+ <text x="83.701241" y="23.282875" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458" xml:space="preserve"><tspan x="83.701241" y="23.282875" style="font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">Nonsense</tspan></text>
+ <text x="120.57123" y="23.739553" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458" xml:space="preserve"><tspan x="120.57123" y="23.739553" style="font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">Missense</tspan></text>
+ <text x="106.7038" y="33.011761" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458" xml:space="preserve"><tspan x="106.7038" y="33.011761" style="font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">Conservative</tspan></text>
+ <text x="131.67081" y="33.905247" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458" xml:space="preserve"><tspan x="131.67081" y="33.905247"><tspan x="131.67081" y="33.905247" style="font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">conservative</tspan></tspan></text>
+ <text transform="matrix(.26458 0 0 .26458 77.817 47.242)" x="-279.92319" y="45.487766" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:14.667px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;inline-size:0;white-space:pre" xml:space="preserve"><tspan x="-279.92319" y="45.487766" style="font-family:DejaVu Sans, sans-serif;font-size:14.667px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal">mRNA</tspan></text>
+ <text x="27.124983" y="70.725349" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458;white-space:pre" xml:space="preserve"><tspan x="27.124983" y="70.725349" style="font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">Lys</tspan></text>
+ <g transform="matrix(.26458 0 0 .26458 -.243 -.352)" font-family="DejaVu Sans, sans-serif" font-size="12.6px">
+  <text x="89.284302" y="170.27252" fill="#bbbdbf" style="font-family:DejaVu Sans, sans-serif;font-size:12.6px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">5′</text>
+  <text x="89.284302" y="224.53009" fill="#d0d2d3" style="font-family:DejaVu Sans, sans-serif;font-size:12.6px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">5′</text>
+  <text x="89.284302" y="186.03812" fill="#bbbdbf" style="font-family:DejaVu Sans, sans-serif;font-size:12.6px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">3′</text>
+  <text x="137.3615" y="170.27252" fill="#bbbdbf" style="font-family:DejaVu Sans, sans-serif;font-size:12.6px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">3′</text>
+  <text x="137.3615" y="224.61314" fill="#d0d2d3" style="font-family:DejaVu Sans, sans-serif;font-size:12.6px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">3′</text>
+  <text x="137.3615" y="186.03812" fill="#bbbdbf" style="font-family:DejaVu Sans, sans-serif;font-size:12.6px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">5′</text>
+  <text transform="rotate(-90)" x="-363.86435" y="486.9375" fill="#bfc1db" style="font-family:DejaVu Sans, sans-serif;font-size:12.6px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">basic</text>
+  <text transform="rotate(-90)" x="-363.86435" y="576.83209" fill="#c4dbbf" style="font-family:DejaVu Sans, sans-serif;font-size:12.6px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">polar</text>
+  <text x="93.776505" y="135.53813" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:14.667px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:2">Codon</text>
+ </g>
+ <g transform="matrix(1.3353 0 0 1.3353 -149.34 -43.188)">
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new">
+   <path d="m130.32 435.8h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.32l-0.686 2.469h-1.327zm0.775 1.13-1.352 4.85h2.704z"/>
+   <path d="m138.14 435.8h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.32l-0.686 2.469h-1.327zm0.774 1.13-1.352 4.85h2.704z"/>
+   <path d="m149.84 444.5c-0.343 0.317-0.729 0.558-1.159 0.721-0.43 0.162-0.894 0.244-1.393 0.244-1.202 0-2.137-0.431-2.806-1.292s-1.003-2.068-1.003-3.621c0-1.549 0.338-2.756 1.016-3.621 0.677-0.865 1.619-1.299 2.825-1.299 0.397 0 0.778 0.057 1.143 0.169 0.364 0.112 0.715 0.282 1.054 0.511v1.313c-0.343-0.325-0.694-0.565-1.054-0.72-0.36-0.154-0.741-0.232-1.143-0.232-0.834 0-1.459 0.323-1.876 0.969s-0.625 1.615-0.625 2.91c0 1.316 0.202 2.29 0.606 2.923s1.025 0.949 1.863 0.949c0.283 0 0.532-0.033 0.746-0.099 0.214-0.065 0.407-0.168 0.581-0.308v-2.546h-1.377v-1.054h2.603v4.083z"/>
+   <path d="m130.32 394.2h1.555l2.901 9.478h-1.327l-0.698-2.47h-3.32l-0.686 2.47h-1.327zm0.775 1.13-1.352 4.85h2.704z"/>
+   <path d="m138.14 394.2h1.555l2.901 9.478h-1.327l-0.698-2.47h-3.32l-0.686 2.47h-1.327zm0.774 1.13-1.352 4.85h2.704z"/>
+   <path d="m149.84 402.9c-0.343 0.317-0.729 0.558-1.159 0.721s-0.894 0.244-1.393 0.244c-1.202 0-2.137-0.431-2.806-1.291-0.669-0.861-1.003-2.068-1.003-3.622 0-1.549 0.338-2.756 1.016-3.621 0.677-0.865 1.619-1.298 2.825-1.298 0.397 0 0.778 0.056 1.143 0.168 0.364 0.112 0.715 0.282 1.054 0.511v1.314c-0.343-0.326-0.694-0.566-1.054-0.721-0.36-0.154-0.741-0.231-1.143-0.231-0.834 0-1.459 0.322-1.876 0.968s-0.625 1.615-0.625 2.91c0 1.316 0.202 2.291 0.606 2.924 0.404 0.632 1.025 0.948 1.863 0.948 0.283 0 0.532-0.032 0.746-0.098s0.407-0.169 0.581-0.309v-2.545h-1.377v-1.054h2.603v4.082z"/>
+   <g fill="#bfbfbf">
+    <path d="m127.55 406.06h7.23v1.079h-2.964v8.398h-1.289v-8.398h-2.977z"/>
+    <path d="m135.37 406.06h7.23v1.079h-2.964v8.398h-1.289v-8.398h-2.977z"/>
+    <path d="m149.71 415.2c-0.326 0.173-0.66 0.304-1.003 0.39-0.343 0.087-0.707 0.13-1.092 0.13-1.215 0-2.157-0.43-2.828-1.289-0.67-0.859-1.006-2.067-1.006-3.625 0-1.549 0.337-2.756 1.012-3.621s1.616-1.298 2.822-1.298c0.385 0 0.749 0.043 1.092 0.13s0.677 0.217 1.003 0.39v1.314c-0.313-0.258-0.65-0.455-1.009-0.59-0.36-0.135-0.722-0.203-1.085-0.203-0.834 0-1.458 0.322-1.873 0.965-0.415 0.644-0.622 1.615-0.622 2.914 0 1.295 0.207 2.264 0.622 2.907 0.415 0.644 1.039 0.965 1.873 0.965 0.372 0 0.737-0.067 1.095-0.203 0.357-0.135 0.691-0.332 1-0.59v1.314z"/>
+   </g>
+   <path d="m236.78 435.81h1.555l2.901 9.478h-1.327l-0.698-2.47h-3.32l-0.686 2.47h-1.327zm0.774 1.13-1.352 4.85h2.704z"/>
+   <path d="m244.6 435.81h1.555l2.901 9.478h-1.327l-0.698-2.47h-3.32l-0.686 2.47h-1.327zm0.774 1.13-1.352 4.85h2.704z"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)">
+   <path d="m252.43 435.81h1.555l2.901 9.478h-1.327l-0.698-2.47h-3.32l-0.686 2.47h-1.327zm0.774 1.13-1.352 4.85h2.704z" fill="#cf0a10"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new">
+   <path d="m236.78 394.52h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.32l-0.686 2.469h-1.327zm0.774 1.13-1.352 4.85h2.704z"/>
+   <path d="m244.6 394.52h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.32l-0.686 2.469h-1.327zm0.774 1.13-1.352 4.85h2.704z"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)">
+   <path d="m252.43 394.52h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.32l-0.686 2.469h-1.327zm0.774 1.13-1.352 4.85h2.704z" fill="#cf0a10"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new" fill="#bfbfbf">
+   <path d="m233.94 406.73h7.23v1.079h-2.964v8.398h-1.289v-8.398h-2.977z"/>
+   <path d="m241.76 406.73h7.23v1.079h-2.964v8.398h-1.289v-8.398h-2.977z"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)">
+   <path d="m249.59 406.73h7.23v1.079h-2.964v8.398h-1.289v-8.398h-2.977z" fill="#ecafb1"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new">
+   <path d="m301.35 441.64v-5.84h1.288v6.424c0 0.461 0.013 0.79 0.038 0.987 0.025 0.196 0.07 0.348 0.134 0.453 0.135 0.25 0.331 0.438 0.587 0.565s0.565 0.19 0.93 0.19c0.368 0 0.68-0.063 0.934-0.19s0.45-0.315 0.59-0.565c0.063-0.105 0.108-0.256 0.134-0.45s0.038-0.521 0.038-0.978v-6.436h1.282v5.84c0 0.969-0.061 1.657-0.182 2.066-0.12 0.408-0.329 0.745-0.625 1.012-0.279 0.25-0.599 0.437-0.958 0.559-0.36 0.123-0.765 0.185-1.213 0.185-0.444 0-0.847-0.062-1.206-0.185-0.359-0.122-0.682-0.309-0.965-0.559-0.292-0.262-0.499-0.602-0.622-1.019s-0.184-1.103-0.184-2.059z" fill="#cf0a10"/>
+   <path d="m311.38 435.8h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.319l-0.686 2.469h-1.327zm0.774 1.13-1.353 4.85h2.704z"/>
+   <path d="m323.08 444.5c-0.343 0.317-0.729 0.558-1.158 0.721-0.43 0.162-0.895 0.244-1.394 0.244-1.202 0-2.137-0.431-2.806-1.292s-1.003-2.068-1.003-3.621c0-1.549 0.339-2.756 1.016-3.621s1.619-1.299 2.825-1.299c0.397 0 0.778 0.057 1.143 0.169 0.363 0.112 0.715 0.282 1.054 0.511v1.313c-0.343-0.325-0.694-0.565-1.054-0.72-0.36-0.154-0.741-0.232-1.143-0.232-0.834 0-1.459 0.323-1.876 0.969s-0.625 1.615-0.625 2.91c0 1.316 0.202 2.29 0.605 2.923 0.404 0.633 1.025 0.949 1.863 0.949 0.283 0 0.532-0.033 0.746-0.099s0.407-0.168 0.581-0.308v-2.546h-1.378v-1.054h2.603v4.083z"/>
+   <path d="m301.03 394.69h7.23v1.079h-2.965v8.398h-1.288v-8.398h-2.978v-1.079z" fill="#cf0a10"/>
+   <path d="m311.7 394.69h1.556l2.9 9.477h-1.326l-0.698-2.469h-3.32l-0.686 2.469h-1.326zm0.775 1.13-1.352 4.85h2.704z"/>
+   <path d="m323.4 403.39c-0.343 0.317-0.729 0.558-1.159 0.721s-0.894 0.244-1.393 0.244c-1.202 0-2.138-0.431-2.806-1.292-0.669-0.861-1.003-2.068-1.003-3.622 0-1.549 0.338-2.756 1.016-3.621 0.677-0.865 1.618-1.298 2.824-1.298 0.397 0 0.778 0.056 1.143 0.168s0.715 0.282 1.054 0.511v1.314c-0.343-0.326-0.694-0.566-1.054-0.72s-0.74-0.232-1.143-0.232c-0.834 0-1.459 0.323-1.876 0.968-0.416 0.646-0.625 1.615-0.625 2.91 0 1.316 0.202 2.291 0.606 2.923s1.025 0.949 1.863 0.949c0.283 0 0.532-0.033 0.745-0.098 0.214-0.066 0.407-0.168 0.581-0.308v-2.545h-1.377v-1.054h2.603v4.082z"/>
+   <path d="m304 406.9h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.319l-0.686 2.469h-1.327zm0.774 1.13-1.353 4.85h2.704z" fill="#eac3c5"/>
+   <path d="m308.99 406.9h7.23v1.079h-2.965v8.398h-1.288v-8.398h-2.978v-1.079z" fill="#bfbfbf"/>
+   <path d="m323.33 416.04c-0.326 0.173-0.66 0.304-1.003 0.39-0.343 0.087-0.707 0.13-1.092 0.13-1.215 0-2.157-0.43-2.828-1.289s-1.006-2.067-1.006-3.625c0-1.549 0.337-2.756 1.012-3.621 0.676-0.865 1.616-1.298 2.822-1.298 0.385 0 0.749 0.043 1.092 0.13s0.677 0.217 1.003 0.39v1.314c-0.313-0.258-0.65-0.455-1.01-0.59-0.359-0.135-0.722-0.203-1.085-0.203-0.834 0-1.458 0.322-1.873 0.965-0.415 0.644-0.622 1.615-0.622 2.914 0 1.295 0.207 2.264 0.622 2.907 0.415 0.644 1.039 0.965 1.873 0.965 0.372 0 0.737-0.067 1.095-0.203 0.357-0.135 0.69-0.332 1-0.59z" fill="#bfbfbf"/>
+   <path d="m372.79 435.8h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.319l-0.686 2.469h-1.327zm0.774 1.13-1.353 4.85h2.704z"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)">
+   <path d="m384.49 444.5c-0.343 0.317-0.729 0.558-1.158 0.721-0.43 0.162-0.895 0.244-1.394 0.244-1.202 0-2.137-0.431-2.806-1.292s-1.003-2.068-1.003-3.621c0-1.549 0.339-2.756 1.016-3.621s1.618-1.299 2.824-1.299c0.398 0 0.779 0.057 1.143 0.169s0.716 0.282 1.054 0.511v1.313c-0.343-0.325-0.693-0.565-1.054-0.72-0.359-0.154-0.74-0.232-1.143-0.232-0.833 0-1.459 0.323-1.875 0.969-0.417 0.646-0.626 1.615-0.626 2.91 0 1.316 0.202 2.29 0.606 2.923s1.025 0.949 1.863 0.949c0.283 0 0.532-0.033 0.746-0.099 0.213-0.065 0.407-0.168 0.58-0.308v-2.546h-1.377v-1.054h2.603v4.083z" fill="#cf0a10"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new">
+   <path d="m392.32 444.5c-0.343 0.317-0.729 0.558-1.158 0.721-0.43 0.162-0.895 0.244-1.394 0.244-1.202 0-2.137-0.431-2.806-1.292s-1.003-2.068-1.003-3.621c0-1.549 0.339-2.756 1.016-3.621s1.618-1.299 2.824-1.299c0.398 0 0.779 0.057 1.143 0.169s0.716 0.282 1.054 0.511v1.313c-0.343-0.325-0.693-0.565-1.054-0.72-0.359-0.154-0.74-0.232-1.143-0.232-0.833 0-1.459 0.323-1.875 0.969-0.417 0.646-0.626 1.615-0.626 2.91 0 1.316 0.202 2.29 0.606 2.923s1.025 0.949 1.863 0.949c0.283 0 0.532-0.033 0.746-0.099 0.213-0.065 0.407-0.168 0.58-0.308v-2.546h-1.377v-1.054h2.603v4.083z"/>
+   <path d="m372.79 394.69h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.319l-0.686 2.469h-1.327zm0.774 1.13-1.353 4.85h2.704z"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)">
+   <path d="m384.49 403.39c-0.343 0.317-0.729 0.558-1.158 0.721-0.43 0.163-0.895 0.244-1.394 0.244-1.202 0-2.137-0.431-2.806-1.292s-1.003-2.068-1.003-3.622c0-1.549 0.339-2.756 1.016-3.621s1.618-1.298 2.824-1.298c0.398 0 0.779 0.056 1.143 0.168s0.716 0.282 1.054 0.511v1.314c-0.343-0.326-0.693-0.566-1.054-0.72-0.359-0.154-0.74-0.232-1.143-0.232-0.833 0-1.459 0.323-1.875 0.968-0.417 0.646-0.626 1.615-0.626 2.91 0 1.316 0.202 2.291 0.606 2.923s1.025 0.949 1.863 0.949c0.283 0 0.532-0.033 0.746-0.098 0.213-0.066 0.407-0.168 0.58-0.308v-2.545h-1.377v-1.054h2.603v4.082z" fill="#cf0a10"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new">
+   <path d="m392.32 403.39c-0.343 0.317-0.729 0.558-1.158 0.721-0.43 0.163-0.895 0.244-1.394 0.244-1.202 0-2.137-0.431-2.806-1.292s-1.003-2.068-1.003-3.622c0-1.549 0.339-2.756 1.016-3.621s1.618-1.298 2.824-1.298c0.398 0 0.779 0.056 1.143 0.168s0.716 0.282 1.054 0.511v1.314c-0.343-0.326-0.693-0.566-1.054-0.72-0.359-0.154-0.74-0.232-1.143-0.232-0.833 0-1.459 0.323-1.875 0.968-0.417 0.646-0.626 1.615-0.626 2.91 0 1.316 0.202 2.291 0.606 2.923s1.025 0.949 1.863 0.949c0.283 0 0.532-0.033 0.746-0.098 0.213-0.066 0.407-0.168 0.58-0.308v-2.545h-1.377v-1.054h2.603v4.082z"/>
+   <path d="m370.02 406.9h7.23v1.079h-2.965v8.398h-1.288v-8.398h-2.978v-1.079z" fill="#bfbfbf"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)">
+   <path d="m384.36 416.04c-0.325 0.173-0.66 0.304-1.003 0.39-0.343 0.087-0.706 0.13-1.092 0.13-1.214 0-2.157-0.43-2.827-1.289-0.671-0.859-1.007-2.067-1.007-3.625 0-1.549 0.338-2.756 1.013-3.621s1.615-1.298 2.821-1.298c0.386 0 0.749 0.043 1.092 0.13s0.678 0.217 1.003 0.39v1.314c-0.313-0.258-0.649-0.455-1.009-0.59s-0.722-0.203-1.086-0.203c-0.833 0-1.457 0.322-1.872 0.965-0.415 0.644-0.622 1.615-0.622 2.914 0 1.295 0.207 2.264 0.622 2.907 0.415 0.644 1.039 0.965 1.872 0.965 0.373 0 0.737-0.067 1.096-0.203 0.357-0.135 0.69-0.332 0.999-0.59z" fill="#eac3c5"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new">
+   <path d="m392.19 416.04c-0.325 0.173-0.66 0.304-1.003 0.39-0.343 0.087-0.706 0.13-1.092 0.13-1.214 0-2.157-0.43-2.827-1.289-0.671-0.859-1.007-2.067-1.007-3.625 0-1.549 0.338-2.756 1.013-3.621s1.615-1.298 2.821-1.298c0.386 0 0.749 0.043 1.092 0.13s0.678 0.217 1.003 0.39v1.314c-0.313-0.258-0.649-0.455-1.009-0.59s-0.722-0.203-1.086-0.203c-0.833 0-1.457 0.322-1.872 0.965-0.415 0.644-0.622 1.615-0.622 2.914 0 1.295 0.207 2.264 0.622 2.907 0.415 0.644 1.039 0.965 1.872 0.965 0.373 0 0.737-0.067 1.096-0.203 0.357-0.135 0.69-0.332 0.999-0.59z" fill="#bfbfbf"/>
+   <path d="m440.22 435.8h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.319l-0.686 2.469h-1.327zm0.774 1.13-1.353 4.85h2.704z"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)">
+   <path d="m451.72 444.94c-0.325 0.173-0.66 0.304-1.003 0.39-0.343 0.087-0.706 0.131-1.092 0.131-1.214 0-2.157-0.43-2.827-1.289-0.671-0.858-1.007-2.066-1.007-3.624 0-1.549 0.338-2.756 1.013-3.621s1.615-1.299 2.821-1.299c0.386 0 0.749 0.044 1.092 0.131s0.678 0.217 1.003 0.39v1.314c-0.313-0.258-0.649-0.455-1.009-0.591-0.36-0.135-0.722-0.203-1.086-0.203-0.833 0-1.457 0.322-1.872 0.965-0.415 0.644-0.622 1.615-0.622 2.914 0 1.295 0.207 2.264 0.622 2.907s1.039 0.965 1.872 0.965c0.373 0 0.737-0.067 1.096-0.203 0.357-0.136 0.69-0.332 0.999-0.591z" fill="#cf0a10"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new">
+   <path d="m459.75 444.5c-0.343 0.317-0.729 0.558-1.158 0.721-0.43 0.162-0.895 0.244-1.394 0.244-1.202 0-2.137-0.431-2.806-1.292s-1.003-2.068-1.003-3.621c0-1.549 0.339-2.756 1.016-3.621s1.618-1.299 2.824-1.299c0.398 0 0.779 0.057 1.143 0.169s0.716 0.282 1.054 0.511v1.313c-0.343-0.325-0.693-0.565-1.054-0.72-0.359-0.154-0.74-0.232-1.143-0.232-0.833 0-1.459 0.323-1.875 0.969-0.417 0.646-0.626 1.615-0.626 2.91 0 1.316 0.202 2.29 0.606 2.923s1.025 0.949 1.863 0.949c0.283 0 0.532-0.033 0.746-0.099 0.213-0.065 0.407-0.168 0.58-0.308v-2.546h-1.377v-1.054h2.603v4.083z"/>
+   <path d="m440.22 394.69h1.555l2.901 9.477h-1.327l-0.698-2.469h-3.319l-0.686 2.469h-1.327zm0.774 1.13-1.353 4.85h2.704z"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)">
+   <path d="m451.72 403.83c-0.325 0.173-0.66 0.304-1.003 0.39-0.343 0.087-0.706 0.13-1.092 0.13-1.214 0-2.157-0.43-2.827-1.289-0.671-0.859-1.007-2.067-1.007-3.625 0-1.549 0.338-2.756 1.013-3.621s1.615-1.298 2.821-1.298c0.386 0 0.749 0.043 1.092 0.13s0.678 0.217 1.003 0.39v1.314c-0.313-0.258-0.649-0.455-1.009-0.59s-0.722-0.203-1.086-0.203c-0.833 0-1.457 0.322-1.872 0.965-0.415 0.644-0.622 1.615-0.622 2.914 0 1.295 0.207 2.264 0.622 2.907 0.415 0.644 1.039 0.965 1.872 0.965 0.373 0 0.737-0.067 1.096-0.203 0.357-0.135 0.69-0.332 0.999-0.59z" fill="#cf0a10"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new">
+   <path d="m459.75 403.39c-0.343 0.317-0.729 0.558-1.158 0.721-0.43 0.163-0.895 0.244-1.394 0.244-1.202 0-2.137-0.431-2.806-1.292s-1.003-2.068-1.003-3.622c0-1.549 0.339-2.756 1.016-3.621s1.618-1.298 2.824-1.298c0.398 0 0.779 0.056 1.143 0.168s0.716 0.282 1.054 0.511v1.314c-0.343-0.326-0.693-0.566-1.054-0.72-0.359-0.154-0.74-0.232-1.143-0.232-0.833 0-1.459 0.323-1.875 0.968-0.417 0.646-0.626 1.615-0.626 2.91 0 1.316 0.202 2.291 0.606 2.923s1.025 0.949 1.863 0.949c0.283 0 0.532-0.033 0.746-0.098 0.213-0.066 0.407-0.168 0.58-0.308v-2.545h-1.377v-1.054h2.603v4.082z"/>
+   <path d="m437.45 406.9h7.23v1.079h-2.965v8.398h-1.288v-8.398h-2.978v-1.079z" fill="#bfbfbf"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)">
+   <path d="m451.99 415.59c-0.343 0.317-0.729 0.558-1.158 0.721-0.43 0.163-0.895 0.244-1.394 0.244-1.202 0-2.137-0.431-2.806-1.292s-1.003-2.068-1.003-3.622c0-1.549 0.339-2.756 1.016-3.621s1.618-1.298 2.824-1.298c0.398 0 0.779 0.056 1.143 0.168s0.716 0.282 1.054 0.511v1.314c-0.343-0.326-0.693-0.566-1.054-0.72-0.359-0.154-0.74-0.232-1.143-0.232-0.833 0-1.459 0.323-1.875 0.968-0.417 0.646-0.626 1.615-0.626 2.91 0 1.316 0.202 2.291 0.606 2.923s1.025 0.949 1.863 0.949c0.283 0 0.532-0.033 0.746-0.098 0.213-0.066 0.407-0.168 0.58-0.308v-2.545h-1.377v-1.054h2.603v4.082z" fill="#e9cdcf"/>
+  </g>
+  <g transform="matrix(.26458 0 0 .26458 98.356 -40.841)" enable-background="new">
+   <path d="m459.62 416.04c-0.325 0.173-0.66 0.304-1.003 0.39-0.343 0.087-0.706 0.13-1.092 0.13-1.214 0-2.157-0.43-2.827-1.289-0.671-0.859-1.007-2.067-1.007-3.625 0-1.549 0.338-2.756 1.013-3.621s1.615-1.298 2.821-1.298c0.386 0 0.749 0.043 1.092 0.13s0.678 0.217 1.003 0.39v1.314c-0.313-0.258-0.649-0.455-1.009-0.59s-0.722-0.203-1.086-0.203c-0.833 0-1.457 0.322-1.872 0.965-0.415 0.644-0.622 1.615-0.622 2.914 0 1.295 0.207 2.264 0.622 2.907 0.415 0.644 1.039 0.965 1.872 0.965 0.373 0 0.737-0.067 1.096-0.203 0.357-0.135 0.69-0.332 0.999-0.59z" fill="#bfbfbf"/>
+  </g>
+ </g>
+ <text x="64.784447" y="70.725349" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458;white-space:pre" xml:space="preserve"><tspan x="64.784447" y="70.725349" style="font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">Lys</tspan></text>
+ <text x="85.885475" y="71.218346" style="fill:#cf0a10;font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458;white-space:pre" xml:space="preserve"><tspan x="85.885475" y="71.218346" style="fill:#cf0a10;font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">STOP</tspan></text>
+ <text x="112.66021" y="70.725349" style="fill:#cf0a10;font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458;white-space:pre" xml:space="preserve"><tspan x="112.66021" y="70.725349" style="fill:#cf0a10;font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">Arg</tspan></text>
+ <text x="136.3929" y="71.293915" style="fill:#cf0a10;font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458;white-space:pre" xml:space="preserve"><tspan x="136.3929" y="71.293915" style="fill:#cf0a10;font-family:DejaVu Sans, sans-serif;font-size:4.7625px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26458">Thr</tspan></text>
+ <text transform="matrix(.26458 0 0 .26458 77.092 64.175)" x="-279.92319" y="45.487766" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:14.667px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;inline-size:0;white-space:pre" xml:space="preserve"><tspan x="-279.92319" y="45.487766" style="font-family:DejaVu Sans, sans-serif;font-size:14.667px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal">Protein</tspan></text>
+ <metadata>
+  <rdf:RDF>
+   <cc:Work rdf:about="">
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>J.J.Froehlich</dc:title>
+     </cc:Agent>
+    </dc:creator>
+    <dc:rights>
+     <cc:Agent>
+      <dc:title>CC BY-SA 4.0, please give credit to the author J.J.Froehlich</dc:title>
+     </cc:Agent>
+    </dc:rights>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <text x="137.81248" y="31.013268" style="fill:#000000;font-family:DejaVu Sans, sans-serif;font-size:3.175px;font-variant-caps:normal;font-variant-east-asian:normal;font-variant-ligatures:normal;font-variant-numeric:normal;stroke-width:.26" xml:space="preserve"><tspan x="137.81248" y="31.013268" style="fill:#000000;stroke-width:.26">Non-</tspan></text>
+</svg>

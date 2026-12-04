@@ -9,7 +9,7 @@ tags: [variant-calling, HPC, how-to]
 image: ./imgs/storage-cost-optimization-cram-format-cover.png
 ---
 
-Các dự án giải trình tự toàn hệ gen (WGS) tạo ra lượng dữ liệu lớn. Chi phí phân tích đã đáng kể, nhưng theo thời gian chi phí lưu trữ thường trở thành khoản chi lớn nhất. Thách thức là giữ lại dữ liệu thô và dữ liệu align để có thể phân tích lại bằng công cụ mới, mà không phải trả cho dung lượng lưu trữ vô hạn. Bài này xem xét cách định dạng CRAM hỗ trợ việc đó: trên subset chr22 của chúng tôi, CRAM giảm dung lượng lưu trữ alignment khoảng 45% so với BAM, trong khi vẫn nén lossless và cho phép align lại. Ở phiên bản mới, [**nf-germline-short-read-variant-calling**](https://github.com/nttg8100/nf-germline-short-read-variant-calling) hỗ trợ xuất file CRAM để giảm chi phí lưu trữ và thuận tiện phân tích lại.
+Các dự án giải trình tự toàn hệ gen (WGS) tạo ra lượng dữ liệu lớn. Chi phí phân tích đã đáng kể, nhưng theo thời gian chi phí lưu trữ thường trở thành khoản chi lớn nhất. Thách thức là giữ lại dữ liệu thô và dữ liệu align để có thể phân tích lại bằng công cụ mới, mà không phải trả cho dung lượng lưu trữ vô hạn. Bài này xem xét cách định dạng CRAM hỗ trợ việc đó: trên subset chr22 được dùng ở đây, CRAM giảm dung lượng lưu trữ alignment khoảng 45% so với BAM, trong khi vẫn nén lossless và cho phép align lại. Ở phiên bản mới, [**nf-germline-short-read-variant-calling**](https://github.com/nttg8100/nf-germline-short-read-variant-calling) hỗ trợ xuất file CRAM để giảm chi phí lưu trữ và thuận tiện phân tích lại.
 
 <!--truncate-->
 
@@ -112,7 +112,7 @@ NM:i:0  MD:Z:148        MC:Z:148M      AS:i:148 XS:i:143        XA:Z:chr22,-1701
 - **FLAG:** `163` - paired-end, cặp align đúng
 - **Chromosome:** `chr22`
 - **Position:** `11016745` - tọa độ hệ gen trên chr22
-- **MAPQ:** `8` - chất lượng mapping
+- **MAPQ:** `8` - chất lượng mapping ([MAPQ nghĩa là gì](/blogs/mapping-quality-mapq))
 - **CIGAR:** `148M` - cả 148 base khớp tham chiếu
 - **Sequence:** Toàn bộ trình tự 148 base được lưu (165 ký tự)
 - **Quality:** Điểm chất lượng cho từng base (165 ký tự)
@@ -540,6 +540,10 @@ CRAM là một lựa chọn thực tế cho bài toán lưu trữ dữ liệu h�
 5. **Tiêu chuẩn:** định dạng chuẩn GA4GH hỗ trợ tính khả dụng dài hạn
 
 Bằng cách triển khai đầu ra kép BAM/CRAM, pipeline vừa giữ được tốc độ gọi biến thể trong giai đoạn phân tích vừa tiết kiệm cho lưu trữ dài hạn. Mức tiết kiệm phụ thuộc vào công cụ, dữ liệu và dịch vụ lưu trữ được dùng, nên cần đo đạc cho từng dự án.
+
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
 
 ## Tài liệu tham khảo
 

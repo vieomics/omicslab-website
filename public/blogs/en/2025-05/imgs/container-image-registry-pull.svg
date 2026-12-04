@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img">
+  <title>Container image, registry and compute node</title>
+  <desc>An image made of layers is pushed to a registry and pulled to a compute node, with a public S3 bucket as an alternative source.</desc>
+  <defs>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#6c6c6c"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="620" fill="#ffffff"/>
+
+  <!-- image -->
+  <rect x="40" y="70" width="320" height="210" rx="16" fill="#f2f2f2" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="200" y="140" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#111111">Image</text>
+  <text x="200" y="178" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">application + libraries</text>
+  <text x="200" y="204" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">+ runtime, as layers</text>
+  <text x="200" y="240" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#6c6c6c">each layer identified by digest</text>
+
+  <!-- push arrow -->
+  <line x1="360" y1="175" x2="432" y2="175" stroke="#6c6c6c" stroke-width="2" marker-end="url(#a)"/>
+  <text x="396" y="160" font-family="Inter, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#6c6c6c">push</text>
+
+  <!-- registry -->
+  <rect x="440" y="70" width="320" height="210" rx="16" fill="#f2f2f2" stroke="#c9c9c9" stroke-width="2"/>
+  <text x="600" y="140" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#111111">Registry</text>
+  <text x="600" y="178" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">serves by tag or digest</text>
+  <text x="600" y="204" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">auth · quotas · rate limits</text>
+  <text x="600" y="240" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#6c6c6c">a tag can move; a digest cannot</text>
+
+  <!-- pull arrow -->
+  <line x1="760" y1="175" x2="832" y2="175" stroke="#6c6c6c" stroke-width="2" marker-end="url(#a)"/>
+  <text x="796" y="160" font-family="Inter, Arial, sans-serif" font-size="17" text-anchor="middle" fill="#6c6c6c">pull</text>
+
+  <!-- compute -->
+  <rect x="840" y="70" width="320" height="210" rx="16" fill="#eef4ea" stroke="#b9c9b0" stroke-width="2"/>
+  <text x="1000" y="140" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#111111">Compute node</text>
+  <text x="1000" y="178" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">pull, then run</text>
+  <text x="1000" y="204" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">no install on the host</text>
+  <text x="1000" y="240" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#6c6c6c">same bytes, same run</text>
+
+  <!-- S3 -->
+  <rect x="240" y="390" width="720" height="150" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="600" y="442" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" fill="#111111">Omicslab public S3 bucket</text>
+  <text x="600" y="478" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">s3://omicslab/data/images/</text>
+  <text x="600" y="504" font-family="Inter, Arial, sans-serif" font-size="18" font-style="italic" text-anchor="middle" fill="#555555">public read, no credentials</text>
+
+  <!-- dashed path to compute -->
+  <path d="M960 390 L960 340 L1000 340 L1000 286" fill="none" stroke="#6c6c6c" stroke-width="2" stroke-dasharray="7 6" marker-end="url(#a)"/>
+  <text x="1010" y="362" font-family="Inter, Arial, sans-serif" font-size="16" fill="#6c6c6c">fetch a common</text>
+  <text x="1010" y="382" font-family="Inter, Arial, sans-serif" font-size="16" fill="#6c6c6c">image, no account</text>
+</svg>

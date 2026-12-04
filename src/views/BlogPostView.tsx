@@ -8,6 +8,7 @@ import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
 import { formatDate } from "@/i18n/date";
 import { localizePath } from "@/i18n/paths";
+import { tagLabel } from "@/utils/tagLabel";
 import { siteUrl } from "@/i18n/site";
 import { TocItem } from "@/utils/toc";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/utils/structuredData";
@@ -24,6 +25,7 @@ interface BlogPostViewProps {
   coverImage: string;
   author: string;
   authorImage: string;
+  authorWall?: string | null;
   authorTitle?: string | null;
   authorScholar?: string | null;
   authorLinkedin?: string | null;
@@ -49,6 +51,7 @@ export default function BlogPostView({
   coverImage,
   author,
   authorImage,
+  authorWall,
   authorTitle,
   authorScholar,
   authorLinkedin,
@@ -61,9 +64,7 @@ export default function BlogPostView({
   readingTime = 0,
   headings,
   relatedPosts,
-  translationSlug,
 }: BlogPostViewProps) {
-  const otherLocale: Locale = locale === "vi" ? "en" : "vi";
   const postingJsonLd = blogPostingJsonLd({
     locale,
     slug,
@@ -97,10 +98,10 @@ export default function BlogPostView({
 
       <section className="section-pad">
         <div className="page-width">
-          <header>
+          <header className="lg:grid lg:grid-cols-12 lg:gap-x-14">
             <nav
               aria-label={dict.common.breadcrumb}
-              className="micro-label text-muted mb-8 flex flex-wrap items-center gap-2"
+              className="micro-label text-muted mb-8 flex flex-wrap items-center gap-2 lg:col-span-8"
             >
               <Link
                 href={localizePath("/", locale)}
@@ -119,11 +120,11 @@ export default function BlogPostView({
               <span className="text-ink line-clamp-1">{title}</span>
             </nav>
 
-            <h1 className="max-w-[880px] text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <h1 className="max-w-[900px] text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:col-span-8 lg:w-[calc(100%+3.5rem)] lg:max-w-none lg:text-5xl">
               {title}
             </h1>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted">
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted lg:col-span-8">
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-line">
                   <Image
@@ -147,14 +148,6 @@ export default function BlogPostView({
                     {readingTime} {dict.blogPage.readingTimeSuffix}
                   </span>
                 </>
-              )}
-              {translationSlug && (
-                <Link
-                  href={localizePath(`/blogs/${translationSlug}`, otherLocale)}
-                  className="btn-editorial btn-editorial-ghost min-h-0 px-4 py-2 sm:ml-auto"
-                >
-                  {dict.common.readInOtherLanguage}
-                </Link>
               )}
             </div>
           </header>
@@ -189,7 +182,7 @@ export default function BlogPostView({
                           href={`${localizePath("/blogs", locale)}?tag=${encodeURIComponent(tag)}`}
                           className="inline-flex items-center rounded-md bg-[#e4e4e4] px-3 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:bg-[#d8d8d8] hover:text-ink"
                         >
-                          {tag}
+                          {tagLabel(tag, locale)}
                         </Link>
                       ))}
                     </div>
@@ -200,62 +193,82 @@ export default function BlogPostView({
 
             <aside className="min-w-0 lg:col-span-4">
               <div className="space-y-10 lg:sticky lg:top-24">
-                <div className="rounded-3xl border border-line bg-paper-light p-6 text-center">
-                  <div className="mx-auto h-16 w-16 overflow-hidden rounded-full border border-line">
-                    <Image
-                      src={authorImage}
-                      alt={author}
-                      width={64}
-                      height={64}
-                      className="h-full w-full object-cover"
-                      unoptimized
-                    />
-                  </div>
-                  <p className="mt-4 text-xl font-bold text-ink">{author}</p>
-                  {authorTitle && (
-                    <p className="mt-2 text-sm text-muted">{authorTitle}</p>
+                <div className="overflow-hidden rounded-3xl border border-line bg-paper-light text-center">
+                  {authorWall && (
+                    <div className="relative h-28 w-full">
+                      <Image
+                        src={authorWall}
+                        alt={`${author} — profile wallpaper`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 360px"
+                        className="object-cover object-center"
+                        unoptimized
+                      />
+                    </div>
                   )}
-                  <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
-                    {authorScholar && (
-                      <a
-                        href={authorScholar}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
-                      >
-                        {dict.common.googleScholar} ↗
-                      </a>
+                  <div className="px-6 pb-6">
+                    <div
+                      className={`mx-auto h-16 w-16 overflow-hidden rounded-full border border-line ${
+                        authorWall
+                          ? "relative z-10 -mt-8 ring-4 ring-paper-light"
+                          : "mt-6"
+                      }`}
+                    >
+                      <Image
+                        src={authorImage}
+                        alt={author}
+                        width={64}
+                        height={64}
+                        className="h-full w-full object-cover"
+                        unoptimized
+                      />
+                    </div>
+                    <p className="mt-4 text-xl font-bold text-ink">{author}</p>
+                    {authorTitle && (
+                      <p className="mt-2 text-sm text-muted">{authorTitle}</p>
                     )}
-                    {authorLinkedin && (
-                      <a
-                        href={authorLinkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
-                      >
-                        {dict.common.linkedin} ↗
-                      </a>
-                    )}
-                    {authorGithub && (
-                      <a
-                        href={authorGithub}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
-                      >
-                        {dict.common.github} ↗
-                      </a>
-                    )}
-                    {authorOrcid && (
-                      <a
-                        href={authorOrcid}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
-                      >
-                        ORCID ↗
-                      </a>
-                    )}
+                    <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
+                      {authorScholar && (
+                        <a
+                          href={authorScholar}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+                        >
+                          {dict.common.googleScholar} ↗
+                        </a>
+                      )}
+                      {authorLinkedin && (
+                        <a
+                          href={authorLinkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+                        >
+                          {dict.common.linkedin} ↗
+                        </a>
+                      )}
+                      {authorGithub && (
+                        <a
+                          href={authorGithub}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+                        >
+                          {dict.common.github} ↗
+                        </a>
+                      )}
+                      {authorOrcid && (
+                        <a
+                          href={authorOrcid}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+                        >
+                          ORCID ↗
+                        </a>
+                      )}
+                  </div>
                   </div>
                 </div>
 
