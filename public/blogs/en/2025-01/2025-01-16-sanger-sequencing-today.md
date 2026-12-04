@@ -15,6 +15,10 @@ Sanger sequencing reads one template at a time, returns a trace of roughly 700�
 
 Sanger sequencing extends a primer until a chain-terminating nucleotide is incorporated, and the length of the resulting fragments reports the position of each base (Sanger et al., 1977). Modern instruments label terminators with different fluorophores and separate the products by capillary electrophoresis (Smith et al., 1986).
 
+![Chain-termination chemistry: fluorescent ddNTPs terminate primer extension, and the labelled fragments are separated by capillary electrophoresis](./imgs/sanger-chain-termination-method.png)
+
+*Figure 1 — The chain-termination method: a primer is extended until a fluorescent dideoxynucleotide is incorporated, the labelled fragments are separated by capillary gel electrophoresis, and laser detection produces the chromatogram. Diagram: [Estevezj](https://commons.wikimedia.org/wiki/File:Sanger-sequencing.svg), Wikimedia Commons, CC BY-SA 3.0 (PNG render, resized).*
+
 Two properties follow from the chemistry. Each reaction reads a single template, so a read corresponds to one PCR product or plasmid; and the signal comes from a population of molecules, so a mixed template produces mixed peaks rather than a single clean call. The output is an electropherogram, whose peak height and spacing carry as much information as the called bases.
 
 ## The jobs it still does best
@@ -26,6 +30,10 @@ Construct checking is another: a read across a cloning junction, a CRISPR target
 ## Reading a chromatogram
 
 A good trace has evenly spaced peaks, a flat baseline and clear single peaks at each position. Mixed peaks at one position usually indicate heterozygosity or a mixed template; mixed peaks from that point onward usually indicate an insertion or deletion, because the two alleles are out of register. Dye blobs, baseline noise and primer peaks at the start are technical artefacts, and quality typically declines after several hundred bases.
+
+![A readable trace (top) beside a trace that has failed (bottom)](./imgs/sanger-chromatogram-good-and-failed-trace.jpg)
+
+*Figure 2 — A readable trace (top: evenly spaced, single peaks at each position) beside one that failed (bottom: baseline noise with no interpretable signal). Chromatogram screenshot: [Tom David](https://commons.wikimedia.org/wiki/File:Chromatogram.jpg), Wikimedia Commons, Public domain.*
 
 Bidirectional reads are worth the extra reaction when a variant sits near the end of a read or when a deletion needs to be sized. The called sequence should be trimmed to the region where the trace is interpretable, and the trace itself kept alongside the call, because a correct-looking sequence can hide a low-level second allele.
 

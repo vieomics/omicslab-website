@@ -21,6 +21,10 @@ Nanopore signal also changes with base modifications, so methylation can be read
 
 Structural variation is the clearest case. Short-read callers infer deletions, duplications and inversions from depth, split reads and discordant pairs, and their sensitivity falls in segmental duplications and tandem repeats. A long read can cross the breakpoint and report the junction sequence, which is why long-read assemblies closed regions that had remained incomplete for years (Nurk et al., 2022).
 
+![Structural rearrangements inferred from read pairs mapped at unexpected distances or orientations](./imgs/mate-pair-rearrangement-detection.svg)
+
+*Figure 1 — How short reads infer structural variation: a deletion, insertion or translocation is signalled by read pairs whose mapped distance or orientation no longer matches the reference — the inference step that a long read crossing the breakpoint replaces with direct observation. Diagram: [Philippe Hupé](https://commons.wikimedia.org/wiki/File:Identification_of_genome_rearrangements_using_mate-pair_sequencing.svg), from Barillot et al., "Computational Systems Biology of Cancer" (CRC Press, 2012), Wikimedia Commons, CC BY-SA 3.0.*
+
 Repeat expansions are a second case: the size of the expansion is the clinically relevant measurement, and a read that spans the whole repeat measures it directly. Phasing, allele-specific expression, full-length isoform structure, and the assignment of methylation to a specific allele all depend on the same property.
 
 ## Where short reads still win
@@ -34,6 +38,10 @@ Expression quantification and routine genotyping are similar: long reads can do 
 Price per gigabase is only the first term. Long-read libraries often need more input DNA, and some protocols cannot start from the few nanograms a short-read library accepts. Flow cells come in different sizes, so batching matters: a small project may pay for unused capacity.
 
 Computation is the second term. Basecalling is GPU-bound, assemblies need large memory, and alignment of reads tens of kilobases long is slower per read. Storage grows with read length, and the analytical stack — variant callers, phased assemblies, methylation models — changes faster than the short-read equivalent (Amarasinghe et al., 2020). Budget for validation against a truth set, not only for sequencing.
+
+![Typical long-read analysis pipelines: basecalling, quality control, error correction, assembly, alignment and downstream analyses](./imgs/long-read-analysis-pipeline.jpg)
+
+*Figure 2 — Typical long-read analysis pipelines for SMRT and nanopore data: basecalling, quality control, error correction, assembly, alignment and downstream analyses. From [Amarasinghe et al. (2020)](https://doi.org/10.1186/s13059-020-1935-5), CC BY 4.0.*
 
 ## A practical decision rule
 

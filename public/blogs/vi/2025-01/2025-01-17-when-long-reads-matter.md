@@ -21,6 +21,10 @@ Tín hiệu nanopore cũng thay đổi theo biến đổi base, nên methyl hóa
 
 Biến thể cấu trúc là trường hợp rõ nhất. Các trình gọi đọc ngắn suy ra mất đoạn, nhân bản và đảo đoạn từ độ phủ, đọc tách và cặp bất hòa, và độ nhạy giảm trong đoạn nhân bản và vùng lặp nối tiếp. Một đọc dài có thể băng qua điểm gãy và báo cáo trình tự điểm nối, đó là lý do lắp ráp đọc dài đã đóng được những vùng còn dang dở trong nhiều năm (Nurk và cộng sự, 2022).
 
+![Biến đổi cấu trúc được suy ra từ các cặp đọc gán ở khoảng cách hoặc hướng bất thường](./imgs/mate-pair-rearrangement-detection.svg)
+
+*Hình 1 — Cách đọc ngắn suy ra biến thể cấu trúc: mất đoạn, chèn đoạn hoặc chuyển đoạn được nhận ra từ các cặp đọc mà khoảng cách hoặc hướng gán không còn khớp hệ tham chiếu — bước suy luận mà một đọc dài băng qua điểm gãy thay bằng quan sát trực tiếp. Sơ đồ: [Philippe Hupé](https://commons.wikimedia.org/wiki/File:Identification_of_genome_rearrangements_using_mate-pair_sequencing.svg), từ Barillot và cộng sự, "Computational Systems Biology of Cancer" (CRC Press, 2012), Wikimedia Commons, CC BY-SA 3.0.*
+
 Vùng lặp giãn nở là trường hợp thứ hai: kích thước giãn nở là phép đo có ý nghĩa lâm sàng, và một đọc bao trọn vùng lặp đo nó trực tiếp. Xác định pha, biểu hiện đặc thù allele, cấu trúc isoform toàn chiều dài và việc gán methyl hóa cho một allele cụ thể đều dựa trên cùng thuộc tính đó.
 
 ## Nơi đọc ngắn vẫn thắng
@@ -34,6 +38,10 @@ Với phát hiện SNP và indel ở quy mô quần thể, đọc ngắn vẫn l
 Giá niêm yết mỗi gigabase chỉ là số hạng đầu tiên. Thư viện đọc dài thường cần nhiều DNA đầu vào hơn, và một số quy trình không thể bắt đầu từ vài nanogram mà thư viện đọc ngắn chấp nhận. Flow cell có nhiều kích thước, nên việc gộp mẻ có ý nghĩa: một dự án nhỏ có thể phải trả cho công suất không dùng hết.
 
 Tính toán là số hạng thứ hai. Gọi base cần GPU, lắp ráp cần bộ nhớ lớn, và căn chỉnh các đọc dài hàng chục kilobase chậm hơn trên mỗi đọc. Dung lượng lưu trữ tăng theo độ dài đọc, và bộ công cụ phân tích — trình gọi biến thể, lắp ráp theo pha, mô hình methyl hóa — thay đổi nhanh hơn bộ tương đương cho đọc ngắn (Amarasinghe và cộng sự, 2020). Cần dự trù kinh phí kiểm chứng trên một bộ dữ liệu chuẩn, không chỉ cho giải trình tự.
+
+![Quy trình phân tích đọc dài điển hình: gọi base, kiểm soát chất lượng, hiệu chỉnh sai số, lắp ráp, căn chỉnh và các phân tích tiếp theo](./imgs/long-read-analysis-pipeline.jpg)
+
+*Hình 2 — Quy trình phân tích đọc dài điển hình cho dữ liệu SMRT và nanopore: gọi base, kiểm soát chất lượng, hiệu chỉnh sai số, lắp ráp, căn chỉnh và các phân tích tiếp theo. Từ [Amarasinghe và cộng sự (2020)](https://doi.org/10.1186/s13059-020-1935-5), CC BY 4.0.*
 
 ## Một quy tắc quyết định thực dụng
 

@@ -15,7 +15,15 @@ Tệp gọi biến thể ghi lại những vị trí mẫu khác trình tự tha
 
 Chú giải phụ thuộc vào một mô hình gene: tệp GTF hoặc GFF3 mô tả exon, transcript và vùng mã hóa. Mỗi biến thể được đối chiếu với mọi transcript trong mô hình và gán một thuật ngữ trong bộ từ vựng có kiểm soát — `missense_variant`, `stop_gained`, `splice_donor_variant`, v.v.
 
+![Các loại đột biến điểm: một thay đổi một base có thể là đồng nghĩa, missense (bảo thủ hoặc không bảo thủ) hoặc tạo codon kết thúc](./imgs/point-mutation-consequences.svg)
+
+*Hình 1 — Bộ từ vựng có kiểm soát trong thực tế: cùng một kiểu thay đổi một base có thể là không đổi (đồng nghĩa), đổi một axit amin (missense, bảo thủ hay không) hoặc tạo codon kết thúc (nonsense). Đây là nhãn ở mức trình tự, không phải ảnh hưởng đo được trên protein. Nguồn: Wikimedia Commons, [File:Point mutations-en.svg](https://commons.wikimedia.org/wiki/File:Point_mutations-en.svg); bản vẽ gốc của Jonsta247, bản chuyển SVG của Mikey641, CC BY-SA 4.0.*
+
 Một biến thể thường có nhiều hệ quả, mỗi transcript một hệ quả. Việc chọn hệ quả "nghiêm trọng nhất" là một quy ước, không phải thuộc tính của dữ liệu, và các pipeline xếp hạng thuật ngữ theo cách khác nhau.
+
+![Một pre-mRNA có thể được cắt ghép thành các mRNA khác nhau, tạo ra các dạng protein khác nhau](./imgs/alternative-splicing-isoforms.jpg)
+
+*Hình 2 — Vì sao một biến thể có thể mang nhiều hệ quả: cùng một pre-mRNA có thể được cắt ghép thành các mRNA và protein khác nhau, nên hệ quả của biến thể được đánh giá theo từng transcript, và hai công cụ có thể báo thuật ngữ khác nhau cho cùng một vị trí. Nguồn: Wikimedia Commons, [File:Splicing overview.jpg](https://commons.wikimedia.org/wiki/File:Splicing_overview.jpg); tác giả Agathman, CC BY-SA 3.0.*
 
 ## VEP và SnpEff: cùng công việc, mặc định khác nhau
 

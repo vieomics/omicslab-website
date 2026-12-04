@@ -15,7 +15,15 @@ Non-invasive prenatal testing (NIPT) analyses small fragments of cell-free DNA c
 
 During pregnancy, placental trophoblast cells release DNA fragments into the maternal bloodstream. This cell-free DNA (cfDNA) is short, mostly under 200 base pairs, and is cleared within hours. A fraction of it — commonly reported around 10% of the cfDNA in maternal plasma, though the value varies between pregnancies — comes from the placenta and therefore mirrors the fetal genome. NIPT sequences thousands to millions of these fragments and compares the representation of chromosomes against the pattern expected for the maternal background.
 
+![Chorionic villi with fetal vessels sit in the intervillous space filled with maternal blood; apoptotic trophoblasts release DNA fragments into the maternal circulation](./imgs/cffdna-placental-shedding.png)
+
+*Figure 1 — The placental origin of the cfDNA measured by the test: chorionic villi (carrying fetal vessels) are bathed in maternal blood in the intervillous space, and apoptotic trophoblasts shed DNA fragments into the maternal circulation. The image was rendered from the original PDF at 150 dpi; no other changes were made. Source: Wikimedia Commons, [File:Cell free fetal DNA shedding into maternal bloodstream.pdf](https://commons.wikimedia.org/wiki/File:Cell_free_fetal_DNA_shedding_into_maternal_bloodstream.pdf); author Swils6, CC BY-SA 3.0.*
+
 Early proof-of-principle studies in 2008 showed that massively parallel sequencing of maternal plasma could distinguish fetal trisomy 21 from euploid pregnancies (Fan et al., 2008). The fragment mixture also contains the mother's own DNA, so any maternal chromosomal abnormality, maternal copy-number variant, or cancer-related mosaicism can complicate the interpretation.
+
+![Overview of a cfDNA prenatal test: the sample mixes fetal and maternal DNA; targets include chromosomal abnormalities, CNVs, microdeletions and SNPs; methods include massively parallel sequencing, selective sequencing and SNP analysis; the analysis is counting or genotyping](./imgs/nipt-samples-methods-analysis.png)
+
+*Figure 2 — The steps of a cfDNA prenatal test as summarised by Carbone et al. (2021): the sample is a mixture of placental and maternal DNA, the targets range from whole-chromosome abnormalities to SNPs, massively parallel sequencing is one of several possible methods, and the data analysis reduces to counting or genotyping. Source: Wikimedia Commons, [File:Genes-12-00015-g001-550 (1).webp](https://commons.wikimedia.org/wiki/File:Genes-12-00015-g001-550_%281%29.webp); Carbone et al., *Genes* 2021 (MDPI), CC BY 4.0.*
 
 ## What it screens reasonably well
 

@@ -17,6 +17,10 @@ Gọi germline kiểm định với giả thuyết không là không có biến 
 
 Gọi somatic có giả thuyết không khác. Mọi vị trí được kỳ vọng mang kiểu gene germline của bệnh nhân, và công cụ đang tìm một allele thứ hai, đặc trưng của u, nằm trên nền đó. Tần suất allele 0,02 có thể có nghĩa trong một mẫu u giải trình tự sâu, nhưng cùng giá trị đó ở mẫu germline thường là nhiễu. Vì vậy các ngưỡng không thể dùng thay cho nhau.
 
+![Các kiểu đột biến: đột biến di truyền qua dòng mầm có mặt ở mọi tế bào; đột biến de novo xuất hiện ở con; đột biến sinh dưỡng phát sinh sau thụ tinh và chỉ ảnh hưởng một phần tế bào](./imgs/mutation-germline-de-novo-somatic.png)
+
+*Hình — Đột biến di truyền, de novo và sinh dưỡng. Biến thể di truyền hoặc de novo có mặt ở mọi tế bào của con — tần suất allele gần 50% hoặc 100% mà bộ gọi germline kỳ vọng — còn đột biến sinh dưỡng phát sinh sau thụ tinh và chỉ có mặt trong một phần tế bào, tình huống mà bộ gọi chỉ từ u hay ghép cặp u–normal phải xử lý. Nguồn: Wikimedia Commons, [File:Mutation inherited, de novo, somatic.png](https://commons.wikimedia.org/wiki/File:Mutation_inherited,_de_novo,_somatic.png); Donald Freed, Eric L. Stevens và Jonathan Pevsner, CC BY-SA 4.0.*
+
 ## Vì sao mẫu normal ghép cặp làm thay đổi phép kiểm định
 
 Khi có mẫu normal ghép cặp, công cụ so sánh cùng một vị trí ở hai mẫu của cùng một cá nhân. Biến thể có ở cả hai bị lọc như germline; biến thể chỉ có ở u là ứng viên somatic. Mẫu normal cũng cho ước lượng cục bộ về tỉ lệ lỗi, điều kiện để gọi được tần suất allele thấp, và hỗ trợ các bộ lọc thiên lệch hướng read cùng nhiễm chéo.

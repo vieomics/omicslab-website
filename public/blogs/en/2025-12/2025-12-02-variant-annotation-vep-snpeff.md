@@ -15,7 +15,15 @@ A variant call file records where a sample differs from a reference sequence; it
 
 Annotation depends on a gene model: a GTF or GFF3 file describing exons, transcripts and coding sequences. Each variant is compared with every transcript in that model and assigned a term from a controlled vocabulary — `missense_variant`, `stop_gained`, `splice_donor_variant`, and so on.
 
+![Point mutation types: a single base change can be synonymous, missense (conservative or non-conservative) or nonsense](./imgs/point-mutation-consequences.svg)
+
+*Figure 1 — The controlled vocabulary in action: the same kind of single-base change can be silent (synonymous), change one amino acid (missense, conservative or not) or create a stop codon (nonsense). These are sequence-level labels, not measured effects on the protein. Source: Wikimedia Commons, [File:Point mutations-en.svg](https://commons.wikimedia.org/wiki/File:Point_mutations-en.svg); original drawing by Jonsta247, SVG conversion by Mikey641, CC BY-SA 4.0.*
+
 A variant usually has more than one consequence, one per transcript. Selecting the "most severe" is a policy choice, not a property of the data, and pipelines differ in how they rank terms.
+
+![One pre-mRNA can be spliced into different mRNAs, producing different protein isoforms](./imgs/alternative-splicing-isoforms.jpg)
+
+*Figure 2 — Why one variant can carry several consequences: the same pre-mRNA can be spliced into different mRNAs and proteins, so the consequence of a variant is assessed per transcript, and different tools can report different terms for the same site. Source: Wikimedia Commons, [File:Splicing overview.jpg](https://commons.wikimedia.org/wiki/File:Splicing_overview.jpg); author Agathman, CC BY-SA 3.0.*
 
 ## VEP and SnpEff: same task, different defaults
 

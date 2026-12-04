@@ -15,7 +15,15 @@ Xét nghiệm không xâm lấn (NIPT) phân tích các đoạn DNA tự do (cfD
 
 Trong thai kỳ, tế bào dinh dưỡng nhau thai giải phóng các đoạn DNA vào máu người mẹ. DNA tự do (cfDNA) này rất ngắn, phần lớn dưới 200 cặp base, và được thanh thản trong vòng vài giờ. Một phần trong đó — thường được công bố khoảng 10% cfDNA trong huyết tương người mẹ, tuy giá trị này thay đổi giữa các thai kỳ — đến từ nhau thai và do đó phản ánh hệ gen của thai nhi. NIPT giải trình tự từ hàng nghìn đến hàng triệu đoạn như vậy và so sánh mức đại diện của các nhiễm sắc thể với mô hình kỳ vọng theo nền tảng của người mẹ.
 
+![Nhau thai gốc mang mạch máu thai nằm trong khoang giữa lông nuôi chứa máu mẹ; tế bào dinh dưỡng qua apoptosis giải phóng các đoạn DNA vào tuần hoàn của người mẹ](./imgs/cffdna-placental-shedding.png)
+
+*Hình 1 — Nguồn gốc nhau thai của cfDNA mà xét nghiệm đo: lông nuôi nhau thai (mang mạch máu thai) nằm trong máu mẹ ở khoang giữa lông nuôi, và các tế bào dinh dưỡng qua apoptosis giải phóng các đoạn DNA vào tuần hoàn của người mẹ. Ảnh được render từ tệp PDF gốc ở 150 dpi; không thay đổi gì khác. Nguồn: Wikimedia Commons, [File:Cell free fetal DNA shedding into maternal bloodstream.pdf](https://commons.wikimedia.org/wiki/File:Cell_free_fetal_DNA_shedding_into_maternal_bloodstream.pdf); tác giả Swils6, CC BY-SA 3.0.*
+
 Các nghiên cứu chứng minh nguyên lý đầu tiên năm 2008 cho thấy giải trình tự song song quy mô lớn huyết tương người mẹ có thể phân biệt thai nhi tam nhiễm 21 với thai nhi có bộ nhiễm sắc thể bình thường (Fan và cộng sự, 2008). Hỗn hợp đoạn DNA cũng chứa DNA của chính người mẹ, do đó bất kỳ bất thường nhiễm sắc thể, biến thể số bản sao của người mẹ hay thể khảm liên quan ung thư nào ở người mẹ đều có thể làm phức tạp việc diễn giải.
+
+![Tổng quan một xét nghiệm cfDNA trước sinh: mẫu là hỗn hợp DNA thai và DNA mẹ; đích gồm bất thường nhiễm sắc thể, CNV, microdeletion và SNP; phương pháp gồm giải trình tự song song quy mô lớn, giải trình tự chọn vùng và phân tích SNP; phân tích dữ liệu là đếm hoặc genotyping](./imgs/nipt-samples-methods-analysis.png)
+
+*Hình 2 — Các bước của một xét nghiệm cfDNA trước sinh như Carbone và cộng sự (2021) tóm tắt: mẫu là hỗn hợp DNA nhau thai và DNA mẹ, đích trải từ bất thường cả nhiễm sắc thể đến SNP, giải trình tự song song quy mô lớn chỉ là một trong vài phương pháp có thể dùng, và phân tích dữ liệu cuối cùng quy về đếm hoặc genotyping. Nguồn: Wikimedia Commons, [File:Genes-12-00015-g001-550 (1).webp](https://commons.wikimedia.org/wiki/File:Genes-12-00015-g001-550_%281%29.webp); Carbone và cộng sự, *Genes* 2021 (MDPI), CC BY 4.0.*
 
 ## Sàng lọc tốt những gì
 

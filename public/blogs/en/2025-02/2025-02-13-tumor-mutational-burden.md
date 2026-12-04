@@ -33,7 +33,15 @@ The Friends of Cancer Research TMB Harmonization Project showed that TMB estimat
 
 High TMB is associated with benefit from immune checkpoint inhibitors in some tumour types. In the KEYNOTE-158 analysis, a threshold of 10 mutations per megabase was used to define TMB-high solid tumours, and the association was not uniform across cancer types. The result is a statistical association, not a prediction for an individual patient.
 
+![Diagram: mutations in the genome are transcribed and translated; some of the resulting peptides are presented by MHC molecules, and more presented mutations raise the chance of T-cell recognition](./imgs/tmb-mhc-antigen-presentation.jpg)
+
+*Figure 1 — Why mutation count can matter for immunotherapy: tumour mutations are transcribed and translated, and some of the resulting peptides are presented by MHC molecules on the cell surface; with more presented mutations, T-cell recognition becomes more likely. This is the biological basis of the association between high TMB and response to immune checkpoint inhibitors in some tumour types. Source: Wikimedia Commons, [File:TMB-Antigen Association.jpg](https://commons.wikimedia.org/wiki/File:TMB-Antigen_Association.jpg); author Ryanrile, CC BY-SA 4.0.*
+
 Several biological states raise TMB without being equivalent to it. Mismatch-repair deficiency and microsatellite instability produce very high mutation counts, and POLE proofreading defects do the same. Smoking and ultraviolet exposure leave characteristic mutational signatures and increase TMB. Paediatric tumours and many hormone-driven cancers tend to have low TMB. Intratumour heterogeneity means that a single biopsy may not represent the whole tumour.
+
+![Boxplot of TMB values (log scale, mutations per megabase) across TCGA cancer types, from skin cutaneous melanoma down to acute myeloid leukaemia](./imgs/tmb-tcga-cancer-types-boxplot.png)
+
+*Figure 2 — TMB distributions across TCGA tumour types (log scale), calculated with the Friends of Cancer Research harmonisation method (Merino et al., 2020). The values span orders of magnitude between tumour types, which is one reason a single cutoff is not directly transferable between cancer types. Source: Wikimedia Commons, [File:Tmb all samples.png](https://commons.wikimedia.org/wiki/File:Tmb_all_samples.png); author FaezeKe, CC BY-SA 4.0.*
 
 | Component | Why it matters | What to report |
 |---|---|---|

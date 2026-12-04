@@ -33,7 +33,15 @@ Dự án Hài hòa TMB của Friends of Cancer Research cho thấy ước lượ
 
 TMB cao có liên quan đến lợi ích từ thuốc ức chế điểm kiểm soát miễn dịch ở một số loại khối u. Trong phân tích KEYNOTE-158, ngưỡng 10 đột biến trên megabase được dùng để định nghĩa khối u đặc TMB cao, và mối liên quan không đồng nhất giữa các loại ung thư. Kết quả là liên quan thống kê ở mức nhóm, không phải dự đoán cho một cá nhân.
 
+![Sơ đồ: đột biến trong hệ gen được phiên mã và dịch mã; một số peptide tạo ra được trình bày bởi phân tử MHC, và càng nhiều đột biến được trình bày thì tế bào T càng dễ nhận diện](./imgs/tmb-mhc-antigen-presentation.jpg)
+
+*Hình 1 — Vì sao số đột biến có thể quan trọng với miễn dịch trị liệu: đột biến khối u được phiên mã và dịch mã, và một số peptide tạo ra được trình bày bởi phân tử MHC trên bề mặt tế bào; khi nhiều đột biến được trình bày hơn, tế bào T dễ nhận diện hơn. Đây là cơ sở sinh học của mối liên quan giữa TMB cao và đáp ứng với thuốc ức chế điểm kiểm soát miễn dịch ở một số loại khối u. Nguồn: Wikimedia Commons, [File:TMB-Antigen Association.jpg](https://commons.wikimedia.org/wiki/File:TMB-Antigen_Association.jpg); tác giả Ryanrile, CC BY-SA 4.0.*
+
 Một số trạng thái sinh học làm tăng TMB mà không tương đương với nó. Thiếu hụt hệ sửa chữa bắt cặp sai và bất ổn định vi vệ tinh tạo ra số đột biến rất cao, và khiếm khuyết chức năng sửa lỗi sao chép của POLE cũng vậy. Hút thuốc và tia tử ngoại để lại chữ ký đột biến đặc trưng và làm tăng TMB. Khối u nhi khoa và nhiều ung thư phụ thuộc hormone thường có TMB thấp. Tính không đồng nhất trong khối u nghĩa là một sinh thiết có thể không đại diện cho toàn bộ khối u.
+
+![Boxplot giá trị TMB (thang log, số đột biến trên megabase) theo các loại ung thư TCGA, từ u hắc tố da đến leukemia tủy cấp](./imgs/tmb-tcga-cancer-types-boxplot.png)
+
+*Hình 2 — Phân bố TMB theo các loại khối u TCGA (thang log), tính theo phương pháp hài hòa của Friends of Cancer Research (Merino và cộng sự, 2020). Giá trị chênh nhau hàng cấp số giữa các loại khối u — một lý do khiến một ngưỡng duy nhất không thể chuyển dùng trực tiếp giữa các loại ung thư. Nguồn: Wikimedia Commons, [File:Tmb all samples.png](https://commons.wikimedia.org/wiki/File:Tmb_all_samples.png); tác giả FaezeKe, CC BY-SA 4.0.*
 
 | Thành phần | Vì sao quan trọng | Cần báo cáo |
 |---|---|---|

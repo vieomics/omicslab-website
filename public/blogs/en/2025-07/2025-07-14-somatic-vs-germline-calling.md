@@ -17,6 +17,10 @@ Germline calling tests against a null of no variant, with the expectation that a
 
 Somatic calling has a different null. Every site is expected to carry the patient's germline genotype, and the caller looks for a second, tumour-specific allele on top of it. An allele fraction of 0.02 may be meaningful in a deep tumour sample, while the same value in a germline sample is usually noise. The thresholds are not interchangeable.
 
+![Mutation patterns: a mutation inherited through the germline is present in every cell; de novo mutations appear in the child; somatic mutations arise after fertilisation and affect only a fraction of cells](./imgs/mutation-germline-de-novo-somatic.png)
+
+*Figure — Inherited, de novo and somatic mutation patterns. An inherited or de novo variant is present in every cell of the child — the roughly 50% or 100% allele fraction a germline caller expects — while a somatic mutation arises after fertilisation and is present in only a fraction of cells, the situation a tumour-only or paired tumour–normal caller has to resolve. Source: Wikimedia Commons, [File:Mutation inherited, de novo, somatic.png](https://commons.wikimedia.org/wiki/File:Mutation_inherited,_de_novo,_somatic.png); Donald Freed, Eric L. Stevens and Jonathan Pevsner, CC BY-SA 4.0.*
+
 ## Why a matched normal changes the test
 
 With a matched normal, the caller compares the same site in two samples from the same individual. A variant seen in both is filtered as germline; a variant seen only in the tumour is a somatic candidate. The normal also provides a local estimate of the error rate, which allows low allele fractions to be called at all, and it supports orientation-bias and contamination filters.

@@ -15,6 +15,10 @@ Giải trình tự Sanger đọc từng khuôn một, trả về sắc đồ dà
 
 Giải trình tự Sanger kéo dài primer cho đến khi một nucleotide kết thúc chuỗi được gắn vào, và độ dài các đoạn tạo thành cho biết vị trí của từng base (Sanger và cộng sự, 1977). Thiết bị hiện đại gắn huỳnh quang khác nhau cho các terminator và tách sản phẩm bằng điện di mao quản (Smith và cộng sự, 1986).
 
+![Hoá học kết thúc chuỗi: ddNTP gắn huỳnh quang kết thúc kéo dài primer, và các đoạn được tách bằng điện di mao quản](./imgs/sanger-chain-termination-method.png)
+
+*Hình 1 — Phương pháp kết thúc chuỗi: primer được kéo dài cho đến khi một dideoxynucleotide gắn huỳnh quang được gắn vào, các đoạn được tách bằng điện di gel mao quản, và dò laser cho ra sắc đồ. Sơ đồ: [Estevezj](https://commons.wikimedia.org/wiki/File:Sanger-sequencing.svg), Wikimedia Commons, CC BY-SA 3.0 (bản PNG, đã thu nhỏ).*
+
 Có hai tính chất đi kèm hóa học này. Mỗi phản ứng đọc một khuôn, nên một đọc ứng với một sản phẩm PCR hoặc một plasmid; và tín hiệu đến từ cả một quần thể phân tử, nên khuôn trộn sẽ cho đỉnh trộn thay vì một lời gọi sạch. Đầu ra là sắc đồ điện di, nơi chiều cao và khoảng cách đỉnh mang lượng thông tin không kém các base được gọi.
 
 ## Những việc nó vẫn làm tốt nhất
@@ -26,6 +30,10 @@ Kiểm tra cấu trúc là việc tiếp theo: một đọc băng qua điểm n�
 ## Đọc sắc đồ
 
 Một sắc đồ tốt có đỉnh cách đều, đường nền phẳng và đỉnh đơn rõ ở từng vị trí. Đỉnh trộn tại một vị trí thường chỉ dị hợp tử hoặc khuôn trộn; đỉnh trộn từ một điểm trở đi thường chỉ có thêm hoặc mất đoạn, vì hai allele lệch nhau. Vệt thuốc nhuộm, nhiễu nền và đỉnh primer ở đầu là hiện tượng kỹ thuật, và chất lượng thường giảm sau vài trăm base.
+
+![Trace còn đọc được (trên) bên cạnh một trace hỏng (dưới)](./imgs/sanger-chromatogram-good-and-failed-trace.jpg)
+
+*Hình 2 — Trace còn đọc được (trên: đỉnh đơn cách đều ở từng vị trí) bên cạnh một trace hỏng (dưới: nhiễu nền, không còn tín hiệu diễn giải được). Ảnh chụp sắc đồ: [Tom David](https://commons.wikimedia.org/wiki/File:Chromatogram.jpg), Wikimedia Commons, Public domain.*
 
 Đọc hai chiều đáng tốn thêm một phản ứng khi biến thể nằm gần cuối đọc hoặc khi cần xác định kích thước một đoạn mất. Trình tự được gọi nên được cắt về vùng sắc đồ còn diễn giải được, và nên lưu cả sắc đồ bên cạnh lời gọi, vì một trình tự trông đúng vẫn có thể che allele thứ hai ở mức thấp.
 
