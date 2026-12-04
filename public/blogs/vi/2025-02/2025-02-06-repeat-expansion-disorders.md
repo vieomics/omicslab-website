@@ -52,6 +52,35 @@ Quy tắc thực tế được nêu trong các bài phương pháp là giải tr
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích genomics lâm sàng trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
+## Thực hành
+
+Ví dụ này stream alignment của GIAB HG002 vào IGV Web thay vì tải BAM. Bốn cặp BAM/BAI được nạp cùng lúc — Illumina 60×, MGI/BGI 100×, ONT ultralong và PacBio HiFi — và trang chỉ lấy index cùng các read trong vùng đang xem.
+
+Clone kho mã và mở trang cục bộ:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/repeat-expansion-igv
+pixi install
+pixi run serve
+```
+
+Mở `http://localhost:8000/?locus=chr4:3,074,850-3,074,960` cho đoạn lặp CAG của HTT:
+
+![IGV Web với các track Illumina, MGI, ONT và PacBio tại đoạn lặp CAG của HTT](./imgs/repeat-expansion-igv-htt.png)
+
+*Hình 3 — Đoạn lặp CAG của HTT trong IGV Web. Thước trình tự chứa đoạn CAG; bốn track cho thấy mỗi công nghệ phủ vùng này thế nào. GIAB HG002 là mẫu đối chứng bình thường, nên đây là cách xem bằng chứng, không phải kiểu gene.*
+
+Chuyển sang đoạn lặp mononucleotide BAT-25 bằng `?locus=chr4:55,598,000-55,598,100`:
+
+![IGV Web với bốn công nghệ giải trình tự tại locus MSI BAT-25](./imgs/repeat-expansion-igv-bat25.png)
+
+*Hình 4 — BAT-25 trên cùng bốn công nghệ. Đoạn T hiện trong thước trình tự; một khối u có bất ổn định vi vệ tinh sẽ cho đoạn ngắn hơn và phân bố độ dài read khác.*
+
+Cùng trang này dùng được cho DMPK, FMR1, C9orf72 hoặc bất kỳ marker lặp/MSI nào: đổi tham số `locus`, hoặc thay URL BAM/BAI trong `index.html` bằng mẫu cần xem. BAM vẫn nằm trên server công khai; trình duyệt dùng HTTP range request nên không tải toàn bộ tệp.
+
+Ví dụ đầy đủ: [repeat-expansion-igv](https://github.com/vieomics/solutions/tree/main/repeat-expansion-igv).
+
 ## Tài liệu tham khảo
 
 - Gatchel và Zoghbi (2005), *Nature Genetics* — [doi:10.1038/ng1591](https://doi.org/10.1038/ng1591)

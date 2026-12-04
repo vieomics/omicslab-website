@@ -39,6 +39,27 @@ Phân bố điểm số của nhóm MSI-high và nhóm ổn định microsatelli
 
 Ba đặc điểm của dữ liệu quan trọng hơn việc chọn công cụ. Thứ nhất, mô bình thường đi kèm cho bộ ước lượng một đường cơ sở theo từng bệnh nhân; gọi chỉ từ khối u là khả thi nhưng kém bền hơn. Thứ hai, panel hoặc xét nghiệm phải chứa đủ vị trí microsatellite có thông tin — cùng nghiên cứu đó cho thấy độ chính xác giảm khi các vị trí bị bỏ bớt. Thứ ba, các đặc điểm chất lượng như hư hại do FFPE làm dịch phân bố độ dài và có thể trông giống bất ổn, nên chất lượng mẫu đáng được xem lại trước khi tin một điểm số nằm gần ngưỡng.
 
+## Thực hành
+
+Trang IGV Web từ ví dụ giãn nở lặp lại cũng có preset BAT-25. Trang stream alignment GIAB HG002 của Illumina, MGI/BGI, ONT và PacBio qua HTTPS; chỉ index BAM và các read trong vùng đang xem được tải.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/repeat-expansion-igv
+pixi install
+pixi run serve
+```
+
+Mở `http://localhost:8000/?locus=chr4:55,598,000-55,598,100`:
+
+![IGV Web tại locus MSI BAT-25 với bốn công nghệ giải trình tự](./imgs/repeat-expansion-igv-bat25.png)
+
+*Hình — BAT-25 trong IGV Web. Đoạn T nằm phía trên các track; bốn công nghệ cho thấy cùng một đoạn lặp được phủ thế nào. GIAB HG002 là mẫu đối chứng bình thường nên đoạn ổn định — thay URL BAM/BAI bằng mẫu khối u để xem marker bất ổn.*
+
+Điểm chính là cách xem bằng chứng: độ dài read, độ dài đoạn lặp và phân bố alignment trên đoạn lặp đều nhìn thấy trước khi tin vào bất kỳ caller nào. Cùng trang nhận marker MSI khác qua tham số `locus`.
+
+Ví dụ đầy đủ: [repeat-expansion-igv](https://github.com/vieomics/solutions/tree/main/repeat-expansion-igv).
+
 ## Trên nền tảng
 
 `nf-core/sarek` có bước ước lượng MSI ngay trong gọi biến thể: MSIsensorpro cho cặp khối u–mô bình thường và MSIsensor2 cho mẫu chỉ có khối u, được chọn bằng `--tools`. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), và các tệp điểm MSI được trả về cùng với VCF.

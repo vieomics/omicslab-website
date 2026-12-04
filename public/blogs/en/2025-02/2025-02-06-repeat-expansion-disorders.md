@@ -52,6 +52,35 @@ The practical rule reported across methods papers is that short-read whole-genom
 **Have your own data?** Omicslab runs clinical-genomics analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
+## Practice
+
+The example streams GIAB HG002 alignments into IGV Web instead of downloading a BAM. Four BAM/BAI pairs are loaded together — Illumina 60×, MGI/BGI 100×, ONT ultralong and PacBio HiFi — and the page fetches only the index and the reads in the current view.
+
+Clone the repository and start the local page:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/repeat-expansion-igv
+pixi install
+pixi run serve
+```
+
+Open `http://localhost:8000/?locus=chr4:3,074,850-3,074,960` for the HTT CAG repeat:
+
+![IGV Web with Illumina, MGI, ONT and PacBio tracks at the HTT CAG repeat](./imgs/repeat-expansion-igv-htt.png)
+
+*Figure 3 — The HTT CAG repeat in IGV Web. The sequence ruler contains the CAG tract; the four tracks show how each technology covers it. GIAB HG002 is a normal control, so this is an inspection pattern, not a genotype.*
+
+Switch to the BAT-25 mononucleotide repeat with `?locus=chr4:55,598,000-55,598,100`:
+
+![IGV Web with four sequencing technologies at the BAT-25 MSI locus](./imgs/repeat-expansion-igv-bat25.png)
+
+*Figure 4 — BAT-25 in the same four technologies. The T-tract is visible in the ruler; a tumour with microsatellite instability would show a shortened tract and a different read-length distribution.*
+
+The same page works for DMPK, FMR1, C9orf72 or any other repeat or MSI marker: change the `locus` parameter, or replace the BAM/BAI URLs in `index.html` with the sample you want to inspect. The BAMs stay on the public server; the browser uses HTTP range requests, so no full copy is made.
+
+Full example: [repeat-expansion-igv](https://github.com/vieomics/solutions/tree/main/repeat-expansion-igv).
+
 ## References
 
 - Gatchel and Zoghbi (2005), *Nature Genetics* — [doi:10.1038/ng1591](https://doi.org/10.1038/ng1591)

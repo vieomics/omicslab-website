@@ -39,6 +39,27 @@ The score distributions of MSI-high and microsatellite-stable tumours overlap to
 
 Three aspects of the data matter more than the choice of tool. First, a matched normal gives the estimator a per-patient baseline; tumour-only calling is possible but less robust. Second, the panel or assay must contain enough informative microsatellite loci — the same study found accuracy degraded as loci were removed. Third, quality features such as FFPE-related damage shift length distributions and can look like instability, so sample quality is worth reviewing before trusting a borderline score.
 
+## Practice
+
+The IGV Web page from the repeat-expansion example also has a BAT-25 preset. It streams GIAB HG002 Illumina, MGI/BGI, ONT and PacBio alignments over HTTPS; only the BAM index and the reads in the current view are fetched.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/repeat-expansion-igv
+pixi install
+pixi run serve
+```
+
+Open `http://localhost:8000/?locus=chr4:55,598,000-55,598,100`:
+
+![IGV Web at the BAT-25 MSI locus with four sequencing technologies](./imgs/repeat-expansion-igv-bat25.png)
+
+*Figure — BAT-25 in IGV Web. The T-tract is visible above the tracks; the four technologies show how the same repeat is covered. GIAB HG002 is a normal control, so the tract is stable — replace the BAM/BAI URLs with a tumour sample to inspect an unstable marker.*
+
+The point is the inspection pattern: read length, tract length and the distribution of alignments across the repeat are visible before any caller is trusted. The same page accepts any other MSI marker through the `locus` parameter.
+
+Full example: [repeat-expansion-igv](https://github.com/vieomics/solutions/tree/main/repeat-expansion-igv).
+
 ## On the platform
 
 `nf-core/sarek` includes MSI estimation in its variant-calling step: MSIsensorpro for paired tumour–normal samples and MSIsensor2 for tumour-only samples, selected with `--tools`. The pipeline, its parameters and its containers are documented at [nf-co.re/sarek](https://nf-co.re/sarek). On Omicslab it runs as an Analysis job, and the MSI score files are returned alongside the VCFs.
