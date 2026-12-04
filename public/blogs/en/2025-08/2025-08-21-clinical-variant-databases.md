@@ -27,11 +27,19 @@ A variant database is not a verdict. ClinVar collects clinical assertions, dbSNP
 
 *Table 1 — What each variant database answers, and what it does not.*
 
+![How ClinVar records are organised: submitted records (SCV accessions) from different laboratories are aggregated by variation into a VCV record, and into RCV records per variation–disease combination](./imgs/clinvar-scv-rcv-aggregation.jpg)
+
+*Figure 1 — What sits behind one row of Table 1: several submitted records (SCV accessions) from different laboratories about the same variation are aggregated into a VCV record, and joined with a condition into RCV records. Submissions for the same variant can disagree, which is why a "ClinVar says" that can be relied on carries the review status and a release date, not only the final label. From [Landrum et al. (2018), *Nucleic Acids Research* 46:D1062–D1067](https://doi.org/10.1093/nar/gkx1153); work of US Government employees, in the public domain; figure file via [PMC5753237](https://pmc.ncbi.nlm.nih.gov/articles/PMC5753237/), used unchanged.*
+
 ## How to read them together
 
 A germline interpretation usually starts with frequency: an allele that is common in the population is unlikely to explain a rare Mendelian disease. Frequency is then combined with consequence, segregation and clinical assertions. ACMG/AMP defines the evidence categories and the combination rules [4]; the databases supply evidence for a few of those categories, not the classification itself.
 
 For somatic work the order changes. Tumour-only data cannot distinguish germline from somatic without a matched normal, and COSMIC provides context rather than proof. A variant absent from a population database is not automatically somatic.
+
+![COSMIC gene histogram for TP53: counts of substitutions along the coding sequence, insertions and deletions, copy-number gain and loss, and over- and under-expression observed in tumours](./imgs/cosmic-tp53-histogram.jpg)
+
+*Figure 2 — The somatic counterpart: COSMIC compiles observations of tumour mutations, shown here as the gene histogram for TP53 — substitution counts along the coding sequence, indels, copy-number and expression changes, each counted from published tumour studies. It records what has been seen in tumours; what that means for one sample — driver or passenger, germline or somatic — is read elsewhere. From [Tate et al. (2019), *Nucleic Acids Research* 47:D941–D947](https://doi.org/10.1093/nar/gky1015), CC BY 4.0; figure file via [PMC6323903](https://pmc.ncbi.nlm.nih.gov/articles/PMC6323903/), used unchanged.*
 
 ## Practical rules
 

@@ -27,9 +27,17 @@ Một đứt gãy hai sợi không được tái hợp đồng nguồn sửa s�
 
 Điểm HRD gộp thường là tổng không trọng số của ba thành phần. Mỗi thành phần ban đầu được định nghĩa và kiểm chứng trên dữ liệu số bản sao mảng SNP — ví dụ, phép đo mất cân bằng allele đầu telomere được báo cáo dự đoán đáp ứng cisplatin trên các bộ dữ liệu ung thư vú và buồng trứng — và về sau được chuyển sang dữ liệu giải trình tự.
 
+![Phân bố giá trị HRD-sum ở mẫu ung thư vú tam âm BRCA1/2 bị khiếm khuyết và còn nguyên vẹn, lấy từ TCGA](./imgs/hrd-sum-brca-distribution.jpg)
+
+*Hình 1 — Điểm gộp tách được gì: HRD-sum, tổng không trọng số của HRD-LOH, mất cân bằng allele đầu telomere và chuyển mạch quy mô lớn, tính bằng gói scarHRD trên mẫu ung thư vú tam âm thiếu BRCA1/2 so với còn nguyên vẹn BRCA1/2, lấy từ TCGA. Các mẫu thiếu BRCA1/2 tập trung về phía cao của thang đo, nhưng hai phân bố chồng lấn lên nhau, nên một ngưỡng biến tín hiệu liên tục thành một phán đoán, và vùng chồng lấn là nơi phán đoán ít bền nhất. Theo [Sztupinszki và cộng sự (2018), *npj Breast Cancer* 4:16](https://doi.org/10.1038/s41523-018-0066-6), CC BY 4.0; tệp hình từ [PMC6028448](https://pmc.ncbi.nlm.nih.gov/articles/PMC6028448/), dùng nguyên bản.*
+
 ## Từ mảng SNP sang giải trình tự
 
 Vì mảng SNP phần lớn đã bị giải trình tự thế hệ mới thay thế, các phép đo sẹo được tính lại cho dữ liệu exome và toàn genome. Gói scarHRD tính ba điểm từ dữ liệu số bản sao đã phân đoạn xuất phát từ WES hoặc WGS, và nhóm phát triển báo cáo các phiên bản giải trình tự tái hiện được điểm trên dữ liệu mảng trong bộ dữ liệu ung thư vú họ phân tích. Việc chuyển đổi không đơn giản: phân đoạn từ dữ liệu giải trình tự phụ thuộc vào ước lượng độ thuần và độ lưỡng bội của khối u, và các ước lượng đó đi thẳng vào điểm số, nên mô hình độ thuần được dùng là một phần của kết quả.
+
+![Tương quan giữa các phép đo trên mảng SNP và trên giải trình tự toàn exome của NtAI, HRD-LOH, LST và HRD-sum trên cùng các mẫu ung thư vú](./imgs/scarhrd-array-vs-wxs.jpg)
+
+*Hình 2 — Việc chuyển từ mảng sang giải trình tự được đo chứ không được giả định: với từng thành phần sẹo và với HRD-sum gộp, giá trị tính từ dữ liệu mảng SNP đối chiếu với giá trị tính từ phân đoạn toàn exome trên cùng các mẫu ung thư vú, kèm hệ số tương quan Pearson và đường khớp. Các điểm từ dữ liệu giải trình tự tái hiện được điểm trên mảng trong bộ dữ liệu này (r từ 0,73 đến 0,87) — đó là bằng chứng cho phép chuyển đổi; phần phân tán còn lại là nơi khác biệt giữa các ước lượng độ thuần và độ lưỡng bội lộ ra. Theo [Sztupinszki và cộng sự (2018), *npj Breast Cancer* 4:16](https://doi.org/10.1038/s41523-018-0066-6), CC BY 4.0; tệp hình từ [PMC6028448](https://pmc.ncbi.nlm.nih.gov/articles/PMC6028448/), dùng nguyên bản.*
 
 ## Chữ ký đột biến như một đường thứ hai
 

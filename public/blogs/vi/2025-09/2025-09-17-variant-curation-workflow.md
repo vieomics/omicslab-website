@@ -23,6 +23,10 @@ Với từng variant ứng viên, bằng chứng được gom vào các nhóm AC
 
 Một cổng soát xét là điểm kiểm tra xác định, nơi một kiểm duyệt viên thứ hai xác minh bằng chứng và phân loại trước khi chúng được sử dụng. Trong thực tế, cổng thường xuất hiện ở ba điểm: sau khi hợp nhất bằng chứng (phân loại do kiểm duyệt viên thứ nhất đề xuất được đối chiếu với khung), trước khi variant được báo cáo (ký duyệt của một người soát xét đủ tiêu chuẩn, thường là giám đốc phòng xét nghiệm hoặc người soát xét được chỉ định), và khi một phân loại thay đổi khi tái kiểm duyệt. Với các variant khó — VUS, variant có các nhận định mâu thuẫn, hoặc variant nơi dữ liệu chức năng mỏng — một số phòng xét nghiệm thêm một vòng soát độc lập hoặc đưa trường hợp ra thảo luận. Cái cổng ghi lại quan trọng không kém cổng: ai đã soát, cái gì đã được kiểm, cái gì đã thay đổi.
 
+![Quy trình kiểm duyệt variant trong ClinGen Variant Curation Interface: chọn variant, hợp nhất bằng chứng theo sáu nhóm, đánh giá theo quy tắc ACMG/AMP, chọn phân loại, soát xét chuyên gia và phân loại được ghi nhận](./imgs/clingen-variant-curation-workflow.jpg)
+
+*Hình 1 — Một quy trình kiểm duyệt với các điểm kiểm được thể hiện rõ, như đã cài đặt trong ClinGen Variant Curation Interface: variant đi vào qua bản ghi ClinVar Variation ID hoặc Allele Registry, bằng chứng được gom theo sáu nhóm (quần thể, dự đoán, thực nghiệm, phân ly, mức trường hợp và mức gen), đánh giá theo quy tắc ACMG/AMP, và phần chọn phân loại đi qua một bước soát xét chuyên gia trước khi được ghi nhận và trả về ClinVar. Ô "Expert Review" ứng với cổng mô tả ở trên — người thứ hai kiểm tra bằng chứng và nhãn được đề xuất, và phân loại được ghi kèm hồ sơ về nguồn gốc của nó. Theo [Preston và cộng sự (2022), *Genome Medicine* 14:6](https://doi.org/10.1186/s13073-021-01004-8), CC BY 4.0; tệp hình từ [PMC8764818](https://pmc.ncbi.nlm.nih.gov/articles/PMC8764818/), dùng nguyên bản.*
+
 | Cổng | Điều gì xảy ra | Hồ sơ điển hình |
 |---|---|---|
 | Sau khi hợp nhất bằng chứng | Kiểm duyệt viên thứ hai kiểm tra bằng chứng và phân loại đề xuất | Ghi chú soát xét, phiên bản khung |

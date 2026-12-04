@@ -27,11 +27,19 @@ Cơ sở dữ liệu biến thể không phải phán quyết. ClinVar tập h�
 
 *Bảng 1 — Mỗi cơ sở dữ liệu trả lời câu hỏi nào, và không trả lời điều gì.*
 
+![Cách các bản ghi ClinVar được tổ chức: các bản ghi được gửi (mã SCV) từ các phòng xét nghiệm khác nhau được gộp theo biến thể thành bản ghi VCV, và thành bản ghi RCV theo từng cặp biến thể – bệnh](./imgs/clinvar-scv-rcv-aggregation.jpg)
+
+*Hình 1 — Điều nằm sau một dòng của Bảng 1: nhiều bản ghi được gửi (mã SCV) từ các phòng xét nghiệm khác nhau về cùng một biến thể được gộp thành bản ghi VCV, và ghép với một bệnh thành bản ghi RCV. Các bản ghi cho cùng variant có thể mâu thuẫn nhau, vì lý do đó một câu "ClinVar nói rằng" đáng tin cần kèm mức review và ngày phát hành, chứ không chỉ nhãn cuối. Theo [Landrum và cộng sự (2018), *Nucleic Acids Research* 46:D1062–D1067](https://doi.org/10.1093/nar/gkx1153); tác phẩm của nhân viên chính phủ Hoa Kỳ, thuộc phạm vi công chúng; tệp hình từ [PMC5753237](https://pmc.ncbi.nlm.nih.gov/articles/PMC5753237/), dùng nguyên bản.*
+
 ## Cách đọc cùng nhau
 
 Giải thích germline thường bắt đầu bằng tần suất: một allele phổ biến khó giải thích bệnh Mendelian hiếm. Sau đó kết hợp hậu quả, phân ly và khẳng định lâm sàng. ACMG/AMP định nghĩa các nhóm bằng chứng và quy tắc kết hợp [4]; cơ sở dữ liệu cung cấp bằng chứng cho một vài nhóm, không phải phân loại cuối cùng.
 
 Với somatic, thứ tự khác. Dữ liệu tumor-only không phân biệt germline với somatic nếu không có normal tương ứng, và COSMIC cho bối cảnh chứ không phải bằng chứng. Một biến thể vắng mặt trong cơ sở dữ liệu quần thể không tự động là somatic.
+
+![Biểu đồ gene TP53 trong COSMIC: số lượng thay thế dọc trình tự mã hóa, chèn và xóa, mất và tăng bản sao, cùng biểu đạt tăng/giảm quan sát được ở các khối u](./imgs/cosmic-tp53-histogram.jpg)
+
+*Hình 2 — Phần somatic tương ứng: COSMIC tổng hợp các quan sát đột biến ở khối u, ở đây là biểu đồ gene cho TP53 — số thay thế dọc trình tự mã hóa, chèn/xóa, thay đổi bản sao và biểu đạt, mỗi loại được đếm từ các nghiên cứu khối u đã công bố. Nó ghi lại cái đã được thấy ở khối u; nghĩa của điều đó với một mẫu cụ thể — driver hay passenger, germline hay somatic — được luận giải ở chỗ khác. Theo [Tate và cộng sự (2019), *Nucleic Acids Research* 47:D941–D947](https://doi.org/10.1093/nar/gky1015), CC BY 4.0; tệp hình từ [PMC6323903](https://pmc.ncbi.nlm.nih.gov/articles/PMC6323903/), dùng nguyên bản.*
 
 ## Nguyên tắc thực hành
 

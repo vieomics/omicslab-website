@@ -27,9 +27,17 @@ A double-strand break that cannot be repaired by homologous recombination is rep
 
 The combined HRD score is typically the unweighted sum of the three components. Each component was first defined and validated on SNP-array copy-number profiles — for instance, the telomeric allelic imbalance measure was reported to predict platinum sensitivity in breast and ovarian cancer datasets — and later ported to sequencing data.
 
+![Distribution of HRD-sum values in BRCA1/2-deficient and BRCA1/2-intact triple-negative breast cancer samples from TCGA](./imgs/hrd-sum-brca-distribution.jpg)
+
+*Figure 1 — What the combined score separates: HRD-sum, the unweighted sum of HRD-LOH, telomeric allelic imbalance and large-scale transitions, computed with the scarHRD package in BRCA1/2-deficient versus BRCA1/2-intact triple-negative breast cancer samples from TCGA. The deficient samples concentrate at the high end of the scale, but the two distributions overlap, so a threshold converts a continuous signal into a call and the overlap is where calls are least stable. From [Sztupinszki et al. (2018), *npj Breast Cancer* 4:16](https://doi.org/10.1038/s41523-018-0066-6), CC BY 4.0; figure file via [PMC6028448](https://pmc.ncbi.nlm.nih.gov/articles/PMC6028448/), used unchanged.*
+
 ## From SNP arrays to sequencing
 
 Because SNP arrays have been largely replaced by next-generation sequencing, the scar measures have been re-derived for exome and whole-genome data. The scarHRD package computes the three scores from segmented copy-number data produced by WES or WGS, and the developers report that the sequencing-based versions reproduce the array-based scores in the breast cancer data they analysed. The port is not trivial: sequencing-derived segmentation depends on tumour purity and ploidy estimates, and those estimates feed directly into the score, so the purity model used is part of the result.
+
+![Correlation between SNP-array-based and whole-exome-sequencing-based measurements of NtAI, HRD-LOH, LST and HRD-sum in the same breast cancer samples](./imgs/scarhrd-array-vs-wxs.jpg)
+
+*Figure 2 — The port from arrays to sequencing, measured rather than assumed: for each scar component and for the combined HRD-sum, values computed from SNP-array profiles against values computed from whole-exome segmentation of the same breast cancer samples, with the Pearson correlation and the fit line annotated. The sequencing-derived scores reproduce the array-based ones in this dataset (r between 0.73 and 0.87), which is the evidence the port rests on; the residual scatter is where purity and ploidy estimation differences show up. From [Sztupinszki et al. (2018), *npj Breast Cancer* 4:16](https://doi.org/10.1038/s41523-018-0066-6), CC BY 4.0; figure file via [PMC6028448](https://pmc.ncbi.nlm.nih.gov/articles/PMC6028448/), used unchanged.*
 
 ## Mutational signatures as a second route
 

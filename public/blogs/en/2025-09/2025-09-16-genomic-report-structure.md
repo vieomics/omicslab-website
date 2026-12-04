@@ -38,6 +38,10 @@ The methods section summarises the platform, the targeted regions or genes, and 
 
 *Table 1 — The usual sections of a clinical genomic report and what each one supports.*
 
+![Example template of a clinical sequencing report: specimen details, a results table with nucleotide change, inferred protein change, read depth and classification, followed by interpretation, methods, limitations, comments and authorisation blocks](./imgs/example-clinical-report-template.jpg)
+
+*Figure 1 — The sections of Table 1 as they reach the reader: an example template for a clinical amplicon-panel sequencing report, with specimen details at the top, a variant table carrying nucleotide and protein change, read depth and classification, then interpretation, methods, limitations and comments, ending in the reporting and authorised-by blocks. The layout is laboratory-specific — this one was built for a cancer amplicon assay — but the blocks themselves are the common skeleton described above, including the limitation statement that the test is designed for single-nucleotide variants and indels in the targeted regions and should not be read beyond it. From [Doig et al. (2017), *Genome Medicine* 9:38](https://doi.org/10.1186/s13073-017-0427-z), CC BY 4.0; figure file via [PMC5404673](https://pmc.ncbi.nlm.nih.gov/articles/PMC5404673/), used unchanged.*
+
 Reading a report with these sections in mind takes minutes rather than hours, and it separates the questions the report was designed to answer from the questions it cannot answer. This overview is a reading aid and not a substitute for the reporting standards themselves or for advice from the laboratory that issued the report.
 
 :::info

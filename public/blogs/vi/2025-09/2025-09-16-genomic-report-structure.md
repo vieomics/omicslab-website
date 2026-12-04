@@ -38,6 +38,10 @@ Phần phương pháp tóm tắt nền tảng, các vùng hoặc gene được n
 
 *Bảng 1 — Các phần thường gặp của một báo cáo di truyền lâm sàng và điều mỗi phần hỗ trợ.*
 
+![Mẫu ví dụ của một báo cáo giải trình tự lâm sàng: chi tiết mẫu, bảng kết quả với thay đổi nucleotide, thay đổi protein suy luận, độ sâu đọc và phân loại, tiếp theo là diễn giải, phương pháp, giới hạn, ghi chú và các khối ký duyệt](./imgs/example-clinical-report-template.jpg)
+
+*Hình 1 — Các phần trong Bảng 1 dưới hình dạng người đọc nhận được: một mẫu ví dụ cho báo cáo giải trình tự panel amplicon lâm sàng, phần đầu là chi tiết mẫu, bảng variant mang thay đổi nucleotide và protein, độ sâu đọc và phân loại, tiếp theo là diễn giải, phương pháp, giới hạn và ghi chú, kết thúc ở khối người báo cáo và người ký duyệt. Bố cục thuộc về từng phòng xét nghiệm — mẫu này được dựng cho một xét nghiệm amplicon ung thư — nhưng chính các khối là bộ xương chung mô tả ở trên, gồm cả tuyên bố giới hạn rằng xét nghiệm được thiết kế cho biến thể đơn nucleotide và chèn/xóa trong các vùng được nhắm. Theo [Doig và cộng sự (2017), *Genome Medicine* 9:38](https://doi.org/10.1186/s13073-017-0427-z), CC BY 4.0; tệp hình từ [PMC5404673](https://pmc.ncbi.nlm.nih.gov/articles/PMC5404673/), dùng nguyên bản.*
+
 Đọc một báo cáo với các phần này trong đầu mất vài phút thay vì hàng giờ, và nó tách các câu hỏi báo cáo được thiết kế để trả lời khỏi các câu hỏi nó không thể trả lời. Bài tổng quan này là một trợ giúp đọc, không thay thế các tiêu chuẩn báo cáo hay tư vấn từ phòng xét nghiệm phát hành báo cáo.
 
 :::info
