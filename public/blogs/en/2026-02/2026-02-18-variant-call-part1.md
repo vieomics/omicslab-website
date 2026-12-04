@@ -726,7 +726,7 @@ Expected:
 ref  1000  C  A  182.416
 ```
 
-A real germline call adds read groups, duplicate marking, BQSR and a genotyping model; none of that changes the shape of the two commands. What changes is how much you trust the QUAL.
+A real germline call adds read groups ([what @RG records](/en/blogs/read-groups)), duplicate marking, BQSR and a genotyping model; none of that changes the shape of the two commands. What changes is how much you trust the QUAL.
 
 Full example: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools).
 

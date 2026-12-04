@@ -726,7 +726,7 @@ Dự kiến:
 ref  1000  C  A  182.416
 ```
 
-Một phép gọi germline thật cần read group, đánh dấu duplicate, BQSR và mô hình genotype; không bước nào đổi hình dạng hai câu lệnh. Điều đổi là mức độ tin vào QUAL.
+Một phép gọi germline thật cần read group ([@RG ghi gì](/blogs/read-groups)), đánh dấu duplicate, BQSR và mô hình genotype; không bước nào đổi hình dạng hai câu lệnh. Điều đổi là mức độ tin vào QUAL.
 
 Ví dụ đầy đủ: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools).
 
