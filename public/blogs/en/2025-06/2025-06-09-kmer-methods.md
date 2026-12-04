@@ -15,11 +15,19 @@ A k-mer is a substring of fixed length k, and every sequencing experiment produc
 
 Three layouts appear repeatedly. A suffix array or FM-index stores the sequence so that an exact pattern can be found in time proportional to the pattern rather than the text. A hash table stores counts directly, which is the approach taken by k-mer counters such as Jellyfish. A sketch stores a fixed-size summary — minimizers, MinHash signatures — that supports approximate comparison at a small fraction of the memory.
 
+![Minimizers selected from sliding windows over a sequence](./imgs/minimizer-selection-concept.png)
+
+*Figure — Minimizers: for each window of consecutive k-mers, the smallest one under a chosen ordering is kept (triangles), and the set of kept k-mers — a fraction of all k-mers — is the sketch the index stores. Own-work diagram by MurathanGoktas, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minimizer_concept.png), licence CC BY-SA 4.0.*
+
 Most DNA implementations canonicalise k-mers, so that a k-mer and its reverse complement share a key. A read then contributes one count regardless of the strand it was sequenced from. That is convenient for double-stranded DNA and unsuitable for strand-specific questions, such as the orientation of a transcript.
 
 ## Where k-mers replace alignment
 
 In RNA quantification, kallisto and Salmon assign reads to transcripts by pseudoalignment: k-mers are matched against a transcript index and the compatible set is resolved, without a base-by-base alignment. In metagenomics, Kraken 2 assigns each read to the lowest common ancestor of its k-mers. Assemblers build de Bruijn graphs whose edges are (k−1)-mers, and long-read assemblers use k-mer counts to separate repeats. Mash estimates genome distances from MinHash sketches, which makes a comparison possible without alignment at all.
+
+![A read split into k-mers, then placed through shared k-mers](./imgs/kmer-de-bruijn-example.png)
+
+*Figure — A read is split into overlapping k-mers; shared k-mers are what let pseudoalignment and de Bruijn graph assembly place or merge reads without a base-by-base alignment. Own-work diagram by Jrotten9, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:K-mer-example.png), licence CC BY-SA 3.0.*
 
 In each case an alignment score has been replaced by a membership question. That is a different question, and its errors are different too.
 

@@ -15,11 +15,19 @@ K-mer là một chuỗi con có độ dài cố định k, và mỗi thí nghi�
 
 Có ba cách bố trí thường gặp. Suffix array hoặc FM-index lưu trình tự sao cho một mẫu khớp chính xác có thể được tìm trong thời gian tỉ lệ với độ dài mẫu thay vì độ dài văn bản. Bảng hash lưu trực tiếp số đếm, đó là cách các công cụ đếm k-mer như Jellyfish làm. Sketch lưu một bản tóm tắt kích thước cố định — minimizer, chữ ký MinHash — cho phép so sánh gần đúng với một phần nhỏ bộ nhớ.
 
+![Minimizer được chọn từ các cửa sổ trượt trên trình tự](./imgs/minimizer-selection-concept.png)
+
+*Hình — Minimizer: trong mỗi cửa sổ gồm các k-mer liền kề, k-mer nhỏ nhất theo một trật tự đã chọn được giữ lại (mũi tam giác), và tập các k-mer được giữ — một phần nhỏ trong số k-mer — chính là sketch mà chỉ mục lưu. Sơ đồ của MurathanGoktas, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Minimizer_concept.png), giấy phép CC BY-SA 4.0.*
+
 Phần lớn triển khai trên DNA chuẩn hóa k-mer (canonical), để một k-mer và trình tự bổ sung ngược của nó dùng chung khóa. Khi đó một read chỉ đóng góp một số đếm bất kể nó được đọc từ mạch nào. Cách này thuận tiện cho DNA sợi đôi và không phù hợp với các câu hỏi đặc thù mạch, ví dụ hướng của một transcript.
 
 ## Nơi k-mer thay thế alignment
 
 Trong định lượng RNA, kallisto và Salmon gán read vào transcript bằng pseudoalignment: k-mer được khớp với chỉ mục transcript và tập tương thích được giải quyết, không cần alignment từng base. Trong metagenomics, Kraken 2 gán mỗi read cho tổ tiên chung gần nhất của các k-mer của nó. Công cụ lắp ráp dựng đồ thị de Bruijn với cạnh là (k−1)-mer, và công cụ lắp ráp long-read dùng số đếm k-mer để tách các đoạn lặp. Mash ước lượng khoảng cách hệ gen từ sketch MinHash, nhờ đó có thể so sánh mà không cần alignment.
+
+![Read được tách thành k-mer, rồi được đặt vị trí qua các k-mer dùng chung](./imgs/kmer-de-bruijn-example.png)
+
+*Hình — Một read được tách thành các k-mer chồng nhau; chính các k-mer dùng chung cho phép pseudoalignment và lắp ráp đồ thị de Bruijn đặt hoặc ghép read mà không cần alignment từng base. Sơ đồ của Jrotten9, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:K-mer-example.png), giấy phép CC BY-SA 3.0.*
 
 Trong mỗi trường hợp, điểm alignment đã được thay bằng một câu hỏi về tư cách thành viên. Đó là một câu hỏi khác, và sai số của nó cũng khác.
 

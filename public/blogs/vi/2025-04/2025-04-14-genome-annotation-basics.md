@@ -21,7 +21,15 @@ Kết quả là tệp GFF3, ghi mỗi đặc điểm bằng contig, điểm đ�
 
 Tìm gene ở vi khuẩn tương đối thuận lợi. Prodigal huấn luyện một mô hình Markov trên chính trình tự đầu vào, cho điểm các vị trí khởi đầu ứng viên và báo một trình tự mã hóa cho mỗi locus. Mật độ mã hóa ở vi khuẩn thường cao — khoảng 85–90% nhiễm sắc thể — nên phần lớn trình tự đã được giải thích trước khi tra bất kỳ cơ sở dữ liệu nào.
 
+![Dịch mã theo sáu khung đọc của một đoạn DNA](./imgs/six-frame-translation-orf.jpg)
+
+*Hình — Điểm xuất phát của bộ tìm gene: cả hai mạch của một đoạn DNA được đọc theo ba khung mỗi mạch, cho ra sáu tập khung đọc mở ứng viên giới hạn bởi codon khởi đầu và kết thúc; các dòng được tô là những khung dài nhất mà bộ dự đoán sẽ chấm điểm và chọn ra một lệnh gọi cho mỗi locus. Sơ đồ của Thatsonginc, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Open_reading_frame.jpg), thuộc phạm vi công cộng.*
+
 Dự đoán ở sinh vật nhân thực khó hơn. Exon ngắn, intron dài, và một locus có thể sinh ra nhiều transcript. Các công cụ kết hợp mô hình ab initio với bằng chứng từ giải trình tự RNA và căn chỉnh protein; thay đổi nguồn bằng chứng thường làm thay đổi tập gene nhiều hơn thay đổi thuật toán.
+
+![Sơ đồ gene sinh vật nhân thực với exon, intron và UTR](./imgs/gene-structure-exon-intron.svg)
+
+*Hình — Cấu trúc mà dự đoán ở sinh vật nhân thực phải dựng lại: exon mang trình tự mã hóa (CDS), bị intron chen vào, với vùng không dịch mã (UTR) ở hai đầu. Vẽ lại bởi Stannered theo sơ đồ của Daycd, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure.svg), giấy phép CC BY-SA 3.0.*
 
 ## Gắn chức năng
 

@@ -21,7 +21,15 @@ The output is GFF3, which records each feature as a contig, a start, an end and 
 
 Bacterial gene finding is comparatively constrained. Prodigal trains a Markov model on the input sequence, scores candidate start sites and reports one coding sequence per locus. Coding density in a typical bacterium is high — often 85–90% of the chromosome — so most of the sequence is accounted for before any database is consulted.
 
+![A six-frame translation of one DNA stretch](./imgs/six-frame-translation-orf.jpg)
+
+*Figure — What a gene caller starts from: both strands of one DNA stretch read in three frames each, giving six sets of candidate open reading frames bounded by start and stop codons; the highlighted rows are the longest, which the predictor would score and narrow to one call per locus. Own-work diagram by Thatsonginc, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Open_reading_frame.jpg), public domain.*
+
 Eukaryotic prediction is less forgiving. Exons are short, introns long, and one locus may yield several transcripts. Predictors combine ab initio models with evidence from RNA sequencing and protein alignments, and changing the evidence usually changes the gene set more than changing the algorithm does.
+
+![Schematic of a eukaryotic gene with exons, introns and UTRs](./imgs/gene-structure-exon-intron.svg)
+
+*Figure — The structure eukaryotic prediction has to reconstruct: exons carrying the coding sequence (CDS), interrupted by introns, with untranslated regions (UTR) at both ends. Traced by Stannered after a diagram by Daycd, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gene_structure.svg), licence CC BY-SA 3.0.*
 
 ## Attaching a function
 
