@@ -15,6 +15,10 @@ ctDNA (DNA khối u lưu hành) là DNA không tế bào có nguồn gốc từ 
 
 DNA không tế bào trong huyết tương chủ yếu đến từ tế bào chết theo chương trình và tế bào hoại tử, gồm tế bào khối u và tế bào tạo máu. Phần lớn mảnh DNA dài khoảng 150–200 cặp base. Tỉ lệ có nguồn gốc khối u thay đổi rộng: có thể trên 10% ở bệnh tiến triển và dưới 0,1% sau phẫu thuật hoặc ở bệnh giai đoạn sớm.
 
+![ctDNA đến từ đâu và nằm giữa các DNA khác trong huyết tương](./imgs/ctdna-in-circulation.png)
+
+*Hình — Ống mẫu lấy máu chứa nhiều hơn ctDNA: hình vẽ cho thấy ba lộ trình phóng thích được đề xuất cho DNA mang nguồn gốc u — hoại tử theo chương trình, hoại tử và tiết bào — và các phân tử đó (ctDNA) trộn với cfDNA từ tế bào bình thường, đại thực bào và tế bào u lưu hành; ống bên phải cho thấy mỗi thành phần nằm ở đâu sau khi ly tâm, với ctDNA thu được từ lớp huyết tương. Nguồn: Wikimedia Commons, [File:CtDNA in circulation.png](https://commons.wikimedia.org/wiki/File:CtDNA_in_circulation.png); tác giả Racheljunewong, giấy phép CC BY-SA 4.0.*
+
 Các bước tiền phân tích quan trọng không kém giải trình tự. Máu thường được lấy vào ống EDTA hoặc ống ổn định tế bào, huyết tương được tách trong vài giờ, và huyết tương được tách khỏi các tế bào còn lại trước khi lưu. Xử lý chậm hoặc tan máu giải phóng DNA hệ gen từ bạch cầu, pha loãng tín hiệu khối u và có thể tạo dương tính giả. Các bước này cần được ghi lại.
 
 ## Những gì nó có thể hỗ trợ
@@ -24,6 +28,10 @@ Công dụng rõ nhất là định typ khi không có mô, mô không đủ ho�
 ctDNA cũng hỗ trợ theo dõi. Sau phẫu thuật cắt bỏ, ctDNA phát hiện được có liên quan đến nguy cơ tái phát cao hơn, và trong nghiên cứu TRACERx, phân tích ctDNA mô tả quỹ đạo tiến hóa của ung thư phổi giai đoạn sớm. Trong điều trị, ctDNA giảm có thể đi trước đáp ứng trên hình ảnh, dù bằng chứng khác nhau theo loại khối u.
 
 Phát hiện sớm đa ung thư là một câu chuyện khác. Các chương trình nghiên cứu cho thấy xét nghiệm máu đa phân tích có thể phát hiện một số ung thư, nhưng độ nhạy phụ thuộc mạnh vào giai đoạn và lợi ích lâm sàng của sàng lọc chưa được xác lập với hầu hết xét nghiệm. Kết quả dương tính cần được xác nhận chẩn đoán; kết quả âm tính không loại trừ ung thư.
+
+![Sinh thiết truyền thống so với sinh thiết lỏng theo tiến triển khối u](./imgs/ctdna-clinical-applications.png)
+
+*Hình — Vấn đề lấy mẫu mà sinh thiết lỏng muốn giải quyết: sinh thiết truyền thống lấy một mẫu mô tại một thời điểm và không thể theo dõi khối u (hàng trên), trong khi lấy máu có thể lặp lại ở từng giai đoạn — chuyển đổi u, tăng trưởng khối u chính, lui khối u dưới điều trị, tái phát và di căn — và trả về hỗn hợp DNA bình thường cùng ctDNA, với các dòng u trong đó dịch chuyển theo khi bệnh tiến triển (hàng dưới). Nguồn: Wikimedia Commons, [File:Clinical applications of ctDNA.png](https://commons.wikimedia.org/wiki/File:Clinical_applications_of_ctDNA.png); tác giả Anmery, giấy phép CC BY-SA 4.0.*
 
 | Tình huống sử dụng | Bằng chứng hỗ trợ | Hạn chế chính |
 |---|---|---|

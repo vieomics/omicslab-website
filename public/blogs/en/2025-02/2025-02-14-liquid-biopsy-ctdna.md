@@ -15,6 +15,10 @@ Circulating tumour DNA (ctDNA) is tumour-derived cell-free DNA in plasma. Its fr
 
 Cell-free DNA in plasma comes mainly from apoptotic and necrotic cells, including tumour and haematopoietic cells. Most fragments are around 150–200 base pairs. The tumour-derived fraction varies widely: it can exceed 10% in advanced disease and fall below 0.1% after surgery or in early-stage disease.
 
+![Where ctDNA comes from and how it sits among the other DNA in plasma](./imgs/ctdna-in-circulation.png)
+
+*Figure — The blood draw contains more than ctDNA: the figure shows the three release routes proposed for tumour-derived DNA — apoptosis, necrosis and secretion — and those tumour-derived molecules (ctDNA) mixing with cfDNA from normal cells, phagocytes and circulating tumour cells; the tube on the right shows where each fraction ends up after centrifugation, with ctDNA recovered from the plasma layer. Source: Wikimedia Commons, [File:CtDNA in circulation.png](https://commons.wikimedia.org/wiki/File:CtDNA_in_circulation.png); author Racheljunewong, CC BY-SA 4.0.*
+
 The pre-analytical steps matter as much as the sequencing. Blood is usually collected in EDTA or a cell-stabilising tube, plasma is separated within a few hours, and the plasma is separated from any remaining cells before storage. Delayed processing or haemolysis releases genomic DNA from white cells, dilutes the tumour signal and can create false positives. These steps should be recorded.
 
 ## What it can support
@@ -24,6 +28,10 @@ The clearest use is genotyping when tissue is unavailable, insufficient or too o
 ctDNA can also support monitoring. After resection, detectable ctDNA has been associated with a higher risk of relapse, and in the TRACERx study, ctDNA analysis depicted the evolutionary trajectory of early-stage lung cancer. During treatment, a falling ctDNA fraction may precede a radiological response, although the evidence differs by tumour type.
 
 Multicancer early detection is a different proposition. Research programmes have shown that multi-analyte blood tests can detect some cancers, but sensitivity is strongly stage-dependent and the clinical benefit of screening has not been established for most tests. A positive result needs diagnostic confirmation; a negative result does not rule out cancer.
+
+![Conventional biopsy compared with liquid biopsy across tumour progression](./imgs/ctdna-clinical-applications.png)
+
+*Figure — The sampling problem liquid biopsy is meant to ease: a conventional biopsy takes one tissue sample at one time point and cannot follow the tumour (top row), while a blood draw can be repeated at each stage — transformation, growth of the primary tumour, regression under treatment, relapse and metastasis — and returns a mixture of normal DNA and ctDNA whose tumour clones shift as the disease evolves (bottom row). Source: Wikimedia Commons, [File:Clinical applications of ctDNA.png](https://commons.wikimedia.org/wiki/File:Clinical_applications_of_ctDNA.png); author Anmery, CC BY-SA 4.0.*
 
 | Use case | What the evidence supports | Main caveat |
 |---|---|---|

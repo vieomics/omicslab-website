@@ -15,11 +15,19 @@ The human leukocyte antigen (HLA) genes encode the proteins that present peptide
 
 The classical class I genes (HLA-A, -B, -C) and class II genes are the most polymorphic coding loci in the human genome. The IPD-IMGT/HLA database currently lists tens of thousands of alleles, and new ones are described regularly. Many alleles differ at only a few nucleotides, and those differences are concentrated in the exons that encode the peptide-binding domain — exons 2 and 3 for class I.
 
+![Structure of an MHC class I molecule with its peptide-binding groove](./imgs/hla-mhc-class-i-structure.svg)
+
+*Figure — The protein those exons encode: the α1 and α2 domains form the peptide-binding groove (magenta), α3 reaches down to the transmembrane segment, and β2-microglobulin sits beside the α chain. Alleles that differ only in the sequences encoding these groove domains are the ones a short read cannot separate. Source: Wikimedia Commons, [File:MHC Class 1.svg](https://commons.wikimedia.org/wiki/File:MHC_Class_1.svg); author atropos235, CC BY 2.5.*
+
 Short reads of 100–150 bases that cover those exons cannot always be assigned to one allele, especially when a sample carries two similar alleles. Reads from these regions also align poorly or incorrectly against a standard genome reference, which contains one haplotype rather than the full range of alleles. Genotyping therefore has to be treated as a separate step with its own reference data and its own assumptions.
 
 ## Read-based and assembly-based approaches
 
 Published methods fall into two broad families. Read-based methods align reads against a curated HLA reference or summarise them as k-mers, then match that evidence to an allele database. Assembly-based methods first build a consensus sequence of the typed exons from the reads and only then search the database.
+
+![Read-based HLA typing: extracting informative reads, matching them to allele databases and building a consensus](./imgs/hla-read-based-typing-fufihla.jpg)
+
+*Figure — A read-to-database typing workflow, shown from a long-read implementation because the logic is the same: (a) informative reads are extracted and mapped to all alleles of the six classical genes, the best-supported allele pair per gene becomes the template, reads are assigned to each template allele, a consensus is built for both, and a final alignment against the allele database yields the calls; (b) when two alignments compete, the variants in the overlapping region are used to prefer the allele explained by a real SNP rather than a sequencing error. Source: Hu J, Qin Q, Li H, Zhou Y (2026), FuFiHLA: a tool for full-field HLA typing from long-read data, Bioinformatics, [Figure 1](https://doi.org/10.1093/bioinformatics/btag231); CC BY 4.0.*
 
 OptiType is a representative enumeration approach: it considers candidate allele pairs for class I and reports the combination that best explains the observed reads, in four-digit resolution. xHLA takes whole-genome or whole-exome reads through a staged alignment against a comprehensive HLA reference and reports both class I and class II calls. ATHLATES works the other way around, assembling alleles de novo from whole-genome data. Which method is suitable depends on the input: RNA-seq only sees expressed alleles and is affected by allelic imbalance, while whole-genome data covers all loci but at exome-like depth for the HLA region unless deliberately enriched.
 

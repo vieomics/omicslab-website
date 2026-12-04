@@ -15,6 +15,10 @@ A transplanted organ carries a genome different from the recipient's, so cell de
 
 All plasma carries cell-free DNA released from dying cells throughout the body. After transplantation, a small part of it comes from the graft. Because donor and recipient genomes differ at millions of positions, those fragments can be told apart by genotyping: a pretransplant donor–recipient pair of samples establishes the discriminating SNP set, and sequencing of post-transplant plasma then estimates what fraction of cfDNA carries donor alleles. Targeted approaches measure a few hundred informative SNPs; untargeted approaches count non-recipient reads genome-wide.
 
+![Where donor-derived and recipient-derived cell-free DNA come from after organ transplantation](./imgs/transplant-dd-cfdna-distribution.jpg)
+
+*Figure — Why there are two genomes' worth of cfDNA in one tube: fragments from the transplanted organ (black symbols) enter the blood alongside fragments from the recipient's own cells (blue symbols), and for a kidney transplant donor-derived DNA also appears in urine from the donor-derived urinary tract. The mixture in blood is what genotyping separates into a donor fraction. Source: Martuszewski A, Paluszkiewicz P, Król M, Banasik M, Kępińska M (2021), Donor-Derived Cell-Free DNA in Kidney Transplantation as a Potential Rejection Biomarker, Journal of Clinical Medicine, [Figure 1](https://doi.org/10.3390/jcm10020193); CC BY 4.0.*
+
 The result is a fraction — typically around or below one percent in stable recipients, as reported across organ types. The quantity reflects cell death in the graft, not a specific diagnosis: rejection, infection and other forms of injury can all raise it.
 
 ## What the early studies reported

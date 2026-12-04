@@ -17,11 +17,19 @@ Neoantigen là peptide bắt nguồn từ u có thể được trình diện b�
 
 Tiếp theo là dự đoán gắn kết. Mỗi peptide ứng viên được chấm điểm với các allele HLA của bệnh nhân bằng các bộ dự đoán đã huấn luyện như NetMHCpan, NetMHCIIpan hay MHCflurry, và các peptide đạt ngưỡng affinity hoặc trình diện được giữ lại. Cuối cùng, các bộ lọc bổ sung được áp dụng — biểu hiện của gen nguồn trong u, tỷ lệ allele biến thể, tính bản sao (clonality) — và các peptide còn lại được xếp hạng. Các công cụ như pVACtools gói các bước này thành một workflow tái lập được.
 
+![Quy trình dự đoán neoantigen chuẩn, với các loại biến thể và các nhóm công cụ phía sau](./imgs/neoantigen-prediction-pipeline.webp)
+
+*Hình — Quy trình thường chạy: RNA-seq khối u và WES khối u–máu bình thường qua bước kiểm chất lượng dữ liệu, rồi năm nhánh chạy song song — gọi biến thể soma, định kiểu HLA, xử lý peptide, dự đoán gắn peptide–MHC và nhận diện tế bào T — trước khi các ứng viên được xếp hạng; các panel bên dưới cho thấy các loại biến thể các bộ gọi phải xử lý và các nhóm công cụ thường dùng cho các nhánh còn lại. Nguồn: Ting Fan, [File:Prediction of neoantigen candidates.webp](https://commons.wikimedia.org/wiki/File:Prediction_of_neoantigen_candidates.webp), qua Wikimedia Commons, giấy phép CC BY 4.0 (tải lên từ Signal Transduction and Targeted Therapy, doi:10.1038/s41392-023-01674-3).*
+
 ## Bộ dự đoán gắn kết làm được và không làm được gì
 
 Các bộ dự đoán đã cải thiện đáng kể. NetMHCpan-4.1 và NetMHCIIpan-4.0 tích hợp dữ liệu khối phổ của peptide được rửa giải tự nhiên cùng với phép đo gắn kết, và hiệu năng báo cáo trên dữ liệu giữ riêng tốt hơn hẳn các phiên bản chỉ dùng affinity trước đó. Sự cải thiện đó áp dụng cho trình diện — peptide có xuất hiện trên bề mặt tế bào hay không — nhiều hơn là tính gây miễn dịch.
 
 Gắn kết và trình diện là cần nhưng chưa đủ cho một neoantigen. Một peptide được trình diện vẫn phải được vận chuyển đúng cách, vượt qua các cơ chế dung nạp, và gặp được bản sao tế bào T gắn kết được với nó. Các nghiên cứu thực nghiệm thường xuyên cho thấy chỉ một phần số các peptide dự đoán gắn được mới gây ra đáp ứng tế bào T đo được, vì vậy điểm gắn kết nên được coi là công cụ xếp thứ tự, không phải phán quyết.
+
+![Neoantigen được trình diện cho tế bào CD8 và việc bản sao đã kích hoạt tiêu diệt tế bào u](./imgs/neoantigen-cd8-t-cell-immunity.png)
+
+*Hình — Bước mà điểm gắn kết không mô hình hóa: (a) tế bào trình diện kháng nguyên trình neoantigen trên MHC class I, thụ thể tế bào T và CD8 gắn vào nó cùng với tín hiệu đồng kích thích CD28–CD80/86, và bản sao tế bào CD8 được kích hoạt, tăng sinh; (b) tế bào hiệu lực sau đó nhận ra cùng peptide trên tế bào u và tiêu diệt nó qua perforin và granzyme B, con đường Fas/FasL và giải phóng cytokine. Nguồn: Li F, Wu H, Du X và cộng sự (2023), Vaccines 11:1460, [Figure 3](https://doi.org/10.3390/vaccines11091460), qua Wikimedia Commons, giấy phép CC BY 4.0.*
 
 ## Ứng viên bị mất hoặc bị thổi phồng ở đâu
 

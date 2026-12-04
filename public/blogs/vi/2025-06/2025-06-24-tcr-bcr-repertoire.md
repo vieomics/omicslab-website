@@ -15,6 +15,10 @@ Thụ thể tế bào T (TCR) và thụ thể tế bào B (BCR) được lắp r
 
 Mỗi bản sao thường được tóm tắt bằng vùng CDR3 — vòng lặp siêu biến tiếp xúc kháng nguyên — được chú giải theo các đoạn gen V và J đã biết. Phép đo bulk đếm các phân tử thụ thể tái hợp từ DNA hoặc RNA trong mẫu; chỉ số phân tử duy nhất (UMI) cho phép sửa lỗi giải trình tự trước khi lập bảng đếm. Phép đo single-cell bổ sung thông tin ghép cặp chuỗi — TCR alpha và beta, hoặc chuỗi nặng và nhẹ — thứ mà phương pháp bulk không cung cấp được.
 
+![Tái hợp somatic lắp một gene thụ thể từ các đoạn gen V, D và J](./imgs/repertoire-vdj-recombination.svg)
+
+*Hình — Bước làm cho mỗi bản sao trở nên duy nhất: locus bắt đầu bằng các đoạn V, D và J rời nhau; trước tiên D nối với J, DNA xen giữa bị cắt ra thành vòng tròn, rồi V nối vào đơn vị DJ, và các đoạn đã nối nằm cạnh các exon cố định. Mỗi lần nối loại đi một lượng DNA khác nhau, đó chính là thứ tạo ra biến thiên tại vị trí nối mà phép đo đọc ra. Nguồn: Wikimedia Commons, [File:V(D)J recombination-diagram.svg](https://commons.wikimedia.org/wiki/File:V(D)J_recombination-diagram.svg); Marek M (SVG), theo bản gốc của Rantes, giấy phép CC BY-SA 4.0.*
+
 Giới hạn thứ nhất là lấy mẫu. Phép đo chỉ thấy các thụ thể có trong mô được thu, thường là máu ngoại vi, vốn mang một phần nhỏ và dao động của tổng số lymphocyte trong cơ thể. Giới hạn thứ hai là chỉ nhìn thấy locus đã tái hợp, nên phép đo mô tả repertoire hiện hữu, không phải tiềm năng của nó.
 
 ## Đa dạng và cách đo
@@ -32,6 +36,10 @@ Theo dõi là công dụng bền vững thứ hai. Vì một sự tái hợp là
 ## Giới hạn của việc diễn giải
 
 Giới hạn chính là trình tự thụ thể, tự nó, không tiết lộ kháng nguyên. Tính đặc hiệu kháng nguyên chỉ được suy luận gián tiếp — từ các cơ sở dữ liệu thụ thể đặc hiệu đã biết, từ việc ghép cặp với thí nghiệm gắn kết, hoặc từ tái hợp hội tụ ở những người hiến máu không họ hàng. Trong dữ liệu bulk, ghép cặp chuỗi alpha–beta (hoặc nặng–nhẹ) bị thiếu, nên một bản sao chỉ là cái bóng của thụ thể thật trên một chuỗi. Cuối cùng, các cơ sở dữ liệu đoạn V và J của hạt mầm vẫn khác nhau giữa các công cụ, điều này có thể đổi lời gọi clonotype ở vùng biên.
+
+![Các vòng lặp CDR trong miền biến của một kháng thể](./imgs/repertoire-cdr-regions.png)
+
+*Hình — Nơi tiếp xúc kháng nguyên xảy ra: một miền biến kháng thể tạo thành từ chuỗi nặng (vàng) và chuỗi nhẹ (xanh lá), với CDR1, CDR2 và CDR3 của miền nặng màu đỏ; CDR3 là vòng lặp hình thành tại vị trí V–J và là phần mà phép đo repertoire giải trình tự. Miền biến thụ thể tế bào T có cùng ba vòng lặp, và không vòng nào tự nó cho biết thụ thể gắn cái gì. Nguồn: Wikimedia Commons, [File:Complementarity determining regions.PNG](https://commons.wikimedia.org/wiki/File:Complementarity_determining_regions.PNG); tác giả Anypodetos, giấy phép CC BY-SA 3.0.*
 
 | Loại assay | Cái được đo | Ghép cặp chuỗi | Ứng dụng thường gặp |
 |---|---|---|---|

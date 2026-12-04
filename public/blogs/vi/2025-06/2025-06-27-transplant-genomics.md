@@ -15,6 +15,10 @@ Cơ quan được ghép mang bộ gen khác với bộ gen của người nhận
 
 Mọi huyết tương đều mang cell-free DNA giải phóng từ các tế bào chết trên khắp cơ thể. Sau ghép tạng, một phần nhỏ trong đó đến từ mảnh ghép. Vì bộ gen người hiến và người nhận khác nhau tại hàng triệu vị trí, các đoạn này có thể phân biệt bằng định kiểu gen: một cặp mẫu người hiến–người nhận trước ghép xác lập bộ SNP phân biệt, và giải trình tự huyết tương sau ghép ước lượng phần cfDNA mang allele người hiến. Cách tiếp cận có đích đo vài trăm SNP có thông tin; cách không đích đếm các read không thuộc người nhận trên toàn bộ genome.
 
+![DNA không tế bào của người hiến và của người nhận đến từ đâu sau khi ghép tạng](./imgs/transplant-dd-cfdna-distribution.jpg)
+
+*Hình — Vì sao trong một ống mẫu có cfDNA của hai bộ gen: các mảnh từ tạng được ghép (biểu tượng đen) đi vào máu cùng các mảnh từ các tế bào của chính người nhận (biểu tượng xanh), và với ghép thận, DNA có nguồn gốc người hiến còn xuất hiện trong nước tiểu từ đường tiết niệu thuộc người hiến. Hỗn hợp trong máu chính là thứ mà phép định kiểu gen tách thành một tỷ phần người hiến. Nguồn: Martuszewski A, Paluszkiewicz P, Król M, Banasik M, Kępińska M (2021), Donor-Derived Cell-Free DNA in Kidney Transplantation as a Potential Rejection Biomarker, Journal of Clinical Medicine, [Figure 1](https://doi.org/10.3390/jcm10020193); giấy phép CC BY 4.0.*
+
 Kết quả là một tỷ phần — thường quanh hoặc dưới một phần trăm ở người nhận ổn định, như được báo cáo ở nhiều loại cơ quan. Đại lượng này phản ánh chết tế bào ở mảnh ghép, không phải một chẩn đoán cụ thể: thải loại, nhiễm trùng và các dạng tổn thương khác đều có thể làm tăng nó.
 
 ## Những gì các nghiên cứu đầu tiên báo cáo

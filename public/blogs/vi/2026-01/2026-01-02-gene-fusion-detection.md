@@ -15,6 +15,10 @@ Fusion gene — gene sản phẩm lai do tái cấu trúc nhiễm sắc thể t�
 
 Một fusion gene hình thành khi một tái cấu trúc nối các phần của hai gene với nhau, thường là sản phẩm phụ của chuyển đoạn, đảo đoạn hoặc mất đoạn. Fusion kinase là lớp được nghiên cứu nhiều nhất vì miền kinase hợp nhất có thể trở nên hoạt động thường trực, và các khảo sát trên nhiều loại khối u đặc đã báo cáo fusion kinase lặp lại ở một tỷ lệ đáng kể mẫu, nhiều trong số đó thuộc các gene có thuốc đã được chấp thuận hoặc đang thử nghiệm. Phân tích pan-cancer trên dữ liệu TCGA tiếp tục lập danh mục các fusion driver và tần suất của chúng theo từng loại ung thư. Điều các khảo sát đó cho thấy là phát hiện fusion không phải một phần bổ trợ xa lạ mà là một phần thường lệ trong việc mô tả khối u.
 
+![Bốn tái cấu trúc nhiễm sắc thể tạo ra fusion gene](./imgs/fusion-gene-formation-mechanisms.svg)
+
+*Hình — Bốn tái cấu trúc nối một phần của hai gene: mất đoạn, chuyển đoạn, nhân bản đoạn liền kề và đảo đoạn. Ở mỗi loại, bố cục ban đầu được vẽ ở trên và bố cục sau tái cấu trúc ở dưới, với kéo chỉ cắt tại điểm gãy. Nguồn: Wikimedia Commons, [File:Fusion gene formation mechanisms.svg](https://commons.wikimedia.org/wiki/File:Fusion_gene_formation_mechanisms.svg); tác giả KaterynaVa, giấy phép CC0 (trang mô tả cho biết đã chỉnh sửa từ Annala và cộng sự 2013).*
+
 ## Phát hiện fusion trong RNA-seq
 
 | Tín hiệu | Phát hiện gì | Bộ gọi điển hình | Lưu ý chính |
@@ -30,6 +34,10 @@ RNA-seq phát hiện transcript: các read căn chỉnh qua điểm nối fusion
 ## Bộ gọi và các benchmark cho thấy gì
 
 Các bộ gọi căn chỉnh read căn chỉnh read bằng một bộ căn chỉnh nhận biết splice hoặc nhận biết lai, thu các ứng cử viên được điểm nối chống đi, rồi lọc chúng. Hai công cụ được dùng rộng rãi là STAR-Fusion, xử lý kết quả của bộ căn chỉnh STAR, và Arriba, cũng xây dựng trên STAR và được thiết kế cho thời gian chạy ngắn. Trong một benchmark 23 phương pháp phát hiện fusion trên dữ liệu RNA-seq ung thư mô phỏng và thực, nhóm phát triển STAR-Fusion báo cáo STAR-Fusion, Arriba và STAR-SEQR là chính xác và nhanh nhất cho transcriptome ung thư. Đánh giá độc lập không thay thế kiểm chứng trên dữ liệu của chính mình, nhưng nó cho biết những bộ thực thi nào đã được thử thách kỹ.
+
+![Hai paradigm phát hiện fusion từ RNA-seq và cách các phương pháp được chấm điểm](./imgs/fusion-detection-methods-haas2019.png)
+
+*Hình — (a) Hai paradigm tìm fusion transcript từ RNA-seq cặp hai đầu: căn chỉnh read vào genome rồi thu các cặp không tương thích (discordant) cùng read chia đoạn (split/junction), hoặc lắp ghép transcript trước rồi mới căn chỉnh các chuỗi lắp được; A là mảnh nối (junction fragment) và B là mảnh trải (spanning fragment) — hai tín hiệu lấy từ cặp read. (b) Cách các phương pháp được chấm điểm: số đúng và số giả so với ngưỡng hỗ trợ read tối thiểu, F1 với cùng ngưỡng, và đường cong precision–recall, diện tích của nó là độ chính xác tổng thể (AUC). Nguồn: Haas và cộng sự (2019), Genome Biology, [Figure 1](https://doi.org/10.1186/s13059-019-1842-9) — benchmark được trích ở trên; các tác giả Brian J. Haas và cộng sự, giấy phép CC BY 4.0.*
 
 ## Vì sao bước lọc quyết định kết quả
 

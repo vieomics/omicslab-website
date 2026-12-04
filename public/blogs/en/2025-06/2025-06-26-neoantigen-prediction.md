@@ -17,11 +17,19 @@ The usual starting point is matched tumour–normal sequencing. Somatic variants
 
 Binding prediction follows. Each candidate peptide is scored against the patient's HLA alleles using trained predictors such as NetMHCpan and NetMHCIIpan or MHCflurry, and peptides passing an affinity or presentation threshold are retained. Finally, additional filters are applied — tumour expression of the source gene, variant allele fraction, clonality — and the remaining peptides are ranked. Tools such as pVACtools package these steps into a reproducible workflow.
 
+![The standard neoantigen prediction workflow, with the variant classes and tool families behind it](./imgs/neoantigen-prediction-pipeline.webp)
+
+*Figure — The pipeline as usually run: tumour RNA-seq and tumour/normal whole-exome data pass quality control, then five branches run — somatic variant detection, HLA typing, peptide processing, peptide–MHC binding prediction and T-cell recognition — before the candidates are ranked; the lower panels show the variant classes those callers have to handle and the tool families commonly used for the remaining branches. Source: Ting Fan, [File:Prediction of neoantigen candidates.webp](https://commons.wikimedia.org/wiki/File:Prediction_of_neoantigen_candidates.webp), via Wikimedia Commons, CC BY 4.0 (uploaded from Signal Transduction and Targeted Therapy, doi:10.1038/s41392-023-01674-3).*
+
 ## What the binding predictors can and cannot do
 
 The predictors have improved substantially. NetMHCpan-4.1 and NetMHCIIpan-4.0 integrate mass-spectrometry data of naturally eluted peptides alongside binding measurements, and their reported performance on held-out data is considerably better than earlier affinity-only versions. That improvement applies to presentation — whether a peptide appears on the cell surface — more than to immunogenicity.
 
 Binding and presentation are necessary but not sufficient for a neoantigen. A presented peptide still needs to be transported appropriately, escape tolerance mechanisms, and encounter a T-cell clone that can bind it. Experimental studies consistently find that only a fraction of predicted binders elicit a measurable T-cell response, so binding scores should be treated as an ordering device, not as a verdict.
+
+![Neoantigen presentation to a CD8 T cell and the killing of a tumour cell by the activated clone](./imgs/neoantigen-cd8-t-cell-immunity.png)
+
+*Figure — What a binding score does not model: (a) a dendritic cell presents the neoantigen on MHC class I, the T-cell receptor and CD8 engage it alongside CD28–CD80/86 co-stimulation, and the CD8 T-cell clone is activated and expanded; (b) the effector cell then recognises the same peptide on the tumour cell and kills it through perforin and granzyme B, the Fas/FasL pathway and cytokine release. Source: Li F, Wu H, Du X, et al. (2023), Vaccines 11:1460, [Figure 3](https://doi.org/10.3390/vaccines11091460), via Wikimedia Commons, CC BY 4.0.*
 
 ## Where candidates are lost or inflated
 

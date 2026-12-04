@@ -15,11 +15,19 @@ Các gen kháng nguyên bạch cầu người (HLA) mã hóa protein trình di�
 
 Các gen class I cổ điển (HLA-A, -B, -C) và các gen class II là những locus mã hóa đa hình nhất ở người. Cơ sở dữ liệu IPD-IMGT/HLA hiện liệt kê hàng chục nghìn allele, và các allele mới vẫn được mô tả đều đặn. Nhiều allele chỉ khác nhau ở một vài nucleotide, và khác biệt tập trung vào các exon mã hóa miền gắn peptide — exon 2 và 3 với class I.
 
+![Cấu trúc phân tử MHC class I với rãnh gắn peptide](./imgs/hla-mhc-class-i-structure.svg)
+
+*Hình — Protein mà các exon đó mã hóa: hai miền α1 và α2 tạo thành rãnh gắn peptide (magenta), α3 vươn xuống tới đoạn xuyên màng, và β2-microglobulin nằm cạnh chuỗi α. Các allele chỉ khác nhau ở trình tự mã hóa các miền rãnh này chính là những allele mà read ngắn không tách ra được. Nguồn: Wikimedia Commons, [File:MHC Class 1.svg](https://commons.wikimedia.org/wiki/File:MHC_Class_1.svg); tác giả atropos235, giấy phép CC BY 2.5.*
+
 Read ngắn 100–150 baz phủ các exon đó không phải lúc nào cũng gán được cho một allele duy nhất, nhất là khi mẫu mang hai allele khá giống nhau. Read từ các vùng này cũng align kém hoặc align sai khi so với bộ gen tham chiếu chuẩn, vốn chỉ chứa một haplotype chứ không bao gồm toàn bộ các allele. Vì vậy định kiểu phải được coi là một bước riêng với dữ liệu tham chiếu và các giả định riêng.
 
 ## Phương pháp dựa trên read và phương pháp lắp ghép
 
 Các phương pháp đã công bố rơi vào hai họ lớn. Phương pháp dựa trên read align read với bộ tham chiếu HLA được tuyển chọn hoặc tóm tắt read thành k-mer, rồi đối chiếu bằng chứng đó với cơ sở dữ liệu allele. Phương pháp lắp ghép trước tiên tạo chuỗi đồng thuận của các exon được định kiểu từ read, sau đó mới tìm trong cơ sở dữ liệu.
+
+![Định kiểu HLA dựa trên read: tách read có thông tin, đối chiếu với cơ sở dữ liệu allele và dựng chuỗi đồng thuận](./imgs/hla-read-based-typing-fufihla.jpg)
+
+*Hình — Một quy trình đọc–đối chiếu được lấy từ một công cụ dùng read dài, vì logic là như nhau: (a) read có thông tin được tách ra và align với mọi allele của sáu gene cổ điển, cặp allele được hỗ trợ tốt nhất cho mỗi gene trở thành template, read được gán cho từng template allele, chuỗi đồng thuận được dựng cho cả hai, và một lần align cuối với cơ sở dữ liệu allele cho ra các lời gọi; (b) khi hai cách align cạnh tranh, các biến thể trong vùng chồng nhau được dùng để ưu tiên allele giải thích được bằng một SNP thật thay vì lỗi giải trình tự. Nguồn: Hu J, Qin Q, Li H, Zhou Y (2026), FuFiHLA: a tool for full-field HLA typing from long-read data, Bioinformatics, [Figure 1](https://doi.org/10.1093/bioinformatics/btag231); giấy phép CC BY 4.0.*
 
 OptiType là ví dụ điển hình của cách liệt kê: nó xét các cặp allele ứng viên cho class I và báo cáo tổ hợp giải thích tốt nhất các read quan sát được, ở độ phân giải bốn chữ số. xHLA đưa dữ liệu whole-genome hoặc whole-exome qua nhiều bước align với bộ tham chiếu HLA đầy đủ và báo cáo cả class I lẫn class II. ATHLATES đi theo hướng ngược lại, lắp ghép allele de novo từ dữ liệu whole-genome. Phương pháp nào phù hợp phụ thuộc vào loại dữ liệu đầu vào: RNA-seq chỉ thấy allele được biểu hiện và chịu ảnh hưởng của mất cân bằng allele, còn dữ liệu whole-genome phủ mọi locus nhưng ở độ sâu tương đương exome cho vùng HLA nếu không làm giàu có chủ đích.
 

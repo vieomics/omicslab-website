@@ -15,6 +15,10 @@ T-cell receptors (TCR) and B-cell receptors (BCR) are assembled by somatic recom
 
 Each clone is usually summarised by its CDR3 region, the hypervariable loop that contacts the antigen, annotated against known V and J gene segments. A bulk assay counts rearranged receptor molecules from the DNA or RNA in a sample; unique molecular identifiers let sequencing errors be corrected before the count table is built. A single-cell assay adds the pairing of chains — TCR alpha and beta, or heavy and light chains — which bulk methods cannot provide.
 
+![Somatic recombination assembling a receptor gene from V, D and J segments](./imgs/repertoire-vdj-recombination.svg)
+
+*Figure — The step that makes each clone unique: the locus starts as separate V, D and J segments; D joins J first, the intervening DNA is cut out into a circle, then V joins the DJ unit, and the joined segments sit next to the constant exons. Every join removes a different amount of DNA, which is what creates the junctional variation the assay reads out. Source: Wikimedia Commons, [File:V(D)J recombination-diagram.svg](https://commons.wikimedia.org/wiki/File:V(D)J_recombination-diagram.svg); Marek M (SVG), after an original by Rantes, CC BY-SA 4.0.*
+
 The first limit is sampling. The assay measures the receptors present in the tissue collected, most often peripheral blood, which carries a small and variable fraction of the body's lymphocytes. The second is that only rearranged loci are seen, so the assay describes the existing repertoire, not its potential.
 
 ## Diversity and its measurement
@@ -32,6 +36,10 @@ Tracking is the other robust use. Because a rearrangement is a stable marker of 
 ## Limits of interpretation
 
 The main limitation is that receptor sequence does not, by itself, reveal the antigen. Antigen specificity can be inferred only indirectly — from known databases of antigen-specific receptors, from pairing with binding experiments, or from convergent recombination in unrelated donors. In bulk data the pairing of alpha and beta chains (or heavy and light chains) is missing, so a clone is a single-chain shadow of the actual receptor. Finally, germline V and J segment databases still differ between tools, which can change clonotype calls at the edges.
+
+![Complementarity-determining regions in the variable domains of an antibody](./imgs/repertoire-cdr-regions.png)
+
+*Figure — Where contact with antigen happens: an immunoglobulin variable region built from a heavy chain (yellow) and a light chain (green), with CDR1, CDR2 and CDR3 of the heavy domain in red; CDR3 is the loop formed at the V–J junction and is the part a repertoire assay sequences. A T-cell receptor variable region has the same three loops, and none of them tells you by itself what the receptor binds. Source: Wikimedia Commons, [File:Complementarity determining regions.PNG](https://commons.wikimedia.org/wiki/File:Complementarity_determining_regions.PNG); author Anypodetos, CC BY-SA 3.0.*
 
 | Assay | What it measures | Chain pairing | Typical use |
 |---|---|---|---|

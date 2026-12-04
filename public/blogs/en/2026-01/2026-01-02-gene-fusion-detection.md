@@ -15,6 +15,10 @@ Gene fusions — chimeric genes produced by chromosome rearrangements — are am
 
 A fusion gene forms when a rearrangement joins parts of two genes, frequently as a by-product of a translocation, inversion or deletion. Kinase fusions are the most studied class because the fused kinase domain can become constitutively active, and survey work across solid tumour types reported recurrent kinase fusions in a substantial fraction of samples, many of them in genes with available or exploratory inhibitors. Pan-cancer analysis of TCGA data further catalogued driver fusions and their frequency across cancer types. What a survey like that illustrates is that fusion detection is not an exotic add-on but a routine part of tumour characterisation.
 
+![Four chromosomal rearrangements that produce fusion genes](./imgs/fusion-gene-formation-mechanisms.svg)
+
+*Figure — Four rearrangements that leave parts of two genes joined: deletion, translocation, tandem duplication and inversion. For each type the original layout is drawn above and the layout after the rearrangement below, with scissors marking the breakpoints. Source: Wikimedia Commons, [File:Fusion gene formation mechanisms.svg](https://commons.wikimedia.org/wiki/File:Fusion_gene_formation_mechanisms.svg); author KaterynaVa, CC0 (the description states it was adapted from Annala et al. 2013).*
+
 ## Detecting fusions in RNA-seq
 
 | Evidence | What it detects | Typical callers | Main caution |
@@ -30,6 +34,10 @@ RNA-seq detects the transcript: reads that map across the fusion junction, split
 ## Callers and what the benchmarks show
 
 Read-mapping callers align reads with an splice-aware or chimeric-aware aligner, collect junction-supported candidates and then filter them. Two widely used tools are STAR-Fusion, which processes STAR aligner output, and Arriba, which also builds on STAR and was designed for short runtime. In a benchmark of 23 fusion-detection methods over simulated and real cancer RNA-seq data, the STAR-Fusion authors reported that STAR-Fusion, Arriba and STAR-SEQR were the most accurate and fastest for cancer transcriptomes. Independent evaluation is not a substitute for a validation on one's own data, but it indicates which implementations have been stress-tested.
+
+![Two paradigms for fusion detection from paired-end RNA-seq and how the methods are scored](./imgs/fusion-detection-methods-haas2019.png)
+
+*Figure — (a) The two paradigms for finding fusion transcripts from paired-end RNA-seq: align the reads to the genome and collect discordant pairs together with split (junction) reads, or assemble the transcripts first and align the assembled sequences; A is the junction fragment and B the spanning fragment, the two read-pair signals. (b) How the methods are then scored: true and false positives against a minimum read-support threshold, F1 against the same threshold, and the precision–recall curve whose area is the overall accuracy (AUC). Source: Haas et al. (2019), Genome Biology, [Figure 1](https://doi.org/10.1186/s13059-019-1842-9) — the benchmark cited above; authors Brian J. Haas et al., CC BY 4.0.*
 
 ## Why filtering dominates the result
 
