@@ -17,9 +17,17 @@ Không có nền tảng nào tốt nhất một cách tổng quát. Đọc ngắ
 
 Trong nhóm đọc ngắn, khác biệt hiện nay chủ yếu nằm ở kỹ thuật và nguồn cung chứ không phải ở phép đo. Trong nhóm đọc dài, khác biệt lớn hơn: độ chính xác, phân bố độ dài đọc và độ trưởng thành của hệ sinh thái basecalling và lắp ráp vẫn tách các nền tảng.
 
+![Tổng quan các công nghệ giải trình tự theo độ dài đọc, chiến lược PCR và hóa học](./imgs/ngs-platform-overview.jpg)
+
+*Hình 1 — Các nhóm nền tảng theo độ dài đọc, chiến lược PCR và hóa học giải trình tự. Từ [Satam và cộng sự (2023)](https://doi.org/10.3390/biology12070997), CC BY 4.0.*
+
 ## Illumina: đọc ngắn ở độ phủ sâu
 
 Thiết bị Illumina giải trình tự bằng tổng hợp với terminator thuận nghịch. Một lần chạy điển hình trả về đọc 2×75–300 bp, sai số thay thế chiếm ưu thế, và phần lớn base đạt trên Q30 ([điểm đó nghĩa là gì](/blogs/phred-quality-scores)). Sản lượng dao động từ vài triệu đọc trên thiết bị để bàn đến hàng tỉ đọc trên thiết bị sản xuất, nhờ đó độ phủ sâu cho bộ gene lớn trở thành thường quy (Goodwin và cộng sự, 2016; Hu và cộng sự, 2021).
+
+![Khuếch đại cầu và tạo cluster trên flow cell Illumina](./imgs/ngs-illumina-cluster.png)
+
+*Hình 2 — Khuếch đại cầu: phân tử thư viện bám lên flow cell, gập lại, được sao chép và tạo thành một cluster dòng vô tính. Sơ đồ: [DMLapato](https://commons.wikimedia.org/wiki/File:Cluster_Generation.png), Wikimedia Commons, CC BY-SA 4.0.*
 
 Hạn chế nằm ở hình học. Một đọc 150 bp không băng qua được vùng lặp dài hơn 150 bp, và đọc cặp chỉ kéo dài giới hạn đó đến kích thước đoạn. Vì vậy biến thể cấu trúc, vùng lặp nối tiếp, đoạn nhân bản và pha được suy luận từ độ phủ và các cặp bất hòa chứ không được quan sát trực tiếp. Với phát hiện SNP và indel ở quy mô lớn, suy luận này đã được mô tả kỹ; với tái sắp xếp trong vùng lặp, đây là chỗ các nghiên cứu đọc ngắn thường dừng lại.
 
@@ -27,11 +35,19 @@ Hạn chế nằm ở hình học. Một đọc 150 bp không băng qua được
 
 Các nền tảng DNBSEQ của MGI tạo đọc ngắn bằng DNA nanoball và tổng hợp probe-anchor tổ hợp. Trong một so sánh toàn bộ hệ gene chạy song song với Illumina HiSeq 2500, Korostin và cộng sự (2020) báo cáo độ tương đồng cao cho các lời gọi SNP và indel, với khác biệt về phổ sai số và độ đều của độ phủ hơn là một khoảng cách rõ rệt về độ chính xác.
 
+![Quy trình MGI DNBSEQ: tạo thư viện, tạo DNB, nạp DNB và giải trình tự](./imgs/ngs-mgi-dnanoball.png)
+
+*Hình 3 — Quy trình MGI DNBSEQ: tạo thư viện, vòng hóa thành ssCirDNA, khuếch đại vòng lăn thành DNB, rồi nạp lên flow cell để giải trình tự. Nguồn: [MGI DNBSEQ workflow](https://framerusercontent.com/images/Ic0PepqcD55zsg5bb90CBiCjEuE.png).*
+
 Với một nghiên cứu, khác biệt thực tế nằm ở nguồn cung, giá, cách gộp mẻ và việc bộ công cụ phân tích tại chỗ đã được kiểm chứng trên phổ sai số đó hay chưa. Đọc cùng một loại thường đi qua cùng các trình căn chỉnh và gọi biến thể, nhưng tham số và bộ lọc nên được kiểm tra lại trên một mẫu thử thay vì giả định dùng được nguyên trạng.
 
 ## Element Biosciences: giải trình tự avidity
 
 AVITI của Element dùng hóa chất base avidity thay vì chu kỳ terminator thuận nghịch như Illumina. Polymerase giữ một avidite gắn thuốc nhuộm đặc hiệu base tại mỗi polony, và thuốc thử không gắn được rửa sạch trước khi chụp ảnh. Element mô tả hóa chất này là tạo polony không PCR với lượng thuốc thử thấp hơn; hệ quả thực tế với người dùng là thêm một thiết bị đọc ngắn với phổ sai số khác, không phải một loại dữ liệu khác.
+
+![Chu trình giải trình tự avidity và liên kết avidite](./imgs/ngs-element-avidity.jpg)
+
+*Hình 4 — Giải trình tự avidity: avidite gắn vào polony, chu trình được chụp ảnh và tách, polymerase bước sang base kế tiếp. Từ [Arslan và cộng sự (2024)](https://doi.org/10.1038/s41587-023-01750-7), CC BY 4.0.*
 
 Thông số của hãng liệt kê độ dài đọc từ 2×75 đến 2×300 bp, tối đa khoảng 1 tỉ đọc và 300 Gb cho một lần chạy 2×150, với hơn 90% base trên Q30 (Element Biosciences, 2025). AVITI24 có cấu hình sản lượng cao hơn. Một so sánh độc lập với NovaSeq 6000 trên WGS, exome và panel đích ghi nhận chất lượng base cao hơn trên AVITI, độ tương đồng SNV tương đương, và khác biệt giữa nền tảng lớn hơn ở các lời gọi indel (Schmalz và cộng sự, 2026).
 
@@ -63,11 +79,19 @@ Hai hệ quả có ý nghĩa ở bước thiết kế. Một đọc có thể ba
 
 Hóa chất đọc dài hiện tại của PacBio xây dựng trình tự đồng thuận vòng từ nhiều lần đi qua một phân tử, tạo ra đọc HiFi vừa dài vừa chính xác. Trên Revio, đọc HiFi điển hình dài 15–20 kb với độ chính xác trung vị trên 99,9% (Q33), và một SMRT cell cho khoảng 70–120 Gb tùy quy trình độ dài đọc (Wenger và cộng sự, 2019; PacBio, 2025).
 
+![So sánh tín hiệu PacBio SMRT và Oxford Nanopore](./imgs/ngs-pacbio-ont-signal.png)
+
+*Hình 5 — Tín hiệu PacBio SMRT và nanopore cạnh nhau: xung huỳnh quang khi gắn nucleotide so với thay đổi dòng điện khi sợi đi qua lỗ nanopore. Sơ đồ: [Nivretta Thatra](https://commons.wikimedia.org/wiki/File:3rd_gen_Epigenetics.png), Wikimedia Commons, CC BY-SA 4.0.*
+
 HiFi là lựa chọn đọc dài nên xem xét khi độ chính xác base quan trọng ngang với độ dài: lắp ráp de novo, biến thể cấu trúc, đoạn nhân bản và methyl hóa từ DNA tự nhiên. Cái giá là chi phí trên mỗi gigabase và quy trình thư viện kém dễ dãi với lượng mẫu đầu vào thấp hơn thư viện đọc ngắn. Với dự án cần cả cấu trúc tầm xa và độ chính xác cao trên từng base, HiFi thường thay thế một bản lắp ráp lai đọc ngắn chứ không chỉ bổ sung.
 
 ## CycloneSEQ và QNome: các nền tảng nanopore mới hơn
 
 Hai nhóm nanopore nữa đáng biết, chủ yếu vì chúng thay đổi nguồn cung và chi phí chứ không thay đổi phép đo.
+
+![Nguyên lý giải trình tự nanopore](./imgs/ngs-nanopore-schematic.png)
+
+*Hình 6 — Nguyên lý nanopore: sợi nucleic acid đi qua lỗ nanopore và làm thay đổi dòng ion. ONT, CycloneSEQ và QNome đều dùng phép đo này. Sơ đồ: [Nova IC](https://commons.wikimedia.org/wiki/File:Nanopore_DNA_sequencing.png), Wikimedia Commons, CC BY 4.0.*
 
 **CycloneSEQ** là nền tảng nanopore của MGI. Các đánh giá đã công bố báo cáo N50 độ dài đọc khoảng 7–12 kb cho hệ gene vi khuẩn, với một phần đọc trên 100 kb, và độ chính xác đọc đơn khoảng 92–96% tùy hóa chất; hóa chất cập nhật đạt độ chính xác đọc trung bình khoảng 96,2% và tạo bản lắp ráp hệ gene vi khuẩn chính xác 99,98% trong một nghiên cứu (Peng và cộng sự, 2025). Mức đó đủ cho đóng vòng hệ gene vi khuẩn và tái dựng plasmid, nhưng thấp hơn HiFi cho các ứng dụng mà độ chính xác từng base là mục tiêu.
 

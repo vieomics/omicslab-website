@@ -17,9 +17,17 @@ No platform is best in general. Short reads sample a molecule in fragments; long
 
 Within the short-read group, the differences are now mostly engineering and supply rather than a change in the measurement. Within the long-read group, the differences are more substantial: accuracy, read-length distribution and the maturity of the basecalling and assembly ecosystem still separate the platforms.
 
+![Overview of sequencing technologies by read length, PCR strategy and chemistry](./imgs/ngs-platform-overview.jpg)
+
+*Figure 1 — Platform families by read length, PCR strategy and sequencing chemistry. From [Satam et al. (2023)](https://doi.org/10.3390/biology12070997), CC BY 4.0.*
+
 ## Illumina: short reads at depth
 
 Illumina instruments sequence by synthesis with reversible terminators. A typical run returns 2×75–300 bp reads, substitution errors dominate, and most bases exceed Q30 ([what that score means](/en/blogs/phred-quality-scores)). Output ranges from a few million reads on a benchtop instrument to billions on a production instrument, which is what makes deep coverage of large genomes routine (Goodwin et al., 2016; Hu et al., 2021).
+
+![Bridge amplification and cluster generation on an Illumina flow cell](./imgs/ngs-illumina-cluster.png)
+
+*Figure 2 — Bridge amplification: a library molecule binds the flow cell, folds over, is copied, and forms a clonal cluster. Diagram: [DMLapato](https://commons.wikimedia.org/wiki/File:Cluster_Generation.png), Wikimedia Commons, CC BY-SA 4.0.*
 
 The limitation is geometric. A 150 bp read cannot cross a repeat longer than 150 bp, and pairing extends that only to the fragment length. Structural variants, tandem repeats, segmental duplications and phasing are therefore inferred from depth and discordant pairs rather than observed directly. For SNP and indel discovery at scale that inference is well characterised; for rearrangements in repetitive regions it is where short-read studies most often stop.
 
@@ -27,11 +35,19 @@ The limitation is geometric. A 150 bp read cannot cross a repeat longer than 150
 
 MGI's DNBSEQ platforms produce short reads through DNA nanoballs and combinatorial probe-anchor synthesis. In a side-by-side whole-genome comparison with Illumina HiSeq 2500, Korostin et al. (2020) reported high concordance for SNP and indel calls, with differences in error profile and coverage uniformity rather than a clear accuracy gap.
 
+![MGI DNBSEQ workflow: library preparation, DNB making, DNB loading and sequencing](./imgs/ngs-mgi-dnanoball.png)
+
+*Figure 3 — MGI DNBSEQ workflow: library preparation, circularisation to ssCirDNA, rolling-circle amplification into DNBs, and loading onto the flow cell for sequencing. Source: [MGI DNBSEQ workflow](https://framerusercontent.com/images/Ic0PepqcD55zsg5bb90CBiCjEuE.png).*
+
 For a study, the practical differences are supply, price, batching and whether the local analysis stack has been validated on that error profile. Reads of the same class pass through the same aligners and variant callers, but parameters and filters should be re-checked on a pilot rather than assumed to transfer.
 
 ## Element Biosciences: avidity sequencing
 
 Element's AVITI uses avidity base chemistry rather than the reversible-terminator cycle used by Illumina. A polymerase traps a base-specific, dye-labelled avidite at each polony, and unbound reagent is washed away before imaging. Element describes the chemistry as PCR-free polony formation with lower reagent consumption; the practical consequence for a user is another short-read instrument with a different error profile, not a different class of data.
+
+![Avidity sequencing cycle and avidite binding](./imgs/ngs-element-avidity.jpg)
+
+*Figure 4 — Avidity sequencing: an avidite binds a polony, the cycle is imaged and stripped, and the polymerase steps to the next base. From [Arslan et al. (2024)](https://doi.org/10.1038/s41587-023-01750-7), CC BY 4.0.*
 
 Vendor specifications list read lengths from 2×75 to 2×300 bp, up to about 1 billion reads and 300 Gb for a 2×150 run, with more than 90% of bases above Q30 (Element Biosciences, 2025). The AVITI24 adds a higher-output configuration. An independent comparison with NovaSeq 6000 across WGS, exome and targeted panels found higher base quality on AVITI, comparable SNV concordance, and more platform-specific variation in indel calls (Schmalz et al., 2026).
 
@@ -63,11 +79,19 @@ Two consequences matter at the design stage. A single read can span a repeat, a 
 
 PacBio's current long-read chemistry builds circular consensus sequences from multiple passes around a single molecule, producing HiFi reads that are both long and accurate. On the Revio, typical HiFi reads are 15–20 kb with median accuracy above 99.9% (Q33), and a SMRT cell yields roughly 70–120 Gb depending on the read-length recipe (Wenger et al., 2019; PacBio, 2025).
 
+![PacBio SMRT and Oxford Nanopore signals compared](./imgs/ngs-pacbio-ont-signal.png)
+
+*Figure 5 — PacBio SMRT and nanopore signals side by side: fluorescence pulses from nucleotide incorporation versus current changes as a strand passes through a pore. Diagram: [Nivretta Thatra](https://commons.wikimedia.org/wiki/File:3rd_gen_Epigenetics.png), Wikimedia Commons, CC BY-SA 4.0.*
+
 HiFi is the long-read option to consider when base accuracy matters as much as length: de novo assembly, structural variants, segmental duplications, and methylation from native DNA. The trade is cost per gigabase and a library workflow that is less forgiving of low input than a short-read library. For a project that needs both long-range structure and high per-base accuracy, HiFi often replaces a hybrid short-read assembly rather than supplementing it.
 
 ## CycloneSEQ and QNome: newer nanopore platforms
 
 Two additional nanopore families are worth knowing about, mainly because they change the supply and cost picture rather than the underlying measurement.
+
+![Nanopore sequencing principle](./imgs/ngs-nanopore-schematic.png)
+
+*Figure 6 — Nanopore sequencing principle: a strand passes through a pore and changes the ionic current. ONT, CycloneSEQ and QNome all use this measurement. Diagram: [Nova IC](https://commons.wikimedia.org/wiki/File:Nanopore_DNA_sequencing.png), Wikimedia Commons, CC BY 4.0.*
 
 **CycloneSEQ** is MGI's nanopore platform. Published evaluations report read N50 values around 7–12 kb for bacterial genomes, with a subset of reads above 100 kb, and single-read accuracy around 92–96% depending on chemistry; the updated chemistry reached about 96.2% average read accuracy and produced assembled bacterial genomes at 99.98% accuracy in one study (Peng et al., 2025). That is sufficient for bacterial genome closure and plasmid reconstruction, but below HiFi for applications where single-base accuracy is the point.
 
