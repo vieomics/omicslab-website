@@ -3,6 +3,7 @@ import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
 import { localizePath } from "@/i18n/paths";
 import { formatDate } from "@/i18n/date";
+import { tagLabel } from "@/utils/tagLabel";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -33,7 +34,7 @@ const SingleBlog = ({
         <div className="flex flex-1 flex-col px-3 pt-5 pb-2">
           {tag && (
             <span className="mb-4 inline-flex w-fit items-center rounded-md bg-[#e4e4e4] px-3 py-1.5 text-xs font-semibold tracking-[0.02em] normal-case text-ink/80">
-              {tag}
+              {tagLabel(tag, locale)}
             </span>
           )}
 
@@ -85,7 +86,7 @@ const SingleBlog = ({
       <div className="flex flex-1 flex-col px-3 pt-5 pb-2">
         {tag && (
           <span className="mb-4 inline-flex w-fit items-center gap-0.5 rounded-md bg-[#e4e4e4] px-3 py-1.5 text-xs font-semibold tracking-[0.02em] normal-case text-ink/80">
-            {tag}
+            {tagLabel(tag, locale)}
           </span>
         )}
 
