@@ -35,6 +35,31 @@ Including batch as a term in the model, for example `~ batch + condition`, estim
 
 *Table 1 — Three patterns and what they suggest before any correction is applied.*
 
+## Practice
+
+The simulation builds a 6-gene × 8-sample table: a +1.5 shift in batch B on every gene, a treatment effect on 3 of the 6 genes, and treatment balanced across batches. PC1 is computed by power iteration on the sample covariance, and the gaps are differences in mean PC1 score.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run batch-effects-rna   # or: python bin/batch_effects_rna.py
+```
+
+Expected output:
+
+```text
+before: batch gap=8.18  group gap=3.65
+after: batch gap=0.00  group gap=3.33
+```
+
+- Before correction, PC1 tracks the batch: the between-batch gap (8.18) is more than twice the between-group gap (3.65). This is the "PC1 separates batches, groups mixed" pattern from Table 1, and it is the thing to investigate first.
+- The treatment effect is balanced across batches, so it survives correction: after centering each gene per batch, the batch gap is 0.00 and the group gap is essentially unchanged (3.33).
+- Had all treated samples sat in batch B, centering would have removed the group signal too — `batch_correction.py` shows that case explicitly.
+- The shift here is a constant offset per gene, which is what a model term `~ batch + condition` absorbs; the counts themselves stay untouched.
+
+Full example: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## On the platform
 
 The sample sheet that drives `nf-core/rnaseq` ([nf-co.re/rnaseq](https://nf-co.re/rnaseq)) is also the natural place to carry batch columns, so grouping and batch assignment travel with the data into the differential expression step rather than being reconstructed afterwards.

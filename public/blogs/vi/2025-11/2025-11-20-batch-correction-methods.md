@@ -41,6 +41,34 @@ Ghi metadata lô tại bàn thí nghiệm và mang nó vào samplesheet. Kiểm 
 
 *Bảng 1 — Các phương pháp hiệu chỉnh lô, dữ liệu thường áp dụng và hạn chế chính của từng phương pháp.*
 
+## Thực hành
+
+Lô B mang dịch chuyển +1.0 và hiệu ứng can thiệp thật là 1.0. Ba thiết kế — cân bằng, mất cân bằng, nhiễu hoàn toàn — cho thấy hiệu chỉnh theo lô loại bỏ được gì, và điều gì bị loại bỏ do nhầm lẫn.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run batch-correction   # hoặc: python bin/batch_correction.py
+```
+
+Kết quả dự kiến:
+
+```text
+true effect = 1.00, batch-B shift = +1.00 (* treated concentrated in batch B)
+design                               naive   centered
+balanced   (8c+8t in each batch)        1.16      1.16
+imbalanced (batch B: 4c+12t)*           1.52      0.75
+confounded (batch B: treated only)      2.14      0.00
+```
+
+- Thiết kế cân bằng: ước lượng thô và ước lượng đã lấy trung bình theo lô trùng nhau và gần sự thật — khi các nhóm chồng lấn qua các lô, dịch chuyển tác động đều lên cả hai nhóm.
+- Thiết kế mất cân bằng: ước lượng thô bị chệch lên (1.52), và hiệu chỉnh đưa nó ngả về 1.0, nhưng chỉ một phần (0.75).
+- Thiết kế nhiễu: ước lượng thô tăng gấp đôi (2.14); sau hiệu chỉnh, hiệu ứng biến mất (0.00) — phép hiệu chỉnh đã loại bỏ tín hiệu nhóm cùng với dịch chuyển lô.
+- Dải giá trị từ 1.16 đến 0.00 chính là rủi ro hiệu chỉnh quá mức trong bài: mẫu can thiệp càng dồn vào một lô, hiệu chỉnh càng ăn vào phần sinh học.
+
+Ví dụ đầy đủ: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## Trên nền tảng
 
 `nf-core/differentialabundance` ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) có thể đưa cột lô vào công thức thiết kế, nhờ đó hiệu ứng lô được mô hình hoá thay vì loại bỏ trước. Với dữ liệu đơn bào, `nf-core/scrnaseq` tạo ma trận số đếm; tích hợp và hiệu chỉnh là các bước tiếp theo với giả định riêng.

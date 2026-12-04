@@ -35,6 +35,31 @@ Cách hiệu chỉnh rẻ nhất là một thiết kế trong đó các lô tr�
 
 *Bảng 1 — Ba kiểu quan sát và điều chúng gợi ý trước khi hiệu chỉnh.*
 
+## Thực hành
+
+Mô phỏng dựng một bảng 6 gene × 8 mẫu: dịch chuyển +1.5 ở lô B trên mọi gene, hiệu ứng can thiệp trên 3 trong 6 gene, và can thiệp được cân bằng giữa các lô. PC1 tính bằng power iteration trên ma trận hiệp phương sai, còn chênh lệch là khác biệt về điểm PC1 trung bình.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run batch-effects-rna   # hoặc: python bin/batch_effects_rna.py
+```
+
+Kết quả dự kiến:
+
+```text
+before: batch gap=8.18  group gap=3.65
+after: batch gap=0.00  group gap=3.33
+```
+
+- Trước hiệu chỉnh, PC1 đi theo lô: chênh lệch giữa các lô (8.18) hơn gấp đôi chênh lệch giữa các nhóm (3.65). Đây đúng kiểu "PC1 tách lô, các nhóm xen nhau" trong Bảng 1, và là điều cần xem trước.
+- Hiệu ứng can thiệp được cân bằng giữa các lô, nên nó sống sót qua hiệu chỉnh: sau khi lấy trung bình từng gene theo lô, chênh lệch lô về 0.00 và chênh lệch nhóm gần như không đổi (3.33).
+- Nếu mọi mẫu can thiệp nằm hết ở lô B, hiệu chỉnh sẽ xoá luôn tín hiệu nhóm — `batch_correction.py` thể hiện rõ trường hợp đó.
+- Dịch chuyển ở đây là một hằng số trên từng gene, đúng thứ mà số hạng `~ batch + condition` hấp thụ; bản thân số đếm không bị động đến.
+
+Ví dụ đầy đủ: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## Trên nền tảng
 
 Samplesheet của `nf-core/rnaseq` ([nf-co.re/rnaseq](https://nf-co.re/rnaseq)) cũng là chỗ tự nhiên để mang theo cột lô, nhờ đó việc phân nhóm và gán lô đi cùng dữ liệu sang bước phân tích khác biệt thay vì được dựng lại sau đó.

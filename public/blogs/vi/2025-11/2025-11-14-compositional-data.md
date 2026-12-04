@@ -41,6 +41,38 @@ Dữ liệu tương đối hỗ trợ các phát biểu về thành phần: taxo
 
 *Bảng 1 — Các cách xử lý dữ liệu độ phổ biến từ giải trình tự và hạn chế mà mỗi cách để lại.*
 
+## Thực hành
+
+Mô phỏng giữ toàn bộ độ phổ biến tuyệt đối dưới kiểm soát, nên những gì mỗi phép biến đổi báo cáo có thể đối chiếu với sự thật. Nhóm B tăng gấp đôi taxon 1 về lượng tuyệt đối; nhóm C tăng gấp đôi mọi taxon — sinh khối nhiều hơn, không có sinh học.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run compositional   # hoặc: python bin/compositional.py
+```
+
+Kết quả dự kiến:
+
+```text
+taxon   prop_A  prop_B  prop_C    clr_A   clr_B   clr_C
+t1        0.250   0.401   0.252     0.001  0.522  0.008
+t2        0.249   0.201   0.249    -0.002 -0.168 -0.005
+t3        0.251   0.199   0.251     0.004 -0.176  0.004
+t4        0.249   0.199   0.248    -0.002 -0.178 -0.006
+
+CLR gap A->B, t1-t2: 0.686 (expected ln 2 = 0.693)
+CLR gap A->B, t2-t3: 0.014 (expected 0.000, unchanged pair)
+prop gap A->B, t2-t3: -0.048 (proportions move although t2 and t3 did not change)
+```
+
+- Taxon 1 là đặc trưng duy nhất thay đổi về lượng tuyệt đối trong nhóm B, và cả hai góc nhìn đều đồng ý điều đó: tỷ lệ của nó tăng và CLR của nó tăng.
+- Taxon 2–4 không thay đổi chút nào, nhưng tỷ lệ của chúng giảm từ 0.25 xuống 0.20 — phép đóng buộc chúng giảm khi taxon 1 chiếm phần lớn hơn.
+- Chênh lệch CLR cho cặp không thay đổi (t2–t3) là 0.014, gần 0: tỷ lệ giữa các taxon không đổi được bảo toàn, còn tỷ lệ phần trăm thì không.
+- Nhóm C tăng gấp đôi mọi taxon và không phương pháp nào nhìn thấy: tỷ lệ và CLR đều phẳng từ A đến C. Dữ liệu tương đối không thể báo cáo thay đổi tuyệt đối.
+
+Ví dụ đầy đủ: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## Trên nền tảng
 
 Pipeline `nf-core/ampliseq` ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)) tạo bảng biến thể trình tự amplicon và gán phân loại từ dữ liệu 16S hoặc ITS. Phân tích thành phần tiếp theo là một quyết định riêng: pipeline cung cấp bảng, không cung cấp cách diễn giải.

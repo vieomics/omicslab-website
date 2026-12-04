@@ -36,6 +36,36 @@ Nghiên cứu multi-omics làm số lượng siêu dữ liệu tăng gấp: đi�
 **Đang lên kế hoạch multi-omics?** Omicslab chạy và tích hợp các lớp omics trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
+## Thực hành
+
+Một phép so hai nhóm với hiệu ứng thật 0.8, và một dịch chuyển lô +1.0 nằm trên một phần mẫu. Ba thiết kế ở mỗi cỡ mẫu cho thấy "power" kiếm được nhờ nhiễu thực ra đáng giá bao nhiêu. p-value dùng xấp xỉ chuẩn, lạc quan ở n = 3.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run study-design   # hoặc: python bin/study_design.py
+```
+
+Kết quả dự kiến:
+
+```text
+true effect = 0.80, batch shift = +1.00; observed group difference and power
+n/group   balanced          imbalanced (75%)      confounded (100%)
+          diff    power     diff     power       diff     power
+3         0.77    0.23      1.31    0.38      1.80    0.59
+5         0.86    0.24      1.29    0.51      1.84    0.83
+8         0.85    0.39      1.31    0.67      1.80    0.94
+12        0.83    0.46      1.31    0.80      1.82    0.99
+```
+
+- Với các lô cân bằng, khác biệt quan sát được giữ gần 0.80 thật ở mọi cỡ mẫu, và power tăng chậm: 0.23 ở n = 3, 0.46 ở n = 12.
+- Thiết kế mất cân bằng cho khác biệt khoảng 1.31 ở mọi n — nửa đơn vị dôi ra là dịch chuyển lô đè lên phép so nhóm, không phải sinh học.
+- Thiết kế nhiễu trông như thí nghiệm tốt hơn: diff ≈ 1.8 và power 0.59–0.99. Điều kiểm định phát hiện là lô; làm lại với một cách xếp lô khác sẽ không tái lập được kết quả.
+- Cột đáng đọc là cột thiết kế, không phải cột power: 12 mẫu cân bằng với power 0.46 hơn 3 mẫu nhiễu với power 0.59, vì chỉ trường hợp đầu ước lượng được nhóm.
+
+Ví dụ đầy đủ: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## Tài liệu tham khảo
 
 1. Hasin, Y. và cộng sự (2017). Multi-omics approaches to disease. *Genome Biology*, 18, 83. https://doi.org/10.1186/s13059-017-1215-1
