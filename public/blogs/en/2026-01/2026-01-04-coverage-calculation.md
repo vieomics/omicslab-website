@@ -19,9 +19,17 @@ Mean depth answers: how much data did this run produce per base? It is the total
 
 Breadth of coverage answers: how much of the reference actually received data? It is the fraction of bases covered at least once — or at least ten or twenty times — and it is where unevenness shows up. A sample can reach a healthy mean depth and still leave exons or whole contigs empty, because depth concentrates in repeated or easily amplified regions.
 
+![Per-base coverage across the transcription start site and first exon of the human NCS1 gene](./imgs/ncs1-coverage-along-exon.jpg)
+
+*Figure — Per-base coverage across a 2 kb window around the transcription start site of the human NCS1 gene (chromosome 9:132,933,910-132,935,910) in 198× whole-genome shotgun data: the first 72 bases of exon 1 receive no reads at all, although the mean depth of the data set is 198×. Source: Wikimedia Commons, [File:Coverage graph.jpg](https://commons.wikimedia.org/wiki/File:Coverage_graph.jpg); Ross et al., Genome Biology 2013, CC BY 2.0.*
+
 ## How the numbers are computed
 
 Per-base depth is counted directly from the alignments, for example with `samtools depth` from the SAMtools package, or summarised by tools such as Qualimap and mosdepth. The result depends on choices that should be stated: whether duplicate-marked reads are excluded, which mapping quality threshold ([what MAPQ means](/en/blogs/mapping-quality-mapq)) is applied, and whether the calculation runs over the whole reference or a target BED file. Running the same BAM with different filters can move both the mean and the breadth noticeably, so the numbers are only comparable when the settings are comparable.
+
+![Aligned NGS reads stacked against a reference sequence](./imgs/aligned-reads-pileup.png)
+
+*Figure — Aligned reads stacked on a reference: the depth at a column is the number of rows covering it, which is what a per-base count such as `samtools depth` returns; in this example some reads carry G at one position while the rest carry the reference A. Source: Wikimedia Commons, [File:Heterozygous SNV call, from aligned NGS reads.png](https://commons.wikimedia.org/wiki/File:Heterozygous_SNV_call,_from_aligned_NGS_reads.png); author Benno89, CC BY-SA 3.0.*
 
 ## What to report
 

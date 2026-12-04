@@ -15,9 +15,17 @@ image: ./imgs/sequencing-depth-cover.jpg
 
 Độ sâu được báo cáo dưới dạng độ phủ trung bình mỗi base — 30x nghĩa là mỗi base được bao phủ trung bình bởi ba mươi read — hoặc số read ánh xạ trên mỗi mẫu, đơn vị tự nhiên cho RNA-seq. Hai cách nói liên quan đến nhau nhưng không trùng: đối với độ phủ, độ rộng quan trọng ngang với trung bình, và một genome có 30x trung bình vẫn có thể chứa các khoảng trống lớn. Với công việc biểu hiện, điều quan trọng là read được gán cho từng transcript, và độ dài read cùng phân bố fragment quyết định độ sâu chuyển thành đếm trên mỗi transcript hiệu quả đến đâu (Sims và cộng sự 2014).
 
+![Các read cặp (paired-end) ánh xạ dọc theo genome tham chiếu](./imgs/paired-end-reads-mapped.png)
+
+*Hình — Read cặp ánh xạ trên reference: độ sâu tại một vị trí là số hàng read bao phủ vị trí đó, và số này thay đổi dọc theo reference thay vì giữ một giá trị cố định. Nguồn: Wikimedia Commons, [File:Mapping Reads.png](https://commons.wikimedia.org/wiki/File:Mapping_Reads.png); tác giả Suspencewl, CC0.*
+
 ## Độ sâu mua được gì, theo từng phân tích
 
 Mỗi phân tích bão hòa ở điểm riêng. Gọi biến thể dòng mầm trên toàn genome thường đạt yêu cầu trong khoảng 25–35x với dữ liệu người; phần lớn read thêm chủ yếu lặp lại bằng chứng cho các biến thể đã tìm thấy. Phát hiện biến tần suất thấp trong quần thể hỗn hợp cần độ sâu tỉ lệ nghịch với tần suất cộng thêm một biên dự phòng, đó là lý do panel chứ không phải toàn genome thường là phương tiện cho tần suất quanh một phần trăm. Với biểu hiện khác biệt, các nghiên cứu cho thấy khi số read trên mỗi mẫu vượt một ngưỡng vừa phải, thêm biological replicate thay đổi sức mạnh nhiều hơn nhiều so với thêm độ sâu (Liu và cộng sự 2014; Schurch và cộng sự 2016).
+
+![N50 so với độ phủ giải trình tự của tám bộ lắp ráp de novo](./imgs/assembly-n50-versus-coverage.jpg)
+
+*Hình — N50 so với độ phủ của tám bộ lắp ráp de novo trong khoảng 50× đến 2000×. Trong phần lớn các bảng, mức tăng độ liên tục phẳng lại khi độ phủ rời xa khoảng thấp, riêng ALLPATHS-LG lại giảm; hai chuỗi dữ liệu trong hình không được ghi chú trong tệp nguồn. Nguồn: Wikimedia Commons, [File:N50 Length.jpg](https://commons.wikimedia.org/wiki/File:N50_Length.jpg); tác giả Mindaugas, CC BY-SA 3.0.*
 
 | Thiết kế | Độ sâu thường được ghi nhận | Read sâu hơn thêm được gì |
 |---|---|---|

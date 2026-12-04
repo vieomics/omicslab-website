@@ -17,6 +17,10 @@ A duplication rate appears in almost every sequencing QC report, yet it is read 
 
 Two reads are called duplicates when they are judged to originate from the same original fragment. The most common route is PCR: during library amplification, one fragment is copied many times, and each copy is sequenced separately. A second route is optical duplication, where neighbouring clusters on the flow cell come from the same template and are flagged by their physical coordinates.
 
+![PCR temperature profile with template molecules at each stage and the growing number of copies](./imgs/pcr-amplification-cycle.png)
+
+*Figure — The PCR cycle behind the first route: the duplex separates, primers anneal and each strand is extended, so the few templates at the start end up represented by the many copies on the right. Source: Wikimedia Commons, [File:202202 PCR cycle.svg](https://commons.wikimedia.org/wiki/File:202202_PCR_cycle.svg); DataBase Center for Life Science (DBCLS), CC BY 4.0 (rendered from SVG to PNG).*
+
 Both routes produce reads with the same or nearly the same alignment coordinates. Alignment-based tools such as Picard MarkDuplicates or sambamba therefore infer duplicates from mapped position and orientation, not from sequence identity — two genuinely different fragments can coincide by chance, especially in small genomes.
 
 ## What the rate measures
@@ -30,6 +34,10 @@ That interpretation also sets the limits. The rate says little about base-level 
 For most whole-genome germline analyses, duplicates are marked and excluded from calling rather than deleted from the file — the GATK best-practice workflow documented by DePristo et al. marks them at this stage and keeps the alignment otherwise intact. For targeted panels and amplicon libraries, high duplicate rates are expected and removing all coordinate-duplicates can strip away the signal, since many fragments share intended start sites.
 
 When the question is low-frequency variant detection or molecule counting, coordinate-based marking is not enough, and unique molecular identifiers (UMIs) are used to tag the original molecule before amplification; the study of Kivioja et al. formalised this counting approach. Duplicate handling is therefore a consequence of the experimental design, not a fixed parameter.
+
+![Tagged molecule amplified into a family of reads that is collapsed to a consensus sequence](./imgs/duplex-tag-family-consensus.png)
+
+*Figure — Tag-based family collapsing: the molecule is tagged before amplification, the reads carrying the same tag are grouped into a family, and the family is reduced to a consensus sequence, shown here in the duplex sequencing scheme. Source: Wikimedia Commons, [File:Duplex sequencing overview alphabeta fix.svg](https://commons.wikimedia.org/wiki/File:Duplex_sequencing_overview_alphabeta_fix.svg); author Arezoo Mohajeri, CC BY-SA 4.0 (rendered from SVG to PNG, resized to 1200 px wide).*
 
 | Library type | Typical rate | Usual handling |
 |---|---|---|

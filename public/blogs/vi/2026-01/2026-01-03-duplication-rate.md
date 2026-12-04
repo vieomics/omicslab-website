@@ -17,6 +17,10 @@ Tỉ lệ duplication xuất hiện trong gần mọi báo cáo QC giải trình
 
 Hai đọc được gọi là duplicate khi được kết luận là bắt nguồn từ cùng một fragment gốc. Đường phổ biến nhất là PCR: trong quá trình khuếch đại thư viện, một fragment được sao chép nhiều lần, và mỗi bản sao được giải trình tự riêng. Đường thứ hai là duplicate quang học (optical duplicate), khi các cụm kế cận trên flow cell đến từ cùng một template và được đánh dấu theo tọa độ vật lý của chúng.
 
+![Chu kỳ PCR với các phân tử mẫu ở từng giai đoạn và số bản sao tăng dần](./imgs/pcr-amplification-cycle.png)
+
+*Hình — Chu kỳ PCR phía sau đường thứ nhất: cặp song bị tách ra, mồi gắn vào và mỗi sợi được kéo dài, nên vài phân tử mẫu lúc đầu kết thúc bằng số bản sao ở bên phải hình. Nguồn: Wikimedia Commons, [File:202202 PCR cycle.svg](https://commons.wikimedia.org/wiki/File:202202_PCR_cycle.svg); DataBase Center for Life Science (DBCLS), CC BY 4.0 (chuyển từ SVG sang PNG).*
+
 Cả hai đường đều tạo ra các đọc có tọa độ ánh xạ giống hoặc gần giống nhau. Các công cụ dựa trên alignment như Picard MarkDuplicates hay sambamba vì thế suy ra duplicate từ vị trí và hướng ánh xạ, không phải từ độ giống trình tự — hai fragment thật sự khác nhau có thể trùng ngẫu nhiên, nhất là trên genome nhỏ.
 
 ## Tỉ lệ duplication đo được gì
@@ -30,6 +34,10 @@ Cách hiểu đó cũng đặt ra giới hạn. Tỉ lệ này ít nói về đ�
 Với phần lớn phân tích germline trên genome toàn bộ, duplicate được đánh dấu và loại khỏi bước gọi biến thể thay vì xóa khỏi tệp — quy trình thực hành chuẩn GATK được DePristo và cộng sự mô tả đánh dấu duplicate ở bước này và giữ nguyên phần còn lại của alignment. Với panel đích và thư viện amplicon, tỉ lệ duplicate cao là điều được kỳ vọng, và việc loại mọi coordinate-duplicate có thể xóa mất cả tín hiệu, vì nhiều fragment có cùng vị trí bắt đầu theo thiết kế.
 
 Khi câu hỏi là phát hiện biến thể tần suất thấp hay đếm phân tử, đánh dấu theo tọa độ không đủ, và unique molecular identifier (UMI) được dùng để gắn nhãn phân tử gốc trước khi khuếch đại; nghiên cứu của Kivioja và cộng sự là nền tảng cho cách đếm này. Vì vậy, xử lý duplicate là hệ quả của thiết kế thí nghiệm, không phải một tham số cố định.
+
+![Phân tử được gắn tag, khuếch đại thành gia đình read và quy về một chuỗi consensus](./imgs/duplex-tag-family-consensus.png)
+
+*Hình — Gom cụm theo phân tử tag: phân tử được gắn tag trước khi khuếch đại, các read mang cùng tag được gộp thành một gia đình, và gia đình đó được quy về một chuỗi consensus — minh họa theo lược đồ duplex sequencing. Nguồn: Wikimedia Commons, [File:Duplex sequencing overview alphabeta fix.svg](https://commons.wikimedia.org/wiki/File:Duplex_sequencing_overview_alphabeta_fix.svg); tác giả Arezoo Mohajeri, CC BY-SA 4.0 (chuyển từ SVG sang PNG, thu về 1200 px chiều rộng).*
 
 | Loại thư viện | Tỉ lệ thường gặp | Cách xử lý thông thường |
 |---|---|---|

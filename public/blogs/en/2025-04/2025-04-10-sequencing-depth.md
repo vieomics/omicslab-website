@@ -15,9 +15,17 @@ Depth is the average number of reads covering each base, or the number of reads 
 
 Depth is reported either as average coverage per base — 30x means each base is spanned by thirty reads on average — or as the number of mapped reads per sample, which is the natural unit for RNA-seq. The two are related but not identical: for coverage, breadth matters as much as the mean, and a genome with 30x average can still contain large gaps. For expression work, what matters is reads assigned to each transcript, and read length and fragment distribution change how efficiently depth converts into per-transcript counts (Sims et al. 2014).
 
+![Paired-end reads mapped along a reference genome](./imgs/paired-end-reads-mapped.png)
+
+*Figure — Paired-end reads mapped to a reference: the depth at a position is the number of read rows covering it, and that count varies along the reference instead of holding one value. Source: Wikimedia Commons, [File:Mapping Reads.png](https://commons.wikimedia.org/wiki/File:Mapping_Reads.png); author Suspencewl, CC0.*
+
 ## What depth buys, per analysis
 
 Each analysis saturates at its own point. Whole-genome variant calling in the germline is usually adequate in the 25–35x range for human data; most additional reads mostly repeat evidence for variants already found. Detecting low-frequency variants in a mixed population needs depth proportional to the inverse of the frequency plus a margin, which is why panels rather than whole genomes are the usual vehicle for frequencies near one percent. For differential expression, studies indicate that once per-sample read counts pass a moderate threshold, additional biological replicates change power far more than additional depth (Liu et al. 2014; Schurch et al. 2016).
+
+![N50 length plotted against sequencing coverage for eight de novo assemblers](./imgs/assembly-n50-versus-coverage.jpg)
+
+*Figure — N50 length against coverage for eight de novo assemblers over a range of 50× to 2000×. In most panels the contiguity gain flattens once coverage leaves the low range, while ALLPATHS-LG falls instead; the two series are not identified in the source file. Source: Wikimedia Commons, [File:N50 Length.jpg](https://commons.wikimedia.org/wiki/File:N50_Length.jpg); author Mindaugas, CC BY-SA 3.0.*
 
 | Design | Depth commonly reported | What deeper reads add |
 |---|---|---|

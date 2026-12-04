@@ -19,9 +19,17 @@ image: ./imgs/coverage-calculation-cover.jpg
 
 Độ rộng phủ trả lời: bao nhiêu phần tham chiếu thực sự nhận được dữ liệu? Đó là tỉ lệ base được phủ ít nhất một lần — hoặc ít nhất mười, hai mươi lần — và là nơi mức phủ không đều thể hiện rõ nhất. Một mẫu có thể đạt độ sâu trung bình tốt mà vẫn bỏ trống exon hoặc cả contig, vì dữ liệu dồn vào các vùng lặp hoặc vùng dễ khuếch đại.
 
+![Độ phủ từng base quanh vị trí khởi động chuyển mã và exon 1 của gene người NCS1](./imgs/ncs1-coverage-along-exon.jpg)
+
+*Hình — Độ phủ từng base trên cửa sổ 2 kb quanh vị trí khởi động chuyển mã của gene người NCS1 (chromosome 9:132,933,910-132,935,910) trong dữ liệu shotgun toàn genome 198×: 72 base đầu của exon 1 không nhận được read nào, dù độ sâu trung bình của bộ dữ liệu là 198×. Nguồn: Wikimedia Commons, [File:Coverage graph.jpg](https://commons.wikimedia.org/wiki/File:Coverage_graph.jpg); Ross và cộng sự, Genome Biology 2013, CC BY 2.0.*
+
 ## Các con số được tính ra sao
 
 Độ sâu từng base được đếm trực tiếp từ alignment, ví dụ bằng `samtools depth` của gói SAMtools, hoặc được tóm tắt bằng các công cụ như Qualimap và mosdepth. Kết quả phụ thuộc vào những lựa chọn cần được nêu rõ: có loại bỏ read đã đánh dấu duplicate hay không, ngưỡng mapping quality ([MAPQ nghĩa là gì](/blogs/mapping-quality-mapq)) áp dụng là bao nhiêu, và phép tính chạy trên toàn bộ tham chiếu hay trên tệp BED đích. Cùng một BAM chạy với bộ lọc khác nhau có thể làm thay đổi đáng kể cả độ sâu trung bình lẫn độ rộng phủ, nên các con số chỉ so sánh được khi thông số so sánh được.
+
+![Các read đã align xếp chồng trên một chuỗi tham chiếu](./imgs/aligned-reads-pileup.png)
+
+*Hình — Read đã align xếp chồng trên reference: độ sâu tại một cột là số hàng bao phủ cột đó, chính là thứ bộ đếm từng base như `samtools depth` trả về; trong ví dụ này một số read mang G tại một vị trí trong khi phần còn lại mang A của reference. Nguồn: Wikimedia Commons, [File:Heterozygous SNV call, from aligned NGS reads.png](https://commons.wikimedia.org/wiki/File:Heterozygous_SNV_call,_from_aligned_NGS_reads.png); tác giả Benno89, CC BY-SA 3.0.*
 
 ## Cần báo cáo gì
 
