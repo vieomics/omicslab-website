@@ -108,6 +108,67 @@ Bộ dữ liệu ví dụ gồm năm mẫu từ PRJNA659786 (Brazil; ba genotype
 
 Các con số này được giải thích kỹ ở [bài thứ hai](/blogs/reading-hbv-ngs-results): vì sao 1.942 SNP không phải 1.942 đột biến, vì sao `N` không phải gap, và vì sao tín hiệu tái tổ hợp không phải breakpoint.
 
+## Thực hành
+
+Kho [solutions](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis) chứa đầy đủ mọi thứ cần để chạy cùng một quy trình từ đầu đến cuối: samplesheet với năm cặp FASTQ công khai, cấu hình viralrecon cùng tham chiếu HBV, mười hệ gen công khai đã chọn lọc, và kết quả tham chiếu đã commit để đối chiếu. Các read nằm trong bucket công khai, nên không cần tải trước dữ liệu lớn nào.
+
+![Quy trình thực hành HBV: cặp FASTQ công khai, input workspace, nf-core/viralrecon, MAFFT/IQ-TREE 2, hình tóm tắt](./imgs/hbv-practice-workflow.svg)
+
+*Hình — Lộ trình thực hành. Bước nf-core nặng chạy như một analysis job trên nền tảng; các bước alignment, phylogeny và hình vẽ chạy tương tác từ môi trường pixi ghim phiên bản.*
+
+Chuẩn bị input trong workspace của bạn (workspace công khai chỉ đọc):
+
+```bash
+omx download -r analysis/PRJNA659786 prepared \
+  -w c669cc81-d096-4679-a9a2-03329167b71f -y
+
+omx upload prepared analysis/PRJNA659786 -w "$WORKSPACE" -y
+```
+
+Khởi chạy `nf-core/viralrecon` như một analysis job bằng manifest đã ghim (8 CPU / 16 GB / 20 GB / 2 h), rồi tải kết quả về:
+
+```bash
+pixi shell -e sdk
+```
+
+```bash
+export OMICSLAB_TOKEN='<token>'
+export WORKSPACE='<workspace-uuid>'
+
+omx ws analysis config upload manifests/viralrecon.hbv.omxa.json \
+  --key analysis/PRJNA659786/viralrecon.omxa.json -w "$WORKSPACE"
+
+omx ws analysis config launch analysis/PRJNA659786/viralrecon.omxa.json \
+  -w "$WORKSPACE"
+
+omx download "viralrecon/hbv/results" results/viralrecon \
+  -w "$WORKSPACE" -y
+```
+
+Với các bước downstream, cài môi trường ghim phiên bản và gộp năm consensus với mười hệ gen công khai vào `results/downstream/all_hbv_sequences.fasta` (Bước 1 trong README làm việc này bằng Biopython), sau đó align và dựng cây:
+
+```bash
+pixi install
+pixi shell
+```
+
+```bash
+mafft --auto --reorder results/downstream/all_hbv_sequences.fasta \
+  > results/downstream/hbv_alignment.fasta
+
+iqtree2 -s results/downstream/hbv_alignment.fasta \
+  -m MFP -B 1000 --alrt 1000 -nt AUTO -redo -quiet \
+  --prefix results/downstream/hbv_phylogeny
+```
+
+Lần chạy trên nền tảng cũng thu một báo cáo MultiQC gồm tóm tắt fastp, Bowtie2 và BCFtools cho cả năm mẫu:
+
+![Báo cáo MultiQC của lần chạy viralrecon tham chiếu: fastp filtered reads theo từng mẫu](./imgs/hbv-practice-multiqc.png)
+
+*Hình — Báo cáo MultiQC của lần chạy tham chiếu. Phần fastp cho thấy read trước và sau cắt tỉa theo từng mẫu; các phần variant-calling tóm tắt kết quả BCFtools.*
+
+Với alignment đã commit, quy trình in ra 15 trình tự, 3.221 cột, 845 vị trí biến đổi, 535 vị trí parsimony-informative, 0,73% gap và 3,48% `N`; hình cây được ghi vào `results/figures/phylogenetic_tree.png`. Hướng dẫn đầy đủ, gồm script gộp consensus và code vẽ cây, nằm trong README của [hbv-genome-short-read-analysis](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis).
+
 ## Tái lập và truy cập
 
 Toàn bộ phân tích có thể tái lập trên nền tảng Omicslab. Bước upstream `nf-core/viralrecon` chạy như một analysis job với tham chiếu HBV tùy chỉnh; các bước alignment, phylogeny và variant annotation chạy trong môi trường `pixi` ghim phiên bản. Input công khai, kết quả tham chiếu và manifest nằm trong [repo vieomics/solutions](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis), nên bạn có thể mở lại workspace, tải dữ liệu hoặc chạy lại từ đầu.
