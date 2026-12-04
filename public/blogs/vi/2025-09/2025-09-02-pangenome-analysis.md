@@ -35,6 +35,42 @@ Thêm bộ genome sẽ thêm gene và thu nhỏ phần lõi. Pangenome mở hay 
 
 Gene phân mảnh ở đầu contig thường tách thành hai cụm; nhiễm tạp thêm gene từ sinh vật khác. Các họ paralog có thể bị gộp hoặc tách. Trước khi phân tích, chúng tôi kiểm tra độ đầy đủ và nhiễm tạp bằng CheckM2, dùng một quy trình chú giải cho toàn tập, và giữ ma trận hiện diện gene để xem lại kết quả.
 
+## Thực hành
+
+Ma trận hiện diện/vắng mặt gồm 20 gene trên 20 bộ genome được chia thành gene lõi, bán lõi, shell và cloud theo các ngưỡng dùng ở trên.
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run pangenome
+```
+
+Đầu ra dự kiến:
+
+```text
+category   genes  share_%
+---------  -----  -------
+core       10     50.0
+soft-core  2      10.0
+shell      4      20.0
+cloud      4      20.0
+pangenome  20     100.0
+
+genomes: 20 | genes: 20 | unique to one genome: 2
+example genes: core dnaA, gyrB, recA; shell cap5A, hld, blaZ, phiR27
+soft-core: >= 95% of 20 genomes = 19 genomes -> murA, engA (murA 19/20, engA 19/20)
+```
+
+- Lõi nghĩa là cả 20 bộ genome; bán lõi là hai gene ở 19/20, đúng bằng ngưỡng 95% — với 10 bộ genome ngưỡng đó sẽ làm tròn lên thành lõi và danh mục biến mất.
+- Shell và cloud chiếm nửa pangenome, và hai gene cloud chỉ nằm trong một bộ genome, nơi nhiễm tạp hay một chú giải bị tách giống gene riêng biệt.
+- Những con số này là thuộc tính của 20 bộ genome này: thêm một bộ genome là đẩy gene ra khỏi lõi, đó là lý do số bộ genome và mức đa dạng phải nằm trong báo cáo.
+- Ma trận được giữ lại để mọi lời gọi hiện diện riêng lẻ có thể kiểm tra, nhờ đó các danh mục có thể soát xét thay vì là kết luận của quy trình.
+
+Ví dụ đầy đủ: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## Trên nền tảng
 
 Có thể dựng đồ thị pangenome bằng [nf-core/pangenome](https://nf-co.re/pangenome), quy trình mở rộng việc dựng đồ thị trên cụm tính toán. Với bảng hiện diện gene, chúng tôi dùng Panaroo hoặc PPanGGOLiN. Cả hai chạy như tác vụ phân tích trên Omicslab, cạnh bộ lắp ráp đầu vào.

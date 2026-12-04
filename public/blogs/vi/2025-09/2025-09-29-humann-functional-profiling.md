@@ -55,6 +55,45 @@ Thiên lệch cơ sở dữ liệu chạy xuyên suốt hồ sơ. Những chức
 
 Khi câu hỏi là về hoạt động thay vì tiềm năng, HUMAnN nên được ghép với metatranscriptomics, metaproteomics hoặc đo chất chuyển hóa có mục tiêu. Ngay cả khi đó, so sánh là giữa các lớp bằng chứng, không phải chuyển đổi trực tiếp từ gene sang dòng chuyển hóa.
 
+## Thực hành
+
+Các họ gene của ba con đường và hai loài được tổng hợp theo cách HUMAnN báo cáo một con đường, để độ bao phủ và độ phong phú đọc tách nhau.
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run humann
+```
+
+Đầu ra dự kiến:
+
+```text
+pathway           steps  coverage  min_step  sum
+----------------  -----  --------  --------  ---
+glycolysis        5/6    0.83      120       905
+TCA cycle         4/8    0.50      55        368
+LPS biosynthesis  3/4    0.75      25        103
+
+pathway           species      abundance  share_%
+----------------  -----------  ---------  -------
+glycolysis        Bacteroides  695        76.8
+glycolysis        Escherichia  210        23.2
+TCA cycle         Bacteroides  238        64.7
+TCA cycle         Escherichia  130        35.3
+LPS biosynthesis  Bacteroides  78         75.7
+LPS biosynthesis  Escherichia  25         24.3
+```
+
+- Độ bao phủ đếm bước còn độ phong phú đếm read: LPS biosynthesis phủ 3/4 bước nhưng tổng nhỏ nhất, trong khi TCA cycle phủ 4/8 với tổng lớn hơn.
+- `min_step` là bước có độ bao phủ thấp nhất — 120 với glycolysis — chính là giá trị mà quy tắc con đường tối thiểu báo cáo; cột `sum` không phải độ phong phú con đường.
+- Bảng phân tầng cho thấy glycolysis dựa 76,8% vào *Bacteroides*, nên một dịch chuyển của một loài cũng làm tổng con đường đổi, dù không gene nào được thêm hay mất.
+- Độ bao phủ 0,83 nghĩa là một bước chưa được phát hiện: một chỗ thiếu trong bảng gene, không phải bằng chứng con đường không hoàn chỉnh hay không hoạt động.
+
+Ví dụ đầy đủ: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## Trên nền tảng
 
 HUMAnN không nằm trong các quy trình metagenomics chuẩn của nf-core, nên trên Omicslab nó chạy như một tác vụ phân tích riêng từ cùng các read đã qua kiểm soát chất lượng. Bước phân loại theo [nf-core/taxprofiler](https://nf-co.re/taxprofiler), và phiên bản cơ sở dữ liệu HUMAnN được ghi với lần chạy. Giữ hai tác vụ cạnh nhau giúp kết quả chức năng được đọc cùng phân loại đã tạo đầu vào pangenome cho nó.

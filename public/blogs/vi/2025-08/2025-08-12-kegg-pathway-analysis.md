@@ -35,6 +35,42 @@ KofamKOALA gán KO bằng profile HMM với ngưỡng thích ứng, bớt phụ 
 
 Với metagenome, độ phổ biến pathway thừa hưởng sai lệch từ định danh phân loại và độ sâu giải trình tự. Cần xử lý rõ chuẩn hóa và tính chất thành phần; khác biệt pathway có thể do một sinh vật tạo ra. So sánh pathway là giả thuyết cần kiểm tra bằng bảng gene.
 
+## Thực hành
+
+Phép gán KO của mười sáu protein dự đoán được ánh xạ vào ba con đường, và độ đầy đủ được chấm theo tỉ lệ tìm thấy trên yêu cầu.
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run kegg
+```
+
+Đầu ra dự kiến:
+
+```text
+pathway                    found  required  completeness
+-------------------------  -----  --------  ------------
+map00010 glycolysis        5      6         83%
+map00020 citrate cycle     4      6         67%
+map00530 LPS biosynthesis  2      4         50%
+
+genes: 16 | KO assigned: 13 (81%) | assigned KO in these pathways: 11
+assigned KO outside these pathways: K01772, K02015
+missing: map00010 glycolysis (K01681)
+missing: map00020 citrate cycle (K01682, K03885)
+missing: map00530 LPS biosynthesis (K02528, K04744)
+```
+
+- Độ đầy đủ là một tỉ lệ kèm khoảng trống có tên: 83% là thiếu K01681, 67% là thiếu K01682 và K03885, 50% là thiếu K02528 và K04744.
+- Mười ba trên mười sáu protein nhận được KO (81%), nên mọi điểm số đều mô tả một chú giải chưa đầy đủ, và hai KO đã gán nằm ngoài ba con đường này.
+- Module 67% là hai gene thiếu, đúng kiểu mẫu mà bài viết quy cho đoạn contig đứt chứ không phải mất chức năng.
+- Không có gì ở đây là biểu hiện hay dòng chuyển hóa: script chỉ đếm gene, và kể cả một module đầy đủ cũng chỉ là phát biểu về năng lực.
+
+Ví dụ đầy đủ: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## Trên nền tảng
 
 Có thể chú giải chức năng cho bộ genome đã lắp ráp và MAG bằng [nf-core/mag](https://nf-co.re/mag), quy trình này có bước lập hồ sơ dựa trên KO. Trên Omicslab, quy trình chạy như một tác vụ phân tích, bảng gene được lưu cùng kết quả.

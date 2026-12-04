@@ -47,6 +47,48 @@ The cost is depth. To detect a taxon at a fraction of a percent, shotgun librari
 
 For a cohort of several hundred swabs with a composition question, we would normally run amplicon sequencing on all samples and reserve shotgun for a representative subset. For a handful of soil or bioreactor samples where the interest is in gene content or in recovering populations, shotgun is the starting point. When both questions matter, the two datasets can be analysed together, provided the amplicon and shotgun results are reported as separate lines of evidence rather than merged into one abundance table.
 
+## Practice
+
+Both assays were counted over the same eight targets in one sample, so the table isolates what each assay can see from what the community carries.
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run assays
+```
+
+Expected output:
+
+```text
+target                kind   amplicon_%  shotgun_%
+--------------------  -----  ----------  ---------
+Bacteroides           taxon  46.2        53.6
+Escherichia/Shigella  taxon  24.6        19.0
+Bifidobacterium       taxon  16.1        6.5
+Streptococcus         taxon  13.1        17.3
+Candida (ITS)         taxon  -           1.1
+blaTEM-1              gene   -           1.0
+tet(W)                gene   -           1.3
+mcr-1                 gene   -           0.2
+
+assay     targets_detected  total_reads
+--------  ----------------  -----------
+amplicon  4/8               3980
+shotgun   8/8               3991
+
+detected only by shotgun: Candida (ITS), blaTEM-1, tet(W), mcr-1
+```
+
+- The amplicon column stops at 4/8 because its reads come from one marker region: the fungal and resistance-gene rows are zero because no primer targeted them, not because the organisms were absent.
+- Percentages are within-assay, so Bacteroides is 46.2% of amplicon reads and 53.6% of shotgun reads from the same sample, and 16S copy number between taxa pushes the first number further from cell proportions.
+- Shotgun spreads about the same number of reads over twice as many targets, which is the depth cost of asking a gene-level question alongside a taxonomic one.
+- The two columns stay separate lines of evidence; adding them together would mix a marker-gene count with a whole-community count.
+
+Full example: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## On the platform
 
 Amplicon libraries are processed with [nf-core/ampliseq](https://nf-co.re/ampliseq), which covers denoising, taxonomy and diversity analysis. Shotgun libraries go through [nf-core/taxprofiler](https://nf-co.re/taxprofiler) for taxonomic profiling, and through the assembly and binning route described in the next post. On Omicslab each run is stored as a job with its parameters and database versions, so the two data types can be compared later without reconstructing the analysis.

@@ -35,6 +35,42 @@ Adding genomes adds genes and shrinks the core. Whether a pangenome is open or c
 
 Fragmented genes at contig ends are often split into two clusters, and contamination adds genes from another organism. Paralogous families can collapse or split. Before inclusion we check completeness and contamination with CheckM2, use one annotation pipeline throughout, and keep the presence matrix so individual calls can be inspected.
 
+## Practice
+
+A presence/absence matrix of 20 genes across 20 genomes is split into core, soft-core, shell and cloud genes at the thresholds used above.
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run pangenome
+```
+
+Expected output:
+
+```text
+category   genes  share_%
+---------  -----  -------
+core       10     50.0
+soft-core  2      10.0
+shell      4      20.0
+cloud      4      20.0
+pangenome  20     100.0
+
+genomes: 20 | genes: 20 | unique to one genome: 2
+example genes: core dnaA, gyrB, recA; shell cap5A, hld, blaZ, phiR27
+soft-core: >= 95% of 20 genomes = 19 genomes -> murA, engA (murA 19/20, engA 19/20)
+```
+
+- Core means all 20 genomes; soft-core is the two genes at 19/20, which is exactly the 95% line — with 10 genomes that threshold would round up into core and the category would disappear.
+- Shell and cloud together hold half the pangenome, and the two cloud genes sit in a single genome each, where contamination or a split annotation looks like a unique gene.
+- These counts are properties of these 20 genomes: adding a genome moves genes out of core, which is why the number of genomes and their diversity belongs in the report.
+- The matrix itself is kept so any single presence call can be inspected, which is what makes the categories reviewable rather than a pipeline's assertion.
+
+Full example: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## On the platform
 
 Pangenome graphs can be built with [nf-core/pangenome](https://nf-co.re/pangenome), which scales graph construction across a cluster. For gene presence and absence tables we use Panaroo or PPanGGOLiN, depending on whether the question is about gene content or genome structure. Both run as analysis jobs on Omicslab, next to the assemblies they consume.
