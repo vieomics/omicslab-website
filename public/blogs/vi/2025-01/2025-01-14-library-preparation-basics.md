@@ -29,7 +29,7 @@ Gộp mẫu cũng là một phần của chất lượng thư viện. Thư việ
 
 ## Khuếch đại và dấu vết để lại
 
-PCR giúp thu hồi thư viện từ lượng mẫu nhỏ, nhưng mỗi chu kỳ thêm cơ hội tạo trùng lặp và thiên lệch GC, do đoạn giàu GC khuếch đại kém hiệu quả hơn. Tỉ lệ trùng lặp tăng theo số chu kỳ, và trùng lặp hiện ra trong dữ liệu thành những đọc có cùng tọa độ đầu và cuối (Aird và cộng sự, 2011). Không phải mọi trùng lặp đều do PCR: trùng lặp quang học xuất hiện khi thiết bị gọi cùng một cụm hai lần.
+PCR giúp thu hồi thư viện từ lượng mẫu nhỏ, nhưng mỗi chu kỳ thêm cơ hội tạo trùng lặp và thiên lệch GC, do đoạn giàu GC khuếch đại kém hiệu quả hơn ([hàm lượng GC và thiên lệch PCR](/blogs/gc-content-pcr-bias)). Tỉ lệ trùng lặp tăng theo số chu kỳ, và trùng lặp hiện ra trong dữ liệu thành những đọc có cùng tọa độ đầu và cuối (Aird và cộng sự, 2011). Không phải mọi trùng lặp đều do PCR: trùng lặp quang học xuất hiện khi thiết bị gọi cùng một cụm hai lần.
 
 Quy trình không PCR tránh được điều này nhưng đòi lượng mẫu đầu vào cao hơn — thường vài trăm nanogram — và vẫn không phù hợp khi vật liệu khan hiếm. Với lượng mẫu thấp, mã định danh phân tử duy nhất (UMI) gắn nhãn từng phân tử gốc trước khuếch đại, để có thể gộp trùng lặp theo phân tử thay vì theo tọa độ. Khuếch đại toàn hệ gene mở rộng thêm khoảng đầu vào, nhưng đưa vào các phân tử ghép và độ phủ không đều mà hiệu chỉnh phía sau không xóa bỏ hoàn toàn. Quy trình cho lượng mẫu picogram có tồn tại, nhưng cần xử lý thêm (Parkinson và cộng sự, 2012).
 

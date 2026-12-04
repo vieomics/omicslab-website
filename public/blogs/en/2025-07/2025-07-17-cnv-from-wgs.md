@@ -8,7 +8,7 @@ image: ./imgs/cnv-from-wgs-cover.jpg
 ---
 
 :::info
-Whole-genome sequencing measures copy number indirectly, from read depth: a region present in three copies yields roughly 1.5 times the reads of a diploid region, and a region present in one copy roughly half. The measurement is relative and noisy, and it is shaped by GC content, mappability, library preparation and the baseline chosen to represent two copies. In our experience the caller is rarely the limiting factor; the baseline and the bin size usually are.
+Whole-genome sequencing measures copy number indirectly, from read depth: a region present in three copies yields roughly 1.5 times the reads of a diploid region, and a region present in one copy roughly half. The measurement is relative and noisy, and it is shaped by GC content ([GC bias](/en/blogs/gc-content-pcr-bias)), mappability, library preparation and the baseline chosen to represent two copies. In our experience the caller is rarely the limiting factor; the baseline and the bin size usually are.
 :::
 
 ## Depth is the signal

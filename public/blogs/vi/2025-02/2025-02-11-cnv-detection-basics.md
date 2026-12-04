@@ -19,7 +19,7 @@ Trong ung thư, một vùng có thể có tổng số bản sao bằng tham chi�
 
 ## Ba tín hiệu trong dữ liệu reads ngắn
 
-Độ sâu đọc là tín hiệu trực tiếp nhất: số read căn chỉnh vào một vùng xấp xỉ tỉ lệ với số bản sao hiện có. Sau khi chuẩn hóa theo hàm lượng GC, khả năng ánh xạ và hiệu quả thu giữ, mất đoạn hiện ra như một cú giảm và nhân đoạn như một cú tăng. Độ phân giải của độ sâu phụ thuộc độ phủ: exome cho một hoặc vài vùng đích mỗi exon, còn WGS cho độ phủ gần liên tục.
+Độ sâu đọc là tín hiệu trực tiếp nhất: số read căn chỉnh vào một vùng xấp xỉ tỉ lệ với số bản sao hiện có. Sau khi chuẩn hóa theo hàm lượng GC ([thiên lệch GC](/blogs/gc-content-pcr-bias)), khả năng ánh xạ và hiệu quả thu giữ, mất đoạn hiện ra như một cú giảm và nhân đoạn như một cú tăng. Độ phân giải của độ sâu phụ thuộc độ phủ: exome cho một hoặc vài vùng đích mỗi exon, còn WGS cho độ phủ gần liên tục.
 
 Cặp read thêm tín hiệu thứ hai. Khi khoảng cách giữa hai read lớn hơn hoặc nhỏ hơn dự kiến, hoặc hướng của chúng sai, cặp read có thể bắc qua một mất đoạn, nhân đoạn hoặc đảo đoạn. Read tách thêm tín hiệu thứ ba: một read căn chỉnh thành hai phần qua điểm gãy có thể định vị điểm gãy đến từng cặp base. Vì vậy công cụ dùng cặp read và read tách tốt hơn ở điểm gãy, còn công cụ dựa trên độ sâu tốt hơn ở việc đo số bản sao của một đoạn.
 

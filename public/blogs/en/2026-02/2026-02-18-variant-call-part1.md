@@ -91,12 +91,12 @@ CTCCTCTCCTTCTACCTGCTGGGGTTGCTTGTCAGTAGCGGGCAAGGTCGGAGTGTTGCGCTTTATTGCATTTACTTTCC
 AGGAGTGGGCGCTTTATTGCATTTACTTTCCGTCCCCCTTCCACCCGGCCAAGAGAGGCAAAGAGGGAGGCCAGGAAGAATGAAATGAAAGAACTAAA
 ```
 
-A FASTQ file is the standard format for storing raw sequencing reads from NGS platforms. Each read is represented by four lines:
+A [FASTQ file](/en/blogs/fastq-format) is the standard format for storing raw sequencing reads from NGS platforms. Each read is represented by four lines:
 
 1. **Sequence identifier** (starts with `@`): information about the read, for example instrument, run and coordinates.
 2. **Nucleotide sequence**: the actual DNA bases (A, T, C, G or N).
 3. **Separator line** (starts with `+`): may repeat the identifier or be a simple plus sign.
-4. **Quality scores**: ASCII-encoded Phred quality scores for each base in the sequence.
+4. **Quality scores**: ASCII-encoded Phred quality scores ([what Phred scores mean](/en/blogs/phred-quality-scores)) for each base in the sequence.
 
 **Example:**
 

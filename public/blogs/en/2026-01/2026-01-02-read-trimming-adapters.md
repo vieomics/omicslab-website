@@ -15,13 +15,13 @@ Raw sequencing reads carry more than the sample's sequence: adapter remnants at 
 
 ## Why adapters appear in reads
 
-Library preparation fragments DNA and ligates adapters to the ends. When the inserted fragment is shorter than the read length, the sequencer keeps reading into the adapter, so the tail of the read consists of adapter sequence. Paired-end kits can also leave adapter reads at the start of a read when the insert is very short.
+Library preparation fragments DNA and ligates adapters to the ends. When the inserted fragment is shorter than the read length, the sequencer keeps reading into the adapter, so the tail of the read consists of adapter sequence ([adapter read-through](/en/blogs/adapter-readthrough)). Paired-end kits can also leave adapter reads at the start of a read when the insert is very short.
 
 Adapter content is not a defect of the instrument; it is expected for a fraction of fragments. What matters is whether the remainder of the read is usable after the adapter is cut.
 
 ## What quality trimming does
 
-Base quality falls towards the end of many reads, and low-quality bases can cause mismatches, spurious soft-clipping, or wrong placement. Quality trimming cuts reads from the end until the remaining bases pass a threshold, and length filtering then removes reads that have become too short to map.
+Base quality falls towards the end of many reads ([why quality falls at the 3′ end](/en/blogs/three-prime-quality-drop)), and low-quality bases can cause mismatches, spurious soft-clipping, or wrong placement. Quality trimming cuts reads from the end until the remaining bases pass a threshold, and length filtering then removes reads that have become too short to map.
 
 The trade-off is that quality trimming shortens reads, and very short reads map less specifically — a shortened read can align to several similar locations, or nowhere. The effect on downstream results depends on the analysis: assemblies are sensitive to remaining artefacts, while deep whole-genome variant calling tolerates imperfect tails better. In our experience the difference between two reasonable settings is usually smaller than the difference between reporting and not reporting the settings at all.
 

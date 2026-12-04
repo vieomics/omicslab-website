@@ -19,7 +19,7 @@ Neither tool needs the other. QUAST can describe a fully contiguous assembly tha
 
 ## Reading QUAST output
 
-The reference-free block is the one to read first: number of contigs, total length, largest contig, N50 and L50, GC content, and Ns per 100 kbp. N50 is a weighted median — half the assembly sits in contigs at least that long. It rises with assembly size and with repeat content, so removing short contigs can raise N50 without adding a single base of information.
+The reference-free block is the one to read first: number of contigs, total length, largest contig, N50 and L50, GC content, and Ns per 100 kbp. N50 is a weighted median — half the assembly sits in contigs at least that long ([N50 and assembly metrics](/en/blogs/n50-and-assembly-metrics)). It rises with assembly size and with repeat content, so removing short contigs can raise N50 without adding a single base of information.
 
 When a reference is supplied, QUAST adds genome fraction, NGA50, misassemblies, mismatches and indels per 100 kbp, and a duplication ratio. Those numbers inherit the reference's limitations: strain-specific sequence appears as mismatches, and regions absent from the reference vanish from the genome fraction rather than from the assembly.
 

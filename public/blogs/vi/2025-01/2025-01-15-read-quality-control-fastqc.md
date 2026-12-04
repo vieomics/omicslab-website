@@ -17,9 +17,9 @@ Adapter, đuôi chất lượng thấp, nhiễm và thư viện lệch đều la
 
 ## Những module thay đổi quyết định
 
-Chất lượng theo từng base cho thấy độ chính xác thay đổi thế nào dọc theo đọc. Giảm nhẹ về phía đầu 3′ là bình thường; giảm mạnh ngay từ đầu đọc thường chỉ ra việc đọc xuyên qua adapter hoặc thư viện đã thoái hóa. Chất lượng theo từng đọc tóm tắt phân bố giữa các đọc, và một đuôi nhỏ chất lượng thấp có thể chấp nhận được trong khi cả phân bố bị dịch thì không.
+Chất lượng theo từng base cho thấy độ chính xác thay đổi thế nào dọc theo đọc ([điểm chất lượng Phred nghĩa là gì](/blogs/phred-quality-scores)). Giảm nhẹ về phía đầu 3′ là bình thường ([vì sao chất lượng giảm ở đầu 3′](/blogs/three-prime-quality-drop)); giảm mạnh ngay từ đầu đọc thường chỉ ra việc đọc xuyên qua adapter hoặc thư viện đã thoái hóa. Chất lượng theo từng đọc tóm tắt phân bố giữa các đọc, và một đuôi nhỏ chất lượng thấp có thể chấp nhận được trong khi cả phân bố bị dịch thì không.
 
-Phân bố GC là module bị đọc sai nhiều nhất. Một đỉnh khác với hệ tham chiếu có thể gợi ý nhiễm, nhưng cũng có thể phản ánh một hệ gene giàu AT, một panel amplicon hay một mẫu metagenome. Hàm lượng N và phân bố độ dài mang tính cơ học hơn: N bất thường hoặc độ dài không khớp quy trình gợi ý vấn đề ở bước gọi base hay cắt đoạn hơn là vấn đề sinh học.
+Phân bố GC ([hàm lượng GC và thiên lệch PCR](/blogs/gc-content-pcr-bias)) là module bị đọc sai nhiều nhất. Một đỉnh khác với hệ tham chiếu có thể gợi ý nhiễm, nhưng cũng có thể phản ánh một hệ gene giàu AT, một panel amplicon hay một mẫu metagenome. Hàm lượng N và phân bố độ dài mang tính cơ học hơn: N bất thường hoặc độ dài không khớp quy trình gợi ý vấn đề ở bước gọi base hay cắt đoạn hơn là vấn đề sinh học.
 
 Trùng lặp, trình tự xuất hiện quá mức và hàm lượng adapter mô tả thư viện. Tỉ lệ trùng lặp cao có thể do quá nhiều chu kỳ PCR hoặc quá ít mẫu đầu vào, nhưng cũng là điều được kỳ vọng ở thư viện amplicon và thư viện chọn lọc. Một trình tự duy nhất chiếm ưu thế thường là dimer adapter, rRNA hoặc phiX thêm vào, còn hàm lượng adapter tăng dần theo vị trí là dấu hiệu của đoạn chèn ngắn hơn độ dài đọc.
 

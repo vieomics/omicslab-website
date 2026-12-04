@@ -15,13 +15,13 @@ image: ./imgs/read-trimming-adapters-cover.jpg
 
 ## Vì sao adapter xuất hiện trong đọc
 
-Quy trình dựng thư viện fragment DNA và nối adapter vào hai đầu. Khi đoạn insert ngắn hơn độ dài đọc, máy giải trình tự tiếp tục đọc vào adapter, nên phần cuối của read gồm trình tự adapter. Các kit paired-end cũng có thể để lại adapter ở đầu đọc khi insert rất ngắn.
+Quy trình dựng thư viện fragment DNA và nối adapter vào hai đầu. Khi đoạn insert ngắn hơn độ dài đọc, máy giải trình tự tiếp tục đọc vào adapter, nên phần cuối của read gồm trình tự adapter ([adapter read-through](/blogs/adapter-readthrough)). Các kit paired-end cũng có thể để lại adapter ở đầu đọc khi insert rất ngắn.
 
 Adapter không phải lỗi của máy; đó là hiện tượng thường thấy ở một phần các fragment. Điều quan trọng là phần còn lại của read có dùng được sau khi cắt adapter hay không.
 
 ## Lọc chất lượng đọc làm gì
 
-Chất lượng base thường giảm về cuối đọc, và base chất lượng thấp có thể gây mismatch, soft-clipping giả, hoặc ánh xạ sai vị trí. Lọc chất lượng cắt đọc từ hai đầu cho đến khi phần còn lại đạt ngưỡng, sau đó lọc theo độ dài loại bỏ những đọc ngắn quá khó ánh xạ.
+Chất lượng base thường giảm về cuối đọc ([vì sao chất lượng giảm ở đầu 3′](/blogs/three-prime-quality-drop)), và base chất lượng thấp có thể gây mismatch, soft-clipping giả, hoặc ánh xạ sai vị trí. Lọc chất lượng cắt đọc từ hai đầu cho đến khi phần còn lại đạt ngưỡng, sau đó lọc theo độ dài loại bỏ những đọc ngắn quá khó ánh xạ.
 
 Đánh đổi là lọc chất lượng làm ngắn đọc, và đọc rất ngắn ánh xạ kém đặc hiệu — một đọc bị cắt ngắn có thể align vào nhiều vị trí giống nhau, hoặc không align vào đâu cả. Ảnh hưởng lên kết quả phía sau tùy phân tích: assembly nhạy với artifact còn sót, trong khi gọi biến thể trên dữ liệu genome sâu chấp nhận được đuôi đọc chưa hoàn hảo tốt hơn. Theo trải nghiệm của chúng tôi, khác biệt giữa hai bộ thông số hợp lý thường nhỏ hơn khác biệt giữa việc ghi rõ và không ghi rõ thông số trong báo cáo.
 

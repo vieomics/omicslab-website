@@ -8,6 +8,7 @@ import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
 import { formatDate } from "@/i18n/date";
 import { localizePath } from "@/i18n/paths";
+import { tagLabel } from "@/utils/tagLabel";
 import { siteUrl } from "@/i18n/site";
 import { TocItem } from "@/utils/toc";
 import { blogPostingJsonLd, breadcrumbJsonLd } from "@/utils/structuredData";
@@ -189,7 +190,7 @@ export default function BlogPostView({
                           href={`${localizePath("/blogs", locale)}?tag=${encodeURIComponent(tag)}`}
                           className="inline-flex items-center rounded-md bg-[#e4e4e4] px-3 py-1.5 text-sm font-medium text-ink/80 transition-colors hover:bg-[#d8d8d8] hover:text-ink"
                         >
-                          {tag}
+                          {tagLabel(tag, locale)}
                         </Link>
                       ))}
                     </div>

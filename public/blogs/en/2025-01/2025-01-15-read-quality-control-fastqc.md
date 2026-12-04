@@ -17,9 +17,9 @@ Adapters, low-quality tails, contamination and skewed libraries all propagate in
 
 ## The modules that change decisions
 
-Per-base sequence quality shows how accuracy changes along the read. A gentle decline towards the 3′ end is expected; a sharp drop early in the read usually points to adapter read-through or a degraded library. Per-sequence quality summarises the distribution across reads, and a small low-quality tail may be tolerable where a shifted whole distribution is not.
+Per-base sequence quality shows how accuracy changes along the read ([what a Phred score means](/en/blogs/phred-quality-scores)). A gentle decline towards the 3′ end is expected ([why quality falls at the 3′ end](/en/blogs/three-prime-quality-drop)); a sharp drop early in the read usually points to adapter read-through or a degraded library. Per-sequence quality summarises the distribution across reads, and a small low-quality tail may be tolerable where a shifted whole distribution is not.
 
-GC distribution is the module most often misread. A peak that differs from the reference can indicate contamination, but it can equally reflect an AT-rich genome, an amplicon panel or a metagenomic sample. N content and length distribution are more mechanical: unexpected Ns or a length spread that does not match the protocol suggest a basecalling or fragmentation problem rather than biology.
+GC distribution ([GC content and PCR bias](/en/blogs/gc-content-pcr-bias)) is the module most often misread. A peak that differs from the reference can indicate contamination, but it can equally reflect an AT-rich genome, an amplicon panel or a metagenomic sample. N content and length distribution are more mechanical: unexpected Ns or a length spread that does not match the protocol suggest a basecalling or fragmentation problem rather than biology.
 
 Duplication, overrepresented sequences and adapter content describe the library. High duplication can come from too many PCR cycles or too little input, but it is expected in amplicon and targeted libraries. A single overrepresented sequence is often adapter dimer, ribosomal RNA or phiX spike-in, and adapter content that rises with position is the signature of inserts shorter than the read length.
 

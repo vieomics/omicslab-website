@@ -17,7 +17,7 @@ Không có nền tảng nào tốt nhất một cách tổng quát. Đọc ngắ
 
 ## Illumina: đọc ngắn ở độ phủ sâu
 
-Thiết bị Illumina giải trình tự bằng tổng hợp với terminator thuận nghịch. Một lần chạy điển hình trả về đọc 2×100–150 bp, sai số thay thế chiếm ưu thế, và phần lớn base đạt trên Q30. Sản lượng dao động từ vài triệu đọc trên thiết bị để bàn đến hàng tỉ đọc trên thiết bị sản xuất, nhờ đó độ phủ sâu cho bộ gene lớn trở thành thường quy (Goodwin và cộng sự, 2016; Hu và cộng sự, 2021).
+Thiết bị Illumina giải trình tự bằng tổng hợp với terminator thuận nghịch. Một lần chạy điển hình trả về đọc 2×100–150 bp, sai số thay thế chiếm ưu thế, và phần lớn base đạt trên Q30 ([điểm đó nghĩa là gì](/blogs/phred-quality-scores)). Sản lượng dao động từ vài triệu đọc trên thiết bị để bàn đến hàng tỉ đọc trên thiết bị sản xuất, nhờ đó độ phủ sâu cho bộ gene lớn trở thành thường quy (Goodwin và cộng sự, 2016; Hu và cộng sự, 2021).
 
 Hạn chế nằm ở hình học. Một đọc 150 bp không băng qua được vùng lặp dài hơn 150 bp, và đọc cặp chỉ kéo dài giới hạn đó đến kích thước đoạn. Vì vậy biến thể cấu trúc, vùng lặp nối tiếp, đoạn nhân bản và pha được suy luận từ độ phủ và các cặp bất hòa chứ không được quan sát trực tiếp. Với phát hiện SNP và indel ở quy mô lớn, suy luận này đã được mô tả kỹ; với tái sắp xếp trong vùng lặp, đây là chỗ các nghiên cứu đọc ngắn thường dừng lại.
 

@@ -19,7 +19,7 @@ Hai công cụ không phụ thuộc nhau. QUAST có thể mô tả một bản l
 
 ## Đọc kết quả QUAST
 
-Phần không dùng tham chiếu nên đọc trước: số contig, tổng độ dài, contig dài nhất, N50 và L50, hàm lượng GC, và số N trên 100 kbp. N50 là trung vị có trọng số — một nửa bản lắp ráp nằm trong các contig dài ít nhất bằng giá trị đó. Chỉ số này tăng theo kích thước bản lắp ráp và theo hàm lượng trình tự lặp, nên bỏ bớt contig ngắn có thể nâng N50 mà không thêm một base thông tin nào.
+Phần không dùng tham chiếu nên đọc trước: số contig, tổng độ dài, contig dài nhất, N50 và L50, hàm lượng GC, và số N trên 100 kbp. N50 là trung vị có trọng số — một nửa bản lắp ráp nằm trong các contig dài ít nhất bằng giá trị đó ([N50 và các chỉ số lắp ráp](/blogs/n50-and-assembly-metrics)). Chỉ số này tăng theo kích thước bản lắp ráp và theo hàm lượng trình tự lặp, nên bỏ bớt contig ngắn có thể nâng N50 mà không thêm một base thông tin nào.
 
 Khi có tham chiếu, QUAST bổ sung genome fraction, NGA50, số misassembly, số mismatch và indel trên 100 kbp, cùng tỉ lệ trùng lặp. Những con số này thừa hưởng hạn chế của tham chiếu: trình tự đặc trưng chủng hiện ra thành mismatch, và vùng không có trong tham chiếu biến mất khỏi genome fraction chứ không phải khỏi bản lắp ráp.
 

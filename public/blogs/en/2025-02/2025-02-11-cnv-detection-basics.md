@@ -19,7 +19,7 @@ In cancer, a region can have the reference total copy number and still be abnorm
 
 ## Three signals in short-read data
 
-Read depth is the most direct signal: the number of reads aligning to a region is roughly proportional to the number of copies present. After normalisation for GC content, mappability and capture efficiency, a deletion appears as a drop and a duplication as a rise. Depth resolution depends on coverage: an exome gives one or a few targets per exon, while WGS gives near-continuous coverage.
+Read depth is the most direct signal: the number of reads aligning to a region is roughly proportional to the number of copies present. After normalisation for GC content ([GC bias](/en/blogs/gc-content-pcr-bias)), mappability and capture efficiency, a deletion appears as a drop and a duplication as a rise. Depth resolution depends on coverage: an exome gives one or a few targets per exon, while WGS gives near-continuous coverage.
 
 Read pairs add a second signal. When the distance between paired reads is larger or smaller than expected, or when their orientation is wrong, the pair may span a deletion, duplication or inversion. Split reads add a third: a read that aligns in two pieces across a breakpoint can locate it at base-pair resolution. Paired-end and split-read callers are therefore better at breakpoints, while depth callers are better at measuring the copy number of a segment.
 

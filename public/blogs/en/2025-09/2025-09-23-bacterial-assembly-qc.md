@@ -13,7 +13,7 @@ Assembly quality control decides whether downstream results can be trusted. For 
 
 ## Size and contiguity
 
-The first comparison is the expected genome size for the species, allowing for plasmids. A total length far above or below that range suggests contamination, a missing replicon or a collapsed repeat. QUAST reports the number of contigs, total length, N50, L50, largest contig and GC content. N50 is a measure of contiguity, not of correctness: it rises with assembly size and repeat content, and is not comparable between species.
+The first comparison is the expected genome size for the species, allowing for plasmids. A total length far above or below that range suggests contamination, a missing replicon or a collapsed repeat. QUAST reports the number of contigs, total length, N50, L50, largest contig and GC content. N50 ([what N50 describes](/en/blogs/n50-and-assembly-metrics)) is a measure of contiguity, not of correctness: it rises with assembly size and repeat content, and is not comparable between species.
 
 ## Completeness and contamination
 

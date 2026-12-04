@@ -25,7 +25,7 @@ Không có mẫu normal, phép so sánh đó phải thay bằng một nguồn d�
 
 ## Độ tinh khiết, độ bội và tần suất allele
 
-Với một SNV somatic dị hợp, tần suất allele kỳ vọng xấp xỉ
+Với một SNV somatic dị hợp, tần suất allele kỳ vọng xấp xỉ ([VAF nghĩa là gì](/blogs/variant-allele-frequency))
 
 `VAF ≈ độ tinh khiết / (độ tinh khiết × số bản sao cục bộ + 2 × (1 − độ tinh khiết))`
 

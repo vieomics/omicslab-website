@@ -25,7 +25,7 @@ Without a normal, that comparison has to be replaced by a population resource (f
 
 ## Purity, ploidy and allele fraction
 
-For a heterozygous somatic single-nucleotide variant, the expected allele fraction is approximately
+For a heterozygous somatic single-nucleotide variant, the expected allele fraction is approximately ([what VAF means](/en/blogs/variant-allele-frequency))
 
 `VAF ≈ purity / (purity × local copy number + 2 × (1 − purity))`
 

@@ -1,0 +1,70 @@
+---
+slug: adapter-readthrough
+title: "Adapter read-through: why adapter sequence appears inside reads"
+description: "When the insert is shorter than the read, the sequencer reads into the adapter. Why that happens, how trimming tools detect it, and what the adapter content plot is telling you."
+authors: [vieomics]
+tags: [fundamental, sequencing]
+image: ./imgs/adapter-readthrough-cover.jpg
+---
+
+:::info
+Adapters are the platform-specific sequences ligated to both ends of a DNA fragment so it can bind to the flow cell and be sequenced. If the fragment is shorter than the read length, the instrument continues past the insert and reads the adapter. The adapter bases are not genomic, so they are trimmed before alignment.
+:::
+
+## The library, in the order the sequencer sees it
+
+A sequencing library is not just the biological insert. Each fragment carries:
+
+- a **P5** and a **P7** adapter end that attach to the flow cell;
+- **sequencing primer** binding sites;
+- an optional **index** read for demultiplexing;
+- the **insert**, which is the part derived from the sample.
+
+For a paired-end run, read 1 starts from one end of the insert and read 2 from the other. The read length is chosen by the run, while the insert length is a property of the library. When the insert is shorter than the read, the polymerase has nothing left to copy and continues into the adapter.
+
+## Why it happens
+
+Adapter read-through is common when:
+
+- the insert size distribution includes fragments shorter than the read length;
+- no size selection was performed, or the selection was broad;
+- the library was made from degraded RNA or DNA, where short fragments are frequent;
+- an amplicon library has a fixed short insert;
+- the read length was increased without changing the library.
+
+The proportion of affected reads varies. A small fraction is normal; a large fraction means a meaningful share of each read is not sample sequence.
+
+## Why it matters
+
+Adapter bases are not in the reference. Depending on the aligner, they become mismatches, soft-clipped bases or unaligned tails. That has several consequences:
+
+- the effective read length is shorter than the nominal one;
+- variant callers may see clustered mismatches near the read end, which can look like a variant if the region is also covered by other reads;
+- assembly and quantification lose usable sequence;
+- the run spends cycles sequencing adapter rather than sample.
+
+Trimming removes the adapter, but it cannot recover the sequence that was never read. If most inserts are shorter than the read, the library design is the problem to fix.
+
+## How trimming tools find the adapter
+
+Tools such as Cutadapt, Trimmomatic and fastp use a few complementary strategies (Martin, 2011; Bolger et al., 2014; Chen et al., 2018):
+
+- **exact or near-exact matching** of a known adapter sequence;
+- **seed matching**, which finds a short exact seed and then extends the alignment;
+- **paired-end overlap analysis**, which uses the fact that read 2 should overlap read 1 when the insert is short;
+- **quality-aware trimming**, which removes a low-quality tail even when the adapter is not identified.
+
+Paired-end overlap is often the most sensitive approach for short inserts, because it does not require the adapter sequence to be known exactly. It also helps distinguish a genuine adapter from a random match.
+
+## Reading the adapter content plot
+
+FastQC's adapter content module plots the cumulative percentage of reads with adapter at each position. A curve that rises towards the 3′ end is the expected signature of read-through: more reads reach the adapter as the read gets longer. A flat, high line from early positions suggests a different problem, such as a primer dimer or a library dominated by very short fragments.
+
+After trimming, check the length distribution again. If the trimmed reads are much shorter than expected, or if adapter content remains high, the insert size distribution and the library protocol are worth revisiting before more sequencing is ordered.
+
+## References
+
+- Chen, S., Zhou, Y., Chen, Y. & Gu, J. (2018). fastp: an ultra-fast all-in-one FASTQ preprocessor. *Bioinformatics*, 34, i884–i890. [doi:10.1093/bioinformatics/bty560](https://doi.org/10.1093/bioinformatics/bty560)
+- Bolger, A. M., Lohse, M. & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. *Bioinformatics*, 30, 2114–2120. [doi:10.1093/bioinformatics/btu170](https://doi.org/10.1093/bioinformatics/btu170)
+- Martin, M. (2011). Cutadapt removes adapter sequences from high-throughput sequencing reads. *EMBnet.journal*, 17, 10–12. [doi:10.14806/ej.17.1.200](https://doi.org/10.14806/ej.17.1.200)
+- Head, S. R., Komori, H. K., LaMere, S. A. et al. (2014). Library construction for next-generation sequencing: overviews and challenges. *BioTechniques*, 56, 61–77. [doi:10.2144/000114133](https://doi.org/10.2144/000114133)

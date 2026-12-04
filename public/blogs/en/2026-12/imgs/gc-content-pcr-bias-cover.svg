@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-label="GC content and PCR bias">
+  <rect width="1600" height="900" fill="#fafafa"/>
+  <line x1="0" y1="1" x2="1600" y2="1" stroke="#c6c6c6"/>
+  <line x1="0" y1="899" x2="1600" y2="899" stroke="#c6c6c6"/>
+  <line x1="1000" y1="0" x2="1000" y2="900" stroke="#e3e3e3"/>
+  <text x="90" y="150" font-family="Inter, Arial, sans-serif" font-size="19" letter-spacing="6" fill="#6c6c6c">FUNDAMENTALS · SEQUENCING</text>
+  <rect x="90" y="180" width="110" height="6" fill="#111111"/>
+  <text x="90" y="320" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-size="92" font-weight="700" fill="#111111">GC content and</text>
+  <text x="90" y="420" font-family="Barlow Condensed, Arial Narrow, Arial, sans-serif" font-size="92" font-weight="700" fill="#111111">PCR bias</text>
+  <text x="90" y="505" font-family="Inter, Arial, sans-serif" font-size="25" fill="#3d3d3d">Why some fragments amplify</text>
+  <text x="90" y="545" font-family="Inter, Arial, sans-serif" font-size="25" fill="#3d3d3d">less efficiently than others</text>
+  <line x1="90" y1="610" x2="470" y2="610" stroke="#c6c6c6"/>
+  <text x="90" y="660" font-family="Inter, Arial, sans-serif" font-size="17" letter-spacing="4" fill="#6c6c6c">OMICSLAB · FUNDAMENTALS</text>
+  <g font-family="Inter, Arial, sans-serif">
+    <text x="1060" y="120" font-size="17" letter-spacing="4" fill="#6c6c6c">COVERAGE vs GC</text>
+    <line x1="1060" y1="640" x2="1490" y2="640" stroke="#9a9a9a"/>
+    <line x1="1060" y1="640" x2="1060" y2="200" stroke="#9a9a9a"/>
+    <path d="M1060 330 C1120 250 1180 240 1240 320 C1300 400 1360 470 1430 520 L1490 540" fill="none" stroke="#2f6f4e" stroke-width="4"/>
+    <text x="1060" y="690" font-size="15" fill="#6c6c6c">0%</text>
+    <text x="1440" y="690" font-size="15" fill="#6c6c6c">100%</text>
+    <text x="1085" y="230" font-size="15" fill="#6c6c6c">depth</text>
+    <rect x="1060" y="740" width="430" height="70" fill="#ffffff" stroke="#c6c6c6"/>
+    <text x="1080" y="772" font-size="15" fill="#6c6c6c">both ends can be under-represented</text>
+    <text x="1080" y="796" font-size="15" fill="#6c6c6c">direction depends on the protocol</text>
+  </g>
+</svg>

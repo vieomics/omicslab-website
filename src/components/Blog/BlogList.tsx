@@ -7,6 +7,7 @@ import { Locale } from "@/i18n/config";
 import SingleBlog from "./SingleBlog";
 import Fuse from "fuse.js";
 import { localizePath } from "@/i18n/paths";
+import { tagLabel } from "@/utils/tagLabel";
 import Link from "next/link";
 
 interface SearchIndexItem {
@@ -126,10 +127,11 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
     return counts;
   }, [posts]);
 
+  const pinnedTags = ["product", "custom-solutions", "fundamental"];
   const orderedTags = [
-    ...["product", "custom-solutions"].filter((tag) => allTags.includes(tag)),
+    ...pinnedTags.filter((tag) => allTags.includes(tag)),
     ...allTags
-      .filter((tag) => !["product", "custom-solutions"].includes(tag))
+      .filter((tag) => !pinnedTags.includes(tag))
       .sort((a, b) => (tagCounts.get(b) ?? 0) - (tagCounts.get(a) ?? 0)),
   ];
 
@@ -208,7 +210,7 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
                   : "bg-[#e4e4e4] text-ink/75 hover:bg-[#d8d8d8] hover:text-ink"
               }`}
             >
-              {tag}{" "}
+              {tagLabel(tag, locale)}{" "}
               <span className="text-ink/40">{tagCounts.get(tag) ?? 0}</span>
             </button>
           ))}

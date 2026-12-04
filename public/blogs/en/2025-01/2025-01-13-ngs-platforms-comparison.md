@@ -17,7 +17,7 @@ No platform is best in general. Short reads sample a molecule in fragments; long
 
 ## Illumina: short reads at depth
 
-Illumina instruments sequence by synthesis with reversible terminators. A typical run returns 2×100–150 bp reads, substitution errors dominate, and most bases exceed Q30. Output ranges from a few million reads on a benchtop instrument to billions on a production instrument, which is what makes deep coverage of large genomes routine (Goodwin et al., 2016; Hu et al., 2021).
+Illumina instruments sequence by synthesis with reversible terminators. A typical run returns 2×100–150 bp reads, substitution errors dominate, and most bases exceed Q30 ([what that score means](/en/blogs/phred-quality-scores)). Output ranges from a few million reads on a benchtop instrument to billions on a production instrument, which is what makes deep coverage of large genomes routine (Goodwin et al., 2016; Hu et al., 2021).
 
 The limitation is geometric. A 150 bp read cannot cross a repeat longer than 150 bp, and pairing extends that only to the fragment length. Structural variants, tandem repeats, segmental duplications and phasing are therefore inferred from depth and discordant pairs rather than observed directly. For SNP and indel discovery at scale that inference is well characterised; for rearrangements in repetitive regions it is where short-read studies most often stop.
 

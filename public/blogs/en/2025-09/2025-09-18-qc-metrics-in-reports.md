@@ -13,7 +13,7 @@ A sequencing result is only as trustworthy as the run behind it, and quality-con
 
 ## Coverage and base quality
 
-Coverage is the metric readers ask about first, and for good reason: variant calling depends on it. A report typically states mean depth and the fraction of targeted bases covered at a threshold — commonly 10× for germline panels and 20× or higher where the laboratory's validation supports it. The distribution matters as much as the mean: uniform coverage across the target region is harder to achieve than a high average, and a mean can hide poorly covered exons. Base quality is usually summarised as the percentage of bases above Q30, which describes sequencing chemistry performance rather than the accuracy of any individual call.
+Coverage is the metric readers ask about first, and for good reason: variant calling depends on it. A report typically states mean depth and the fraction of targeted bases covered at a threshold — commonly 10× for germline panels and 20× or higher where the laboratory's validation supports it. The distribution matters as much as the mean: uniform coverage across the target region is harder to achieve than a high average, and a mean can hide poorly covered exons. Base quality is usually summarised as the percentage of bases above Q30 ([what Q30 means](/en/blogs/phred-quality-scores)), which describes sequencing chemistry performance rather than the accuracy of any individual call.
 
 ## Sample-level checks
 

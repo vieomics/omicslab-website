@@ -29,7 +29,7 @@ Pooling is part of library quality. Libraries are usually quantified by qPCR, no
 
 ## Amplification and its signatures
 
-PCR recovers libraries from small inputs, but each cycle adds duplication and GC bias, since GC-rich fragments amplify less efficiently. Duplicate rates rise with cycle number, and duplicates appear in the data as reads sharing start and end coordinates (Aird et al., 2011). Not every duplicate is a PCR artefact: optical duplicates arise when one cluster is called twice.
+PCR recovers libraries from small inputs, but each cycle adds duplication and GC bias, since GC-rich fragments amplify less efficiently ([GC content and PCR bias](/en/blogs/gc-content-pcr-bias)). Duplicate rates rise with cycle number, and duplicates appear in the data as reads sharing start and end coordinates (Aird et al., 2011). Not every duplicate is a PCR artefact: optical duplicates arise when one cluster is called twice.
 
 PCR-free protocols avoid this, at the cost of a higher input requirement — often several hundred nanograms — and remain unsuitable when material is limiting. For low-input work, unique molecular identifiers can tag each original molecule before amplification, so that duplicates can be collapsed by molecule rather than by coordinate. Whole-genome amplification extends the input range further, but it adds chimeras and uneven coverage that downstream correction does not fully remove. Protocols for picogram inputs exist, but they need additional handling (Parkinson et al., 2012).
 

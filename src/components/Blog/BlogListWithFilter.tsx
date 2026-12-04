@@ -9,6 +9,7 @@ import { Locale } from "@/i18n/config";
 import { formatDate } from "@/i18n/date";
 import { getAuthorTitle } from "@/i18n/authors";
 import { localizePath } from "@/i18n/paths";
+import { tagLabel } from "@/utils/tagLabel";
 
 interface AuthorData {
   name: string;
@@ -155,7 +156,7 @@ function InfrastructureBlogItem({
               key={tag}
               className="micro-label border border-line px-2 py-1 text-muted"
             >
-              {tag}
+              {tagLabel(tag, locale)}
             </span>
           ))}
         </div>
@@ -243,7 +244,7 @@ export default function BlogListWithFilter({
                   : "border-line bg-paper-light text-muted hover:border-ink hover:text-ink"
               }`}
             >
-              {tag}
+              {tagLabel(tag, locale)}
             </button>
           ))}
         </div>

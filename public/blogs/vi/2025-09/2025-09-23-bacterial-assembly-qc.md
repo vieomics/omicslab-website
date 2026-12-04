@@ -13,7 +13,7 @@ Kiểm soát chất lượng quyết định các kết quả phía sau có đá
 
 ## Kích thước và độ liền mạch
 
-Trước hết, so sánh với kích thước hệ gen dự kiến của loài, kể cả plasmid. Tổng chiều dài cao hoặc thấp hơn nhiều so với khoảng đó gợi ý nhiễm tạp, thiếu replicon hoặc vùng lặp bị gộp. QUAST báo số contig, tổng chiều dài, N50, L50, contig dài nhất và hàm lượng GC. N50 đo độ liền mạch, không đo tính đúng: chỉ số tăng theo kích thước bộ lắp ráp và hàm lượng trình tự lặp, nên không so sánh giữa các loài.
+Trước hết, so sánh với kích thước hệ gen dự kiến của loài, kể cả plasmid. Tổng chiều dài cao hoặc thấp hơn nhiều so với khoảng đó gợi ý nhiễm tạp, thiếu replicon hoặc vùng lặp bị gộp. QUAST báo số contig, tổng chiều dài, N50, L50, contig dài nhất và hàm lượng GC. N50 ([N50 mô tả điều gì](/blogs/n50-and-assembly-metrics)) đo độ liền mạch, không đo tính đúng: chỉ số tăng theo kích thước bộ lắp ráp và hàm lượng trình tự lặp, nên không so sánh giữa các loài.
 
 ## Độ đầy đủ và nhiễm tạp
 

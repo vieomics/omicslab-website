@@ -1,0 +1,50 @@
+---
+slug: phred-quality-scores
+title: "Điểm chất lượng Phred: Q20 và Q30 thực sự nghĩa là gì"
+description: "Điểm Phred là ước lượng của bộ gọi base về xác suất một base bị sai. Thang đo, cách mã hoá ASCII, và giới hạn khi đọc một ngưỡng như bảo đảm."
+authors: [vieomics]
+tags: [fundamental, sequencing]
+image: ./imgs/phred-quality-scores-cover.jpg
+---
+
+:::info
+Điểm chất lượng Phred, Q, là cách viết gọn của một xác suất lỗi: Q = −10 log10(P). Q20 nghĩa là ước lượng 1% khả năng base đó sai; Q30 là 0,1%. Con số đến từ mô hình của bộ gọi base, không phải từ một phép kiểm tra độc lập cho từng base.
+:::
+
+## Thang đo
+
+Logarit xuất hiện vì xác suất lỗi trải trên nhiều bậc độ lớn. Cùng thang đó xuất hiện trong chuỗi chất lượng FASTQ, mỗi base một ký tự, mã hoá `Q + 33` ở dữ liệu Illumina hiện đại (Phred+33) và `Q + 64` ở một số dữ liệu cũ.
+
+| Điểm | Xác suất lỗi | Độ chính xác ước tính | Cách dùng thường gặp |
+| --- | --- | --- | --- |
+| Q10 | 1/10 | 90% | hiếm khi chấp nhận |
+| Q20 | 1/100 | 99% | ngưỡng cắt phổ biến |
+| Q30 | 1/1.000 | 99,9% | mục tiêu báo cáo phổ biến |
+| Q40 | 1/10.000 | 99,99% | base được gọi tốt nhất |
+
+Bảng này là định nghĩa, không phải lời hứa. Một base Q30 không được bảo đảm là đúng; đó là base mà bộ gọi cho rằng có 99,9% khả năng đúng theo mô hình của nó.
+
+## Theo base, theo read, và khác biệt quan trọng
+
+FastQC và các công cụ tương tự báo chất lượng trung bình theo vị trí và phân bố theo read. Một read có trung bình tốt vẫn có thể chứa một đoạn chất lượng thấp, và một read có trung bình thấp có thể phần lớn vẫn ổn. Với quyết định cắt tỉa, profile theo base thường hữu ích hơn một con số trung bình, vì nó cho thấy chất lượng giảm ở đâu.
+
+Chất lượng còn tương quan dọc read: lỗi ở một chu kỳ làm base kế tiếp khó gọi hơn, nên các base chất lượng thấp có xu hướng thành cụm thay vì xuất hiện độc lập. Tương quan đó là một lý do một đoạn Q20 liên tiếp được xử lý khác với vài base Q20 rải rác.
+
+## Ước lượng đến từ đâu
+
+Phred được giới thiệu cho dữ liệu vết Sanger, nơi bộ gọi base kết hợp khoảng cách đỉnh, hình dạng và cường độ tín hiệu thành một ước lượng lỗi (Ewing et al., 1998; Ewing & Green, 1998). Các thiết bị sequencing-by-synthesis dùng ý tưởng tương tự: cường độ huỳnh quang, độ tách màu và mô hình tín hiệu được khớp tạo ra xác suất cho từng base. Điểm được hiệu chuẩn trên dữ liệu tham chiếu, nhưng vẫn là ước lượng của mô hình.
+
+Hai hệ quả thực tế. Thứ nhất, thiết bị cũ có thể báo giá trị chất lượng đã chia bin, nên khác biệt nhỏ giữa các vị trí không phải khác biệt đo được. Thứ hai, điểm từ các nền tảng hoặc phiên bản bộ gọi base khác nhau không hoán đổi trực tiếp được; hãy so trong cùng lượt chạy trước khi so giữa các lượt.
+
+## Dùng ngưỡng mà không đọc quá mức
+
+Cắt tỉa ở Q20 hoặc Q30 là mặc định hợp lý trong nhiều pipeline, nhưng ngưỡng là một đánh đổi: cắt mạnh loại bỏ base thật và làm read ngắn hơn, có thể giảm khả năng mapping. Chất lượng giảm dần ở đầu 3′ là bình thường trên nhiều nền tảng; giảm đột ngột tại một vị trí cố định thường chỉ đến adapter read-through hoặc điểm kết thúc của đoạn chèn chứ không phải vấn đề hoá học chung.
+
+Cũng nên nói rõ đang báo con số nào: chất lượng trung bình trên toàn bộ base, trung bình trên các read giữ lại, hay tỉ lệ base trên Q30. Đây là các tóm tắt khác nhau và chúng có thể đi theo hướng khác nhau sau khi cắt tỉa.
+
+## Tài liệu tham khảo
+
+- Ewing, B., Hillier, L., Wendl, M. C. & Green, P. (1998). Base-calling of automated sequencer traces using phred. I. Accuracy assessment. *Genome Research*, 8, 175–185. [doi:10.1101/gr.8.3.175](https://doi.org/10.1101/gr.8.3.175)
+- Ewing, B. & Green, P. (1998). Base-calling of automated sequencer traces using phred. II. Error probabilities. *Genome Research*, 8, 186–194. [doi:10.1101/gr.8.3.186](https://doi.org/10.1101/gr.8.3.186)
+- Illumina (2011). Quality scores for next-generation sequencing. Technical note. [www.illumina.com](https://www.illumina.com/documents/products/technotes/technote_Q-Scores.pdf)
+- Ledergerber, C. & Dessimoz, C. (2011). Base-calling for next-generation sequencing platforms. *Briefings in Bioinformatics*, 12, 489–497. [doi:10.1093/bib/bbq077](https://doi.org/10.1093/bib/bbq077)

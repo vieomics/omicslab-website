@@ -17,7 +17,7 @@ Vốn từ đủ để viết script tin sinh học gói gọn trong một trang
 
 ## Tệp phần lớn là văn bản, và record lặp lại
 
-Hầu hết đầu vào — FASTA, FASTQ, GTF, VCF, kết quả BLAST — là văn bản theo dòng. Mô hình đảm nhiệm phần lớn công việc này là lặp: đọc một record, xử lý, giải phóng, và không bao giờ nạp cả tệp lớn vào bộ nhớ. Một parser FASTA chỉ vài dòng gom dòng header và dòng trình tự; tự viết một lần là bài học hữu ích, và sau đó nên chuyển sang parser được bảo trì. Một chi tiết hay gây rắc rối âm thầm là ký tự kết thúc dòng và dòng trống cuối tệp giữa các hệ thống khác nhau — nên kiểm tra một lần thay vì giả định là không có.
+Hầu hết đầu vào — FASTA, FASTQ ([định dạng FASTQ](/blogs/fastq-format)), GTF, VCF, kết quả BLAST — là văn bản theo dòng. Mô hình đảm nhiệm phần lớn công việc này là lặp: đọc một record, xử lý, giải phóng, và không bao giờ nạp cả tệp lớn vào bộ nhớ. Một parser FASTA chỉ vài dòng gom dòng header và dòng trình tự; tự viết một lần là bài học hữu ích, và sau đó nên chuyển sang parser được bảo trì. Một chi tiết hay gây rắc rối âm thầm là ký tự kết thúc dòng và dòng trống cuối tệp giữa các hệ thống khác nhau — nên kiểm tra một lần thay vì giả định là không có.
 
 ## Chọn thư viện khoa học trước khi tự viết logic
 

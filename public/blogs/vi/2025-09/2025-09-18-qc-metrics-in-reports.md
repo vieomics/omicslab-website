@@ -13,7 +13,7 @@ Một kết quả giải trình tự chỉ đáng tin như lượt chạy đứn
 
 ## Độ phủ và base quality
 
-Độ phủ là chỉ số người đọc hỏi đầu tiên, và không phải ngẫu nhiên: gọi variant phụ thuộc vào nó. Báo cáo thường nêu độ sâu trung bình và tỷ lệ base mục tiêu được phủ ở một ngưỡng — thường 10× với panel dòng mầm và 20× hoặc cao hơn nơi validation của phòng xét nghiệm cho phép. Phân phối quan trọng không kém giá trị trung bình: độ phủ đồng đều trên vùng mục tiêu khó đạt hơn một giá trị trung bình cao, và một giá trị trung bình có thể che các exon phủ kém. Base quality thường được tóm tắt bằng tỷ lệ base vượt Q30, mô tả hiệu năng hóa học của giải trình tự chứ không phải độ chính xác của một call cụ thể.
+Độ phủ là chỉ số người đọc hỏi đầu tiên, và không phải ngẫu nhiên: gọi variant phụ thuộc vào nó. Báo cáo thường nêu độ sâu trung bình và tỷ lệ base mục tiêu được phủ ở một ngưỡng — thường 10× với panel dòng mầm và 20× hoặc cao hơn nơi validation của phòng xét nghiệm cho phép. Phân phối quan trọng không kém giá trị trung bình: độ phủ đồng đều trên vùng mục tiêu khó đạt hơn một giá trị trung bình cao, và một giá trị trung bình có thể che các exon phủ kém. Base quality thường được tóm tắt bằng tỷ lệ base vượt Q30 ([Q30 nghĩa là gì](/blogs/phred-quality-scores)), mô tả hiệu năng hóa học của giải trình tự chứ không phải độ chính xác của một call cụ thể.
 
 ## Các kiểm tra mức mẫu
 

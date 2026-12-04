@@ -91,12 +91,12 @@ CTCCTCTCCTTCTACCTGCTGGGGTTGCTTGTCAGTAGCGGGCAAGGTCGGAGTGTTGCGCTTTATTGCATTTACTTTCC
 AGGAGTGGGCGCTTTATTGCATTTACTTTCCGTCCCCCTTCCACCCGGCCAAGAGAGGCAAAGAGGGAGGCCAGGAAGAATGAAATGAAAGAACTAAA
 ```
 
-FASTQ là định dạng chuẩn để lưu các read giải trình tự raw từ các nền tảng NGS. Mỗi read được biểu diễn bằng bốn dòng:
+[FASTQ](/blogs/fastq-format) là định dạng chuẩn để lưu các read giải trình tự raw từ các nền tảng NGS. Mỗi read được biểu diễn bằng bốn dòng:
 
 1. **Định danh trình tự** (bắt đầu bằng `@`): thông tin về read, ví dụ thiết bị, lần chạy và tọa độ.
 2. **Trình tự nucleotide**: các base DNA thực tế (A, T, C, G hoặc N).
 3. **Dòng phân cách** (bắt đầu bằng `+`): có thể lặp lại định danh hoặc chỉ là dấu cộng.
-4. **Điểm chất lượng**: điểm chất lượng Phred mã hóa theo ASCII cho từng base trong trình tự.
+4. **Điểm chất lượng**: điểm chất lượng Phred ([điểm Phred nghĩa là gì](/blogs/phred-quality-scores)) mã hóa theo ASCII cho từng base trong trình tự.
 
 **Ví dụ:**
 

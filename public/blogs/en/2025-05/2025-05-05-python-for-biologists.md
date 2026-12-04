@@ -17,7 +17,7 @@ A working vocabulary for bioinformatics scripts fits on one page: lists and dict
 
 ## Files are mostly text, and records repeat
 
-Most inputs — FASTA, FASTQ, GTF, VCF, BLAST output — are line-oriented text. The pattern that carries most of this work is iteration: read one record, process it, release it, and never load a large file into memory whole. A FASTA parser is a handful of lines that accumulate header lines and sequence lines; writing it once is instructive, and after that it is worth reaching for a maintained parser instead. One detail that causes silent trouble is line endings and blank trailing lines in files written on different systems, which are worth testing for once rather than assuming away.
+Most inputs — FASTA, FASTQ ([the FASTQ format](/en/blogs/fastq-format)), GTF, VCF, BLAST output — are line-oriented text. The pattern that carries most of this work is iteration: read one record, process it, release it, and never load a large file into memory whole. A FASTA parser is a handful of lines that accumulate header lines and sequence lines; writing it once is instructive, and after that it is worth reaching for a maintained parser instead. One detail that causes silent trouble is line endings and blank trailing lines in files written on different systems, which are worth testing for once rather than assuming away.
 
 ## Reach for the scientific stack before writing logic
 
