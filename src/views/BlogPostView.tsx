@@ -62,9 +62,7 @@ export default function BlogPostView({
   readingTime = 0,
   headings,
   relatedPosts,
-  translationSlug,
 }: BlogPostViewProps) {
-  const otherLocale: Locale = locale === "vi" ? "en" : "vi";
   const postingJsonLd = blogPostingJsonLd({
     locale,
     slug,
@@ -120,7 +118,7 @@ export default function BlogPostView({
               <span className="text-ink line-clamp-1">{title}</span>
             </nav>
 
-            <h1 className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:col-span-9 lg:text-5xl">
+            <h1 className="max-w-[900px] text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:col-span-8 lg:w-[calc(100%+3.5rem)] lg:max-w-none lg:text-5xl">
               {title}
             </h1>
 
@@ -148,14 +146,6 @@ export default function BlogPostView({
                     {readingTime} {dict.blogPage.readingTimeSuffix}
                   </span>
                 </>
-              )}
-              {translationSlug && (
-                <Link
-                  href={localizePath(`/blogs/${translationSlug}`, otherLocale)}
-                  className="btn-editorial btn-editorial-ghost min-h-0 px-4 py-2 sm:ml-auto"
-                >
-                  {dict.common.readInOtherLanguage}
-                </Link>
               )}
             </div>
           </header>
