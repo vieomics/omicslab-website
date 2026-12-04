@@ -211,7 +211,13 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
               }`}
             >
               {tagLabel(tag, locale)}{" "}
-              <span className="text-ink/40">{tagCounts.get(tag) ?? 0}</span>
+              <span
+                className={
+                  selectedTag === tag ? "text-paper-light/50" : "text-ink/40"
+                }
+              >
+                {tagCounts.get(tag) ?? 0}
+              </span>
             </button>
           ))}
         </div>
