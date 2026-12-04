@@ -15,6 +15,10 @@ Một kết quả giải trình tự chỉ đáng tin như lượt chạy đứn
 
 Độ phủ là chỉ số người đọc hỏi đầu tiên, và không phải ngẫu nhiên: gọi variant phụ thuộc vào nó. Báo cáo thường nêu độ sâu trung bình và tỷ lệ base mục tiêu được phủ ở một ngưỡng — thường 10× với panel dòng mầm và 20× hoặc cao hơn nơi validation của phòng xét nghiệm cho phép. Phân phối quan trọng không kém giá trị trung bình: độ phủ đồng đều trên vùng mục tiêu khó đạt hơn một giá trị trung bình cao, và một giá trị trung bình có thể che các exon phủ kém. Base quality thường được tóm tắt bằng tỷ lệ base vượt Q30 ([Q30 nghĩa là gì](/blogs/phred-quality-scores)), mô tả hiệu năng hóa học của giải trình tự chứ không phải độ chính xác của một call cụ thể.
 
+![Phân phối chất lượng theo từng base trên 75 cycle, dạng tóm tắt của một báo cáo FastQC](./imgs/qc-per-base-quality-boxplot.jpg)
+
+*Hình 1 — Dạng thức mà base quality thường đến được với người đọc: tại mỗi trong 75 cycle, hộp tứ phân vị của phân phối chất lượng, râu tới phân vị 10 và 90, đường trung bình, cùng các dải nền mà báo cáo gắn nhãn very good, reasonable và poor. Một tỷ lệ base vượt Q30 trong báo cáo là bản tóm tắt của một biểu đồ như thế này, và nó bỏ đi phần giảm dần ở các cycle cuối mà biểu đồ cho thấy. Biểu đồ: [Mindaugas](https://commons.wikimedia.org/wiki/File:FastQC_graph.jpg), Wikimedia Commons, CC BY-SA 3.0 (tự thực hiện; đầu ra FastQC, giữ nguyên).*
+
 ## Các kiểm tra mức mẫu
 
 Ngoài trình tự, một số kiểm tra xác minh mẫu hành xử như kỳ vọng. Ước lượng nhiễm mẫu — thường từ SNP dấu vân tay hoặc cân bằng dị hợp — cho biết DNA của mẫu khác có mặt hay không. Kiểm tra tính nhất quán giới tính so sánh giới tính được báo với dữ liệu trình tự gợi ý. Với xét nghiệm khối u, các chỉ số như kích thước fragment, tỷ lệ trùng lặp và tỷ lệ trúng mục tiêu mô tả chất lượng thư viện. Không kiểm tra nào trong số này tự loại một mẫu; giá trị của chúng nằm ở việc được ghi một cách nhất quán, để một lượt chạy trượt hoặc ở ranh giới có thể lần ngược về các con số đã đánh dấu nó.
@@ -32,6 +36,10 @@ Các ngưỡng trong báo cáo đến từ validation của phòng xét nghiệm
 | Trùng lặp và kích thước fragment | Chất lượng chuẩn bị thư viện | Diễn giải khác nhau giữa các loại xét nghiệm |
 
 *Bảng 1 — Các chỉ số QC báo cáo thường gặp, và điều cẩn trọng đi kèm mỗi chỉ số.*
+
+![Độ phủ dọc một khoảng trình tự quanh exon 1 của NCS1, với vùng gần như bằng 0 nằm trong một khoảng vốn được phủ tốt](./imgs/qc-coverage-depth-profile.jpg)
+
+*Hình 2 — Điều cẩn trọng ở hai dòng đầu của Bảng 1, vẽ từ dữ liệu thật: độ phủ ước tính dọc một khoảng chứa exon 1 và intron 1 của NCS1, lấy từ một nghiên cứu về bias trong dữ liệu giải trình tự. Độ sâu vượt 120× ở cả hai vùng biên, rơi về gần 0 trên một phần của khoảng rồi trở lại không đều; một giá trị trung bình lấy trên khoảng này sẽ không mô tả được cả vùng trống lẫn exon. Hình lấy từ một so sánh các phương pháp bisulfite, nên bản thân dạng đường cong phụ thuộc vào xét nghiệm; điều chuyển sang báo cáo là khoảng cách giữa một giá trị trung bình và phân phối đứng sau nó. Từ [Ross et al. (2013), Genome Biology 14:R51](https://doi.org/10.1186/gb-2013-14-5-r51), CC BY 2.0; tệp ảnh từ [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coverage_graph.jpg).*
 
 ## Giới hạn của các con số
 

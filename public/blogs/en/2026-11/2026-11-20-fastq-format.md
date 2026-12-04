@@ -35,6 +35,10 @@ Each quality character is an ASCII character shifted by an offset. Modern Illumi
 
 The Phred score itself is defined in a separate article; the important point here is that the quality line is not text to be read, it is a numeric array encoded as characters.
 
+![Mean Phred quality at each base position for the two mates and their composite fragment](./imgs/fastq-per-read-quality-profile.jpg)
+
+*Figure 1 — The quality line decoded and plotted: mean Phred score at each base position, with the 25th and 75th percentiles as error bars, for the two mates of a pair (left and right panels) and for the composite fragment they overlap into. In these data, from a 143 bp Illumina run, quality holds near the top of the range early in the read, falls toward the ends and is lower on the second mate. From Fig. 3 of Rodrigue et al. (2010), [PLOS ONE 5(8):e11840](https://doi.org/10.1371/journal.pone.0011840), CC BY 3.0; image file from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unlocking-Short-Read-Sequencing-for-Metagenomics-pone.0011840.g003.jpg).*
+
 ## Variants that break the four-line assumption
 
 The four-line layout is a convention, not a guarantee. A few things can differ:
@@ -49,6 +53,10 @@ This is why shell one-liners such as `awk 'NR%4==2'` work on clean FASTQ and fai
 ## Why the format matters downstream
 
 The header carries the read identity and, for paired-end data, the mate number. Trimming tools use it to keep pairs together; aligners use it to assign reads to samples; duplicate marking uses the coordinates embedded in it. A header that is edited or truncated can break pairing without changing the sequence at all.
+
+![Mean Phred quality and error probability along composite fragments formed by overlapping read pairs](./imgs/fastq-paired-end-composite-quality.jpg)
+
+*Figure 2 — Why the mate number in the header matters for the quality line: when read 1 and read 2 overlap, mean Phred quality and the matching error probability can be plotted along the composite fragment at three lengths (143, 180 and 250 bp). The middle of a composite draws on both mates, its flanks on one, which is why quality profiles are usually read per mate rather than per fragment. From Fig. 5 of Rodrigue et al. (2010), [PLOS ONE 5(8):e11840](https://doi.org/10.1371/journal.pone.0011840), CC BY 3.0; image file from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unlocking-Short-Read-Sequencing-for-Metagenomics-pone.0011840.g005.jpg).*
 
 For small examples, writing FASTQ by hand is fine. For real data, validate the record structure once at the start of the pipeline and fail early if it does not hold.
 

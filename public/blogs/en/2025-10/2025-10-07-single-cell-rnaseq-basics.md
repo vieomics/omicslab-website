@@ -15,6 +15,10 @@ Single-cell RNA-seq measures the transcripts captured from individual cells rath
 
 A droplet run combines a cell suspension, gel beads carrying barcodes and oil. When a droplet holds one cell and one bead, the cell's mRNA is captured on the bead, tagged with a cell barcode and a unique molecular identifier, then reverse-transcribed (Macosko et al., 2015; Zheng et al., 2017). After sequencing, reads that share a barcode are collapsed into one cell and reads that share a UMI into one molecule.
 
+![GemCode workflow: gel beads, cells and oil at a microfluidic junction, droplet occupancy, barcode layout and the steps to a gene-barcode matrix](./imgs/scrna-10x-gem-droplet-workflow.jpg)
+
+*Figure 1 — Where the counts come from in a droplet assay. Cells and reagents meet barcoded gel beads and oil at a microfluidic junction to form GEMs (a, b). Panel c reports the share of GEMs carrying zero, one or more than one gel bead over five runs of more than 70,000 GEMs each, which is the physical origin of empty droplets and doublets rather than a computational artefact. Panels d–f show the bead oligo layout — 10x barcode, UMI, poly(T) — and the steps from extracted reads to a gene-barcode matrix. From Fig. 1 of Zheng et al. (2017), [Nature Communications 8:14049](https://doi.org/10.1038/ncomms14049), CC BY 4.0.*
+
 The value that reaches the count matrix is therefore a count of captured molecules for one annotated gene in one cell. It is not the number of transcripts in that cell: capture efficiency, reverse transcription and amplification each scale the number, and 3′ assays read only one end of each molecule.
 
 ## Where the uncertainty comes from
@@ -24,6 +28,10 @@ Four sources dominate. Ambient RNA — transcripts released from lysed cells —
 ## An order of analysis that holds up
 
 A defensible sequence is filter, remove doublets, normalise, select variable genes, reduce dimensions, cluster, annotate, then test; each step constrains the next (Luecken & Theis, 2019). Cluster labels describe a neighbourhood graph, not a measured identity; assigning them from markers is a hypothesis. Testing between clusters built from the same cells uses the data twice and inflates significance, so comparisons between conditions are better answered with biological replicates than with more cells.
+
+![Example UMAP-style embedding of single-cell data with points coloured by cluster](./imgs/scrna-umap-cell-clusters.png)
+
+*Figure 2 — What the dimension-reduction step returns. Each point is one cell, placed by similarity to its neighbours and coloured by an assigned cluster label. Points that touch are not on that basis one continuum, and points that are far apart are not on that basis distinct cell types: the layout is a property of the graph built by the preceding steps, which is why annotation is treated above as a hypothesis. Figure: [Yuki T. Okamura](https://commons.wikimedia.org/wiki/File:Example_UMAP_plot_of_single-cell_data.png), Wikimedia Commons, CC0 — example data rather than a measured dataset, resized from 7,500 × 7,500 px.*
 
 | Decision | What it changes downstream |
 |---|---|

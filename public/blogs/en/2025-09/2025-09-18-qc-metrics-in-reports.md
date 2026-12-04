@@ -15,6 +15,10 @@ A sequencing result is only as trustworthy as the run behind it, and quality-con
 
 Coverage is the metric readers ask about first, and for good reason: variant calling depends on it. A report typically states mean depth and the fraction of targeted bases covered at a threshold — commonly 10× for germline panels and 20× or higher where the laboratory's validation supports it. The distribution matters as much as the mean: uniform coverage across the target region is harder to achieve than a high average, and a mean can hide poorly covered exons. Base quality is usually summarised as the percentage of bases above Q30 ([what Q30 means](/en/blogs/phred-quality-scores)), which describes sequencing chemistry performance rather than the accuracy of any individual call.
 
+![Per-base quality distribution across a 75-cycle read, as summarised in a FastQC report](./imgs/qc-per-base-quality-boxplot.jpg)
+
+*Figure 1 — The form in which base quality usually reaches the reader: at each of 75 cycles the interquartile box of the quality distribution, whiskers to the 10th and 90th percentiles, the mean as the line, and shaded bands that the report labels very good, reasonable and poor. A single percentage of bases above Q30 in a report is a summary of a plot like this one, and it discards the fall toward the last cycles that the plot makes visible. Plot: [Mindaugas](https://commons.wikimedia.org/wiki/File:FastQC_graph.jpg), Wikimedia Commons, CC BY-SA 3.0 (own work; FastQC output, used unchanged).*
+
 ## Sample-level checks
 
 Beyond the sequence itself, several checks verify that the sample behaved as expected. Contamination estimates — often from fingerprint SNPs or heterozygosity balance — indicate whether another sample's DNA is present. Sex check consistency compares the reported sex with what the sequence data suggests. For tumour assays, metrics such as insert size, duplication rate and on-target percentage describe library quality. None of these checks alone disqualifies a sample; their value is in being recorded consistently so that a failed or marginal run is traceable to the numbers that flagged it.
@@ -32,6 +36,10 @@ Thresholds in a report come from the laboratory's validation, not from a univers
 | Duplication and insert size | Library preparation quality | Interpretation differs between assay types |
 
 *Table 1 — Common report QC metrics, and the caution attached to each.*
+
+![Coverage along an interval spanning the first exon of NCS1, with near-zero depth inside an otherwise covered window](./imgs/qc-coverage-depth-profile.jpg)
+
+*Figure 2 — The caution in the first two rows of Table 1, drawn from data: coverage estimated along an interval containing the first exon and intron of NCS1 in a study of bias in sequence data. Depth exceeds 120× on both flanks, falls to near zero across part of the window and returns unevenly; a mean over this interval would describe neither the gap nor the exon. The figure comes from a comparison of bisulfite methods, so the shape itself is assay-specific; what transfers to a report is the mismatch between a mean and the profile behind it. From [Ross et al. (2013), Genome Biology 14:R51](https://doi.org/10.1186/gb-2013-14-5-r51), CC BY 2.0; image file from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coverage_graph.jpg).*
 
 ## Limits of the numbers
 

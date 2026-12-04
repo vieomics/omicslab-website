@@ -15,6 +15,10 @@ RNA-seq đơn tế bào đo các bản phiên mã thu được từ từng tế 
 
 Một lượt droplet trộn huyền dịch tế bào, hạt gel mang barcode và dầu. Khi giọt chứa một tế bào và một hạt, mRNA của tế bào được giữ trên hạt, gắn barcode tế bào và mã định danh phân tử duy nhất, rồi được phiên mã ngược (Macosko và cộng sự, 2015; Zheng và cộng sự, 2017). Sau giải trình tự, các read cùng barcode được gộp thành một tế bào, cùng mã định danh gộp thành một phân tử.
 
+![Quy trình GemCode: hạt gel, tế bào và dầu tại ngã ba vi lưu, tỷ lệ hạt trong giọt, cấu trúc barcode và các bước tới ma trận gene-barcode](./imgs/scrna-10x-gem-droplet-workflow.jpg)
+
+*Hình 1 — Các con số đến từ đâu trong một xét nghiệm droplet. Tế bào và hóa chất gặp hạt gel mang barcode và dầu tại một ngã ba vi lưu để tạo GEM (panel a, b). Panel c ghi tỷ lệ GEM chứa không, một hoặc nhiều hơn một hạt gel trên năm lượt chạy, mỗi lượt hơn 70.000 GEM; đó là nguồn vật lý của giọt rỗng và doublet, không phải sản phẩm của thuật toán. Các panel d–f cho thấy cấu trúc oligo trên hạt — barcode 10x, UMI, poly(T) — và các bước từ read được trích xuất tới ma trận gene-barcode. Từ Hình 1 của Zheng và cộng sự (2017), [Nature Communications 8:14049](https://doi.org/10.1038/ncomms14049), CC BY 4.0.*
+
 Giá trị đi vào ma trận đếm vì vậy là số phân tử thu được cho một gene đã chú giải trong một tế bào. Đó không phải số bản phiên mã trong tế bào: hiệu suất thu nhận, phiên mã ngược và khuếch đại đều làm thay đổi con số, còn thư viện 3′ chỉ đọc một đầu của mỗi phân tử.
 
 ## Bất định đến từ đâu
@@ -24,6 +28,10 @@ Bốn nguồn chi phối. RNA nền — bản phiên mã thoát ra từ tế bà
 ## Một thứ tự phân tích hợp lý
 
 Thứ tự có thể bảo vệ được là lọc, loại doublet, chuẩn hoá, chọn gene biến thiên, giảm chiều, phân cụm, chú giải, rồi kiểm định; mỗi bước ràng buộc bước sau. Nhãn cụm mô tả một đồ thị lân cận, không phải một danh tính được đo; gán nhãn theo marker là một giả thuyết. Kiểm định giữa các cụm dựng từ cùng một tập tế bào dùng dữ liệu hai lần và làm phồng mức ý nghĩa, nên so sánh giữa các điều kiện nên dựa vào lặp sinh học hơn là tăng số tế bào.
+
+![Bố cục kiểu UMAP minh hoạ trên dữ liệu đơn tế bào, mỗi điểm một tế bào và tô màu theo cụm](./imgs/scrna-umap-cell-clusters.png)
+
+*Hình 2 — Bước giảm chiều trả về cái gì. Mỗi điểm là một tế bào, được đặt theo mức tương tự với các lân cận và tô màu theo nhãn cụm đã gán. Các điểm chạm nhau không vì thế mà là một chuỗi liên tục, và các điểm xa nhau không vì thế mà là hai kiểu tế bào phân biệt: bố cục là tính chất của đồ thị được dựng ở các bước trước, nên việc gán nhãn ở trên được xem như một giả thuyết. Ảnh: [Yuki T. Okamura](https://commons.wikimedia.org/wiki/File:Example_UMAP_plot_of_single-cell_data.png), Wikimedia Commons, CC0 — dữ liệu minh hoạ chứ không phải một bộ dữ liệu đo được, đã thu nhỏ từ 7.500 × 7.500 px.*
 
 | Quyết định | Điều gì thay đổi ở các bước sau |
 |---|---|

@@ -35,6 +35,10 @@ Mỗi ký tự chất lượng là một ký tự ASCII được dịch bởi m�
 
 Bản thân điểm Phred được định nghĩa trong một bài riêng; điểm quan trọng ở đây là dòng chất lượng không phải văn bản để đọc, mà là một mảng số được mã hoá thành ký tự.
 
+![Điểm Phred trung bình theo từng vị trí base của hai mate và fragment composite](./imgs/fastq-per-read-quality-profile.jpg)
+
+*Hình 1 — Dòng chất lượng được giải mã và vẽ lại: điểm Phred trung bình tại từng vị trí base, kèm giá trị 25 và 75 phân vị làm thanh sai số, cho hai mate của một cặp (hai panel trái và phải) và cho fragment composite mà chúng chồng lên nhau. Trong dữ liệu này, từ một lượt chạy Illumina 143 bp, chất lượng giữ gần mức cao ở đầu read, giảm dần về phía hai đầu và thấp hơn ở mate thứ hai. Từ Hình 3 của Rodrigue et al. (2010), [PLOS ONE 5(8):e11840](https://doi.org/10.1371/journal.pone.0011840), CC BY 3.0; tệp ảnh từ [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unlocking-Short-Read-Sequencing-for-Metagenomics-pone.0011840.g003.jpg).*
+
 ## Các biến thể phá vỡ giả định bốn dòng
 
 Bố cục bốn dòng là quy ước, không phải bảo đảm. Một số điều có thể khác:
@@ -49,6 +53,10 @@ Bố cục bốn dòng là quy ước, không phải bảo đảm. Một số đ
 ## Vì sao định dạng quan trọng ở hạ nguồn
 
 Header mang định danh read và, với paired-end, số mate. Công cụ cắt tỉa dùng nó để giữ cặp đi cùng nhau; aligner dùng nó để gán read vào mẫu; đánh dấu duplicate dùng toạ độ nhúng trong đó. Một header bị sửa hoặc cắt có thể phá cặp mà không đổi trình tự.
+
+![Điểm Phred trung bình và xác suất lỗi dọc fragment composite tạo bởi chồng hai mate](./imgs/fastq-paired-end-composite-quality.jpg)
+
+*Hình 2 — Vì sao số mate trong header quan trọng với dòng chất lượng: khi read 1 và read 2 chồng nhau, điểm Phred trung bình và xác suất lỗi tương ứng có thể vẽ dọc fragment composite ở ba độ dài (143, 180 và 250 bp). Phần giữa của composite lấy dữ liệu từ cả hai mate, hai đầu chỉ từ một, nên hồ sơ chất lượng thường được đọc theo từng mate hơn là theo fragment. Từ Hình 5 của Rodrigue et al. (2010), [PLOS ONE 5(8):e11840](https://doi.org/10.1371/journal.pone.0011840), CC BY 3.0; tệp ảnh từ [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unlocking-Short-Read-Sequencing-for-Metagenomics-pone.0011840.g005.jpg).*
 
 Với ví dụ nhỏ, viết FASTQ bằng tay là ổn. Với dữ liệu thật, hãy kiểm tra cấu trúc bản ghi một lần ở đầu pipeline và dừng sớm nếu nó không đúng.
 
