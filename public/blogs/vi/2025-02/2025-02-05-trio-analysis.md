@@ -21,7 +21,15 @@ Chỉ với exome của trẻ, mọi biến thể hiếm đều không được 
 
 Lọc de novo là bộ lọc mạnh nhất và cũng dễ tổn thương nhất. Nó mạnh vì một biến thể gây hại mới xuất hiện trong một gene thần kinh-neurodevelopment đã biết là, trong phần lớn trường hợp, ứng viên mạnh cho nguyên nhân của kiểu hình. Nó dễ tổn thương vì các kết quả de novo tích tụ cả lỗi: artefact căn chỉnh, độ phủ thấp và bất thường tỉ lệ allele đều mô phỏng hiện tượng không di truyền. Các công cụ hiện đại mô hình hóa điều này một cách tường minh, nhưng mọi danh sách ngắn de novo vẫn cần xem thủ công bằng chứng read trước khi được báo cáo.
 
+![Một biến thể de novo trong trio: phả hệ và trace Sanger](./imgs/trio-de-novo-pedigree.jpg)
+
+*Hình 1 — Một biến thể de novo trong trio: trẻ bị bệnh mang biến thể trong khi cả cha mẹ và các anh chị em không bị bệnh đều không có, thể hiện qua phả hệ và trace Sanger. Ảnh: [Matthis Synofzik](https://commons.wikimedia.org/wiki/File:Pedigree-and-electropherogram-of-de-novo-KCND3-mutation-Pedigree-of-the-Belgian-family.jpg), Wikimedia Commons, CC BY 4.0.*
+
 Các bộ lọc theo mô hình di truyền cho bệnh lặn phụ thuộc pha và tính đầy đủ. Một giải thích compound-heterozygous đòi hỏi hai biến thể nằm trên hai bản sao khác nhau của nhiễm sắc thể, điều dữ liệu trio cung cấp trực tiếp qua kiểu gen của cha mẹ. Nhưng bộ lọc này giả định cha mẹ không cùng huyết thống và cả hai allele đều được truyền; gần huyết (consanguinity), disomy đơn nguồn cha mẹ (uniparental disomy) và độ thấm giảm ở cha mẹ mang allele đều phá vỡ giả định đó. Các bài tổng quan về đột biến de novo trong bệnh hiếm trình bày có hệ thống những mô hình này và giới hạn của chúng (Veltman và Brunner, 2012).
+
+![Đồng hợp tử thật so với dị hợp tử ghép](./imgs/trio-homozygous-vs-compound-het.png)
+
+*Hình 2 — Hai cấu hình lặn mà trio có thể phân biệt: cùng một biến thể trên cả hai bản sao (đồng hợp tử thật) so với hai biến thể khác nhau trên hai bản sao đối diện (dị hợp tử ghép). Sơ đồ: [Mtomanel](https://commons.wikimedia.org/wiki/File:True_homozygous_versus_compound_heterozygous.png), Wikimedia Commons, CC BY-SA 4.0.*
 
 ## Các nhóm trio quy mô lớn cho thấy gì
 

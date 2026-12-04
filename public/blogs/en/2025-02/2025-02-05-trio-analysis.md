@@ -21,7 +21,15 @@ The idea predates cheap exomes: the first full family-based sequencing study of 
 
 De novo filtering is the most powerful and the most fragile. It is powerful because a new damaging variant in a known neurodevelopmental gene is, in most cases, a strong candidate for the cause of the phenotype. It is fragile because de novo calls concentrate errors: mapping artefacts, low coverage and allele-balance anomalies all mimic non-inheritance. Modern callers model this explicitly, but any de novo shortlist still needs manual review of read evidence before it is reported.
 
+![A de novo variant in a trio: pedigree and Sanger traces](./imgs/trio-de-novo-pedigree.jpg)
+
+*Figure 1 — A de novo variant in a trio: the affected child carries the variant while both parents and the unaffected siblings do not, shown by the pedigree and the Sanger traces. Image: [Matthis Synofzik](https://commons.wikimedia.org/wiki/File:Pedigree-and-electropherogram-of-de-novo-KCND3-mutation-Pedigree-of-the-Belgian-family.jpg), Wikimedia Commons, CC BY 4.0.*
+
 Inheritance-model filters for recessive disease depend on phase and completeness. A compound-heterozygous explanation requires that the two variants lie on different copies of the chromosome, which trio data provide directly through the parents' genotypes. But the filter assumes the parents are unrelated and both alleles were transmitted; consanguinity, uniparental disomy and reduced penetrance in a carrier parent all break that assumption. Review papers on de novo mutation in rare disease set out these patterns and their limits systematically (Veltman and Brunner, 2012).
+
+![True homozygosity versus compound heterozygosity](./imgs/trio-homozygous-vs-compound-het.png)
+
+*Figure 2 — The two recessive configurations a trio can distinguish: the same variant on both copies (true homozygosity) versus two different variants on opposite copies (compound heterozygosity). Diagram: [Mtomanel](https://commons.wikimedia.org/wiki/File:True_homozygous_versus_compound_heterozygous.png), Wikimedia Commons, CC BY-SA 4.0.*
 
 ## What large trio cohorts have shown
 
