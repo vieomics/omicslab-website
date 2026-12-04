@@ -45,7 +45,7 @@ Vùng lặp gần giống nhau và dài hơn read dài vẫn mơ hồ, và bộ 
 
 ## Đánh giá kết quả
 
-Chúng tôi so bản lắp ráp lai với bản chỉ dùng read ngắn trên cùng dữ liệu: tổng độ dài, số contig, N50 và NGA50 so với tham chiếu khi có, độ đầy đủ BUSCO, và tỉ lệ mỗi tập read ánh xạ ngược lại. Biểu đồ độ phủ dọc theo contig cho biết một mối nối có được ủng hộ trên toàn chiều dài hay không.
+Chúng tôi so bản lắp ráp lai với bản chỉ dùng read ngắn trên cùng dữ liệu: tổng độ dài, số contig, N50 ([N50 mô tả điều gì](/blogs/n50-and-assembly-metrics)) và NGA50 so với tham chiếu khi có, độ đầy đủ BUSCO, và tỉ lệ mỗi tập read ánh xạ ngược lại. Biểu đồ độ phủ dọc theo contig cho biết một mối nối có được ủng hộ trên toàn chiều dài hay không.
 
 Xem đồ thị lắp ráp, ví dụ bằng Bandage, thường cho nhiều thông tin hơn bất kỳ chỉ số đơn lẻ nào: vùng lặp chưa gỡ hiện thành mớ rối, plasmid tròn hiện thành vòng kín. Khi có nhiều bản lắp ráp từ read dài, cách tiếp cận đồng thuận như Trycycler có thể giải quyết chỗ bất đồng giữa chúng trước khi hiệu chỉnh.
 

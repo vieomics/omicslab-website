@@ -17,7 +17,7 @@ Báo cáo MultiQC được dựng sau khi quy trình chạy xong, từ các file
 
 ## Xem các phần mức read trước
 
-Những biểu đồ cần xem đầu tiên nằm ở mức read, trước cả bước mapping: chất lượng theo base, nội dung dãy theo base, adapter và trùng lặp. Chất lượng giảm ở cuối read là bình thường với dữ liệu trình tự ngắn; điều đáng quan sát là nó có rơi dưới ngưỡng mà quy trình dùng để cắt hay không. Adapter tăng ở cuối read cho thấy insert ngắn hơn độ dài read, điều này ảnh hưởng đến việc đếm biểu hiện và lắp ráp. Nội dung dãy theo base có sai lệch mạnh theo vị trí có thể cho thấy sai lệch phân mảnh hoặc khuếch đại chứ không phải thành phần thư viện ngẫu nhiên — nhật ký cắt định lượng được bao nhiêu đã bị loại, và bản thân việc cắt đánh đổi độ dài read lấy tính đồng đều (Del Fabbro và cộng sự 2013).
+Những biểu đồ cần xem đầu tiên nằm ở mức read, trước cả bước mapping: chất lượng theo base, nội dung dãy theo base, adapter và trùng lặp. Chất lượng giảm ở cuối read ([vì sao chất lượng giảm ở đầu 3′](/blogs/three-prime-quality-drop)) là bình thường với dữ liệu trình tự ngắn; điều đáng quan sát là nó có rơi dưới ngưỡng mà quy trình dùng để cắt hay không. Adapter tăng ở cuối read cho thấy insert ngắn hơn độ dài read ([adapter read-through](/blogs/adapter-readthrough), [kích thước đoạn chèn](/blogs/insert-size)), điều này ảnh hưởng đến việc đếm biểu hiện và lắp ráp. Nội dung dãy theo base có sai lệch mạnh theo vị trí có thể cho thấy sai lệch phân mảnh hoặc khuếch đại chứ không phải thành phần thư viện ngẫu nhiên — nhật ký cắt định lượng được bao nhiêu đã bị loại, và bản thân việc cắt đánh đổi độ dài read lấy tính đồng đều (Del Fabbro và cộng sự 2013).
 
 | Phần | Nguồn điển hình | Giá trị ngoại lệ thường ngụ ý điều gì |
 |---|---|---|
@@ -30,7 +30,7 @@ Những biểu đồ cần xem đầu tiên nằm ở mức read, trước cả 
 
 ## Nhất quán quan trọng hơn giá trị tuyệt đối
 
-Hầu hết biểu đồ có nhiều thông tin hơn khi được so sánh thay vì đọc riêng lẻ. Tỉ lệ trùng lặp ba mươi phần trăm không đáng chú ý trong một thiết kế và là ngoại lệ trong thiết kế khác; biểu đồ quan trọng là có một mẫu nào đó tách khỏi các mẫu còn lại hay không. Điều tương tự áp dụng cho tỉ lệ ánh xạ, phân bố kích thước insert và hàm lượng GC. Các mẫu xử lý theo batch khác nhau nên được tô màu riêng khi báo cáo cho phép, vì cấu trúc batch dễ nhìn thấy hơn khi có nhãn so với việc dựng lại từ trí nhớ. Ngưỡng tuyệt đối vẫn cần thiết cho câu hỏi đạt/không đạt — chẳng hạn chất lượng theo base so với ngưỡng cắt — nhưng so sánh giữa các mẫu thường mới trả lời được vì sao một mẫu thất bại.
+Hầu hết biểu đồ có nhiều thông tin hơn khi được so sánh thay vì đọc riêng lẻ. Tỉ lệ trùng lặp ba mươi phần trăm không đáng chú ý trong một thiết kế và là ngoại lệ trong thiết kế khác; biểu đồ quan trọng là có một mẫu nào đó tách khỏi các mẫu còn lại hay không. Điều tương tự áp dụng cho tỉ lệ ánh xạ, phân bố kích thước insert và hàm lượng GC ([hàm lượng GC và thiên lệch PCR](/blogs/gc-content-pcr-bias)). Các mẫu xử lý theo batch khác nhau nên được tô màu riêng khi báo cáo cho phép, vì cấu trúc batch dễ nhìn thấy hơn khi có nhãn so với việc dựng lại từ trí nhớ. Ngưỡng tuyệt đối vẫn cần thiết cho câu hỏi đạt/không đạt — chẳng hạn chất lượng theo base so với ngưỡng cắt — nhưng so sánh giữa các mẫu thường mới trả lời được vì sao một mẫu thất bại.
 
 ## Báo cáo không cho biết điều gì
 

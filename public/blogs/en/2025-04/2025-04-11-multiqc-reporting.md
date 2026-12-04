@@ -17,7 +17,7 @@ A MultiQC report is assembled after the pipeline runs, from the standard output 
 
 ## Read-level sections first
 
-The first plots to check are at the read level, before any mapping: per-base sequence quality, per-base sequence content, adapter content and duplication. Per-base quality falling at read ends is normal for short-read data; the useful observation is whether it falls below the threshold the pipeline uses for trimming. Adapter content rising at the end of reads points to inserts shorter than the read length, which matters for expression counting and for assembly. Per-base sequence content showing a strong positional bias can indicate fragmentation or amplification bias rather than random library composition — trimming reports quantify how much was removed, and trimming itself trades read length for uniformity (Del Fabbro et al. 2013).
+The first plots to check are at the read level, before any mapping: per-base sequence quality, per-base sequence content, adapter content and duplication. Per-base quality falling at read ends ([why quality falls at the 3′ end](/en/blogs/three-prime-quality-drop)) is normal for short-read data; the useful observation is whether it falls below the threshold the pipeline uses for trimming. Adapter content rising at the end of reads points to inserts shorter than the read length ([adapter read-through](/en/blogs/adapter-readthrough), [insert size](/en/blogs/insert-size)), which matters for expression counting and for assembly. Per-base sequence content showing a strong positional bias can indicate fragmentation or amplification bias rather than random library composition — trimming reports quantify how much was removed, and trimming itself trades read length for uniformity (Del Fabbro et al. 2013).
 
 | Section | Typical source | What an outlier usually means |
 |---|---|---|
@@ -30,7 +30,7 @@ The first plots to check are at the read level, before any mapping: per-base seq
 
 ## Consistency beats absolutes
 
-Most plots are more informative as comparisons than as single numbers. A duplication rate of thirty percent is unremarkable in one design and an outlier in another; the plot that matters is whether one sample sits apart from the others. The same applies to alignment rate, insert size distribution and GC content. Samples processed in different batches are worth colouring separately where the report allows it, because batch structure is easier to see with labels than to reconstruct from memory. Absolute thresholds still matter for pass/fail questions — per-base quality against the trimming cutoff, for instance — but the cross-sample comparison is usually what explains *why* a sample fails.
+Most plots are more informative as comparisons than as single numbers. A duplication rate of thirty percent is unremarkable in one design and an outlier in another; the plot that matters is whether one sample sits apart from the others. The same applies to alignment rate, insert size distribution and GC content ([GC content and PCR bias](/en/blogs/gc-content-pcr-bias)). Samples processed in different batches are worth colouring separately where the report allows it, because batch structure is easier to see with labels than to reconstruct from memory. Absolute thresholds still matter for pass/fail questions — per-base quality against the trimming cutoff, for instance — but the cross-sample comparison is usually what explains *why* a sample fails.
 
 ## What the report does not tell you
 

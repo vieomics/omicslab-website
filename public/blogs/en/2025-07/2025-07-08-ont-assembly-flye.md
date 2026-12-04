@@ -26,7 +26,7 @@ Flye builds an assembly graph from overlaps, simplifies it, and outputs contigs 
 - **Polishing.** Nanopore reads carry indel errors. Consensus polishing with the same reads, or with short reads if available, corrects most of them.
 - **Coverage.** Too little coverage leaves gaps; too much increases cost without guaranteeing a better graph.
 - **Read length.** A run with many short fragments behaves closer to a short-read library than the read length suggests.
-- **QC.** Completeness, contiguity (N50) and the number of contigs should be reported with the assembly, together with the tool versions.
+- **QC.** Completeness, contiguity (N50, [what it describes](/en/blogs/n50-and-assembly-metrics)) and the number of contigs should be reported with the assembly, together with the tool versions.
 
 ## Where it fits
 

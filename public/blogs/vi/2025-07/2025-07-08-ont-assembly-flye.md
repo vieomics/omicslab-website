@@ -26,7 +26,7 @@ Flye dựng graph từ overlap, đơn giản hóa rồi xuất contig [1]. Với
 - **Polishing.** Read Nanopore có lỗi indel. Polishing bằng chính read đó, hoặc bằng short-read nếu có, sửa phần lớn.
 - **Độ phủ.** Quá thấp để lại khoảng trống; quá cao tốn chi phí mà không chắc graph tốt hơn.
 - **Độ dài read.** Một lượt chạy nhiều mảnh ngắn sẽ hành xử gần với thư viện short-read hơn là độ dài danh nghĩa gợi ý.
-- **Kiểm định.** Độ hoàn chỉnh, N50 và số contig phải được báo cáo cùng phiên bản công cụ.
+- **Kiểm định.** Độ hoàn chỉnh, N50 ([N50 mô tả điều gì](/blogs/n50-and-assembly-metrics)) và số contig phải được báo cáo cùng phiên bản công cụ.
 
 ## Khi nào nên dùng
 

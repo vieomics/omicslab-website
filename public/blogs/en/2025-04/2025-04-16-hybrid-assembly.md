@@ -45,7 +45,7 @@ Near-identical repeats longer than the long reads remain ambiguous, and assemble
 
 ## Judging the result
 
-We compare the hybrid assembly with the short-read-only assembly on the same data: total length, contig count, N50 and NGA50 against a reference where one exists, BUSCO completeness, and the fraction of each read set that maps back. Coverage plots across contigs show whether a join is supported along its whole length.
+We compare the hybrid assembly with the short-read-only assembly on the same data: total length, contig count, N50 ([what it describes](/en/blogs/n50-and-assembly-metrics)) and NGA50 against a reference where one exists, BUSCO completeness, and the fraction of each read set that maps back. Coverage plots across contigs show whether a join is supported along its whole length.
 
 Inspecting the assembly graph, for example with Bandage, is often more informative than any single metric: unresolved repeats appear as tangles, and a circular plasmid appears as a closed loop. When several long-read assemblies are available, a consensus approach such as Trycycler can resolve disagreements between them before polishing.
 
