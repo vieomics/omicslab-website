@@ -47,6 +47,35 @@ The MIMAG standard defines high-quality drafts as at least 90 percent completene
 
 *Table 1 — The checks we report for a MAG, and what each one can miss.*
 
+## Practice
+
+Completeness and contamination are two divisions on one marker set. The example scores five toy bins from marker counts, applies the MIMAG thresholds, and adds a note on what the duplicate markers look like.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-16s-mag
+pixi install
+pixi run qc
+```
+
+Expected output:
+
+```text
+bin	completeness_pct	contamination_pct	quality	notes
+MAG_A	96.2	0.96	high	duplicates with coherent coverage: check for strain mixture
+MAG_C	92.3	8.65	medium	duplicates with coherent coverage: check for strain mixture
+MAG_E	90.4	2.88	high	duplicates with discordant coverage: possible foreign DNA
+MAG_B	57.7	1.92	medium	duplicates with coherent coverage: check for strain mixture; no rRNA operon; few tRNAs
+MAG_D	28.8	0.00	low	no rRNA operon; few tRNAs; below medium quality
+```
+
+- MAG_A clears high quality outright, and even its single duplicate marker is worth one look: contamination in the CheckM sense is duplicate markers, not a verdict.
+- MAG_C looks strong on completeness (92.3%) but fails the 5% contamination line. Its duplicated markers have coherent coverage — a strain mixture rather than foreign DNA, and the honest description is a population genome with microdiversity.
+- MAG_E passes MIMAG on the numbers, yet its duplicates are discordant and 1.23 Mb is small for a genome: the tier is a starting point, and the notes travel with it into the report.
+- MAG_D fails completeness (28.8%) and the rRNA and tRNA checks: at this state the bin should be refined or discarded, not reported as a genome.
+
+Full example: [metagenomics-16s-mag](https://github.com/vieomics/solutions/tree/main/metagenomics-16s-mag).
+
 ## On the platform
 
 MAG quality assessment runs inside [nf-core/mag](https://nf-co.re/mag), which reports CheckM and CheckM2 values alongside assembly statistics and taxonomy. On Omicslab the quality report is stored with the bin and its parameters, so a MAG can be re-examined if the marker set or the reference database changes.

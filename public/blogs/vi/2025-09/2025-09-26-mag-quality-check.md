@@ -47,6 +47,35 @@ Chuẩn MIMAG định nghĩa bản nháp chất lượng cao là độ đầy đ
 
 *Bảng 1 — Các bước kiểm tra chất lượng chúng tôi báo cáo cho một MAG, và điều mỗi bước có thể bỏ sót.*
 
+## Thực hành
+
+Độ đầy đủ và nhiễm tạp là hai phép chia trên cùng một tập gene chỉ thị. Ví dụ chấm điểm năm bin mô hình từ số đếm gene chỉ thị, áp dụng ngưỡng MIMAG, và thêm một ghi chú về hình dạng của các gene chỉ thị trùng lặp.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-16s-mag
+pixi install
+pixi run qc
+```
+
+Kết quả dự kiến:
+
+```text
+bin	completeness_pct	contamination_pct	quality	notes
+MAG_A	96.2	0.96	high	duplicates with coherent coverage: check for strain mixture
+MAG_C	92.3	8.65	medium	duplicates with coherent coverage: check for strain mixture
+MAG_E	90.4	2.88	high	duplicates with discordant coverage: possible foreign DNA
+MAG_B	57.7	1.92	medium	duplicates with coherent coverage: check for strain mixture; no rRNA operon; few tRNAs
+MAG_D	28.8	0.00	low	no rRNA operon; few tRNAs; below medium quality
+```
+
+- MAG_A đạt chất lượng cao trọn vẹn, và ngay cả một gene chỉ thị trùng của nó cũng đáng nhìn một lần: nhiễm tạp theo nghĩa CheckM là gene chỉ thị trùng, không phải một phán quyết.
+- MAG_C trông mạnh về độ đầy đủ (92,3%) nhưng không qua mốc nhiễm tạp 5%. Gene chỉ thị trùng của nó có độ phủ đồng nhất — một hỗn hợp chủng chứ không phải DNA ngoại lai, và mô tả trung thực là genome quần thể có đa dạng vi mô.
+- MAG_E qua MIMAG về con số, nhưng các bản sao trùng của nó không đồng nhất và 1,23 Mb là nhỏ so với một genome: bậc chất lượng là điểm khởi đầu, và các ghi chú đi cùng nó vào báo cáo.
+- MAG_D thất bại về độ đầy đủ (28,8%) và cả các kiểm tra rRNA, tRNA: ở trạng thái này bin cần được tinh chỉnh hoặc bỏ đi, không nên báo cáo như một genome.
+
+Ví dụ đầy đủ: [metagenomics-16s-mag](https://github.com/vieomics/solutions/tree/main/metagenomics-16s-mag).
+
 ## Trên nền tảng
 
 Đánh giá chất lượng MAG chạy trong [nf-core/mag](https://nf-co.re/mag), báo cáo giá trị CheckM và CheckM2 cùng thống kê lắp ráp và phân loại. Trên Omicslab, báo cáo chất lượng được lưu với bin và tham số của nó, để một MAG có thể được xem lại nếu tập gene chỉ thị hoặc cơ sở dữ liệu tham chiếu thay đổi.

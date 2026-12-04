@@ -49,6 +49,38 @@ Số bản sao gene là một giới hạn nữa. Gene 16S có từ một đến
 
 Một đoạn phương pháp đủ chặt chẽ nêu tên cơ sở dữ liệu và phiên bản, vùng khuếch đại và cặp mồi, bộ phân loại cùng ngưỡng tin cậy, và tỉ lệ đoạn đọc không gán được ở mỗi bậc. Kết quả nên dừng ở bậc mà bộ phân loại thực sự hỗ trợ: một khớp ở bậc họ không nên được viết thành chi trong phần diễn giải. Giữ cơ sở dữ liệu, bộ phân loại đã huấn luyện và bảng định danh cùng nhau giúp người khác kiểm tra lại phân tích, và đó chính là mục đích của việc báo cáo chi tiết.
 
+## Thực hành
+
+Phép định danh là một phép so sánh với cơ sở dữ liệu tham chiếu, và một bảng tham chiếu nhỏ làm cho cơ chế đó hiện rõ. Ví dụ giữ sáu trình tự tham chiếu kiểu SILVA của cùng một vùng mô hình và sáu amplicon, báo cáo tham chiếu gần nhất cho từng amplicon, và cắt nhãn taxonomy về đúng bậc mà mức tương đồng hỗ trợ.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-16s-mag
+pixi install
+pixi run assign
+```
+
+Kết quả dự kiến:
+
+```text
+asv	reads	best_ref	identity	assigned_at	taxonomy_assigned
+ASV1	1200	REF01	1.000	species	Bacteria;Pseudomonadota;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Escherichia;Escherichia coli
+ASV2	800	REF02	0.988	genus	Bacteria;Pseudomonadota;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Salmonella
+ASV3	400	REF03	0.988	genus	Bacteria;Pseudomonadota;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Enterobacter
+ASV4	150	REF04	0.800	unassigned	Unassigned
+ASV5	900	REF05	1.000	species	Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidaceae;Bacteroides;Bacteroides fragilis
+ASV6	300	REF06	0.988	genus	Bacteria;Bacillota;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus
+
+reads assigned	3600	150	unassigned	96.0%
+```
+
+- Khớp chính xác báo cáo nhãn đầy đủ kể cả loài; một khác biệt nucleotide duy nhất dừng ở bậc chi (0.988), và ngưỡng tương đồng quyết định bậc, không phải mong muốn.
+- ASV4 không tìm được tham chiếu nào đạt ngưỡng nên giữ nguyên không gán, dù hit tốt nhất vẫn được báo cáo. Tỉ lệ không gán được là một phần của kết quả, đúng như bài viết lập luận.
+- Nhãn chỉ tốt bằng bộ tham chiếu: với một phiên bản phát hành khác, một truy vấn không gán được có thể có tên mà quần xã không đổi gì. Số phiên bản phải nằm trong phần phương pháp.
+- Bộ phân loại mô hình là một phép so trình tự; các bộ thật dùng phép gióng hàng và mô hình tin cậy — nhưng logic báo cáo, cơ sở dữ liệu, bậc, ngưỡng và tỉ lệ không gán, là như nhau.
+
+Ví dụ đầy đủ: [metagenomics-16s-mag](https://github.com/vieomics/solutions/tree/main/metagenomics-16s-mag).
+
 ## Trên nền tảng
 
 Bước định danh amplicon chạy qua [nf-core/ampliseq](https://nf-co.re/ampliseq), quy trình này đưa cơ sở dữ liệu tham chiếu, bộ phân loại và ngưỡng tin cậy thành các tham số. Trên Omicslab, quy trình chạy như một tác vụ phân tích và phiên bản cơ sở dữ liệu được lưu cùng kết quả để lần chạy sau có thể tái lập.
