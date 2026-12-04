@@ -116,8 +116,8 @@ _Hình: minh họa sự mơ hồ trong biểu diễn. Một biến thể sinh h�
 Mỗi công nghệ giải trình tự cho thấy hồ sơ lỗi đặc trưng trong những ngữ cảnh hệ gen nhất định:
 
 - **Illumina**: lỗi thay thế đặc thù mạch lân cận motif GGT, quy cho vấn đề phasing cluster đã biết trong các phương pháp hóa học giải trình tự trước đây
-- **Không đồng nhất độ phủ**: thiên lệch GC và khác biệt hiệu quả capture phụ thuộc công nghệ tạo ra các vùng phủ thấp đặc thù nền tảng
-- **Mơ hồ mapping**: trình tự lặp lại và paralog khó mapping ở mức độ khác nhau giữa các công nghệ, tương quan với độ dài read và phân bố kích thước insert của paired-end
+- **Không đồng nhất độ phủ**: thiên lệch GC ([hàm lượng GC và thiên lệch PCR](/blogs/gc-content-pcr-bias)) và khác biệt hiệu quả capture phụ thuộc công nghệ tạo ra các vùng phủ thấp đặc thù nền tảng
+- **Mơ hồ mapping**: trình tự lặp lại và paralog khó mapping ở mức độ khác nhau giữa các công nghệ, tương quan với độ dài read và phân bố kích thước insert ([kích thước đoạn chèn](/blogs/insert-size)) của paired-end
 
 **Ví dụ**: trong dữ liệu Illumina, nghiên cứu quan sát các lời gọi thiên lệch mạch gần motif trinucleotide GGT. Những biến thể giả định này có allele balance méo lệch hệ thống và strand bias có hướng trong read paired-end — dấu hiệu của artifact giải trình tự hơn là đa hình thật.
 

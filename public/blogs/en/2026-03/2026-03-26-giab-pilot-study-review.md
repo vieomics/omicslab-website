@@ -116,8 +116,8 @@ _Figure: illustration of representation ambiguity. A single biological variant c
 Each sequencing technology showed characteristic error profiles in particular genomic contexts:
 
 - **Illumina**: strand-specific substitution errors adjacent to GGT motifs, attributable to known cluster phasing issues in earlier sequencing chemistries
-- **Coverage heterogeneity**: technology-dependent GC bias and differences in capture efficiency produce platform-specific low-coverage regions
-- **Mapping ambiguity**: repetitive and paralogous sequence is harder to map for some technologies than others, and this correlates with read length and paired-end insert size distributions
+- **Coverage heterogeneity**: technology-dependent GC bias ([GC content and PCR bias](/en/blogs/gc-content-pcr-bias)) and differences in capture efficiency produce platform-specific low-coverage regions
+- **Mapping ambiguity**: repetitive and paralogous sequence is harder to map for some technologies than others, and this correlates with read length and paired-end insert size distributions ([insert size](/en/blogs/insert-size))
 
 **Example**: in the Illumina data, the study observed strand-biased calls near GGT trinucleotide motifs. These putative variants showed systematic allele balance distortions and directional strand bias in paired-end reads, which are hallmarks of sequencing artifacts rather than genuine polymorphisms.
 
