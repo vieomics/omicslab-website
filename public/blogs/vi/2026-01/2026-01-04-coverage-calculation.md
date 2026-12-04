@@ -21,7 +21,7 @@ image: ./imgs/coverage-calculation-cover.jpg
 
 ## Các con số được tính ra sao
 
-Độ sâu từng base được đếm trực tiếp từ alignment, ví dụ bằng `samtools depth` của gói SAMtools, hoặc được tóm tắt bằng các công cụ như Qualimap và mosdepth. Kết quả phụ thuộc vào những lựa chọn cần được nêu rõ: có loại bỏ read đã đánh dấu duplicate hay không, ngưỡng mapping quality áp dụng là bao nhiêu, và phép tính chạy trên toàn bộ tham chiếu hay trên tệp BED đích. Cùng một BAM chạy với bộ lọc khác nhau có thể làm thay đổi đáng kể cả độ sâu trung bình lẫn độ rộng phủ, nên các con số chỉ so sánh được khi thông số so sánh được.
+Độ sâu từng base được đếm trực tiếp từ alignment, ví dụ bằng `samtools depth` của gói SAMtools, hoặc được tóm tắt bằng các công cụ như Qualimap và mosdepth. Kết quả phụ thuộc vào những lựa chọn cần được nêu rõ: có loại bỏ read đã đánh dấu duplicate hay không, ngưỡng mapping quality ([MAPQ nghĩa là gì](/blogs/mapping-quality-mapq)) áp dụng là bao nhiêu, và phép tính chạy trên toàn bộ tham chiếu hay trên tệp BED đích. Cùng một BAM chạy với bộ lọc khác nhau có thể làm thay đổi đáng kể cả độ sâu trung bình lẫn độ rộng phủ, nên các con số chỉ so sánh được khi thông số so sánh được.
 
 ## Cần báo cáo gì
 

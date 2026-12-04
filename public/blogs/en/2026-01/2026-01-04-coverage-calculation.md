@@ -21,7 +21,7 @@ Breadth of coverage answers: how much of the reference actually received data? I
 
 ## How the numbers are computed
 
-Per-base depth is counted directly from the alignments, for example with `samtools depth` from the SAMtools package, or summarised by tools such as Qualimap and mosdepth. The result depends on choices that should be stated: whether duplicate-marked reads are excluded, which mapping quality threshold is applied, and whether the calculation runs over the whole reference or a target BED file. Running the same BAM with different filters can move both the mean and the breadth noticeably, so the numbers are only comparable when the settings are comparable.
+Per-base depth is counted directly from the alignments, for example with `samtools depth` from the SAMtools package, or summarised by tools such as Qualimap and mosdepth. The result depends on choices that should be stated: whether duplicate-marked reads are excluded, which mapping quality threshold ([what MAPQ means](/en/blogs/mapping-quality-mapq)) is applied, and whether the calculation runs over the whole reference or a target BED file. Running the same BAM with different filters can move both the mean and the breadth noticeably, so the numbers are only comparable when the settings are comparable.
 
 ## What to report
 

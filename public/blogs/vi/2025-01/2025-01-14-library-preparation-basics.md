@@ -13,7 +13,7 @@ Thư viện giải trình tự là dạng vật lý mà nucleic acid đi vào th
 
 ## Thư viện thực chất là gì
 
-Thư viện chuyển nucleic acid đã tách chiết thành những phân tử mà máy giải trình tự đọc được. Với Illumina, đó là các đoạn sợi đôi gắn adapter P5 và P7, kèm index i5 và i7 khi nhiều mẫu được gộp. Thư viện Nanopore gắn protein motor và trình tự dẫn thay vào đó, và có thể đọc trực tiếp sợi tự nhiên. Trong mọi trường hợp, thư viện cố định kích thước đoạn chèn, định hướng mạch và việc phân tử gốc còn nhận diện được sau khuếch đại hay không.
+Thư viện chuyển nucleic acid đã tách chiết thành những phân tử mà máy giải trình tự đọc được. Với Illumina, đó là các đoạn sợi đôi gắn adapter P5 và P7, kèm index i5 và i7 khi nhiều mẫu được gộp. Thư viện Nanopore gắn protein motor và trình tự dẫn thay vào đó, và có thể đọc trực tiếp sợi tự nhiên. Trong mọi trường hợp, thư viện cố định kích thước đoạn chèn ([kích thước đoạn chèn nghĩa là gì](/blogs/insert-size)), định hướng mạch và việc phân tử gốc còn nhận diện được sau khuếch đại hay không.
 
 ## Cắt đoạn và chọn kích thước
 

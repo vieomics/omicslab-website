@@ -112,7 +112,7 @@ NM:i:0  MD:Z:148        MC:Z:148M      AS:i:148 XS:i:143        XA:Z:chr22,-1701
 - **FLAG:** `163` - paired-end, cặp align đúng
 - **Chromosome:** `chr22`
 - **Position:** `11016745` - tọa độ hệ gen trên chr22
-- **MAPQ:** `8` - chất lượng mapping
+- **MAPQ:** `8` - chất lượng mapping ([MAPQ nghĩa là gì](/blogs/mapping-quality-mapq))
 - **CIGAR:** `148M` - cả 148 base khớp tham chiếu
 - **Sequence:** Toàn bộ trình tự 148 base được lưu (165 ký tự)
 - **Quality:** Điểm chất lượng cho từng base (165 ký tự)

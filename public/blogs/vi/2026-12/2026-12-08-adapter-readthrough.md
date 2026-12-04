@@ -20,7 +20,7 @@ Một thư viện giải trình tự không chỉ gồm đoạn chèn sinh học
 - một **index** tuỳ chọn để phân mẫu;
 - **đoạn chèn**, phần có nguồn gốc từ mẫu.
 
-Với paired-end, read 1 bắt đầu từ một đầu đoạn chèn và read 2 từ đầu kia. Chiều dài read do lượt chạy chọn, còn chiều dài đoạn chèn là thuộc tính của thư viện. Khi đoạn chèn ngắn hơn read, polymerase không còn gì để sao chép và đọc tiếp vào adapter.
+Với paired-end, read 1 bắt đầu từ một đầu đoạn chèn và read 2 từ đầu kia. Chiều dài read do lượt chạy chọn, còn chiều dài đoạn chèn là thuộc tính của thư viện. Khi đoạn chèn ([kích thước đoạn chèn nghĩa là gì](/blogs/insert-size)) ngắn hơn read, polymerase không còn gì để sao chép và đọc tiếp vào adapter.
 
 ## Vì sao xảy ra
 

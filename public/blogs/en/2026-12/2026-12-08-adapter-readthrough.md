@@ -20,7 +20,7 @@ A sequencing library is not just the biological insert. Each fragment carries:
 - an optional **index** read for demultiplexing;
 - the **insert**, which is the part derived from the sample.
 
-For a paired-end run, read 1 starts from one end of the insert and read 2 from the other. The read length is chosen by the run, while the insert length is a property of the library. When the insert is shorter than the read, the polymerase has nothing left to copy and continues into the adapter.
+For a paired-end run, read 1 starts from one end of the insert and read 2 from the other. The read length is chosen by the run, while the insert length is a property of the library. When the insert is shorter than the read ([what insert size means](/en/blogs/insert-size)), the polymerase has nothing left to copy and continues into the adapter.
 
 ## Why it happens
 

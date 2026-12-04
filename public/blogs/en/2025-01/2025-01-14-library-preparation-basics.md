@@ -13,7 +13,7 @@ A sequencing library is the physical form in which nucleic acid enters the instr
 
 ## What a library actually is
 
-A library converts extracted nucleic acid into molecules the sequencer can read. For Illumina that means double-stranded fragments with P5 and P7 adapters and, when samples are pooled, i5 and i7 indexes. Nanopore libraries attach a motor protein and a leader sequence instead, and the native strand may be read directly. In every case the library fixes insert size, strand orientation and whether the original molecule can still be identified after amplification.
+A library converts extracted nucleic acid into molecules the sequencer can read. For Illumina that means double-stranded fragments with P5 and P7 adapters and, when samples are pooled, i5 and i7 indexes. Nanopore libraries attach a motor protein and a leader sequence instead, and the native strand may be read directly. In every case the library fixes insert size ([what insert size means](/en/blogs/insert-size)), strand orientation and whether the original molecule can still be identified after amplification.
 
 ## Fragmentation and size selection
 

@@ -112,7 +112,7 @@ NM:i:0  MD:Z:148        MC:Z:148M      AS:i:148 XS:i:143        XA:Z:chr22,-1701
 - **FLAG:** `163` - paired-end, proper pair alignment
 - **Chromosome:** `chr22`
 - **Position:** `11016745` - genomic coordinate on chr22
-- **MAPQ:** `8` - mapping quality
+- **MAPQ:** `8` - mapping quality ([what MAPQ means](/en/blogs/mapping-quality-mapq))
 - **CIGAR:** `148M` - all 148 bases matched reference
 - **Sequence:** Full 148-base sequence stored (165 characters)
 - **Quality:** Quality score for each base (165 characters)
