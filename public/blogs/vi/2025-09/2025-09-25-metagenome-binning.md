@@ -19,11 +19,19 @@ Phân nhóm chỉ có thể làm việc với những gì bộ lắp ráp tạo 
 
 Hai thuộc tính phân biệt contig từ các genome khác nhau. Thứ nhất là thành phần, thường tóm tắt bằng tần suất k-mer, phản ánh hàm lượng G+C và cách dùng codon của genome. Thứ hai là độ phủ: một genome thường có độ phủ tương tự nhau trên các contig, và độ phủ đó thay đổi có quy luật giữa các mẫu.
 
+![Khái niệm phân nhóm bin: contig từ bộ lắp ráp metagenome được tách theo giới, giảm chiều bằng phân tích tần suất k-mer thành các điểm gom theo thành phần, rồi phân cụm lặp thành các bin genome, với phân công cuối cùng của từng contig được kiểm tra theo thành phần, độ phủ và tương đồng trình tự](./imgs/binning-signals-autometa.jpg)
+
+*Hình 1 — Phân nhóm bin theo thành phần trong một bức tranh: contig được giảm chiều bằng phân tích tần suất k-mer và phân cụm, và phân công của từng contig cuối cùng được đánh giá theo thành phần, độ phủ và tương đồng trình tự. Từ Miller IJ, Rees ER, Ross J và cộng sự, "Autometa: automated extraction of microbial genomes from individual shotgun metagenomes", *Nucleic Acids Research* 47(10):e57 (2019), Hình 1, CC BY 4.0, [PMC6547426](https://pmc.ncbi.nlm.nih.gov/articles/PMC6547426/figure/F1/); không chỉnh sửa.*
+
 MetaBAT2 kết hợp thành phần và độ phủ trong một mô hình xác suất và chạy nhanh trên bộ lắp ráp lớn. CONCOCT gom contig theo thành phần và độ phủ bằng mô hình hỗn hợp Gauss. MaxBin2 thêm thông tin gene chỉ thị vào thành phần và độ phủ. Vì các phương pháp có giả định khác nhau, một cách tiếp cận tổ hợp như DAS Tool thường được dùng để chọn và hợp nhất các bin tốt nhất từ nhiều lần chạy.
 
 ## Từ bin đến genome
 
 Bin được tinh chỉnh trước khi báo cáo. Contig có độ phủ hoặc thành phần bất thường được loại bỏ, và các bin chồng lấn được kiểm tra gene chỉ thị dùng chung. Bin trùng lặp giữa các mẫu được loại trùng, thường bằng dRep, để một đại diện thay cho một nhóm genome gần giống nhau. Phân loại được gán bằng GTDB-Tk, và độ phong phú được ước tính bằng cách ánh xạ read trở lại từng MAG.
+
+![Quy trình metaWRAP: kiểm soát chất lượng read, lắp ráp, phân nhóm bin bằng ba công cụ, tinh chỉnh bin, lắp ráp lại, và các bước phân loại, độ phong phú và chú thích chức năng](./imgs/binning-refinement-metawrap.jpg)
+
+*Hình 2 — Bước tinh chỉnh nằm ở đâu trong quy trình: bin từ nhiều công cụ phân nhóm được hợp nhất, tinh chỉnh và lắp ráp lại trước khi ước tính phân loại, độ phong phú và chú thích. Từ Uritskiy GV, DiRuggiero J và Taylor J, "MetaWRAP—a flexible pipeline for genome-resolved metagenomic data analysis", *Microbiome* 6 (2018), Hình 1, CC BY 4.0, [PMC6138922](https://pmc.ncbi.nlm.nih.gov/articles/PMC6138922/figure/Fig1/); không chỉnh sửa.*
 
 ## Điều phân nhóm không tách được
 

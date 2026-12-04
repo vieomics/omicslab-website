@@ -33,6 +33,10 @@ Công cụ mức chủng giúp phân biệt. inStrain ánh xạ read vào MAG v�
 
 Chuẩn MIMAG định nghĩa bản nháp chất lượng cao là độ đầy đủ ít nhất 90%, nhiễm tạp tối đa 5%, có gene rRNA và ít nhất 18 tRNA. Chất lượng trung bình là độ đầy đủ ít nhất 50% và nhiễm tạp dưới 10%. Đây là quy ước để báo cáo, không phải bảo đảm genome hoàn chỉnh về mặt sinh học.
 
+![Độ đầy đủ vẽ theo độ tinh khiết cho một tập hợp MAG, tô màu theo nhóm chất lượng, với kích thước điểm thể hiện kích thước genome](./imgs/mag-quality-completeness-purity.jpg)
+
+*Hình 1 — Hai con số chính trong một mặt phẳng: độ đầy đủ theo độ tinh khiết (một trừ nhiễm tạp), với các nhóm chất lượng đặt trên cùng hệ trục. Từ Cansdale A và Chong JPJ, "MAGqual: a stand-alone pipeline to assess the quality of metagenome-assembled genomes", *Microbiome* 12 (2024), Hình 2, CC BY 4.0, [PMC11533350](https://pmc.ncbi.nlm.nih.gov/articles/PMC11533350/figure/Fig2/); không chỉnh sửa.*
+
 | Kiểm tra | Điều nó cho biết | Sai sót thường gặp |
 |---|---|---|
 | Độ đầy đủ | Tỉ lệ gene chỉ thị mong đợi được tìm thấy | Bị đánh giá thấp ở dòng mới |

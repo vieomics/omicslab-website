@@ -39,6 +39,10 @@ The first failure mode is novelty. In soil, marine sediments and host-associated
 
 Sun and colleagues compared predicted and measured profiles across sample types and found that accuracy varied by environment and by functional category, with some categories performing poorly. That result does not invalidate the tools, but it does argue for reporting prediction accuracy alongside the prediction whenever a matched shotgun dataset exists.
 
+![How predicted and measured functional profiles are compared: shotgun metagenome sequencing and metagenome prediction tools are processed the same way, group-versus-group significance is correlated between the two routes, and rho of inference P-values is reported for PICRUSt1, PICRUSt2 and Tax4Fun across seven datasets, with prediction-versus-metagenome scatter plots for three of them](./imgs/prediction-vs-measurement-sun2020.jpg)
+
+*Figure 1 — Predicted versus measured, and where agreement weakens: the same dataset compared through both routes, with the inference P-values (rho) for PICRUSt1, PICRUSt2 and Tax4Fun varying across sample types. From Sun S, Jones RB and Fodor AA, "Inference-based accuracy of metagenome prediction tools varies across sample types and functional categories", *Microbiome* 8 (2020), Figure 3, CC BY 4.0, [PMC7118876](https://pmc.ncbi.nlm.nih.gov/articles/PMC7118876/figure/Fig3/); unchanged.*
+
 ## Reporting a prediction
 
 We describe these outputs as predicted functional potential, never as activity or flux. The methods paragraph names the tool and version, the reference database or training set, the input feature type, and any weighted nearest-neighbour score that the tool reports. Where a shotgun dataset from the same samples exists, we compare the two and report the agreement rather than choosing the more convenient result. Statements about what a community is doing require expression or metabolite data, and even then the step from potential to activity is an inference.

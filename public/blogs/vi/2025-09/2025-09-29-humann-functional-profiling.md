@@ -15,11 +15,19 @@ HUMAnN trả lời một câu hỏi khác với công cụ định danh phân lo
 
 Quy trình bắt đầu bằng hồ sơ phân loại, thường từ MetaPhlAn. Các loài được phát hiện xác định một tập pangenome, và read được ánh xạ vào đó. Những read không ánh xạ được dịch và tìm trong cơ sở dữ liệu protein, thường là UniRef90. Hai hướng được hợp nhất thành độ phong phú họ gene, rồi ánh xạ vào các nhóm trực hệ như KEGG Orthologs.
 
+![Quy trình bioBakery 3: raw read của mẫu metagenomic được đưa vào cả định danh phân loại mức loài bằng MetaPhlAn 3 và phân tích chức năng bằng HUMAnN 3](./imgs/humann-biobakery-workflow.png)
+
+*Hình 1 — Nơi hồ sơ phân loại và hồ sơ chức năng gặp nhau: trong quy trình bioBakery 3, HUMAnN 3 báo cáo gene và con đường chuyển hóa từ chính các raw read mà MetaPhlAn 3 dùng để định danh mức loài. Từ Beghini F, McIver LJ, Blanco-Míguez A và cộng sự, "Integrating taxonomic, functional, and strain-level profiling of diverse microbial communities with bioBakery 3", *eLife* 10:e65088 (2021), Hình 1, CC BY 4.0, [PMC8096432](https://pmc.ncbi.nlm.nih.gov/articles/PMC8096432/figure/fig1/); cắt lấy phần A, ngoài ra không chỉnh sửa.*
+
 Cách thiết kế này có hệ quả thực tế: hồ sơ là hỗn hợp bằng chứng. Read ánh xạ được hỗ trợ bởi một họ hàng gần trong tập pangenome. Read chưa phân loại được hỗ trợ bởi một khớp protein có thể cách xa. HUMAnN báo cáo riêng hai phần đóng góp, và tỉ lệ read không ánh xạ được là một chỉ dấu cho biết bao nhiêu phần của quần xã không có trong cơ sở dữ liệu.
 
 ## Từ họ gene đến con đường chuyển hóa
 
 Độ phong phú con đường được suy ra từ các họ gene được gán cho mỗi con đường. HUMAnN dùng cách tiếp cận con đường tối thiểu, nên một con đường được báo cáo khi đủ các bước của nó được phát hiện, và độ phong phú phản ánh bước có độ bao phủ thấp nhất thay vì tổng tất cả gene. Độ bao phủ con đường được báo cáo riêng, là tỉ lệ bước có ít nhất một họ gene được phát hiện.
+
+![Thuật toán HUMAnN: short read đã lọc chất lượng được dịch và tìm trong cơ sở dữ liệu orthology chức năng, các khớp được tính trọng số thành họ gene, MinPath ánh xạ gene vào con đường, và độ bao phủ cùng độ phong phú con đường được báo cáo riêng](./imgs/humann-algorithm-2012.jpg)
+
+*Hình 2 — Từ read đến độ bao phủ và độ phong phú con đường: thuật toán HUMAnN gốc, trong đó MinPath rút các gene phát hiện được về tập con đường tối thiểu phù hợp với chúng, và độ bao phủ (có hoặc không, từ 0 đến 1) được báo cáo riêng với độ phong phú (giá trị liên tục). Từ Abubucker S, Segata N, Goll J và cộng sự, "Metabolic reconstruction for metagenomic data and its application to the human microbiome", *PLoS Computational Biology* 8(6):e1002358 (2012), Hình 1, CC BY 3.0, [PMC3374609](https://pmc.ncbi.nlm.nih.gov/articles/PMC3374609/figure/pcbi-1002358-g001/); không chỉnh sửa. Bước ánh xạ pangenome của HUMAnN 3 mới hơn, nhưng sự phân biệt độ bao phủ với độ phong phú vẫn được giữ lại.*
 
 Đây là suy luận về năng lực. Một con đường có độ bao phủ và độ phong phú cao được dữ liệu ủng hộ tốt như một tập gene. Nó không cho thấy con đường đang hoạt động, các gene đang được biểu hiện, hay dòng chuyển hóa lớn. Một con đường đầy đủ cũng có thể bị chia giữa các sinh vật, mỗi bước do một quần thể khác nhau đảm nhận.
 

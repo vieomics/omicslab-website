@@ -33,6 +33,10 @@ Strain-level tools make the distinction. inStrain maps reads to a MAG and report
 
 The MIMAG standard defines high-quality drafts as at least 90 percent completeness, at most 5 percent contamination, and the presence of rRNA genes and at least 18 tRNAs. Medium quality is at least 50 percent completeness and less than 10 percent contamination. These are conventions for reporting, not guarantees of biological completeness.
 
+![Completeness plotted against purity for a collection of MAGs, coloured by quality category, with point size showing genome size](./imgs/mag-quality-completeness-purity.jpg)
+
+*Figure 1 — The two headline numbers in one plane: completeness against purity (one minus contamination), with quality categories overlaid on the same axes. From Cansdale A and Chong JPJ, "MAGqual: a stand-alone pipeline to assess the quality of metagenome-assembled genomes", *Microbiome* 12 (2024), Figure 2, CC BY 4.0, [PMC11533350](https://pmc.ncbi.nlm.nih.gov/articles/PMC11533350/figure/Fig2/); unchanged.*
+
 | Check | What it indicates | Common failure |
 |---|---|---|
 | Completeness | Fraction of expected markers found | Underestimated in novel lineages |

@@ -27,7 +27,15 @@ Mẫu trắng hiện trường đi cùng quá trình lấy mẫu và ghi nhận 
 
 Bước kiểm tra đầu tiên là so sánh taxon giữa đối chứng và mẫu. Một taxon phong phú trong mẫu trắng và hiếm trong mẫu là ứng viên nhiễm tạp. decontam hình thức hóa việc này bằng hai mô hình: một dùng tần suất xuất hiện của taxon trong đối chứng âm, mô hình kia dùng quan hệ giữa số read và nồng độ DNA. Cả hai cho một điểm số, và quyết định loại bỏ vẫn là phán đoán cần được ghi lại.
 
+![Mô hình tần suất: một lượng DNA nhiễm tạp thấp bằng nhau được thêm vào chuỗi mẫu có nồng độ DNA tổng tăng dần, và hành vi tần suất read dự kiến cho read tổng, read thật và read nhiễm tạp](./imgs/contamination-frequency-model.jpg)
+
+*Hình 1 — Vì sao số read một mình là chưa đủ và nồng độ DNA giúp phân định: cùng một lượng DNA nhiễm tạp thấp chiếm phần lớn hơn trong read khi DNA tổng giảm. Từ Davis NM, Proctor DM, Holmes SP, Relman DA và Callahan BJ, "Simple statistical identification and removal of contaminant sequences in marker-gene and metagenomics data", *Microbiome* 6 (2018), Hình 1, CC BY 4.0, [PMC6298009](https://pmc.ncbi.nlm.nih.gov/articles/PMC6298009/figure/Fig1/); không chỉnh sửa.*
+
 Cấu trúc lô quan trọng không kém hồ sơ đối chứng. Nếu các mẫu tách chiết trong một lô cùng có một taxon mà lô khác không có, lô là cách giải thích ứng viên. Việc loại bỏ có thể thận trọng, chỉ bỏ những đặc điểm vừa xuất hiện trong đối chứng vừa thấp trong mẫu, hoặc mạnh tay hơn. Cần nêu rõ lựa chọn, vì nó thay đổi ước lượng đa dạng phía sau.
+
+![decontam áp dụng cho một bộ dữ liệu microbiome: biểu đồ từng đặc điểm giữa độ phong phú taxon và nồng độ DNA kèm điểm tần suất, tần suất xuất hiện và kết hợp, và phân bố điểm decontam của từng cách](./imgs/contamination-decontam-scores.jpg)
+
+*Hình 2 — Điểm số được tạo ra thế nào và vì sao ngưỡng cắt vẫn là một phán đoán: ba cách của decontam trên cùng bộ dữ liệu, với từng đặc điểm ở trên và phân bố điểm ở dưới. Từ Davis NM, Proctor DM, Holmes SP, Relman DA và Callahan BJ, "Simple statistical identification and removal of contaminant sequences in marker-gene and metagenomics data", *Microbiome* 6 (2018), Hình 2, CC BY 4.0, [PMC6298009](https://pmc.ncbi.nlm.nih.gov/articles/PMC6298009/figure/Fig2/); không chỉnh sửa.*
 
 ## Cần báo cáo những gì
 

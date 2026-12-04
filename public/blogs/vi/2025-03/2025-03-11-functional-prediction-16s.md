@@ -39,6 +39,10 @@ Kiểu thất bại thứ nhất là tính mới. Ở đất, trầm tích biể
 
 Sun và cộng sự đã so hồ sơ dự đoán với hồ sơ đo được trên nhiều loại mẫu và thấy độ chính xác thay đổi theo môi trường và theo nhóm chức năng, có nhóm cho kết quả kém. Kết quả đó không phủ định công cụ, nhưng là lý do để báo cáo cả độ chính xác của dự đoán mỗi khi có bộ dữ liệu shotgun tương ứng.
 
+![Hồ sơ chức năng dự đoán được so với hồ sơ đo được như thế nào: giải trình tự metagenome shotgun và các công cụ dự đoán được xử lý theo cùng cách, mức ý nghĩa nhóm-đối-nhóm giữa hai hướng được tương quan bằng Spearman, và rho của P-value suy luận được báo cáo cho PICRUSt1, PICRUSt2 và Tax4Fun trên bảy bộ dữ liệu, kèm biểu đồ tán xạ dự đoán-versus-metagenome cho ba bộ](./imgs/prediction-vs-measurement-sun2020.jpg)
+
+*Hình 1 — Dự đoán đối chiếu với đo được, và chỗ đồng thuận yếu đi: cùng một bộ dữ liệu đi qua cả hai hướng, với rho của P-value suy luận cho PICRUSt1, PICRUSt2 và Tax4Fun thay đổi theo loại mẫu. Từ Sun S, Jones RB và Fodor AA, "Inference-based accuracy of metagenome prediction tools varies across sample types and functional categories", *Microbiome* 8 (2020), Hình 3, CC BY 4.0, [PMC7118876](https://pmc.ncbi.nlm.nih.gov/articles/PMC7118876/figure/Fig3/); không chỉnh sửa.*
+
 ## Báo cáo một dự đoán
 
 Chúng tôi mô tả các đầu ra này là tiềm năng chức năng dự đoán, không bao giờ là hoạt động hay dòng chuyển hóa. Phần phương pháp nêu tên công cụ và phiên bản, cơ sở dữ liệu hoặc tập huấn luyện, loại feature đầu vào, và điểm lân cận gần nhất có trọng số nếu công cụ báo cáo. Khi có bộ dữ liệu shotgun từ cùng mẫu, chúng tôi so hai bên và báo mức đồng thuận thay vì chọn kết quả thuận tiện hơn. Phát biểu về việc quần xã đang làm gì cần dữ liệu biểu hiện hoặc chất chuyển hóa, và ngay cả khi có, bước từ tiềm năng sang hoạt động vẫn là suy luận.

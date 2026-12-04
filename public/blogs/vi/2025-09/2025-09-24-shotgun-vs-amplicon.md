@@ -25,6 +25,10 @@ Hai giới hạn cần lưu ý. Việc chọn mồi loại trừ một số taxo
 
 Thư viện shotgun giải trình tự các đoạn của toàn bộ DNA trong mẫu. Read có thể được phân loại, lắp ráp thành contig, phân nhóm thành metagenome-assembled genome, hoặc ánh xạ vào họ gene và con đường chuyển hóa. Đây là hướng short-read cho phép có tiềm năng chức năng và genome thu hồi được từ cùng một phần mẫu.
 
+![Các hướng của một phân tích metagenomics shotgun: xử lý chất lượng, rồi hướng lắp ráp qua assembly, binning và MAG, hoặc hướng không cần lắp ráp qua định danh phân loại và phân tích chức năng](./imgs/shotgun-wgs-analysis-overview.png)
+
+*Hình 1 — Thư viện shotgun hỗ trợ được những gì trong một bức tranh: định danh phân loại và phân tích chức năng không cần lắp ráp chạy song song với hướng lắp ráp–phân nhóm bin tạo ra MAG, kèm nhóm công cụ cho từng bước. Từ Pérez-Cobas AE, Gomez-Valero L và Buchrieser C, "Metagenomic approaches in microbial ecology: an update on whole-genome and marker gene sequencing analyses", *Microbial Genomics* 6 (2020), qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WGS_metagenomics_analysis_steps.gif), CC BY 4.0; chuyển từ GIF sang PNG và thu nhỏ về 1920 px, ngoài ra không chỉnh sửa.*
+
 Cái giá là độ sâu. Để phát hiện một taxon ở mức dưới một phần trăm, thư viện shotgun thường cần vài gigabase mỗi mẫu, nhiều hơn một lần chạy amplicon thông thường. DNA vật chủ trong sinh thiết, tăm bông hoặc máu có thể chiếm phần lớn read nếu không được loại bớt. Lắp ráp và phân nhóm bin thêm chi phí tính toán và công kiểm tra. Dữ liệu shotgun cũng không tránh được hiệu ứng PCR và hiệu ứng lô, và mẫu sinh khối thấp vẫn dễ bị nhiễm tạp ở cả hai phương pháp.
 
 ## So sánh trong thực tế

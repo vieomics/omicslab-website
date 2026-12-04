@@ -19,11 +19,19 @@ Binning can only work with what the assembler produced. metaSPAdes is a common c
 
 Two properties distinguish contigs from different genomes. The first is composition, usually summarised as k-mer frequencies, which reflect the genome's G+C content and codon usage. The second is coverage: a genome tends to have similar coverage across its contigs, and that coverage changes coherently between samples.
 
+![The binning concept: contigs from a metagenome assembly are separated by domain, reduced by k-mer frequency analysis to points that cluster by composition, and iteratively clustered into genome bins, with each contig's final assignment checked against composition, coverage and homology](./imgs/binning-signals-autometa.jpg)
+
+*Figure 1 — Composition-driven binning in one picture: assembly contigs are reduced by k-mer frequency analysis and clustered, and each contig's assignment is finally judged against composition, coverage and homology. From Miller IJ, Rees ER, Ross J, et al., "Autometa: automated extraction of microbial genomes from individual shotgun metagenomes", *Nucleic Acids Research* 47(10):e57 (2019), Figure 1, CC BY 4.0, [PMC6547426](https://pmc.ncbi.nlm.nih.gov/articles/PMC6547426/figure/F1/); unchanged.*
+
 MetaBAT2 combines composition and coverage in a probabilistic model and is fast on large assemblies. CONCOCT clusters contigs on composition and coverage with a Gaussian mixture model. MaxBin2 adds marker-gene information to composition and coverage. Because the methods make different assumptions, an ensemble such as DAS Tool is often used to select and merge the best bins from several runs.
 
 ## From bins to genomes
 
 Bins are refined before they are reported. Contigs with aberrant coverage or composition are removed, and bins that overlap are checked for shared marker genes. Redundant bins across samples are dereplicated, commonly with dRep, so that one representative stands for a set of near-identical genomes. Taxonomy is assigned with GTDB-Tk, and abundance is estimated by mapping reads back to each MAG.
+
+![The metaWRAP workflow: read QC, assembly, binning with three binners, bin refinement, reassembly, and taxonomy, abundance and functional annotation steps](./imgs/binning-refinement-metawrap.jpg)
+
+*Figure 2 — Where refinement sits in the pipeline: bins from several binners are merged, refined and reassembled before taxonomy, abundance and annotation are estimated. From Uritskiy GV, DiRuggiero J and Taylor J, "MetaWRAP—a flexible pipeline for genome-resolved metagenomic data analysis", *Microbiome* 6 (2018), Figure 1, CC BY 4.0, [PMC6138922](https://pmc.ncbi.nlm.nih.gov/articles/PMC6138922/figure/Fig1/); unchanged.*
 
 ## What binning cannot separate
 

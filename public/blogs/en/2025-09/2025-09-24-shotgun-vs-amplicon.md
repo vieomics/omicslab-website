@@ -25,6 +25,10 @@ Two limits matter for interpretation. Primer choice excludes some taxa and ampli
 
 Shotgun libraries sequence fragments of all DNA in the sample. Reads can be classified taxonomically, assembled into contigs, binned into metagenome-assembled genomes, or mapped to gene families and pathways. This is the short-read route that supports both functional potential and recovered genomes from the same aliquot.
 
+![The routes a shotgun metagenomics analysis can take: quality processing, then an assembly route through assembly, binning and MAGs, or an assembly-free route through taxonomic profiling and functional analyses](./imgs/shotgun-wgs-analysis-overview.png)
+
+*Figure 1 — What a shotgun library supports in one picture: assembly-free taxonomic profiling and functional analyses run alongside the assembly-and-binning route that produces MAGs, with the tool families for each step. From Pérez-Cobas AE, Gomez-Valero L and Buchrieser C, "Metagenomic approaches in microbial ecology: an update on whole-genome and marker gene sequencing analyses", *Microbial Genomics* 6 (2020), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:WGS_metagenomics_analysis_steps.gif), CC BY 4.0; converted from GIF to PNG and resized to 1920 px, otherwise unchanged.*
+
 The cost is depth. To detect a taxon at a fraction of a percent, shotgun libraries usually need several gigabases per sample, more than a typical amplicon run. Host DNA in biopsies, swabs or blood can consume most of the reads unless it is depleted. Assembly and binning add compute and expert review. Shotgun data are also not free of PCR and batch effects, and low-biomass samples remain vulnerable to contamination in either method.
 
 ## The comparison in practice

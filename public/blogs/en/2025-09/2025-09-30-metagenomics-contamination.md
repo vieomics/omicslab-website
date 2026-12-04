@@ -27,7 +27,15 @@ Controls need to be sequenced at the same time as the samples, with the same dep
 
 The first check is a comparison of taxa between controls and samples. A taxon that is abundant in the blanks and rare in the samples is a candidate contaminant. decontam formalises this with two models: one uses the prevalence of a taxon in negative controls, the other uses the relationship between read counts and DNA concentration. Both produce a score, and the decision to remove a feature remains a judgement that should be recorded.
 
+![The frequency model: equal low-level contaminant DNA added to a series of samples with increasing total DNA concentration, and the expected read-frequency behaviour for total, genuine and contaminant reads](./imgs/contamination-frequency-model.jpg)
+
+*Figure 1 — Why read counts alone are ambiguous and DNA concentration helps: the same low-level contaminant DNA becomes a larger share of reads as total DNA falls. From Davis NM, Proctor DM, Holmes SP, Relman DA and Callahan BJ, "Simple statistical identification and removal of contaminant sequences in marker-gene and metagenomics data", *Microbiome* 6 (2018), Figure 1, CC BY 4.0, [PMC6298009](https://pmc.ncbi.nlm.nih.gov/articles/PMC6298009/figure/Fig1/); unchanged.*
+
 Batch structure matters as much as the control profile. If samples extracted in one batch share a taxon that is absent from another batch, the batch is a candidate explanation. Removal can be conservative, dropping only features that are both prevalent in controls and low in samples, or more aggressive. The choice should be stated, because it changes the downstream diversity estimates.
+
+![decontam applied to a microbiome dataset: per-feature plots of taxon abundance against DNA concentration with frequency, prevalence and combined scores, and the distribution of decontam scores under each approach](./imgs/contamination-decontam-scores.jpg)
+
+*Figure 2 — How the score is produced and why the cut-off stays a judgement: three decontam approaches on the same dataset, with individual features at the top and score distributions below. From Davis NM, Proctor DM, Holmes SP, Relman DA and Callahan BJ, "Simple statistical identification and removal of contaminant sequences in marker-gene and metagenomics data", *Microbiome* 6 (2018), Figure 2, CC BY 4.0, [PMC6298009](https://pmc.ncbi.nlm.nih.gov/articles/PMC6298009/figure/Fig2/); unchanged.*
 
 ## What to report
 
