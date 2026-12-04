@@ -36,6 +36,36 @@ Multi-omics studies multiply metadata: per-sample collection conditions, per-lay
 **Planning a multi-omics study?** Omicslab runs and integrates omics layers on private data. [Contact us](/contact) to discuss scope.
 :::
 
+## Practice
+
+A two-group comparison at a true effect of 0.8, with a +1.0 batch shift sitting on some of the samples. Three designs at each sample size show what the "power" gained by confounding is actually worth. The p-value uses a normal approximation, optimistic at n = 3.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run study-design   # or: python bin/study_design.py
+```
+
+Expected output:
+
+```text
+true effect = 0.80, batch shift = +1.00; observed group difference and power
+n/group   balanced          imbalanced (75%)      confounded (100%)
+          diff    power     diff     power       diff     power
+3         0.77    0.23      1.31    0.38      1.80    0.59
+5         0.86    0.24      1.29    0.51      1.84    0.83
+8         0.85    0.39      1.31    0.67      1.80    0.94
+12        0.83    0.46      1.31    0.80      1.82    0.99
+```
+
+- With balanced batches the observed difference stays near the true 0.80 at every sample size, and power grows slowly: 0.23 at n = 3, 0.46 at n = 12.
+- The imbalanced design shows a difference of about 1.31 at every n — the extra half unit is the batch shift riding on the group contrast, not biology.
+- The confounded design looks like the better experiment: diff ≈ 1.8 and power 0.59–0.99. What the test detects is the batch; a repeat with a different batch layout would not reproduce it.
+- The design column, not the power column, is the one to read: 12 balanced samples at power 0.46 beat 3 confounded ones at power 0.59, because only the first estimates the group.
+
+Full example: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## References
 
 1. Hasin, Y. et al. (2017). Multi-omics approaches to disease. *Genome Biology*, 18, 83. https://doi.org/10.1186/s13059-017-1215-1

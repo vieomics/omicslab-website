@@ -53,6 +53,41 @@ Array nhiễm sắc thể vẫn là xét nghiệm đầu tay cho chậm phát tr
 
 Báo cáo nên nêu hệ tham chiếu, công cụ và phiên bản, tọa độ và kích thước, số bản sao ước tính, các chỉ số chất lượng và việc lời gọi đã được xác nhận hay chưa. Phân loại theo tiêu chuẩn kỹ thuật ACMG/ClinGen và phụ thuộc nội dung gene, kiểu di truyền và kiểu hình. Một thay đổi độ sâu ở một exon chưa đủ để kết luận, đặc biệt khi exon giàu GC hoặc độ phủ thấp.
 
+## Thực hành
+
+Ví dụ đọc tám đoạn nhỏ từ proband và cả hai cha mẹ, biến số bản sao thành lời gọi DEL/DUP, và đo mức độ đoạn của cha mẹ chồng lên lời gọi cùng loại của proband.
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run cnv
+```
+
+Dự kiến — mỗi đoạn một dòng:
+
+| SAMPLE | LOCUS | SIZE_kb | CN | CALL | OVERLAP_WITH_PROBAND |
+|---|---|---|---|---|---|
+| proband | chr1:100000-135000 | 35.0 | 1 | DEL | proband |
+| proband | chr1:500000-560000 | 60.0 | 3 | DUP | proband |
+| proband | chr2:200000-245000 | 45.0 | 1 | DEL | proband |
+| proband | chr3:800000-810000 | 10.0 | 3 | DUP | proband |
+| father | chr1:105000-130000 | 25.0 | 1 | DEL | 100% (25 kb, DEL) |
+| father | chr2:200000-245000 | 45.0 | 1 | DEL | 100% (45 kb, DEL) |
+| mother | chr3:800000-808000 | 8.0 | 3 | DUP | 100% (8 kb, DUP) |
+| mother | chr5:400000-460000 | 60.0 | 1 | DEL | none |
+
+*Dự kiến của `pixi run cnv` — các overlap chỉ tính cùng nhiễm sắc thể, cùng loại; `none` nghĩa là không có sự kiện chung.*
+
+- Số bản sao đơn giản đã cho lời gọi: 1 là mất đoạn, 3 là nhân đoạn, và proband mang bốn lời gọi.
+- Ba sự kiện của proband được bao phủ hoàn toàn bởi một đoạn của cha mẹ cùng loại — sự kiện kế thừa; đoạn nhân chr1:500000 của proband không khớp cha mẹ nào và là ứng cử viên de novo.
+- Overlap chỉ được so giữa các đoạn cùng loại trên cùng nhiễm sắc thể, nên mất đoạn chr5 của mẹ được báo là `none` chứ không bị ghép với các đoạn nhân của proband.
+- Overlap 100% ở đây là kiểm tra sổ sách, không phải xác nhận: điểm gãy thực tế không chính xác, và báo cáo lâm sàng vẫn cần xác nhận chéo (orthogonal).
+
+Ví dụ đầy đủ: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## Trên nền tảng
 
 `nf-core/sarek` gồm CNVkit cho phân tích số bản sao dựa trên độ sâu và Manta hoặc Delly cho biến thể cấu trúc, tùy cấu hình, nên các lời gọi được tạo cùng bước gọi biến thể nhỏ. Pipeline được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, pipeline chạy như một tác vụ phân tích; kết quả vẫn cần được xem xét, lọc theo dữ liệu quần thể và xác nhận độc lập trước khi diễn giải lâm sàng.

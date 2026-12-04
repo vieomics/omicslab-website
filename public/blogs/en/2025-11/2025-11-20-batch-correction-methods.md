@@ -41,6 +41,34 @@ Record batch metadata at the bench and carry it into the sample sheet. Inspect t
 
 *Table 1 — Batch correction methods, the data they are usually applied to, and the main limitation of each.*
 
+## Practice
+
+Batch B carries a +1.0 shift and the true treatment effect is 1.0. Three designs — balanced, imbalanced, fully confounded — show what batch centering removes, and what it removes by mistake.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run batch-correction   # or: python bin/batch_correction.py
+```
+
+Expected output:
+
+```text
+true effect = 1.00, batch-B shift = +1.00 (* treated concentrated in batch B)
+design                               naive   centered
+balanced   (8c+8t in each batch)        1.16      1.16
+imbalanced (batch B: 4c+12t)*           1.52      0.75
+confounded (batch B: treated only)      2.14      0.00
+```
+
+- Balanced design: naive and centered estimates agree and sit near the truth — when groups overlap across batches, the shift affects both groups equally.
+- Imbalanced design: the naive estimate is biased upward (1.52), and centering moves it back toward 1.0, but only partway (0.75).
+- Confounded design: the naive estimate doubles (2.14); after centering, the effect is gone (0.00) — the correction removed the group signal along with the batch shift.
+- The gradient from 1.16 to 0.00 is the over-correction risk from the post: the more the treated samples concentrate in one batch, the more centering eats into the biology.
+
+Full example: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## On the platform
 
 `nf-core/differentialabundance` ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) can include a batch column in the design formula, so the batch effect is modelled rather than pre-removed. For single-cell data, `nf-core/scrnaseq` produces count matrices; integration and correction are downstream steps with their own assumptions.

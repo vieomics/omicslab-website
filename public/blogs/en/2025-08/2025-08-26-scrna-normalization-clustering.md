@@ -52,6 +52,46 @@ When samples are generated on different days or instruments, the first component
 
 We compare integration results with and without correction at the marker level, and we keep the uncorrected embedding for checks. If a known population separates by donor after correction, the correction is too strong for that dataset.
 
+## Practice
+
+The example in the solutions repository applies the default transform — counts per 10,000 followed by log1p — to a synthetic matrix of 20 cells and 8 genes, then clusters the log profiles with a plain k-means:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run normalize
+```
+
+Expected output:
+
+```text
+QC kept 18 cells; CP10K + log1p; k-means k=4
+
+cluster  cells
+      0  T01, T02, T03, T04, T05, T06, T07, D01
+      1  E01
+      2  B01, B02, B03, B04
+      3  M01, M02, M03, M04, M05
+
+mean log1p(CP10K) per cluster:
+gene          c0      c1      c2      c3
+PTPRC        8.0     4.7     8.1     7.9
+CD3D         8.3     0.0     1.1     0.8
+CD8A         7.0     0.0     0.0     0.8
+MS4A1        1.5     0.0     8.6     1.6
+LYZ          2.8     0.0     3.7     8.7
+EPCAM        0.0     9.1     0.0     0.0
+MT-CO1       6.6     7.0     6.8     6.8
+```
+
+- CP10K + log1p is four lines of arithmetic; the k-means here uses Euclidean distance on all genes, where Scanpy would build a neighbourhood graph on principal components. The intermediate steps differ, the intent — comparing cells on a common scale — does not.
+- The resolution choice is visible in one line: with k=3, B cells and monocytes merge into one cluster because their log profiles share `PTPRC` and differ mainly in `LYZ` versus `MS4A1`; with k=4 they separate. More clusters is not more cell types.
+- E01 forms a cluster of one. An outlier in the chosen space becomes a "population" with a label, which is the failure mode of resolution set too high.
+- Change one count in `data/counts.csv` and rerun: a single cell moving between clusters is visible directly. At 10,000 cells the same movement is what a different transform or a different number of PCs produces.
+
+The full example, including the data tables and the exact task definitions, is at [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## On the platform
 
 `nf-core/scrnaseq` produces the count matrices and quality-control reports that these steps start from, for 10x and comparable chemistries ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Normalisation, clustering and integration are run as a separate analysis in R or Python, with the parameters recorded alongside the object.

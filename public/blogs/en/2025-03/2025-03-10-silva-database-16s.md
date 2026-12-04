@@ -49,6 +49,38 @@ Assignment fails in predictable places: lineages with no close relative in the d
 
 A defensible methods paragraph names the database and release, the amplified region and primers, the classifier and its confidence threshold, and the fraction of reads left unassigned at each rank. Results should stay at the rank the classifier actually supports: a family-level match should not be written as a genus in the text. Keeping the reference database, the trained classifier and the assignment table together makes the analysis checkable by someone else, which is the point of reporting it in detail.
 
+## Practice
+
+Assignment is a comparison against a reference, and a tiny reference table makes the mechanics visible. The example keeps six SILVA-like references of one toy region and six amplicons, reports the closest reference for each, and truncates the label to the rank the identity supports.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-16s-mag
+pixi install
+pixi run assign
+```
+
+Expected output:
+
+```text
+asv	reads	best_ref	identity	assigned_at	taxonomy_assigned
+ASV1	1200	REF01	1.000	species	Bacteria;Pseudomonadota;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Escherichia;Escherichia coli
+ASV2	800	REF02	0.988	genus	Bacteria;Pseudomonadota;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Salmonella
+ASV3	400	REF03	0.988	genus	Bacteria;Pseudomonadota;Gammaproteobacteria;Enterobacterales;Enterobacteriaceae;Enterobacter
+ASV4	150	REF04	0.800	unassigned	Unassigned
+ASV5	900	REF05	1.000	species	Bacteria;Bacteroidota;Bacteroidia;Bacteroidales;Bacteroidaceae;Bacteroides;Bacteroides fragilis
+ASV6	300	REF06	0.988	genus	Bacteria;Bacillota;Bacilli;Lactobacillales;Lactobacillaceae;Lactobacillus
+
+reads assigned	3600	150	unassigned	96.0%
+```
+
+- An exact match reports the full label including species; a single mismatch stays at genus (0.988), and the identity threshold decides the rank, not the wish.
+- ASV4 finds no reference within any threshold and stays unassigned, even though its best hit is still reported. The unassigned fraction is part of the result, as the post argues.
+- The label is only as good as the reference set: with a different release, an unassigned query can acquire a name with no change in the community. The release belongs in the methods.
+- The toy classifier is a sequence comparison; real ones use alignments and confidence models — but the reporting logic, database, rank, threshold and unassigned fraction, is the same.
+
+Full example: [metagenomics-16s-mag](https://github.com/vieomics/solutions/tree/main/metagenomics-16s-mag).
+
 ## On the platform
 
 Amplicon assignment runs through [nf-core/ampliseq](https://nf-co.re/ampliseq), which exposes the reference database, the classifier and the confidence threshold as parameters. On Omicslab the pipeline runs as an analysis job, and the database release is recorded with the results so that a later re-run can reproduce it.

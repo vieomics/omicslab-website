@@ -63,6 +63,47 @@ Long reads change the unit of observation. A single nanopore read can span the �
 
 Long reads are not the first test for everyone: the common-variant panel is cheaper and faster. The case for them is a second-tier assay when the first tier is negative or discordant, or when a precise breakpoint is needed for prenatal interpretation.
 
+## Practice
+
+The example applies the two filters that carry most of a rare-disease shortlist — population frequency and predicted consequence — to a ten-variant VCF, using only the Python standard library.
+
+![Workflow: input VCF through filter and inheritance to a shortlist table](./imgs/clinical-variant-workflow.svg)
+
+*Figure — The shortlist chain: an annotated VCF goes through frequency and consequence filtering, then through trio inheritance logic, and comes out as a ranked table for review.*
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run filter
+```
+
+Expected output — one row per variant, with the reason a variant was dropped:
+
+| CHROM | POS | REF>ALT | GENE | AF | CONSEQUENCE | DECISION |
+|---|---|---|---|---|---|---|
+| chr1 | 100124 | A>G | GENE1 | 0.42 | missense_variant | DROP: AF 0.42 > 0.01 |
+| chr1 | 124500 | AT>A | GENE2 | 2e-05 | frameshift_variant | KEEP |
+| chr2 | 305112 | T>C | GENE3 | 0.003 | synonymous_variant | DROP: synonymous_variant not damaging |
+| chr2 | 411800 | G>T | GENE4 | 1e-05 | splice_donor_variant | KEEP |
+| chr3 | 512344 | G>T | GENE5 | 0.011 | missense_variant | DROP: AF 0.011 > 0.01 |
+| chr3 | 620099 | A>G | GENE6 | 5e-05 | intron_variant | DROP: intron_variant not damaging |
+| chr4 | 701233 | C>T | GENE7 | 8e-06 | stop_gained | KEEP |
+| chr4 | 812456 | T>A | GENE8 | 0.0002 | missense_variant | KEEP |
+| chr5 | 903777 | A>T | GENE9 | 0.004 | 5_prime_UTR_variant | DROP: 5_prime_UTR_variant not damaging |
+| chr5 | 950102 | G>C | GENE10 | 3e-05 | missense_variant | KEEP |
+
+*Expected output of `pixi run filter` — `kept 5 of 10 variants (AF <= 0.01, damaging consequence)`.*
+
+- Both filters are doing work: the frequency cutoff removes common polymorphisms (AF 0.42 and 0.011), the consequence set removes synonymous, intronic and UTR variants no matter how rare they are.
+- `chr3:512344` sits at AF 0.011, just above the 0.01 cutoff — thresholds are choices, so the cutoff used should travel with the list it produced.
+- What survives is a shortlist, not a diagnosis: each KEEP row still needs annotation, phenotype matching and ACMG/AMP assessment.
+- Everything runs offline on standard-library Python, so every number in the table can be checked by hand.
+
+Full example: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## On the platform
 
 `nf-core/raredisease` implements this chain — alignment, small-variant and structural-variant calling, annotation and phenotype-aware prioritisation — as a documented, versioned workflow for rare-disease sequencing. The pipeline and its parameters are described at [nf-co.re/raredisease](https://nf-co.re/raredisease). As with any pipeline, laboratory validation against its own data and reporting requirements remains necessary before clinical use.

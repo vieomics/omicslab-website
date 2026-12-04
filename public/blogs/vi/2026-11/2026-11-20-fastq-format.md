@@ -60,6 +60,51 @@ Header mang định danh read và, với paired-end, số mate. Công cụ cắt
 
 Với ví dụ nhỏ, viết FASTQ bằng tay là ổn. Với dữ liệu thật, hãy kiểm tra cấu trúc bản ghi một lần ở đầu pipeline và dừng sớm nếu nó không đúng.
 
+## Thực hành
+
+Ví dụ parse ba bản ghi 16 bp được nhúng sẵn và in lại từng bản ghi theo cách một parser thấy, nên cấu trúc bốn dòng hiện ra từng dòng một.
+
+![Quy trình: FASTQ tổng hợp, kịch bản đo lường, bảng](./imgs/fundamental-workflow.svg)
+
+*Hình — Ví dụ gồm ba bước: một FASTQ ba bản ghi được nhúng trong script, parse bốn dòng một lần, và in ra header, trình tự và chuỗi chất lượng.*
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/inspect_fastq.py
+```
+
+Đầu ra dự kiến:
+
+```text
+--- record 1
+header   A00123:45:H7G2LDSX2:1:1101:1000:2000 1:N:0:ACGTACGT
+sequence GCTAAAGACAATTACA
+quality  IIIIIIIIIIIIIIII
+length   16 bp
+--- record 2
+header   A00123:45:H7G2LDSX2:1:1101:1001:2001 1:N:0:ACGTACGT
+sequence GATCACAGTCTACACT
+quality  55555IIIIIIIIIII
+length   16 bp
+--- record 3
+header   A00123:45:H7G2LDSX2:1:1101:1002:2002 1:N:0:ACGTACGT
+sequence AGATCGGAAGAGCACA
+quality  IIIIIIII########
+length   16 bp
+
+3 records; sequence and quality lengths match in all of them
+```
+
+Cần chú ý:
+
+- Header là dòng duy nhất bắt đầu bằng `@`; dấu phân cách vẫn là `+` trống.
+- Dòng trình tự và dòng chất lượng đều 16 ký tự — phép kiểm tra độ dài mà hầu hết parser chạy đầu tiên.
+- Ở bản ghi 3, chất lượng rơi xuống `#` (Q2) trong sáu base cuối: mỗi ký tự ASCII cho một base, theo thứ tự trình tự.
+- Một bản ghi có độ dài không bằng nhau sẽ dừng parser thay vì làm lệch mọi bản ghi sau.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Cock, P. J. A., Antao, T., Chang, J. T. et al. (2009). Biopython: freely available Python tools for computational molecular biology and bioinformatics. *Bioinformatics*, 25, 1422–1423. [doi:10.1093/bioinformatics/btp163](https://doi.org/10.1093/bioinformatics/btp163)

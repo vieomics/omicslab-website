@@ -36,6 +36,32 @@ Thiết kế là công cụ đầu tiên và ít đảo ngược nhất. Ngẫu 
 **Đang lên kế hoạch multi-omics?** Omicslab chạy và tích hợp các lớp omics trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
+## Thực hành
+
+Hai lớp — 10 đặc trưng biểu hiện và 15 metabolite — đo trên cùng 8 mẫu, cùng mang một dịch chuyển lô +1.0 và một hiệu ứng nhóm riêng của từng lớp. Điểm của mỗi lớp là trung bình các đặc trưng đã lấy tâm, còn chênh lệch là khác biệt về điểm trung bình giữa các lô (hoặc nhóm).
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run batch-effects-multiomics   # hoặc: python bin/batch_effects_multiomics.py
+```
+
+Kết quả dự kiến:
+
+```text
+layer        batch_gap before->after   group_gap before->after
+expression     0.96 -> 0.00          1.03 -> 1.03
+metabolites    0.91 -> 0.00          0.63 -> 0.63
+```
+
+- Chênh lệch lô xuất hiện trong cả hai lớp với cỡ tương đương: một nhân tố kỹ thuật chia sẻ giữa các lớp — đúng kiểu "nhân tố chia sẻ" mà phương pháp multi-block sẽ nhặt lên và bài khuyên kiểm tra bằng metadata trước tiên.
+- Hiệu chỉnh theo lô ở từng lớp đưa chênh lệch lô về 0.00 ở cả hai lớp, trong khi chênh lệch nhóm giữ nguyên (1.03, 0.63), vì các lớp được cân bằng giữa các lô.
+- Nếu không có metadata, cùng một mẫu đó sẽ được đọc thành sinh học xuyên lớp: một dịch chuyển hiện diện đồng thời trong biểu hiện và metabolite khả dĩ hơn là một lô hàng hay một chiếc máy hơn là hai cơ chế độc lập.
+- Ước lượng tác động theo từng lớp, như script này làm, là thực hành thận trọng mà bài khuyên dùng trước bất kỳ diễn giải xuyên lớp nào.
+
+Ví dụ đầy đủ: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## Tài liệu tham khảo
 
 1. Leek, J. T. và cộng sự (2010). Tackling the widespread and critical impact of batch effects in high-throughput data. *Nature Reviews Genetics*, 11, 733–739. https://doi.org/10.1038/nrg2825

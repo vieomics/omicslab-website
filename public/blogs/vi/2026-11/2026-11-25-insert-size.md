@@ -54,6 +54,39 @@ Không kiểu nào tự động là thất bại. Câu hỏi là phân bố có 
 
 Kích thước đoạn chèn không phải chiều dài read và không phải độ phủ. Một lượt chạy 2×150 bp trên thư viện 400 bp có 300 bp trình tự mỗi đoạn và khoảng trống 100 bp; một lượt 2×250 bp trên cùng thư viện phủ kín đoạn. Kích thước đoạn chèn giữ nguyên trong cả hai trường hợp, trong khi lượng thông tin dùng được thay đổi.
 
+## Thực hành
+
+Script lấy `TLEN` từ mười hai dòng SAM nhúng — năm cặp proper và một cặp không được gắn cờ proper — và tóm tắt phân bố:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/insert_size.py
+```
+
+Đầu ra dự kiến:
+
+```text
+alignments: 12 (7 excluded: one mate per proper pair, or not flagged proper)
+proper pairs: 5
+insert size (|TLEN|): min 150  median 400  mean 370.0  max 500
+
+bin      count
+<200     1
+200-399  1
+400-499  2
+>=500    1
+```
+
+Cần chú ý:
+
+- Chỉ cặp proper (`0x2`) được tính, và chỉ một mate mỗi cặp: mate thứ hai và cặp không proper bị loại.
+- Median (400) là mục tiêu của thư viện, trong khi trung bình (370) bị cặp 150 bp kéo xuống.
+- Cặp ngắn đó chính là vai ở đoạn chèn ngắn, nơi read-through adapter bắt đầu.
+- `TLEN` là khoảng cách ngoài giữa hai read, nên khớp với fragment, không phải độ dài read.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Li, H., Handsaker, B., Wysoker, A. et al. (2009). The Sequence Alignment/Map format and SAMtools. *Bioinformatics*, 25, 2078–2079. [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)

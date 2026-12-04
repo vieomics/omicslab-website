@@ -47,6 +47,35 @@ Vài câu hỏi làm VAF dễ diễn giải hơn:
 
 VAF là một con số hữu ích và yếu khi đứng một mình. Nó trở nên có thông tin khi đọc cùng độ tinh khiết, số bản sao, độ sâu và giới hạn đã validation của xét nghiệm.
 
+## Thực hành
+
+Bốn vị trí nhúng mang trường độ sâu và số lượng allele, và script chia số lượng allele alt cho độ sâu theo cách một báo cáo làm:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/vaf.py
+```
+
+Đầu ra dự kiến:
+
+```text
+site          DP   AD (ref,alt)  VAF
+chr1:100 A>T  50   40,10         0.200 (20.0%)
+chr1:200 C>G  30   15,15         0.500 (50.0%)
+chr1:300 G>A  20   19,1          0.050 (5.0%)
+chr1:400 T>C  100  95,5          0.050 (5.0%)
+```
+
+Cần chú ý:
+
+- Vị trí đầu tiên chính là phép tính trong bài: 10 read alt trên 50 là 0.200.
+- Vị trí 0.500 nằm đúng nơi một biến dị germline dị hợp được kỳ vọng ở vùng lô nhị thể.
+- Hai vị trí cuối chia sẻ VAF 0.050 ở DP 20 và DP 100: ở DP 20, con số đó chỉ là một read alt.
+- Mẫu số là độ sâu còn lại tại vị trí sau khi lọc, nên VAF thừa hưởng mọi quyết định mapping và chất lượng base.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Cibulskis, K., Lawrence, M. S., Carter, S. L. et al. (2013). Sensitive detection of somatic point mutations in impure and heterogeneous cancer samples. *Nature Biotechnology*, 31, 213–219. [doi:10.1038/nbt.2514](https://doi.org/10.1038/nbt.2514)

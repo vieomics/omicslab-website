@@ -47,6 +47,35 @@ A few questions make a VAF easier to interpret:
 
 VAF is a useful number and a weak standalone one. It becomes informative when read with purity, copy number, depth and the assay's validated limits.
 
+## Practice
+
+Four embedded sites carry depth and allele-count fields, and the script divides the alternate count by depth the way a report does:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/vaf.py
+```
+
+Expected output:
+
+```text
+site          DP   AD (ref,alt)  VAF
+chr1:100 A>T  50   40,10         0.200 (20.0%)
+chr1:200 C>G  30   15,15         0.500 (50.0%)
+chr1:300 G>A  20   19,1          0.050 (5.0%)
+chr1:400 T>C  100  95,5          0.050 (5.0%)
+```
+
+What to look for:
+
+- The first site is the arithmetic from the text: 10 alternate reads out of 50 is 0.200.
+- The 0.500 site sits where a germline heterozygote is expected in a diploid region.
+- The last two sites share a VAF of 0.050 at DP 20 and DP 100: at DP 20 that is a single alternate read.
+- The denominator is the depth left at the site after filtering, so VAF inherits every mapping and base-quality decision.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Cibulskis, K., Lawrence, M. S., Carter, S. L. et al. (2013). Sensitive detection of somatic point mutations in impure and heterogeneous cancer samples. *Nature Biotechnology*, 31, 213–219. [doi:10.1038/nbt.2514](https://doi.org/10.1038/nbt.2514)

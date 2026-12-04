@@ -44,6 +44,41 @@ Dự đoán missense chỉ nói codon thay đổi, không nói protein thay đ�
 
 Chú giải cũng phụ thuộc vào phiên bản assembly tham chiếu và mô hình gene. Chú giải bằng một bản phát hành khác với bản dùng để gọi biến thể sẽ tạo ra sai lệch khó phát hiện, nên cần ghi lại cả hai phiên bản.
 
+## Thực hành
+
+Ví dụ đọc tám biến thể đã chú giải và xếp hạng chúng theo độ nghiêm trọng của hệ quả — cùng thứ tự VEP dùng khi báo cáo hệ quả nghiêm trọng nhất cho mỗi biến thể.
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run annotate
+```
+
+Dự kiến — xếp từ nghiêm trọng nhất tới nhẹ nhất:
+
+| RANK | VARIANT | GENE | CONSEQUENCE | IMPACT | HGVS_C | HGVS_P |
+|---|---|---|---|---|---|---|
+| 2 | chr2:411800 G>T | GENE4 | splice_donor_variant | HIGH | c.499+1G>T | . |
+| 3 | chr1:124500 AT>A | GENE2 | frameshift_variant | HIGH | c.215del | p.Gly73Valfs*4 |
+| 4 | chr4:701233 C>T | GENE6 | stop_gained | HIGH | c.812C>T | p.Ser271* |
+| 5 | chr1:100124 A>G | GENE1 | missense_variant | MODERATE | c.346A>G | p.Arg116Gly |
+| 5 | chr5:950102 G>C | GENE8 | missense_variant | MODERATE | c.770G>C | p.Gly257Ala |
+| 7 | chr2:305112 T>C | GENE3 | synonymous_variant | LOW | c.126T>C | p.Pro42= |
+| 8 | chr4:812456 T>A | GENE7 | 5_prime_UTR_variant | MODIFIER | c.-42T>A | . |
+| 10 | chr3:620099 A>G | GENE5 | intron_variant | MODIFIER | c.100+34A>G | . |
+
+*Dự kiến của `pixi run annotate` — `8 annotated variants: HIGH=3, LOW=1, MODERATE=2, MODIFIER=2`.*
+
+- `impact` và `rank` là hai thứ khác nhau: nhãn impact là một hộp bốn giá trị, còn rank là toàn bộ thứ tự nghiêm trọng, nên biến thể nối splice và biến thể frameshift đều là `HIGH` nhưng không phải cùng một dòng.
+- Hai biến thể missense hòa nhau ở hạng 5 — thứ tự chỉ tách các lớp hệ quả; trong cùng một lớp, yếu tố khác (tần số, kiểu hình, điểm dự đoán) phải phá vỡ thế hòa.
+- Các cột HGVS là thứ làm cho hệ quả có thể báo cáo, và chúng phụ thuộc vào transcript: cùng một biến thể có thể cho chuỗi `c.` và `p.` khác nhau trên phiên bản transcript khác.
+- Xếp hạng là một dự đoán từ mô hình gene, không phải một đo lường hiệu ứng của biến thể — chính phần trên tồn tại vì lý do đó.
+
+Ví dụ đầy đủ: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## Trên nền tảng
 
 `nf-core/sarek` có bước chú giải chạy VEP và SnpEff trên VCF đã gọi, nên hệ quả được tạo ra trong cùng quy trình với bước gọi biến thể. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), và công cụ chú giải được chọn bằng `--tools` (`vep`, `snpeff`, hoặc cả hai).

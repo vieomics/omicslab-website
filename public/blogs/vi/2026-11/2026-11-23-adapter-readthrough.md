@@ -66,6 +66,38 @@ Module adapter content của FastQC vẽ phần trăm tích luỹ read có adapt
 
 Sau khi cắt tỉa, xem lại phân bố độ dài. Nếu read sau cắt ngắn hơn nhiều so với kỳ vọng, hoặc adapter content vẫn cao, nên xem lại phân bố đoạn chèn và quy trình thư viện trước khi đặt thêm giải trình tự.
 
+## Thực hành
+
+Script tìm motif TruSeq `AGATCGGAAGAGC` trong ba read nhúng và báo vị trí bắt đầu của mỗi lần khớp:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/find_adapter.py
+```
+
+Đầu ra dự kiến:
+
+```text
+motif: AGATCGGAAGAGC (13 bp)
+
+read   read length  adapter position
+read1  17           -
+read2  43           11
+read3  39           1
+
+2/3 reads contain the motif
+```
+
+Cần chú ý:
+
+- `read2` khớp tại vị trí 11 trên 43: đoạn chèn hết và read tiếp tục vào adapter — read-through.
+- `read3` khớp tại vị trí 1: dimer adapter, một vấn đề khác với đoạn chèn ngắn.
+- Matching chính xác tìm được cả hai trường hợp; công cụ cắt tỉa thêm seed matching và phân tích chồng cặp để bắt khớp sai và adapter chưa biết.
+- 2/3 chỉ là phân số thử nghiệm — trên dữ liệu thật, biểu đồ adapter content cho thấy phần bị ảnh hưởng tăng dần theo read.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Chen, S., Zhou, Y., Chen, Y. & Gu, J. (2018). fastp: an ultra-fast all-in-one FASTQ preprocessor. *Bioinformatics*, 34, i884–i890. [doi:10.1093/bioinformatics/bty560](https://doi.org/10.1093/bioinformatics/bty560)

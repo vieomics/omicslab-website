@@ -58,7 +58,7 @@ Open `http://localhost:8000/?locus=chr4:55,598,000-55,598,100`:
 
 The point is the inspection pattern: read length, tract length and the distribution of alignments across the repeat are visible before any caller is trusted. The same page accepts any other MSI marker through the `locus` parameter.
 
-Full example: [repeat-expansion-igv](https://github.com/vieomics/solutions/pull/17).
+Full example: [repeat-expansion-igv](https://github.com/vieomics/solutions/tree/main/repeat-expansion-igv).
 
 ## On the platform
 

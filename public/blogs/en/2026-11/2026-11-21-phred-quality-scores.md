@@ -46,6 +46,40 @@ Trimming at Q20 or Q30 is a reasonable default in many pipelines, but the thresh
 
 It also helps to state which number is being reported: mean quality over all bases, mean over retained reads, or the fraction of bases above Q30. These are different summaries and they can move in different directions after trimming.
 
+## Practice
+
+The script converts the Q10–Q40 scale into error probabilities and then decodes one quality string the way a FASTQ reader does:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/phred.py
+```
+
+Expected output:
+
+```text
+score  P(error)  accuracy
+Q10    0.1        90.00%
+Q20    0.01       99.00%
+Q30    0.001      99.90%
+Q40    0.0001     99.99%
+
+quality string: IIII5555####
+base Q:         40 40 40 40 20 20 20 20 2 2 2 2
+mean Q:         20.7
+bases >= Q30:   4/12 (33.3%)
+```
+
+What to look for:
+
+- Each ten points of Q divide the error probability by ten: Q20 is 1 error in 100, Q30 is 1 in 1,000.
+- Characters are ASCII minus 33: `I` (73) is Q40, `5` (53) is Q20, `#` (35) is Q2 — the scale starts at Q2, not Q0.
+- Mean Q (20.7) and the share of bases at Q30 (33.3%) summarise the same twelve bases differently; state which one is being reported.
+- A Q30 base is 99.9% likely to be correct under the basecaller's model, not guaranteed to be correct.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Ewing, B., Hillier, L., Wendl, M. C. & Green, P. (1998). Base-calling of automated sequencer traces using phred. I. Accuracy assessment. *Genome Research*, 8, 175–185. [doi:10.1101/gr.8.3.175](https://doi.org/10.1101/gr.8.3.175)

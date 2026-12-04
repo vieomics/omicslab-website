@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="104" viewBox="0 0 880 104" role="img" aria-label="Single-cell practice workflow: count matrix, per-cell QC, normalise and cluster, annotate from markers">
+  <rect width="880" height="104" fill="#ffffff"/>
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="10" y="10" width="180" height="80" rx="10" fill="#e7f2e4" stroke="#9dc196" stroke-width="1.5"/>
+    <text x="100" y="40" text-anchor="middle" font-size="16" font-weight="600" fill="#111">Count matrix</text>
+    <text x="100" y="60" text-anchor="middle" font-size="12" font-style="italic" fill="#6c6c6c">cells × genes</text>
+    <text x="100" y="78" text-anchor="middle" font-size="10.5" font-family="Menlo, Consolas, monospace" fill="#555">counts.csv</text>
+
+    <line x1="190" y1="50" x2="234" y2="50" stroke="#555" stroke-width="1.6"/>
+    <polygon points="234,44 234,56 246,50" fill="#555"/>
+
+    <rect x="246" y="10" width="180" height="80" rx="10" fill="#f2f2f2" stroke="#bdbdbd" stroke-width="1.5"/>
+    <text x="336" y="40" text-anchor="middle" font-size="16" font-weight="600" fill="#111">Per-cell QC</text>
+    <text x="336" y="60" text-anchor="middle" font-size="12" font-style="italic" fill="#6c6c6c">size, genes, mito</text>
+    <text x="336" y="78" text-anchor="middle" font-size="10.5" font-family="Menlo, Consolas, monospace" fill="#555">counts_qc.py</text>
+
+    <line x1="426" y1="50" x2="470" y2="50" stroke="#555" stroke-width="1.6"/>
+    <polygon points="470,44 470,56 482,50" fill="#555"/>
+
+    <rect x="482" y="10" width="180" height="80" rx="10" fill="#e7f2e4" stroke="#9dc196" stroke-width="1.5"/>
+    <text x="572" y="40" text-anchor="middle" font-size="16" font-weight="600" fill="#111">Normalise + cluster</text>
+    <text x="572" y="60" text-anchor="middle" font-size="12" font-style="italic" fill="#6c6c6c">CP10K, log1p, k-means</text>
+    <text x="572" y="78" text-anchor="middle" font-size="10.5" font-family="Menlo, Consolas, monospace" fill="#555">normalize_cluster.py</text>
+
+    <line x1="662" y1="50" x2="706" y2="50" stroke="#555" stroke-width="1.6"/>
+    <polygon points="706,44 706,56 718,50" fill="#555"/>
+
+    <rect x="718" y="10" width="152" height="80" rx="10" fill="#f2f2f2" stroke="#bdbdbd" stroke-width="1.5"/>
+    <text x="794" y="40" text-anchor="middle" font-size="16" font-weight="600" fill="#111">Annotate</text>
+    <text x="794" y="60" text-anchor="middle" font-size="12" font-style="italic" fill="#6c6c6c">marker scores</text>
+    <text x="794" y="78" text-anchor="middle" font-size="10.5" font-family="Menlo, Consolas, monospace" fill="#555">annotate_cells.py</text>
+  </g>
+</svg>

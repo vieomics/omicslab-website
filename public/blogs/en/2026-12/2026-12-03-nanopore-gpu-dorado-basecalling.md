@@ -52,6 +52,42 @@ For a non-technical user, that setup is the hard part: installing an NVIDIA driv
 
 The run returns reads as FASTQ and BAM, plus the `wf-basecalling-report.html` shown above.
 
+## Practice
+
+Launch one GPU basecalling job on a small subset before committing a full run: a few hundred megabytes of POD5 is enough to validate the configuration, and the cost is a small fraction of the 15,000–20,000 VND that the full 36 GB 16S dataset cost.
+
+**Inputs**
+
+- Data: a small POD5 (or FAST5) subset copied into the workspace bucket — one run folder or a slice of a larger one
+- Workflow: `epi2me-labs/wf-basecalling`, registered from its Git repository if it is not already listed
+- Parameters: `input` = the pod5 folder; `outdir` = a folder back in the bucket; `output_fmt` = `fastq`; `basecaller_cfg` = the HAC model for R10.4.1
+- Compute: GPU family — RTX 2080 Ti (11 GB, cheapest) or A40 (faster); the estimate follows the instance type, the region and the time limit you set
+
+Steps (screenshots in Figures 1 and 2):
+
+1. Drag the POD5 subset into the workspace bucket.
+2. Register `epi2me-labs/wf-basecalling` from its Git repository.
+3. Fill the four parameters above — everything else stays at its default.
+4. In the launch screen, pick the GPU family, then the instance type; set the time limit.
+5. Review the price estimate and press Run.
+
+Expected output:
+
+```text
+<outdir>/
+├── basecalls/                  reads as FASTQ (and BAM)
+└── wf-basecalling-report.html  ONT report: quality, read counts, pass fraction
+```
+
+What to look for:
+
+- The report's read-quality distribution around **Q15–Q16**, the expected range for R10.4.1 HAC basecalling (Figure 3).
+- Read counts and length distribution consistent with the subset you supplied.
+- Actual cost against the pre-run estimate; with a small subset the job should finish well inside the time limit.
+- Read quality well below Q15 usually reflects the library or the sample rather than the basecaller — check the report's other panels before rerunning with a different config.
+
+For the full parameter reference, use the workflow's repository ([github.com/epi2me-labs/wf-basecalling](https://github.com/epi2me-labs/wf-basecalling)) and the platform docs cited above ([Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview)).
+
 ## 3. Making research with ONT — reliable and cheap
 
 Basecalling is the one step that really needs a GPU, and you no longer have to buy one. Cards age, drivers break, and an older GPU can crash in the middle of a run; renting an instance for a single job is cheaper and reproducible, and the same workflow runs again next year.

@@ -41,6 +41,56 @@ Thứ tự có thể bảo vệ được là lọc, loại doublet, chuẩn hoá
 
 *Bảng 1 — Ba lựa chọn ở bước đầu mà các phân tích sau phụ thuộc vào.*
 
+## Thực hành
+
+Ví dụ trong kho solutions dùng một ma trận đếm tổng hợp 20 tế bào × 8 gene, không cần tải gì về, nên kiểm soát chất lượng từng tế bào có thể kiểm tra bằng tay qua `counts_qc.py`:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run qc
+```
+
+Kết quả mong đợi:
+
+```text
+thresholds: counts>=50  genes>=3  mito<=0.20
+
+cell   total genes  mito mito_frac  status
+T01      135     6    11      0.08  pass
+T02      136     5     9      0.07  pass
+T03      137     6    13      0.09  pass
+T04      147     6    10      0.07  pass
+T05      129     6     8      0.06  pass
+T06      151     5    12      0.08  pass
+T07      129     6    10      0.08  pass
+B01      103     4     9      0.09  pass
+B02      118     4    11      0.09  pass
+B03       90     3     7      0.08  pass
+B04      112     6    10      0.09  pass
+M01      172     4    16      0.09  pass
+M02      191     4    18      0.09  pass
+M03      153     3    14      0.09  pass
+M04      179     4    15      0.08  pass
+M05      164     4    17      0.10  pass
+E01       95     3    10      0.11  pass
+D01      205     7    19      0.09  pass
+Q01       26     4    20      0.77  FAIL: low counts, high mito
+Q02        9     3     4      0.44  FAIL: low counts, high mito
+
+kept 18/20 cells
+removed Q01: low counts, high mito (total=26, genes=4, mito=0.77)
+removed Q02: low counts, high mito (total=9, genes=3, mito=0.44)
+```
+
+- Tổng số đếm trong lần chạy này trải từ 9–205, chênh một bậc độ lớn chỉ từ hiệu suất thu nhận, trước khi có bất kỳ khác biệt sinh học nào giữa các tế bào.
+- Cả hai barcode bị loại đều trượt ở số đếm và tỉ lệ mitochondrial: Q01 là tế bào đang chết với 77% số đếm đến từ `MT-CO1`, Q02 gần như không mang gì — đúng loại barcode mà ma trận đã lọc có thể giữ hoặc không, nên ma trận raw vẫn đáng giữ lại.
+- E01 được giữ với 95 đếm và 3 gene phát hiện được; nâng `MIN_GENES` thêm một đơn vị là mất luôn một tế bào thật, hiếm, cùng với nhiễu.
+- Hạ `MAX_MITO` xuống 0.05 rồi chạy lại: vài tế bào T rơi sát ngưỡng, và đó là lý do ngưỡng mitochondrial được đặt theo từng mô, từng quy trình chứ không sao chép từ tutorial.
+
+Ví dụ đầy đủ, gồm các bảng dữ liệu và định nghĩa task chính xác, nằm tại [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## Trên nền tảng
 
 `nf-core/scrnaseq` phụ trách nửa đầu của quy trình: xử lý barcode, alignment hoặc pseudoalignment, và ma trận đếm kèm kiểm tra chất lượng cho 10x và các hoá học tương tự, với Cell Ranger, STARsolo hoặc Kallisto|Bustools làm backend ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Phân cụm và chú giải nên để ở một phiên riêng, vì những lựa chọn đó thay đổi thường xuyên hơn pipeline.

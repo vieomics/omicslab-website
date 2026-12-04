@@ -47,6 +47,48 @@ Cái giá là độ sâu. Để phát hiện một taxon ở mức dưới một
 
 Với một nhóm vài trăm mẫu tăm bông và câu hỏi về thành phần quần xã, chúng tôi thường chạy amplicon cho toàn bộ mẫu và dành shotgun cho một tập con đại diện. Với vài mẫu đất hoặc bể phản ứng sinh học cần biết hàm lượng gene hoặc thu hồi quần thể, shotgun là điểm khởi đầu. Khi cả hai câu hỏi đều quan trọng, hai bộ dữ liệu có thể được phân tích cùng nhau, miễn là kết quả amplicon và shotgun được trình bày như hai nguồn bằng chứng riêng thay vì gộp vào một bảng độ phong phú.
 
+## Thực hành
+
+Cả hai phương pháp được đếm trên cùng tám mục tiêu trong một mẫu, nên bảng dưới đây tách cái mỗi phương pháp nhìn thấy khỏi cái quần xã thực sự mang.
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run assays
+```
+
+Đầu ra dự kiến:
+
+```text
+target                kind   amplicon_%  shotgun_%
+--------------------  -----  ----------  ---------
+Bacteroides           taxon  46.2        53.6
+Escherichia/Shigella  taxon  24.6        19.0
+Bifidobacterium       taxon  16.1        6.5
+Streptococcus         taxon  13.1        17.3
+Candida (ITS)         taxon  -           1.1
+blaTEM-1              gene   -           1.0
+tet(W)                gene   -           1.3
+mcr-1                 gene   -           0.2
+
+assay     targets_detected  total_reads
+--------  ----------------  -----------
+amplicon  4/8               3980
+shotgun   8/8               3991
+
+detected only by shotgun: Candida (ITS), blaTEM-1, tet(W), mcr-1
+```
+
+- Cột amplicon dừng ở 4/8 vì read của nó đến từ một vùng chỉ thị: các dòng nấm và gene kháng thuốc bằng 0 vì không có mồi nào nhắm tới chúng, không phải vì sinh vật vắng mặt.
+- Tỉ lệ tính trong từng phương pháp, nên Bacteroides là 46,2% read amplicon và 53,6% read shotgun từ cùng một mẫu, và số bản sao 16S giữa các taxon đẩy con số thứ nhất xa hơn tỉ lệ tế bào.
+- Shotgun trải khoảng cùng số read lên gấp đôi số mục tiêu, đó là cái giá về độ sâu khi đặt câu hỏi mức gene bên cạnh câu hỏi phân loại.
+- Hai cột vẫn là hai nguồn bằng chứng riêng; cộng chúng lại sẽ trộn một đếm vùng chỉ thị với một đếm toàn quần xã.
+
+Ví dụ đầy đủ: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## Trên nền tảng
 
 Thư viện amplicon được xử lý bằng [nf-core/ampliseq](https://nf-co.re/ampliseq), bao gồm khử nhiễu, phân loại và phân tích đa dạng. Thư viện shotgun đi qua [nf-core/taxprofiler](https://nf-co.re/taxprofiler) để định danh phân loại, và qua quy trình lắp ráp, phân nhóm bin được mô tả ở bài sau. Trên Omicslab, mỗi lần chạy được lưu như một tác vụ cùng tham số và phiên bản cơ sở dữ liệu, để hai loại dữ liệu có thể so sánh về sau mà không phải dựng lại phân tích.

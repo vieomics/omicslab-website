@@ -41,6 +41,34 @@ Report the confounders considered, the reason each was included, and the missing
 
 *Table 1 — Common covariates in omics studies, their usual causal role, and what adjustment is intended to do.*
 
+## Practice
+
+The simulation draws a confounder z — batch, age, sequencing depth — that shifts both group assignment and the outcome, at a true treatment effect of 1.0. What the naive comparison reports, and what a model with z reports, can be compared directly.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run confounding   # or: python bin/confounding.py
+```
+
+Expected output:
+
+```text
+n=400  mean z in treated=+0.41  in control=-0.45
+estimate        effect
+naive (group only)    2.28
+adjusted (+ z)        0.93
+true                  1.00
+```
+
+- Treated samples carry a higher mean z (+0.41 vs −0.45): group assignment followed the confounder, so the two groups are not comparable as they stand.
+- The naive difference (2.28) is more than double the true effect — most of it is the 1.5-unit effect of z riding along with the group contrast.
+- Regressing y on treatment and z recovers 0.93, within noise of 1.0; the adjustment needs nothing more than the recorded covariate.
+- Had z never been recorded, no model could separate the two effects — the tabulated-metadata argument from the post, in numbers.
+
+Full example: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## On the platform
 
 `nf-core/differentialabundance` ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) accepts a design formula and covariate columns from the sample sheet, so a recorded batch or clinical variable can enter the model. Which covariates belong in that formula is a scientific decision that the pipeline cannot make.

@@ -48,6 +48,41 @@ Cắt đuôi chất lượng thấp loại bỏ các base dễ sai, có thể c�
 
 Nếu độ giảm bắt đầu sớm bất thường, cắt tỉa chỉ chữa triệu chứng. Thư viện, nồng độ nạp hoặc lượt chạy thiết bị là nơi cần xem, và chạy lại có thể rẻ hơn bù đắp ở hạ nguồn.
 
+## Thực hành
+
+Bốn read nhúng dài 8 bp rơi từ Q40 xuống Q20 về phía đầu 3′, và script tính trung bình từng vị trí qua các read:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/quality_profile.py
+```
+
+Đầu ra dự kiến:
+
+```text
+pos  mean Q
+1    40.0
+2    40.0
+3    40.0
+4    35.0
+5    35.0
+6    35.0
+7    30.0
+8    30.0
+
+4 reads x 8 bp, overall mean Q 35.6
+```
+
+Cần chú ý:
+
+- Profile cao nhất ở đầu read và giảm về phía đầu 3′ — mẫu hình do phasing và suy giảm tín hiệu tạo ra.
+- Ở đây giảm thành bậc vì chỉ hai trong bốn read bị giảm; trên dữ liệu thật, giảm là dần và độ phân tán giữa các read cũng rộng ra theo.
+- Một giảm đột ngột tại một vị trí cố định sớm sẽ chỉ đến adapter read-through, không phải độ dốc tổng thể.
+- Trung bình tổng thể (35.6) giấu mất phần giảm xảy ra ở đâu; profile theo vị trí mới là thứ cần vẽ và so sánh giữa các mẫu.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Bentley, D. R., Balasubramanian, S., Swerdlow, H. P. et al. (2008). Accurate whole human genome sequencing using reversible terminator chemistry. *Nature*, 456, 53–59. [doi:10.1038/nature07517](https://doi.org/10.1038/nature07517)

@@ -66,6 +66,38 @@ FastQC's adapter content module plots the cumulative percentage of reads with ad
 
 After trimming, check the length distribution again. If the trimmed reads are much shorter than expected, or if adapter content remains high, the insert size distribution and the library protocol are worth revisiting before more sequencing is ordered.
 
+## Practice
+
+The script searches three embedded reads for the TruSeq motif `AGATCGGAAGAGC` and reports where each hit starts:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/find_adapter.py
+```
+
+Expected output:
+
+```text
+motif: AGATCGGAAGAGC (13 bp)
+
+read   read length  adapter position
+read1  17           -
+read2  43           11
+read3  39           1
+
+2/3 reads contain the motif
+```
+
+What to look for:
+
+- `read2` hits at position 11 of 43: the insert ran out and the read continued into adapter — read-through.
+- `read3` hits at position 1: an adapter dimer, which is a different problem from a short insert.
+- Exact matching finds both cases; trimming tools add seed matching and paired-end overlap analysis to catch mismatches and unknown adapters.
+- 2/3 is a toy fraction — on real data the adapter content plot shows the affected share growing along the read.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Chen, S., Zhou, Y., Chen, Y. & Gu, J. (2018). fastp: an ultra-fast all-in-one FASTQ preprocessor. *Bioinformatics*, 34, i884–i890. [doi:10.1093/bioinformatics/bty560](https://doi.org/10.1093/bioinformatics/bty560)

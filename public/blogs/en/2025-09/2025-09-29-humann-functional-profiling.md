@@ -55,6 +55,45 @@ Database bias runs through the whole profile. Functions that are well represente
 
 Where the question is about activity rather than potential, HUMAnN is best paired with metatranscriptomics, metaproteomics or targeted metabolite measurements. Even then, the comparison is between layers of evidence, not a direct conversion from genes to flux.
 
+## Practice
+
+Gene families from three pathways and two species are aggregated the way HUMAnN reports a pathway, so coverage and abundance can be read apart.
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run humann
+```
+
+Expected output:
+
+```text
+pathway           steps  coverage  min_step  sum
+----------------  -----  --------  --------  ---
+glycolysis        5/6    0.83      120       905
+TCA cycle         4/8    0.50      55        368
+LPS biosynthesis  3/4    0.75      25        103
+
+pathway           species      abundance  share_%
+----------------  -----------  ---------  -------
+glycolysis        Bacteroides  695        76.8
+glycolysis        Escherichia  210        23.2
+TCA cycle         Bacteroides  238        64.7
+TCA cycle         Escherichia  130        35.3
+LPS biosynthesis  Bacteroides  78         75.7
+LPS biosynthesis  Escherichia  25         24.3
+```
+
+- Coverage counts steps and abundance counts reads: LPS biosynthesis covers 3 of 4 steps yet carries the smallest sum, while TCA cycle covers 4 of 8 with a larger one.
+- `min_step` is the least-covered step — 120 for glycolysis — which is the value a minimum-pathway rule reports; the `sum` column is not the pathway abundance.
+- The stratified table shows glycolysis resting 76.8% on *Bacteroides*, so a shift in one species moves the pathway total even when no gene is gained or lost.
+- Coverage of 0.83 means one step went undetected: a gap in the gene table, not evidence that the pathway is incomplete or inactive in the community.
+
+Full example: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## On the platform
 
 HUMAnN is not part of the standard nf-core metagenomics pipelines, so on Omicslab it runs as a separate analysis job from the same quality-controlled reads. The taxonomic step follows [nf-core/taxprofiler](https://nf-co.re/taxprofiler), and the HUMAnN database version is recorded with the run. Keeping the two jobs together means a functional result can be read against the taxonomy that produced its pangenome input.

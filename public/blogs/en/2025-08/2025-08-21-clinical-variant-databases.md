@@ -51,6 +51,40 @@ For somatic work the order changes. Tumour-only data cannot distinguish germline
 
 Databases change weekly. A pipeline that annotates once and never re-annotates will drift from current evidence, which is why annotation is usually rerun when a report is reissued.
 
+## Practice
+
+The example reads a seven-row evidence table with ClinVar significance and review stars, gnomAD frequency and a COSMIC count, and derives one verdict per variant from those columns alone.
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run evidence
+```
+
+Expected output — one row per variant:
+
+| VARIANT | GENE | GNOMAD | POPULATION | CLINVAR | COSMIC | VERDICT |
+|---|---|---|---|---|---|---|
+| chr1:100124A>G | GENE1 | 4.2e-06 | rare | Pathogenic (3 stars) | not seen | candidate: rare + ClinVar pathogenic |
+| chr1:124500AT>A | GENE2 | 1.1e-05 | rare | Likely pathogenic (2 stars) | not seen | candidate: rare + ClinVar pathogenic |
+| chr2:305112T>C | GENE3 | 0.183 | common | Benign (4 stars) | not seen | likely benign by frequency/ClinVar |
+| chr2:411800G>T | GENE4 | 0.0004 | rare | Uncertain significance (1 star) | 2 | VUS: no discriminating evidence |
+| chr3:620099A>G | GENE5 | 0.007 | rare | not listed | not seen | no evidence yet: keep for phenotype matching |
+| chr4:701233C>T | GENE6 | 8e-06 | rare | Pathogenic (2 stars) | 45 | candidate: rare + ClinVar pathogenic |
+| chr4:812456T>A | GENE7 | 0.0009 | rare | Conflicting (2 stars) | 1 | conflicting: manual review needed |
+
+*Expected output of `pixi run evidence` — `7 variants; thresholds: AF <= 0.01 = rare`.*
+
+- No single column decides anything: GENE4 is rare but only a one-star VUS, while GENE6 is rare, pathogenic and also seen in 45 COSMIC samples — each database answers a different question.
+- Review stars carry the evidence weight: the three-star ClinVar entry and the two-star conflicting entry are both "ClinVar says something", but not the same kind of statement.
+- `not listed` for GENE5 means no record, not benign — absence of evidence is the trap the practical rules above warn about.
+- The verdict column is a set of illustrative rules, not an ACMG/AMP classification: the real framework weighs evidence in a documented order with a named reviewer.
+
+Full example: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## On the platform
 
 Annotation against these databases is routinely run through `nf-core/sarek` with VEP or snpEff, keeping the database versions in the run manifest ([nf-co.re/sarek](https://nf-co.re/sarek)).

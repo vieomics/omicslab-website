@@ -46,6 +46,39 @@ Binning recovers the dominant strain of a population, not every strain. Microdiv
 
 *Table 1 — The signals used for binning and the assumption behind each one.*
 
+## Practice
+
+Binning is composition plus coverage, and sixteen toy contigs are enough to watch both signals work. The example reduces each contig to GC, three tetranucleotide frequencies and coverage in three samples, then merges contigs under a distance cutoff.
+
+![Workflow: contigs through features, binning and MAG quality check to draft population genomes](./imgs/metagenome-binning-workflow.svg)
+
+*Figure — The step the example skips is the assembly; everything from features onwards is what the script shows.*
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-16s-mag
+pixi install
+pixi run binning
+```
+
+Expected output:
+
+```text
+bin	n_contigs	total_length	mean_gc	cov_s1/s2/s3	contigs
+bin_1	6	215500	0.350	9.2/9.3/9.2	B1,B2,B3,B4,B5,X1
+bin_2	5	153000	0.644	20.4/20.6/20.2	A1,A2,A3,A4,A5
+bin_3	4	145000	0.501	3.0/3.0/3.0	C1,C2,C3,C4
+
+unassigned	M1	no contig within cutoff	2.2
+```
+
+- Each bin has coherent coverage across the three samples — the signature the post describes for a real population, and the first thing to check in a bin's favour.
+- X1 shares bin 1's composition but runs at roughly twice its coverage (15.1–15.8 versus ~8): composition pulled it in, and it is exactly the contig a coverage check should flag before the bin is used.
+- M1 matches no bin. Plasmids and mobile elements often end up unassigned or in the wrong bin, and a list of unassigned contigs is part of the result, not an error.
+- Bin 3 sits at ~3× coverage and 145 kb: small, low-abundance bins are where short-read binning loses populations, and where completeness and contamination become unstable.
+
+Full example: [metagenomics-16s-mag](https://github.com/vieomics/solutions/tree/main/metagenomics-16s-mag).
+
 ## On the platform
 
 Assembly, binning, refinement and quality assessment run together in [nf-core/mag](https://nf-co.re/mag), which includes metaSPAdes, MEGAHIT, MetaBAT2, DAS Tool, CheckM and GTDB-Tk. On Omicslab the workflow runs as an analysis job, and the bins, quality reports and parameters are kept with the run so that a MAG can be traced back to the sample and settings that produced it.

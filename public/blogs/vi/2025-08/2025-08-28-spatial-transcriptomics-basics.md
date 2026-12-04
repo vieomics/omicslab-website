@@ -57,6 +57,44 @@ Bốn giới hạn vẫn còn. Lát mô là hai chiều và thường dày vài 
 
 Còn một cái giá dễ bỏ qua. Xử lý mô, cố định và nhuộm ảnh hưởng chất lượng RNA, và một lát trông đẹp dưới kính hiển vi vẫn có thể cho số đếm thấp trên mảng. Chúng tôi báo cáo số đếm theo điểm và tỉ lệ điểm dưới ngưỡng dùng được bên cạnh bản đồ không gian.
 
+## Thực hành
+
+Ví dụ trong kho solutions in một lát mô tổng hợp 36 điểm dưới dạng bản đồ chữ — mỗi điểm là một ký tự, quyết định bởi tổng số đếm và marker nào chiếm ưu thế — nên câu hỏi tính kề có thể xem trực tiếp mà không cần thư viện vẽ:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run spatial
+```
+
+Kết quả mong đợi:
+
+```text
+spatial map ('.' low counts, 'M' LYZ-high, 'E' EPCAM-high):
+
+    x0 x1 x2 x3 x4 x5
+y5  M  M  M  E  E  E
+y4  M  M  M  E  E  E
+y3  M  M  M  E  E  E
+y2  M  M  M  E  E  E
+y1  M  M  M  E  E  E
+y0  .  .  .  .  .  .
+
+per-region summary:
+region             spots mean_LYZ  mean_EPCAM mean_total
+LYZ-high (M)          15       87           1        139
+EPCAM-high (E)        15        1         102        148
+low counts (.)         6        2           1         13
+```
+
+- Bản đồ là ký tự chứ không phải hình vẽ: vùng miên LYZ-cao ở x0–x2 và vùng biểu mô EPCAM-cao ở x3–x5 đọc được ngay trong terminal, và mỗi khẳng định đều truy ngược về một dòng của `data/spatial.csv`.
+- Hàng dưới cùng có tổng số đếm 9–18 và được vẽ là `.`: một điểm dưới sàn số đếm không nhận lời gọi vùng — đúng bộ lọc chất lượng theo điểm trong bài, áp dụng trước khi đọc bất cứ sinh học nào từ lưới.
+- Tính kề ở đây dễ thấy vì các vùng được dựng sẵn như vậy; với dữ liệu thật, cùng câu hỏi — hai quần thể này có kề nhau thường hơn ngẫu nhiên không — cần phép kiểm định hoán vị nêu ở trên.
+- Chạy lại với `MIN_TOTAL` thấp hơn sẽ lấp hàng dưới cùng bằng marker đọc từ nhiễu — bản theo điểm của việc giải chập một điểm gần như không chứa mô.
+
+Ví dụ đầy đủ, gồm các bảng dữ liệu và định nghĩa task chính xác, nằm tại [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## Trên nền tảng
 
 Tham chiếu single-cell ghép cặp mà giải chập dựa vào thường được xử lý bằng `nf-core/scrnaseq`, pipeline lo barcode, căn chỉnh và kiểm soát chất lượng theo mẫu cho 10x và các hóa học tương đương ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Tiền xử lý không gian phụ thuộc nền tảng và được chạy như một phân tích riêng, với tham chiếu và mô hình giải chập được ghi lại cùng nhau.

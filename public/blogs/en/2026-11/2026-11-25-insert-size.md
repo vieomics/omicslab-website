@@ -54,6 +54,39 @@ None of these is automatically a failure. The question is whether the distributi
 
 Insert size is not read length, and it is not coverage. A 2×150 bp run of a 400 bp library has 300 bp of sequence per fragment and a 100 bp gap; a 2×250 bp run of the same library covers the fragment completely. The insert size stays the same in both cases, while the usable information changes.
 
+## Practice
+
+The script takes `TLEN` from twelve embedded SAM lines — five proper pairs and one pair that is not flagged proper — and summarises the distribution:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/insert_size.py
+```
+
+Expected output:
+
+```text
+alignments: 12 (7 excluded: one mate per proper pair, or not flagged proper)
+proper pairs: 5
+insert size (|TLEN|): min 150  median 400  mean 370.0  max 500
+
+bin      count
+<200     1
+200-399  1
+400-499  2
+>=500    1
+```
+
+What to look for:
+
+- Only proper pairs (`0x2`) count, and only one mate per pair: the second mate and the non-proper pair are excluded.
+- The median (400) is the library's target while the mean (370) is pulled down by the 150 bp pair.
+- That short pair is the shoulder at short inserts where adapter read-through starts.
+- `TLEN` is the outer distance between the reads, so it matches the fragment, not the read length.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Li, H., Handsaker, B., Wysoker, A. et al. (2009). The Sequence Alignment/Map format and SAMtools. *Bioinformatics*, 25, 2078–2079. [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)

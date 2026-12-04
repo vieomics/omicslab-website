@@ -32,6 +32,49 @@ Phần lớn quy trình dự đoán protein từ contig rồi so sánh với VFD
 
 Kết quả khớp cho biết gene có mặt và giống một yếu tố đã biết; nó không cho biết gene được biểu hiện, protein còn chức năng hay chủng gây bệnh. Gene roi và capsule phổ biến ở cả bộ genome không gây bệnh, nên không tự chúng là bằng chứng độc lực. Kết quả khớp một phần ở đầu contig thường gặp trong lắp ráp đọc ngắn, nên báo là chưa đầy đủ thay vì tính là gene nguyên vẹn. Cơ sở dữ liệu đầy đủ hơn với tác nhân được nghiên cứu nhiều, nên không có kết quả khớp là bằng chứng yếu hơn; khi có kiểu hình, chúng tôi nêu rõ điểm không khớp.
 
+## Thực hành
+
+Mười bốn hit VFDB thuộc sáu nhóm độc lực được lọc ở tương đồng 80% và độ phủ 70%, rồi đếm theo cơ chế.
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run vfdb
+```
+
+Đầu ra dự kiến:
+
+```text
+vf_category     hits  passing
+--------------  ----  -------
+adherence       3     2
+immune evasion  3     2
+invasion        2     2
+motility        2     1
+secretion       2     1
+toxin           2     2
+total           14    10
+
+rejected_gene  reason
+-------------  ------------------
+bap            identity 76.2 < 80
+sctC           coverage 64 < 70
+hag            identity 74.3 < 80
+pnuC           coverage 41 < 70
+
+thresholds: identity >=80, coverage >=70 | core set 9, backup set 1
+```
+
+- Mười trên mười bốn hit sống sót, và mỗi hit bị loại đều nêu rõ ngưỡng nó trượt, nên một hit vắng mặt trong báo cáo có thể lần ra thay vì phải đoán.
+- Hồ sơ theo nhóm đổi theo ngưỡng: ở tương đồng 74%, `bap` và `hag` sẽ quay lại và nhóm bám dính cùng nhóm di động đều thêm một hit.
+- Một hit sống sót đến từ tập dự đoán (backup) thay vì tập lõi đã kiểm chứng thực nghiệm, và hai tập không nên báo với cùng mức tin cậy.
+- Một nhóm trống nghĩa là không có hit vượt ngưỡng, không phải chủng thiếu cơ chế đó.
+
+Ví dụ đầy đủ: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## Trên nền tảng
 
 Có thể chạy bước sàng lọc VFDB qua [nf-core/funcscan](https://nf-co.re/funcscan), quy trình cũng bao gồm gene kháng kháng sinh và cụm gene sinh tổng hợp. Trên Omicslab, quy trình chạy như tác vụ phân tích, phiên bản cơ sở dữ liệu và tham số lưu cùng kết quả.

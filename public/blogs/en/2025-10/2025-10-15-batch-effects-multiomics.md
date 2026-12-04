@@ -36,6 +36,32 @@ Design is the first and least reversible instrument. Randomising samples across 
 **Planning a multi-omics study?** Omicslab runs and integrates omics layers on private data. [Contact us](/contact) to discuss scope.
 :::
 
+## Practice
+
+Two layers — 10 expression features and 15 metabolites — measured on the same 8 samples, both carrying the same +1.0 batch shift plus a layer-specific group effect. Each layer score is the mean of its centred features, and the gaps are differences in mean score between batches (or groups).
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run batch-effects-multiomics   # or: python bin/batch_effects_multiomics.py
+```
+
+Expected output:
+
+```text
+layer        batch_gap before->after   group_gap before->after
+expression     0.96 -> 0.00          1.03 -> 1.03
+metabolites    0.91 -> 0.00          0.63 -> 0.63
+```
+
+- The batch gap appears in both layers at similar size: a technical factor shared across layers — exactly the "shared factor" that multi-block methods will pick up and that the post says to check against metadata first.
+- Per-layer batch centering removes the batch gap in each layer (→ 0.00) while the group gaps survive unchanged (1.03, 0.63), because the layers were balanced across batches.
+- Without the metadata, the same pattern would read as cross-layer biology: a shift present in expression and metabolites alike is more plausibly a shipment or an instrument than two independent mechanisms.
+- Estimating the effect per layer, as this script does, is the conservative practice the post recommends before any cross-layer interpretation.
+
+Full example: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## References
 
 1. Leek, J. T. et al. (2010). Tackling the widespread and critical impact of batch effects in high-throughput data. *Nature Reviews Genetics*, 11, 733–739. https://doi.org/10.1038/nrg2825

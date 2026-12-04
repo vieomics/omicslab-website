@@ -41,6 +41,34 @@ Báo cáo các biến gây nhiễu đã xem xét, lý do đưa từng biến và
 
 *Bảng 1 — Các covariate thường gặp trong nghiên cứu omics, vai trò nhân quả thường có và điều mà hiệu chỉnh nhằm đạt được.*
 
+## Thực hành
+
+Mô phỏng tạo ra một biến gây nhiễu z — lô, tuổi, độ sâu giải trình tự — tác động đến cả việc phân nhóm lẫn kết quả, với hiệu ứng can thiệp thật là 1.0. Những gì phép so sánh thô báo cáo và những gì mô hình có z báo cáo có thể đối chiếu trực tiếp.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run confounding   # hoặc: python bin/confounding.py
+```
+
+Kết quả dự kiến:
+
+```text
+n=400  mean z in treated=+0.41  in control=-0.45
+estimate        effect
+naive (group only)    2.28
+adjusted (+ z)        0.93
+true                  1.00
+```
+
+- Mẫu nhóm can thiệp mang z trung bình cao hơn (+0.41 so với −0.45): việc phân nhóm đi theo biến gây nhiễu, nên hai nhóm đứng nguyên không thể so sánh trực tiếp.
+- Chênh lệch thô (2.28) hơn gấp đôi hiệu ứng thật — phần lớn là hiệu ứng 1.5 đơn vị của z đi kèm với phép so nhóm.
+- Phương trình hồi quy y theo can thiệp và z thu được 0.93, trong khoảng nhiễu của 1.0; hiệu chỉnh không cần gì hơn chính covariate đã ghi.
+- Nếu z chưa từng được ghi lại, không mô hình nào tách được hai hiệu ứng — lập luận về metadata ghi tại bàn thí nghiệm trong bài, bằng con số.
+
+Ví dụ đầy đủ: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## Trên nền tảng
 
 `nf-core/differentialabundance` ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) nhận công thức thiết kế và các cột covariate từ samplesheet, nên một lô hoặc biến lâm sàng đã ghi có thể đi vào mô hình. Việc covariate nào thuộc về công thức đó là quyết định khoa học mà pipeline không thể đưa ra.

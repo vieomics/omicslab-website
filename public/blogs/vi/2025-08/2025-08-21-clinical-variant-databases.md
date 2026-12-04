@@ -51,6 +51,40 @@ Với somatic, thứ tự khác. Dữ liệu tumor-only không phân biệt germ
 
 Cơ sở dữ liệu thay đổi hàng tuần. Pipeline chú giải một lần rồi không chú giải lại sẽ lệch khỏi bằng chứng hiện hành, nên chú giải thường được chạy lại khi phát hành báo cáo mới.
 
+## Thực hành
+
+Ví dụ đọc bảng bằng chứng bảy dòng với ý nghĩa ClinVar và số sao đánh giá, tần số gnomAD và số đếm COSMIC, rồi suy ra một phán quyết cho mỗi biến thể chỉ từ các cột đó.
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run evidence
+```
+
+Dự kiến — mỗi biến thể một dòng:
+
+| VARIANT | GENE | GNOMAD | POPULATION | CLINVAR | COSMIC | VERDICT |
+|---|---|---|---|---|---|---|
+| chr1:100124A>G | GENE1 | 4.2e-06 | rare | Pathogenic (3 stars) | not seen | candidate: rare + ClinVar pathogenic |
+| chr1:124500AT>A | GENE2 | 1.1e-05 | rare | Likely pathogenic (2 stars) | not seen | candidate: rare + ClinVar pathogenic |
+| chr2:305112T>C | GENE3 | 0.183 | common | Benign (4 stars) | not seen | likely benign by frequency/ClinVar |
+| chr2:411800G>T | GENE4 | 0.0004 | rare | Uncertain significance (1 star) | 2 | VUS: no discriminating evidence |
+| chr3:620099A>G | GENE5 | 0.007 | rare | not listed | not seen | no evidence yet: keep for phenotype matching |
+| chr4:701233C>T | GENE6 | 8e-06 | rare | Pathogenic (2 stars) | 45 | candidate: rare + ClinVar pathogenic |
+| chr4:812456T>A | GENE7 | 0.0009 | rare | Conflicting (2 stars) | 1 | conflicting: manual review needed |
+
+*Dự kiến của `pixi run evidence` — `7 variants; thresholds: AF <= 0.01 = rare`.*
+
+- Không cột nào quyết định một mình: GENE4 hiếm nhưng chỉ là VUS một sao, trong khi GENE6 hiếm, là pathogenic và còn xuất hiện trong 45 mẫu COSMIC — mỗi cơ sở dữ liệu trả lời một câu hỏi khác nhau.
+- Số sao đánh giá mang trọng số bằng chứng: mục ClinVar ba sao và mục xung đột hai sao đều là "ClinVar nói gì đó", nhưng không phải cùng loại phát biểu.
+- `not listed` của GENE5 nghĩa là không có bản ghi, không phải lành tính — vắng mặt bằng chứng chính là cái bẫy mà các nguyên tắc thực hành phía trên cảnh báo.
+- Cột phán quyết là một tập minh họa quy tắc, không phải phân loại ACMG/AMP: khuôn khổ thật cân bằng bằng chứng theo thứ tự có tài liệu với người phản xem được đặt tên.
+
+Ví dụ đầy đủ: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## Trên nền tảng
 
 Chú giải với các cơ sở dữ liệu này thường chạy qua `nf-core/sarek` cùng VEP hoặc snpEff, giữ phiên bản cơ sở dữ liệu trong manifest ([nf-co.re/sarek](https://nf-co.re/sarek)).

@@ -79,7 +79,7 @@ Chuyển sang đoạn lặp mononucleotide BAT-25 bằng `?locus=chr4:55,598,000
 
 Cùng trang này dùng được cho DMPK, FMR1, C9orf72 hoặc bất kỳ marker lặp/MSI nào: đổi tham số `locus`, hoặc thay URL BAM/BAI trong `index.html` bằng mẫu cần xem. BAM vẫn nằm trên server công khai; trình duyệt dùng HTTP range request nên không tải toàn bộ tệp.
 
-Ví dụ đầy đủ: [repeat-expansion-igv](https://github.com/vieomics/solutions/pull/17).
+Ví dụ đầy đủ: [repeat-expansion-igv](https://github.com/vieomics/solutions/tree/main/repeat-expansion-igv).
 
 ## Tài liệu tham khảo
 

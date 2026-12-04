@@ -31,6 +31,56 @@ A full-length hit at high identity is reasonably interpreted as a gene with the 
 
 Gene presence does not capture expression, porin loss, efflux regulation or novel alleles below the reporting threshold. It also does not show whether a gene is on a plasmid or in the chromosome, which matters for the risk of transfer; that question needs a separate plasmid analysis. Where a susceptibility result is available, we compare it with the genotype, and a disagreement is reported as a finding rather than smoothed over.
 
+## Practice
+
+Fourteen search hits against a small resistance table are filtered at 90% identity and 80% coverage, then reduced to one call per gene.
+
+![Workflow: assembled contigs searched against an AMR database, hits filtered by identity and coverage, one call reported per gene](./imgs/amr-detection-workflow.svg)
+
+*Figure — Every step from contigs to a reported call removes hits for a different reason, and the reason belongs with the result.*
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run amr
+```
+
+Expected output:
+
+```text
+gene         contig     identity  coverage  intrinsic
+-----------  ---------  --------  --------  ---------
+blaTEM-1     contig_1   100.0     98        no
+blaCTX-M-15  contig_2   97.5      96        no
+tet(W)       contig_5   93.0      88        no
+vanA         contig_7   99.8      95        no
+ampC         contig_8   99.0      100       yes
+mcr-1        contig_10  98.6      93        no
+msrA         contig_11  94.4      90        no
+
+rejected_gene  reason
+-------------  ------------------
+blaOXA-1       identity 72.4 < 90
+tet(A)         coverage 62 < 80
+mecA           identity 88.9 < 90
+sul1           coverage 45 < 80
+qnrS1          coverage 79 < 80
+fosA           identity 84 < 90
+
+summary: 14 raw hits -> 8 pass thresholds -> 7 reported (1 duplicate removed)
+intrinsic, expected in this species: ampC
+```
+
+- Six hits fail a threshold, three on identity and three on coverage, which is why both numbers are recorded for every hit.
+- `blaTEM-1` is found on two contigs and reported once, from the contig with 100% identity; without that step the gene count would be inflated by an assembly artefact.
+- `ampC` clears both thresholds and is still flagged intrinsic: a perfect hit is not automatically evidence of acquired resistance.
+- The thresholds are the defaults of this example. A real result reports them together with the database version, because a different cut-off changes which genes appear.
+
+Full example: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## On the platform
 
 AMR screening, together with virulence factors and biosynthetic gene clusters, can be run with [nf-core/funcscan](https://nf-co.re/funcscan). On Omicslab the workflow runs as an analysis job, and the database version is kept with the hits so that a result can be reproduced later.

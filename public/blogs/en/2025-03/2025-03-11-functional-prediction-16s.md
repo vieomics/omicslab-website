@@ -47,6 +47,42 @@ Sun and colleagues compared predicted and measured profiles across sample types 
 
 We describe these outputs as predicted functional potential, never as activity or flux. The methods paragraph names the tool and version, the reference database or training set, the input feature type, and any weighted nearest-neighbour score that the tool reports. Where a shotgun dataset from the same samples exists, we compare the two and report the agreement rather than choosing the more convenient result. Statements about what a community is doing require expression or metabolite data, and even then the step from potential to activity is an inference.
 
+## Practice
+
+A predicted pathway table is taxon abundance multiplied by an assumed gene content. The example keeps six amplicons and a small genus-to-pathway table in which one genus borrows its profile from a nearest relative and one genus has no reference at all.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-16s-mag
+pixi install
+pixi run picrust
+```
+
+Expected output:
+
+```text
+reads in ASV table	3750
+covered by reference	3600	96.0%
+  via borrowed profile	400	11.1% of covered
+no reference, dropped	150	4.0%
+
+pathway	predicted_copies	borrowed_pct	taxa
+Glycolysis I	42000	11.4	Bacteroides,Enterobacter<-Escherichia,Escherichia,Lactobacillus,Salmonella
+Lipopolysaccharide biosynthesis	21600	0.0	Escherichia
+TCA cycle VIII	19200	16.7	Enterobacter<-Escherichia,Escherichia,Salmonella
+Flagellar assembly	17600	0.0	Salmonella
+Starch and sucrose metabolism	12600	0.0	Bacteroides
+Pentose phosphate pathway	2700	0.0	Lactobacillus
+# dropped: Cloacibacillus carries 150 reads (4.0%) and no reference row
+```
+
+- Core metabolism is the stable part of the assumption: Glycolysis I totals 42,000 predicted copies, and only 11.4% of them come from the borrowed Enterobacter profile.
+- Flagellar assembly and LPS biosynthesis exist only for the genera with direct rows. Accessory functions are where the assumption is weakest, and nothing in the table warns about the gap.
+- Cloacibacillus carries 150 reads (4.0%) and no reference row, so it contributes nothing to any pathway — the prediction drops rather than admits, and only the footnote says so.
+- Every number here is functional potential, not activity: no row claims the community expresses any of these pathways, and a shotgun profile would be needed to check.
+
+Full example: [metagenomics-16s-mag](https://github.com/vieomics/solutions/tree/main/metagenomics-16s-mag).
+
 ## On the platform
 
 Amplicon processing for PICRUSt2 input runs through [nf-core/ampliseq](https://nf-co.re/ampliseq), which produces the ASV table and representative sequences the tool expects. When the project can support shotgun sequencing, [nf-core/taxprofiler](https://nf-co.re/taxprofiler) provides measured taxonomic and functional profiles, and we use the predicted table only as a comparison.

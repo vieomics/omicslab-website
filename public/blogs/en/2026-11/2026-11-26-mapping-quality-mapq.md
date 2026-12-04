@@ -47,6 +47,40 @@ MAPQ is also not base quality and not a read-level quality score. A read can hav
 - Inspect low-MAPQ regions before interpreting depth or calls there.
 - Do not compare MAPQ values across aligners without checking how each defines them.
 
+## Practice
+
+Nine embedded alignments carry MAPQ values from 0 to 60, and the script counts them in bins and applies a threshold:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/mapq_summary.py
+```
+
+Expected output:
+
+```text
+alignments: 9
+
+MAPQ bin  count  percent
+0         2      22.2%
+1-9       1      11.1%
+10-29     2      22.2%
+30-59     1      11.1%
+60        3      33.3%
+
+alignments with MAPQ >= 20: 5/9 (55.6%)
+```
+
+What to look for:
+
+- Two alignments sit at MAPQ 0: ambiguous placements rather than bad reads — exactly what a repeat produces.
+- Filtering at MAPQ 20 keeps 5 of 9; the same alignments at threshold 0 keep all 9, so coverage and variant counts move with the threshold.
+- MAPQ 60 is the BWA-MEM cap, not a universal maximum; 60 from another aligner is a different scale.
+- MAPQ describes placement confidence, not base quality — the two are filtered separately.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Li, H., Handsaker, B., Wysoker, A. et al. (2009). The Sequence Alignment/Map format and SAMtools. *Bioinformatics*, 25, 2078–2079. [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)

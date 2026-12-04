@@ -66,6 +66,39 @@ Lệnh đầu hiện các nhóm đã khai báo; lệnh thứ hai hiện tag `RG:
 
 Read group là metadata, không phải phép hiệu chỉnh. Nó không loại duplicate, không sửa chất lượng base và không gộp lane. Nó cho công cụ biết dữ liệu là gì để áp đúng mô hình. Thông tin phải đúng thì mới có ích.
 
+## Thực hành
+
+Script parse ba dòng header `@RG` nhúng và liệt kê mẫu, thư viện và platform unit phía sau mỗi group:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/read_groups.py
+```
+
+Đầu ra dự kiến:
+
+```text
+ID     SM       LB    PL        PU
+lane1  sampleA  libA  ILLUMINA  flowcell1.lane1
+lane2  sampleA  libA  ILLUMINA  flowcell1.lane2
+lane3  sampleB  libB  ILLUMINA  flowcell2.lane1
+
+read groups:     3
+samples (SM):    sampleA, sampleB
+libraries (LB):  libA, libB
+platform units (PU): 3
+```
+
+Cần chú ý:
+
+- Hai read group chia sẻ `SM:sampleA`: hai lane gộp vào một mẫu, đúng thứ một caller mong đợi.
+- Các `ID` là duy nhất; `ID` trùng sau khi gộp là một trong những lỗi thường gặp.
+- Cả hai group sampleA chia sẻ `LB:libA`, nên lỗi và duplicate của chúng được mô hình hoá cùng nhau.
+- `PU` vẫn tách các lane, nên hiệu ứng riêng của từng lane vẫn nhìn thấy sau khi gộp.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Li, H., Handsaker, B., Wysoker, A. et al. (2009). The Sequence Alignment/Map format and SAMtools. *Bioinformatics*, 25, 2078–2079. [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)

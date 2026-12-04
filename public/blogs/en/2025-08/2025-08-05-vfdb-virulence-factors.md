@@ -34,6 +34,49 @@ A hit indicates that a gene is present and resembles a known factor. It does not
 
 Where a phenotype is available, we state disagreements with the genotype rather than resolving them by assumption.
 
+## Practice
+
+Fourteen VFDB hits across six virulence categories are filtered at 80% identity and 70% coverage, then counted per mechanism.
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run vfdb
+```
+
+Expected output:
+
+```text
+vf_category     hits  passing
+--------------  ----  -------
+adherence       3     2
+immune evasion  3     2
+invasion        2     2
+motility        2     1
+secretion       2     1
+toxin           2     2
+total           14    10
+
+rejected_gene  reason
+-------------  ------------------
+bap            identity 76.2 < 80
+sctC           coverage 64 < 70
+hag            identity 74.3 < 80
+pnuC           coverage 41 < 70
+
+thresholds: identity >=80, coverage >=70 | core set 9, backup set 1
+```
+
+- Ten of fourteen hits survive, and each rejection names the threshold it failed, so a hit that is missing from the report can be traced rather than guessed.
+- The category profile moves with the threshold: at 74% identity, `bap` and `hag` would return and adherence and motility would each gain a hit.
+- One passing hit comes from the backup set of predicted homologs instead of the experimentally verified core set, and the two should not be reported with the same confidence.
+- An empty category would mean no hit above threshold, not that the isolate lacks the mechanism.
+
+Full example: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## On the platform
 
 The VFDB screen can be run through [nf-core/funcscan](https://nf-co.re/funcscan), which also covers AMR genes and biosynthetic gene clusters. On Omicslab it runs as an analysis job, with the database version and parameters kept with the results.

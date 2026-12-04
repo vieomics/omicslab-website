@@ -46,6 +46,39 @@ Phân nhóm thu hồi chủng ưu thế của một quần thể, không phải 
 
 *Bảng 1 — Các tín hiệu dùng để phân nhóm bin và giả định phía sau mỗi tín hiệu.*
 
+## Thực hành
+
+Phân nhóm bin là thành phần cộng với độ phủ, và mười sáu contig mô hình là đủ để xem cả hai tín hiệu hoạt động. Ví dụ giảm mỗi contig về GC, ba tần suất tetranucleotide và độ phủ trên ba mẫu, rồi gộp contig dưới một ngưỡng khoảng cách.
+
+![Quy trình: contig qua tính đặc trưng, phân nhóm bin và đánh giá chất lượng MAG tới genome quần thể nháp](./imgs/metagenome-binning-workflow.svg)
+
+*Hình — Bước mà ví dụ bỏ qua là lắp ráp; mọi thứ từ tính đặc trưng trở đi là những gì đoạn mã cho thấy.*
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-16s-mag
+pixi install
+pixi run binning
+```
+
+Kết quả dự kiến:
+
+```text
+bin	n_contigs	total_length	mean_gc	cov_s1/s2/s3	contigs
+bin_1	6	215500	0.350	9.2/9.3/9.2	B1,B2,B3,B4,B5,X1
+bin_2	5	153000	0.644	20.4/20.6/20.2	A1,A2,A3,A4,A5
+bin_3	4	145000	0.501	3.0/3.0/3.0	C1,C2,C3,C4
+
+unassigned	M1	no contig within cutoff	2.2
+```
+
+- Mỗi bin có độ phủ đồng nhất qua ba mẫu — dấu hiệu mà bài viết mô tả cho một quần thể thật, và là điều đầu tiên nên kiểm tra để công nhận một bin.
+- X1 có thành phần giống bin 1 nhưng độ phủ gần gấp đôi (15,1–15,8 so với ~8): thành phần kéo nó vào, và chính contig đó là thứ mà bước kiểm tra độ phủ cần gắn cờ trước khi dùng bin.
+- M1 không khớp bin nào. Plasmid và yếu tố di động thường kết thúc không gán được hoặc vào sai bin, và danh sách contig không gán là một phần của kết quả, không phải lỗi.
+- Bin 3 nằm ở ~3× độ phủ và 145 kb: bin nhỏ, quần thể ít phong phú là chỗ phân nhóm short-read mất quần thể, và là chỗ độ đầy đủ lẫn nhiễm tạp trở nên bất ổn.
+
+Ví dụ đầy đủ: [metagenomics-16s-mag](https://github.com/vieomics/solutions/tree/main/metagenomics-16s-mag).
+
 ## Trên nền tảng
 
 Lắp ráp, phân nhóm, tinh chỉnh và đánh giá chất lượng chạy cùng nhau trong [nf-core/mag](https://nf-co.re/mag), gồm metaSPAdes, MEGAHIT, MetaBAT2, DAS Tool, CheckM và GTDB-Tk. Trên Omicslab, quy trình chạy như một tác vụ phân tích, và bin, báo cáo chất lượng cùng tham số được lưu với lần chạy để một MAG có thể truy ngược về mẫu và thiết lập đã tạo ra nó.

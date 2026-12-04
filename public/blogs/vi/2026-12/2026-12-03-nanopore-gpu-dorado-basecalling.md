@@ -52,6 +52,42 @@ Với người không chuyên, phần khó lại là khâu cài đặt: cài dri
 
 Lượt chạy trả về read dạng FASTQ và BAM, kèm tệp `wf-basecalling-report.html` như hình trên.
 
+## Thực hành
+
+Khởi chạy một job basecalling GPU trên một tập nhỏ trước khi chạy trọn bộ: vài trăm MB POD5 đủ để kiểm tra cấu hình, và chi phí chỉ là một phần nhỏ của 15.000–20.000 VND mà trọn bộ 16S 36 GB đã tốn.
+
+**Đầu vào**
+
+- Dữ liệu: một tập con POD5 (hoặc FAST5) nhỏ được đưa vào bucket của workspace — một thư mục run hoặc một phần của run lớn hơn
+- Workflow: `epi2me-labs/wf-basecalling`, đăng ký từ kho Git nếu chưa có trong danh sách
+- Tham số: `input` = thư mục pod5; `outdir` = thư mục trong bucket; `output_fmt` = `fastq`; `basecaller_cfg` = mô hình HAC cho R10.4.1
+- Compute: họ GPU — RTX 2080 Ti (11 GB, rẻ nhất) hoặc A40 (nhanh hơn); ước tính đi theo loại instance, region và giới hạn thời gian bạn đặt
+
+Các bước (hình trong Hình 1 và Hình 2):
+
+1. Kéo tập con POD5 vào bucket của workspace.
+2. Đăng ký `epi2me-labs/wf-basecalling` từ kho Git của nó.
+3. Điền bốn tham số trên — phần còn lại giữ mặc định.
+4. Trong màn hình khởi chạy, chọn họ GPU, rồi loại instance; đặt giới hạn thời gian.
+5. Xem ước tính chi phí và bấm Run.
+
+Đầu ra dự kiến:
+
+```text
+<outdir>/
+├── basecalls/                  read dạng FASTQ (và BAM)
+└── wf-basecalling-report.html  báo cáo ONT: chất lượng, số read, tỉ lệ pass
+```
+
+Những điểm cần nhìn:
+
+- Phân phối chất lượng read quanh **Q15–Q16**, đúng khoảng dự kiến cho basecalling HAC trên R10.4.1 (Hình 3).
+- Số read và phân phối độ dài nhất quán với tập con bạn đã cung cấp.
+- Chi phí thực tế so với ước tính trước khi chạy; với tập nhỏ, job nên kết thúc trước giới hạn thời gian với khoảng cách lớn.
+- Chất lượng read thấp hơn Q15 nhiều thường do thư viện hoặc mẫu, không phải basecaller — xem các panel khác của báo cáo trước khi đổi cấu hình để chạy lại.
+
+Tham chiếu đầy đủ về tham số nằm ở kho của workflow ([github.com/epi2me-labs/wf-basecalling](https://github.com/epi2me-labs/wf-basecalling)) và tài liệu nền tảng đã dẫn ở trên ([Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview)).
+
 ## 3. Làm nghiên cứu với ONT — ổn định và rẻ
 
 Basecalling là bước duy nhất thật sự cần GPU, và bạn không cần mua một card nữa. Card cũ đi, driver hỏng, GPU đời cũ có thể chết giữa lượt chạy; thuê instance cho một job thì rẻ hơn và tái lập được, và cùng workflow đó vẫn chạy được sang năm.

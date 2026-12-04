@@ -127,6 +127,33 @@ A reasonable conclusion is: the dataset contains a signal worth following up, no
 6. **Treat recombination as a hypothesis.** Check population structure, missing data and gap-rich regions before interpreting.
 7. **State the limits of the dataset.** Five samples and a curated reference panel do not represent global HBV.
 
+## Practice
+
+You can check the numbers in this post against the committed results without rerunning anything: no reads are downloaded and no pipeline runs. Clone the repository and read the two summary tables and the tree file directly:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/hbv-genome-short-read-analysis
+```
+
+Coverage breadth and consensus `N` come from `results/downstream/sample_summary.tsv`; the variant totals against NC_003977.2 come from `results/downstream/variant_summary.tsv`; the branch support labels are stored in the tree file itself:
+
+```bash
+cut -f1,4,7 results/downstream/sample_summary.tsv
+cut -f1,8 results/downstream/variant_summary.tsv
+grep -o "100/100\|97.4/92\|28.5/61" results/downstream/hbv_phylogeny.treefile | sort | uniq -c
+```
+
+What the commands print on the committed results:
+
+| Check | Expected value |
+|---|---|
+| Breadth ≥10× / `N` | B2719/2015 100.0% / 0.0%; B575/2014 65.1% / 34.9%; the other samples between 83.1% and 99.5% |
+| Variants vs NC_003977.2 | 660, 571, 481, 123, 107 per sample — 1,942 in total, indel column 0 |
+| Tree support | six `100/100` labels (including the A clade and the monophyletic B and C), one `97.4/92` (B/C clade) and one `28.5/61` (the D pair) |
+
+*Table — What each check should print on the committed results. All three files are part of the [hbv-genome-short-read-analysis](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis) repository, so every number quoted in this post can be traced back to a file.*
+
 ## Reproduce and access
 
 The full analysis can be reproduced on the Omicslab platform. The upstream `nf-core/viralrecon` step runs as an analysis job; the alignment, phylogeny and variant annotation steps run in a version-pinned `pixi` environment. Public inputs, reference results and manifests are in the [vieomics/solutions repository](https://github.com/vieomics/solutions/tree/main/hbv-genome-short-read-analysis); the workspace can be reopened to inspect the data and results.

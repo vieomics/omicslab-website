@@ -31,6 +31,56 @@ Kết quả khớp toàn chiều dài, tương đồng cao có thể được hi
 
 Sự hiện diện của gene không phản ánh biểu hiện, mất porin, điều hòa bơm thải hay allele mới dưới ngưỡng báo cáo. Nó cũng không cho biết gene nằm trên plasmid hay nhiễm sắc thể, yếu tố quan trọng cho nguy cơ lan truyền, vốn cần phân tích plasmid riêng. Khi có kháng sinh đồ, chúng tôi đối chiếu với kiểu gene và báo điểm không khớp như một phát hiện.
 
+## Thực hành
+
+Mười bốn hit tìm kiếm trên bảng kháng thuốc nhỏ được lọc ở tương đồng 90% và độ phủ 80%, rồi rút về một kết quả cho mỗi gene.
+
+![Quy trình: contig đã lắp ráp được tìm trong cơ sở dữ liệu AMR, các hit được lọc theo tương đồng và độ phủ, báo cáo một kết quả cho mỗi gene](./imgs/amr-detection-workflow.svg)
+
+*Hình — Mọi bước từ contig đến kết quả báo cáo đều loại hit vì một lý do khác nhau, và lý do đó phải nằm cùng kết quả.*
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run amr
+```
+
+Đầu ra dự kiến:
+
+```text
+gene         contig     identity  coverage  intrinsic
+-----------  ---------  --------  --------  ---------
+blaTEM-1     contig_1   100.0     98        no
+blaCTX-M-15  contig_2   97.5      96        no
+tet(W)       contig_5   93.0      88        no
+vanA         contig_7   99.8      95        no
+ampC         contig_8   99.0      100       yes
+mcr-1        contig_10  98.6      93        no
+msrA         contig_11  94.4      90        no
+
+rejected_gene  reason
+-------------  ------------------
+blaOXA-1       identity 72.4 < 90
+tet(A)         coverage 62 < 80
+mecA           identity 88.9 < 90
+sul1           coverage 45 < 80
+qnrS1          coverage 79 < 80
+fosA           identity 84 < 90
+
+summary: 14 raw hits -> 8 pass thresholds -> 7 reported (1 duplicate removed)
+intrinsic, expected in this species: ampC
+```
+
+- Sáu hit trượt một ngưỡng, ba vì tương đồng và ba vì độ phủ, đó là lý do cả hai con số đều được ghi cho mỗi hit.
+- `blaTEM-1` xuất hiện trên hai contig và chỉ được báo một lần, từ contig có tương đồng 100%; nếu thiếu bước đó, số gene sẽ bị thổi phồng bởi một sai sót lắp ráp.
+- `ampC` vượt cả hai ngưỡng mà vẫn bị gắn cờ nội tại: một hit hoàn hảo không tự nó là bằng chứng về kháng thuốc thu nhận.
+- Ngưỡng ở đây là mặc định của ví dụ. Kết quả thật phải ghi chúng cùng phiên bản cơ sở dữ liệu, vì ngưỡng khác sẽ làm danh sách gene thay đổi.
+
+Ví dụ đầy đủ: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## Trên nền tảng
 
 Có thể chạy sàng lọc AMR cùng yếu tố độc lực và cụm gene sinh tổng hợp bằng [nf-core/funcscan](https://nf-co.re/funcscan). Trên Omicslab, quy trình chạy như tác vụ phân tích, phiên bản cơ sở dữ liệu lưu cùng kết quả để tái lập.

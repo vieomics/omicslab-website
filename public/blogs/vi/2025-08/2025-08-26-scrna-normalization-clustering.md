@@ -52,6 +52,46 @@ Khi mẫu được tạo ở ngày hoặc thiết bị khác nhau, các thành p
 
 Chúng tôi so sánh kết quả tích hợp có và không hiệu chỉnh ở mức marker, và giữ embedding không hiệu chỉnh để đối chiếu. Nếu một quần thể đã biết vẫn tách theo donor sau hiệu chỉnh, mức hiệu chỉnh là quá mạnh cho bộ dữ liệu đó.
 
+## Thực hành
+
+Ví dụ trong kho solutions áp phép biến đổi mặc định — đếm trên 10.000 (CP10K) rồi log1p — cho một ma trận tổng hợp 20 tế bào × 8 gene, rồi phân cụm các profile log bằng k-means thuần túy:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run normalize
+```
+
+Kết quả mong đợi:
+
+```text
+QC kept 18 cells; CP10K + log1p; k-means k=4
+
+cluster  cells
+      0  T01, T02, T03, T04, T05, T06, T07, D01
+      1  E01
+      2  B01, B02, B03, B04
+      3  M01, M02, M03, M04, M05
+
+mean log1p(CP10K) per cluster:
+gene          c0      c1      c2      c3
+PTPRC        8.0     4.7     8.1     7.9
+CD3D         8.3     0.0     1.1     0.8
+CD8A         7.0     0.0     0.0     0.8
+MS4A1        1.5     0.0     8.6     1.6
+LYZ          2.8     0.0     3.7     8.7
+EPCAM        0.0     9.1     0.0     0.0
+MT-CO1       6.6     7.0     6.8     6.8
+```
+
+- CP10K + log1p chỉ là vài dòng số học; k-means ở đây dùng khoảng cách Euclid trên toàn bộ gene, trong khi Scanpy dựng đồ thị lân cận trên các thành phần chính. Các bước trung gian khác nhau, nhưng ý định — so sánh tế bào trên một thang chung — thì không.
+- Lựa chọn resolution thấy được trong một dòng: với k=3, tế bào B và đơn nhân gộp thành một cụm vì profile log của chúng chia sẻ `PTPRC` và khác nhau chủ yếu ở `LYZ` so với `MS4A1`; với k=4 chúng tách ra. Nhiều cụm hơn không phải nhiều loại tế bào hơn.
+- E01 tạo thành một cụm chỉ có một tế bào. Một điểm ngoại lệ trong không gian đã chọn trở thành "quần thể" có nhãn — đúng dạng lỗi của resolution đặt quá cao.
+- Đổi một con số đếm trong `data/counts.csv` rồi chạy lại: một tế bào đơn lẻ nhảy cụm nhìn thấy trực tiếp. Với 10.000 tế bào, cùng chuyển động đó là thứ một phép biến đổi khác hay một số PC khác tạo ra.
+
+Ví dụ đầy đủ, gồm các bảng dữ liệu và định nghĩa task chính xác, nằm tại [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## Trên nền tảng
 
 `nf-core/scrnaseq` tạo ma trận đếm và báo cáo kiểm soát chất lượng — điểm khởi đầu cho các bước trên — cho 10x và các hóa học tương đương ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Chuẩn hóa, phân cụm và tích hợp được chạy như một phân tích riêng trong R hoặc Python, với tham số được ghi lại cùng đối tượng.

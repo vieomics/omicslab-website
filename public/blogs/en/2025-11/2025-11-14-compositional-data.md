@@ -41,6 +41,38 @@ Relative data can support statements about composition: this taxon forms a large
 
 *Table 1 — Common ways of handling sequencing abundance data and the limitation each one leaves in place.*
 
+## Practice
+
+The simulation keeps every absolute abundance under control, so what each transformation reports can be checked against the truth. Group B doubles taxon 1 in absolute terms; group C doubles every taxon — more biomass, no biology.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
+pixi install
+pixi run compositional   # or: python bin/compositional.py
+```
+
+Expected output:
+
+```text
+taxon   prop_A  prop_B  prop_C    clr_A   clr_B   clr_C
+t1        0.250   0.401   0.252     0.001  0.522  0.008
+t2        0.249   0.201   0.249    -0.002 -0.168 -0.005
+t3        0.251   0.199   0.251     0.004 -0.176  0.004
+t4        0.249   0.199   0.248    -0.002 -0.178 -0.006
+
+CLR gap A->B, t1-t2: 0.686 (expected ln 2 = 0.693)
+CLR gap A->B, t2-t3: 0.014 (expected 0.000, unchanged pair)
+prop gap A->B, t2-t3: -0.048 (proportions move although t2 and t3 did not change)
+```
+
+- Taxon 1 is the only one that changed in absolute terms in group B, and both views agree on that: its proportion rises and its CLR rises.
+- Taxa 2–4 did not change at all, yet their proportions fall from 0.25 to 0.20 — the closure forces them down when taxon 1 takes a larger share.
+- The CLR gap for the unchanged pair (t2–t3) is 0.014, close to 0: ratios between unchanged taxa are preserved, proportions are not.
+- Group C doubled every taxon and no method sees it: proportions and CLR are both flat from A to C. Relative data cannot report absolute change.
+
+Full example: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
 ## On the platform
 
 The `nf-core/ampliseq` pipeline ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)) produces amplicon sequence variant tables and taxonomic assignments from 16S or ITS data. The compositional analysis that follows is a separate decision: the pipeline supplies the table, not the interpretation.

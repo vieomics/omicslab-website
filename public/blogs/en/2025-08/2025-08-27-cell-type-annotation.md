@@ -60,6 +60,43 @@ We prefer a hierarchical label with an explicit level: `T cell` when the subtype
 
 For a figure, a marker table with expression values per cluster is more useful than a coloured UMAP alone, because the reader can check the claim. Where a subtype label matters for the conclusion, we confirm it with an independent modality — protein, spatial location or a targeted assay — rather than with a second clustering run on the same cells.
 
+## Practice
+
+The example in the solutions repository clusters a synthetic matrix of 20 cells and 8 genes, then scores each cluster against a marker table and keeps the best-scoring type — a minimal version of the dot-plot logic described above:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run annotate
+```
+
+Expected output:
+
+```text
+4 clusters scored against 6 markers
+
+cluster   n  best_match   score runner_up  truth_majority  agree
+      0   8  T cell         7.2 monocyte   T cell          yes
+      1   1  epithelial     9.1 monocyte   epithelial      yes
+      2   4  B cell         8.6 monocyte   B cell          yes
+      3   5  monocyte       8.7 B cell     monocyte        yes
+
+marker means per cluster (log1p CP10K):
+cluster    CD3D    CD8A    NKG7   MS4A1     LYZ   EPCAM
+      0     8.3     7.0     6.4     1.5     2.8     0.0
+      1     0.0     0.0     0.0     0.0     0.0     9.1
+      2     1.1     0.0     1.1     8.6     3.7     0.0
+      3     0.8     0.8     0.0     1.6     8.7     0.0
+```
+
+- Each label is an average over the cluster: the marker table shows `CD3D`/`CD8A`/`NKG7` high in cluster 0, `MS4A1` in cluster 2, `LYZ` in cluster 3, `EPCAM` in cluster 1 — a marker dot plot compressed into numbers.
+- Cluster 0 contains a T+B doublet, and the average still says "T cell" with a confident score. Single markers averaged over a mixed cluster are exactly the weak evidence the post describes; the score's confidence does not see the contamination.
+- Cluster 1 is one cell. The score is the highest in the table, but the support is a single barcode — a label at n=1 is a hypothesis, whatever the score says.
+- Delete a marker from `data/markers.csv` and rerun: how much a label depends on one gene becomes visible in seconds, which is what a reference change does to a transferred annotation.
+
+The full example, including the data tables and the exact task definitions, is at [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## On the platform
 
 Annotation starts from the count matrix and quality-control outputs produced by `nf-core/scrnaseq`, which handles barcode processing, alignment and per-sample metrics for 10x and similar chemistries ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). The labelling itself is run separately, with the reference atlas and the marker panel recorded so that the labels can be re-derived.

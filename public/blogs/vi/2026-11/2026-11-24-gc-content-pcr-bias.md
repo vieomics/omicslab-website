@@ -52,6 +52,37 @@ Các công cụ như `computeGCBias` và `correctGCBias` trong deepTools có hi�
 
 Dịch chuyển GC không tự động là nhiễm, và profile GC phẳng không tự động là sạch. Giải trình tự amplicon, mẫu metagenome và sinh vật có thành phần base cực đoan đều tạo ra phân bố khác mặc định. Câu hỏi hữu ích là kiểu GC quan sát được có khớp với điều thư viện và mẫu được kỳ vọng tạo ra hay không.
 
+## Thực hành
+
+Bốn read nhúng dài 10 bp có thành phần chủ ý khác nhau, và script báo GC theo từng read và cho toàn bộ:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/gc_content.py
+```
+
+Đầu ra dự kiến:
+
+```text
+read   length  GC  GC%
+read1  10      6   60.0%
+read2  10      0   0.0%
+read3  10      6   60.0%
+read4  10      5   50.0%
+
+overall: 17/40 bases GC = 42.5%
+```
+
+Cần chú ý:
+
+- GC theo read trải từ 0–60% trong khi giá trị tổng thể là 42.5%: trung bình che mất độ phân tán, cả hai chiều.
+- Các read cùng độ dài và chỉ khác thành phần, nên độ phân tán đến từ trình tự, không từ độ dài.
+- Phân bố dịch khỏi kỳ vọng là cớ để so với hệ tham chiếu và các thư viện khác, không phải chẩn đoán nhiễm.
+- Thiên lệch PCR tác động lên fragment trước khi chúng thành read, nên read phủ vùng giàu GC thừa hưởng GC của vùng đó.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Aird, D., Ross, M. G., Chen, W.-S. et al. (2011). Analyzing and minimizing PCR amplification bias in Illumina sequencing libraries. *Genome Biology*, 12, R18. [doi:10.1186/gb-2011-12-2-r18](https://doi.org/10.1186/gb-2011-12-2-r18)

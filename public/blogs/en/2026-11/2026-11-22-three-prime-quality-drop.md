@@ -48,6 +48,41 @@ Trimming the low-quality tail removes bases that are more likely to be wrong, wh
 
 If the decline starts unusually early, trimming treats the symptom. The library, the loading concentration or the instrument run is the place to look, and a repeat run may be cheaper than compensating downstream.
 
+## Practice
+
+Four embedded 8 bp reads fall from Q40 to Q20 towards their 3′ ends, and the script averages every position across the reads:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/quality_profile.py
+```
+
+Expected output:
+
+```text
+pos  mean Q
+1    40.0
+2    40.0
+3    40.0
+4    35.0
+5    35.0
+6    35.0
+7    30.0
+8    30.0
+
+4 reads x 8 bp, overall mean Q 35.6
+```
+
+What to look for:
+
+- The profile is highest at the start and declines towards the 3′ end — the shape expected from phasing and signal decay.
+- The decline is stepped here because only two of the four reads drop; on real data it is gradual and the spread between reads widens with it.
+- A sharp drop at a fixed early position would point at adapter read-through, not at the general slope.
+- The overall mean (35.6) hides where the decline happens; the per-position profile is the thing to plot and to compare between samples.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Bentley, D. R., Balasubramanian, S., Swerdlow, H. P. et al. (2008). Accurate whole human genome sequencing using reversible terminator chemistry. *Nature*, 456, 53–59. [doi:10.1038/nature07517](https://doi.org/10.1038/nature07517)

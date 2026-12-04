@@ -47,6 +47,42 @@ Sun và cộng sự đã so hồ sơ dự đoán với hồ sơ đo được tr�
 
 Chúng tôi mô tả các đầu ra này là tiềm năng chức năng dự đoán, không bao giờ là hoạt động hay dòng chuyển hóa. Phần phương pháp nêu tên công cụ và phiên bản, cơ sở dữ liệu hoặc tập huấn luyện, loại feature đầu vào, và điểm lân cận gần nhất có trọng số nếu công cụ báo cáo. Khi có bộ dữ liệu shotgun từ cùng mẫu, chúng tôi so hai bên và báo mức đồng thuận thay vì chọn kết quả thuận tiện hơn. Phát biểu về việc quần xã đang làm gì cần dữ liệu biểu hiện hoặc chất chuyển hóa, và ngay cả khi có, bước từ tiềm năng sang hoạt động vẫn là suy luận.
 
+## Thực hành
+
+Một bảng pathway dự đoán là độ phong phú taxon nhân với nội dung gene được giả định. Ví dụ giữ sáu amplicon và một bảng nhỏ genus-to-pathway, trong đó một genus mượn hồ sơ của họ hàng gần nhất và một genus không có tham chiếu nào.
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-16s-mag
+pixi install
+pixi run picrust
+```
+
+Kết quả dự kiến:
+
+```text
+reads in ASV table	3750
+covered by reference	3600	96.0%
+  via borrowed profile	400	11.1% of covered
+no reference, dropped	150	4.0%
+
+pathway	predicted_copies	borrowed_pct	taxa
+Glycolysis I	42000	11.4	Bacteroides,Enterobacter<-Escherichia,Escherichia,Lactobacillus,Salmonella
+Lipopolysaccharide biosynthesis	21600	0.0	Escherichia
+TCA cycle VIII	19200	16.7	Enterobacter<-Escherichia,Escherichia,Salmonella
+Flagellar assembly	17600	0.0	Salmonella
+Starch and sucrose metabolism	12600	0.0	Bacteroides
+Pentose phosphate pathway	2700	0.0	Lactobacillus
+# dropped: Cloacibacillus carries 150 reads (4.0%) and no reference row
+```
+
+- Chuyển hóa cốt lõi là phần ổn định của giả định: Glycolysis I tổng cộng 42.000 bản sao dự đoán, và chỉ 11,4% trong đó đến từ hồ sơ Enterobacter mượn của Escherichia.
+- Flagellar assembly và sinh tổng hợp LPS chỉ tồn tại với các genus có dòng trực tiếp. Chức năng phụ trợ là chỗ giả định yếu nhất, và không có gì trong bảng cảnh báo khoảng trống đó.
+- Cloacibacillus mang 150 đoạn đọc (4,0%) và không có dòng tham chiếu, nên không đóng góp vào pathway nào — dự đoán lặng lẽ bỏ đi thay vì thừa nhận, và chỉ chú thích cuối mới nói điều đó.
+- Mọi con số ở đây là tiềm năng chức năng, không phải hoạt động: không dòng nào khẳng định quần xã biểu hiện pathway này, và cần một hồ sơ shotgun để kiểm tra.
+
+Ví dụ đầy đủ: [metagenomics-16s-mag](https://github.com/vieomics/solutions/tree/main/metagenomics-16s-mag).
+
 ## Trên nền tảng
 
 Bước xử lý amplicon để làm đầu vào cho PICRUSt2 chạy qua [nf-core/ampliseq](https://nf-co.re/ampliseq), quy trình tạo bảng ASV và trình tự đại diện mà công cụ cần. Khi dự án có thể giải trình tự shotgun, [nf-core/taxprofiler](https://nf-co.re/taxprofiler) cung cấp hồ sơ phân loại và chức năng đo được, và chúng tôi dùng bảng dự đoán chỉ để đối chiếu.

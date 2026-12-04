@@ -35,6 +35,42 @@ A module score is the fraction of its KOs that were found. This is more informat
 
 For metagenomes, pathway abundance inherits the biases of taxonomic profiling and sequencing depth. Normalisation and compositionality need to be handled explicitly, and a difference at pathway level can be driven by a single organism. We treat pathway comparisons as hypotheses to be checked against the gene tables.
 
+## Practice
+
+KO assignments for sixteen predicted genes are mapped onto three pathways, and completeness is scored as found over required.
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/metagenomics-functional
+pixi install
+pixi run kegg
+```
+
+Expected output:
+
+```text
+pathway                    found  required  completeness
+-------------------------  -----  --------  ------------
+map00010 glycolysis        5      6         83%
+map00020 citrate cycle     4      6         67%
+map00530 LPS biosynthesis  2      4         50%
+
+genes: 16 | KO assigned: 13 (81%) | assigned KO in these pathways: 11
+assigned KO outside these pathways: K01772, K02015
+missing: map00010 glycolysis (K01681)
+missing: map00020 citrate cycle (K01682, K03885)
+missing: map00530 LPS biosynthesis (K02528, K04744)
+```
+
+- Completeness is a ratio with a named gap: 83% is missing K01681, 67% is missing K01682 and K03885, 50% is missing K02528 and K04744.
+- Thirteen of sixteen proteins received a KO (81%), so every score describes a partial annotation, and two assigned KOs fall outside these three pathways.
+- The 67% module is two missing genes, the pattern the post attributes to contig breaks rather than to a lost function.
+- Nothing here is expression or flux: the script counts genes, and even a complete module would be a statement about capacity.
+
+Full example: [metagenomics-functional](https://github.com/vieomics/solutions/tree/main/metagenomics-functional).
+
 ## On the platform
 
 Functional annotation for assembled genomes and MAGs can be run with [nf-core/mag](https://nf-co.re/mag), which includes KO-based profiling among its downstream steps. On Omicslab it runs as an analysis job, with the gene tables kept alongside the results.

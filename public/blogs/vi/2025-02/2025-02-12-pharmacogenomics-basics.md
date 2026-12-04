@@ -53,6 +53,36 @@ Một báo cáo hữu ích nêu gene, phiên bản định nghĩa allele, diplot
 
 Báo cáo là công cụ hỗ trợ diễn giải, không phải đơn thuốc. Sử dụng lâm sàng cần phòng xét nghiệm được công nhận, ngưỡng đã xác nhận và tuân thủ quy định địa phương; tại Việt Nam, xét nghiệm được quản lý bởi Bộ Y tế, và công nhận ISO 15189 là tiêu chuẩn chất lượng được thừa nhận cho phòng xét nghiệm y khoa. Xét nghiệm xác nhận là phù hợp khi kết quả không khớp với bối cảnh lâm sàng hoặc khi nghi ngờ một allele cấu trúc.
 
+## Thực hành
+
+Ví dụ phân giải ba diplotype — `CYP2C19 *1/*2`, `CYP2D6 *4/*10` và `DPYD *1/*2A` — từ bảng star allele mười dòng thành tổng hoạt tính và kiểu hình chuyển hóa.
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run pgx
+```
+
+Dự kiến — mỗi lời gọi một dòng:
+
+| GENE | DIPLOTYPE | ALLELES | ACTIVITY | PHENOTYPE |
+|---|---|---|---|---|
+| CYP2C19 | *1/*2 | *1=normal, *2=loss_of_function | 1 | intermediate metabolizer |
+| CYP2D6 | *4/*10 | *4=loss_of_function, *10=decreased_function | 0.5 | intermediate metabolizer |
+| DPYD | *1/*2A | *1=normal, *2A=loss_of_function | 1 | intermediate metabolizer |
+
+*Dự kiến của `pixi run pgx` — `activity = sum of the two allele activities (simplified CPIC-style)`.*
+
+- Việc tra cứu là theo từng allele, không theo từng biến thể: `*10` được định nghĩa bởi tập biến thể riêng của nó, và diplotype là cặp star allele mà xét nghiệm báo cáo.
+- Hoạt tính là cộng dồn: một bản sao mất chức năng làm giảm điểm một nửa, hai bản sao kém chức năng ở CYP2D6 để lại 0.5, và cùng một tổng có thể nảy sinh từ các cặp allele khác nhau.
+- Ngưỡng kiểu hình là mô hình giảng dạy CPIC-style đơn giản — báo cáo thực tế dùng bảng CPIC/DPWG theo từng gene, và cùng một diplotype không được diễn giải giống nhau ở mọi gene.
+- Cả ba ví dụ đều được gọi là `intermediate metabolizer`, đó là nhắc nhở rằng nhãn kiểu hình nén một dải hoạt tính, không phải một đo lường tốc độ enzyme.
+
+Ví dụ đầy đủ: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## Trên nền tảng
 
 `nf-core/sarek` tạo các lời gọi biến thể dòng mầm có thể làm đầu vào cho diễn giải dược di truyền, và pipeline được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Việc gán allele sao là một bước riêng, thực hiện bằng công cụ chuyên dụng như PharmCAT; allele cấu trúc ở CYP2D6 có thể cần xét nghiệm số bản sao hoặc reads dài. Trên Omicslab, sarek chạy như một tác vụ phân tích, và phần diễn giải dược di truyền được xem xét riêng thay vì báo cáo tự động.
