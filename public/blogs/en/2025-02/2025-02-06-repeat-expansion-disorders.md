@@ -65,11 +65,11 @@ pixi install
 pixi run serve
 ```
 
-Open `http://localhost:8000/?locus=chr4:3,074,850-3,074,960` for the HTT CAG repeat:
+Open `http://localhost:8000/?locus=chrX:147,911,950-147,912,160` for the FMR1 CGG repeat — the case where short reads do not cope well:
 
-![IGV Web with Illumina, MGI, ONT and PacBio tracks at the HTT CAG repeat](./imgs/repeat-expansion-igv-htt.png)
+![IGV Web at the FMR1 CGG repeat: Illumina and MGI coverage dips, ONT and PacBio read across](./imgs/repeat-expansion-igv-fmr1.png)
 
-*Figure 3 — The HTT CAG repeat in IGV Web. The sequence ruler contains the CAG tract; the four tracks show how each technology covers it. GIAB HG002 is a normal control, so this is an inspection pattern, not a genotype.*
+*Figure 3 — FMR1 in IGV Web. The GC-rich CGG repeat produces a coverage dip in the Illumina and MGI tracks, while the ONT and PacBio reads cross the repeat. The HTT preset (`chr4:3,074,850-3,074,960`) is a normal CAG control for comparison.*
 
 Switch to the BAT-25 mononucleotide repeat with `?locus=chr4:55,598,000-55,598,100`:
 

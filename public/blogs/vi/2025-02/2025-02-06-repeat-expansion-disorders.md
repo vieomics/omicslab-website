@@ -65,11 +65,11 @@ pixi install
 pixi run serve
 ```
 
-Mở `http://localhost:8000/?locus=chr4:3,074,850-3,074,960` cho đoạn lặp CAG của HTT:
+Mở `http://localhost:8000/?locus=chrX:147,911,950-147,912,160` cho đoạn lặp CGG của FMR1 — trường hợp reads ngắn không xử lý tốt:
 
-![IGV Web với các track Illumina, MGI, ONT và PacBio tại đoạn lặp CAG của HTT](./imgs/repeat-expansion-igv-htt.png)
+![IGV Web tại đoạn lặp CGG của FMR1: độ phủ Illumina và MGI giảm, ONT và PacBio băng qua](./imgs/repeat-expansion-igv-fmr1.png)
 
-*Hình 3 — Đoạn lặp CAG của HTT trong IGV Web. Thước trình tự chứa đoạn CAG; bốn track cho thấy mỗi công nghệ phủ vùng này thế nào. GIAB HG002 là mẫu đối chứng bình thường, nên đây là cách xem bằng chứng, không phải kiểu gene.*
+*Hình 3 — FMR1 trong IGV Web. Đoạn lặp CGG giàu GC tạo ra vùng giảm phủ ở track Illumina và MGI, trong khi reads ONT và PacBio băng qua đoạn lặp. Preset HTT (`chr4:3,074,850-3,074,960`) là đối chứng CAG bình thường để so sánh.*
 
 Chuyển sang đoạn lặp mononucleotide BAT-25 bằng `?locus=chr4:55,598,000-55,598,100`:
 
