@@ -68,3 +68,5 @@ After trimming, check the length distribution again. If the trimmed reads are mu
 - Bolger, A. M., Lohse, M. & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. *Bioinformatics*, 30, 2114–2120. [doi:10.1093/bioinformatics/btu170](https://doi.org/10.1093/bioinformatics/btu170)
 - Martin, M. (2011). Cutadapt removes adapter sequences from high-throughput sequencing reads. *EMBnet.journal*, 17, 10–12. [doi:10.14806/ej.17.1.200](https://doi.org/10.14806/ej.17.1.200)
 - Head, S. R., Komori, H. K., LaMere, S. A. et al. (2014). Library construction for next-generation sequencing: overviews and challenges. *BioTechniques*, 56, 61–77. [doi:10.2144/000114133](https://doi.org/10.2144/000114133)
+
+- Cover image: [Agarose gel with DNA ladders on a UV transilluminator](https://commons.wikimedia.org/wiki/File:Agarose_gel_with_DNA_ladders_on_a_UV_transilluminator.jpg) — Joseph Elsbernd, Wikimedia Commons, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0), cropped and resized

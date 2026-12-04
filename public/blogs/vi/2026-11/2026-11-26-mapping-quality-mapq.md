@@ -52,3 +52,5 @@ MAPQ cũng không phải chất lượng base và không phải điểm chất l
 - Li, H., Handsaker, B., Wysoker, A. et al. (2009). The Sequence Alignment/Map format and SAMtools. *Bioinformatics*, 25, 2078–2079. [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)
 - Li, H. (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. *arXiv*, 1303.3997. [arxiv.org/abs/1303.3997](https://arxiv.org/abs/1303.3997)
 - Danecek, P., Bonfield, J. K., Liddle, J. et al. (2021). Twelve years of SAMtools and BCFtools. *GigaScience*, 10, giab008. [doi:10.1093/gigascience/giab008](https://doi.org/10.1093/gigascience/giab008)
+
+- Ảnh bìa: [Human karyotype diagram showing autosomes and sex chromosomes](https://commons.wikimedia.org/wiki/File:Human_karyotype_diagram_showing_autosomes_and_sex_chromosomes_-_NHGRI.jpg) — National Human Genome Research Institute (NHGRI), Wikimedia Commons, phạm vi công cộng

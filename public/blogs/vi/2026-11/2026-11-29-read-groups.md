@@ -71,3 +71,5 @@ Read group là metadata, không phải phép hiệu chỉnh. Nó không loại d
 - Li, H., Handsaker, B., Wysoker, A. et al. (2009). The Sequence Alignment/Map format and SAMtools. *Bioinformatics*, 25, 2078–2079. [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)
 - Van der Auwera, G. A., Carneiro, M. O., Hartl, C. et al. (2013). From FastQ data to high-confidence variant calls: the Genome Analysis Toolkit best practices pipeline. *Current Protocols in Bioinformatics*, 43, 11.10.1–11.10.33. [doi:10.1002/0471250953.bi1110s43](https://doi.org/10.1002/0471250953.bi1110s43)
 - Broad Institute (n.d.). GATK documentation: read groups. [gatk.broadinstitute.org](https://gatk.broadinstitute.org/hc/en-us/articles/360035890671-Read-groups)
+
+- Ảnh bìa: [Illumina NovaSeq 6000 flow cell](https://commons.wikimedia.org/wiki/File:Illumina_NovaSeq_6000_flow_cell.jpg) — Cirosantilli2, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0); đã cắt và đổi kích thước

@@ -50,3 +50,5 @@ Nếu độ giảm bắt đầu sớm bất thường, cắt tỉa chỉ chữa 
 - Fuller, C. W., Middendorf, L. R., Benner, S. A. et al. (2009). The challenges of sequencing by synthesis. *Nature Biotechnology*, 27, 1013–1023. [doi:10.1038/nbt.1585](https://doi.org/10.1038/nbt.1585)
 - Kircher, M., Stenzel, U. & Kelso, J. (2009). Improved base calling for the Illumina Genome Analyzer using machine learning strategies. *Genome Biology*, 10, R83. [doi:10.1186/gb-2009-10-8-r83](https://doi.org/10.1186/gb-2009-10-8-r83)
 - Ledergerber, C. & Dessimoz, C. (2011). Base-calling for next-generation sequencing platforms. *Briefings in Bioinformatics*, 12, 489–497. [doi:10.1093/bib/bbq077](https://doi.org/10.1093/bib/bbq077)
+
+- Ảnh bìa: [Illumina MiSeq sequencer](https://commons.wikimedia.org/wiki/File:Illumina_MiSeq_sequencer.jpg) — Konrad Förstner, Wikimedia Commons, [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en)

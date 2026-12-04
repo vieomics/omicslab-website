@@ -51,3 +51,5 @@ Kích thước đoạn chèn không phải chiều dài read và không phải �
 - Li, H., Handsaker, B., Wysoker, A. et al. (2009). The Sequence Alignment/Map format and SAMtools. *Bioinformatics*, 25, 2078–2079. [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)
 - Broad Institute (n.d.). Picard toolkit: CollectInsertSizeMetrics. [broadinstitute.github.io/picard](https://broadinstitute.github.io/picard/command-line-overview.html#CollectInsertSizeMetrics)
 - Medvedev, P., Stanciu, M. & Brudno, M. (2009). Computational methods for discovering structural variation with next-generation sequencing. *Nature Methods*, 6, S13–S20. [doi:10.1038/nmeth.1374](https://doi.org/10.1038/nmeth.1374)
+
+- Ảnh bìa: [Agarose gel with DNA ladders](https://commons.wikimedia.org/wiki/File:Agarose_gel_with_DNA_ladders.jpg) — Joseph Elsbernd, Wikimedia Commons, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0); đã cắt và đổi kích thước

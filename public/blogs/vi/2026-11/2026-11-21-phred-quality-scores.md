@@ -48,3 +48,5 @@ Cũng nên nói rõ đang báo con số nào: chất lượng trung bình trên 
 - Ewing, B. & Green, P. (1998). Base-calling of automated sequencer traces using phred. II. Error probabilities. *Genome Research*, 8, 186–194. [doi:10.1101/gr.8.3.186](https://doi.org/10.1101/gr.8.3.186)
 - Illumina (2011). Quality scores for next-generation sequencing. Technical note. [www.illumina.com](https://www.illumina.com/documents/products/technotes/technote_Q-Scores.pdf)
 - Ledergerber, C. & Dessimoz, C. (2011). Base-calling for next-generation sequencing platforms. *Briefings in Bioinformatics*, 12, 489–497. [doi:10.1093/bib/bbq077](https://doi.org/10.1093/bib/bbq077)
+
+- Ảnh bìa: [Phred Figure 1](https://commons.wikimedia.org/wiki/File:Phred_Figure_1.jpg) — Phred authors, Wikimedia Commons, phạm vi công cộng

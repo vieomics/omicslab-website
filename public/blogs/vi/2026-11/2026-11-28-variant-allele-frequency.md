@@ -53,3 +53,5 @@ VAF là một con số hữu ích và yếu khi đứng một mình. Nó trở n
 - Koboldt, D. C., Zhang, Q., Larson, D. E. et al. (2012). VarScan 2: somatic mutation and copy number alteration discovery in cancer by exome sequencing. *Genome Research*, 22, 568–576. [doi:10.1101/gr.129684.111](https://doi.org/10.1101/gr.129684.111)
 - Van Loo, P., Nordgard, S. H., Lingjærde, O. C. et al. (2010). Allele-specific copy number analysis of tumors. *PNAS*, 107, 16910–16915. [doi:10.1073/pnas.1009843107](https://doi.org/10.1073/pnas.1009843107)
 - Strom, S. P. (2016). Current practices and guidelines for clinical next-generation sequencing oncology testing. *Cancer Biology & Medicine*, 13, 3–11. [doi:10.20892/j.issn.2095-3941.2016.0004](https://doi.org/10.20892/j.issn.2095-3941.2016.0004)
+
+- Ảnh bìa: [Clonal evolution and development of tumor heterogeneity](https://commons.wikimedia.org/wiki/File:Clonal_evolution_and_development_of_tumor_heterogeneity.png) — El-Sayes, N., Vito, A. & Mossman, K., Wikimedia Commons, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0); đã cắt và đổi kích thước

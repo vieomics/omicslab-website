@@ -52,3 +52,5 @@ Cùng lưu ý đó áp dụng cho công cụ đánh giá độ đầy đủ. Ph�
 - Gurevich, A., Saveliev, V., Vyahhi, N. & Tesler, G. (2013). QUAST: quality assessment tool for genome assemblies. *Bioinformatics*, 29, 1072–1075. [doi:10.1093/bioinformatics/btt086](https://doi.org/10.1093/bioinformatics/btt086)
 - Salzberg, S. L., Phillippy, A. M., Zimin, A. et al. (2012). GAGE: a critical evaluation of genome assemblies and assembly algorithms. *Genome Research*, 22, 557–567. [doi:10.1101/gr.131383.111](https://doi.org/10.1101/gr.131383.111)
 - Miller, J. R., Koren, S. & Sutton, G. (2010). Assembly algorithms for next-generation sequencing data. *Genomics*, 95, 315–327. [doi:10.1016/j.ygeno.2010.03.001](https://doi.org/10.1016/j.ygeno.2010.03.001)
+
+- Ảnh bìa: [Whole genome sequencing process](https://commons.wikimedia.org/wiki/File:Whole_genome_sequencing_process.jpg) — Centers for Disease Control and Prevention, Wikimedia Commons, phạm vi công cộng

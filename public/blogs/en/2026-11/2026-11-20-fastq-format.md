@@ -57,3 +57,5 @@ For small examples, writing FASTQ by hand is fine. For real data, validate the r
 - Cock, P. J. A., Antao, T., Chang, J. T. et al. (2009). Biopython: freely available Python tools for computational molecular biology and bioinformatics. *Bioinformatics*, 25, 1422–1423. [doi:10.1093/bioinformatics/btp163](https://doi.org/10.1093/bioinformatics/btp163)
 - Shen, W., Le, S., Li, Y. & Hu, F. (2016). SeqKit: a cross-platform and ultrafast toolkit for FASTA/Q file manipulation. *PLOS ONE*, 11, e0163962. [doi:10.1371/journal.pone.0163962](https://doi.org/10.1371/journal.pone.0163962)
 - Andrews, S. FastQC: a quality control tool for high throughput sequence data. [bioinformatics.babraham.ac.uk/projects/fastqc](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/)
+
+- Cover image: [Sanger sequencing read display](https://commons.wikimedia.org/wiki/File:Sanger_sequencing_read_display.png) — Loris, Wikimedia Commons, public domain

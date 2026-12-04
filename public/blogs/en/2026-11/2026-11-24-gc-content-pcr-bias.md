@@ -54,3 +54,5 @@ A GC shift is not automatically contamination, and a flat GC profile is not auto
 - Benjamini, Y. & Speed, T. P. (2012). Summarizing and correcting the GC content bias in high-throughput sequencing. *Nucleic Acids Research*, 40, e72. [doi:10.1093/nar/gks001](https://doi.org/10.1093/nar/gks001)
 - Ross, M. G., Russ, C., Costello, M. et al. (2013). Characterizing and measuring bias in sequence data. *Genome Biology*, 14, R51. [doi:10.1186/gb-2013-14-5-r51](https://doi.org/10.1186/gb-2013-14-5-r51)
 - Ramírez, F., Dündar, F., Diehl, S., Grüning, B. A. & Manke, T. (2014). deepTools: a flexible platform for exploring deep-sequencing data. *Nucleic Acids Research*, 42, W187–W191. [doi:10.1093/nar/gku365](https://doi.org/10.1093/nar/gku365)
+
+- Cover image: [PCR machine](https://commons.wikimedia.org/wiki/File:PCR_machine.jpg) — Tinojasontran, Wikimedia Commons, public domain
