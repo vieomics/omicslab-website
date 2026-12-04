@@ -66,6 +66,39 @@ The first command shows the declared groups; the second shows the `RG:Z:` tag on
 
 A read group is metadata, not a correction. It does not remove duplicates, fix base qualities or merge lanes. It tells the tools what the data is, so that the tools can apply the right model. The information has to be correct for that to help.
 
+## Practice
+
+The script parses three embedded `@RG` header lines and lists the sample, library and platform unit behind each group:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/read_groups.py
+```
+
+Expected output:
+
+```text
+ID     SM       LB    PL        PU
+lane1  sampleA  libA  ILLUMINA  flowcell1.lane1
+lane2  sampleA  libA  ILLUMINA  flowcell1.lane2
+lane3  sampleB  libB  ILLUMINA  flowcell2.lane1
+
+read groups:     3
+samples (SM):    sampleA, sampleB
+libraries (LB):  libA, libB
+platform units (PU): 3
+```
+
+What to look for:
+
+- Two read groups share `SM:sampleA`: two lanes merged into one sample, which is what a caller expects.
+- The `ID` values are unique; a duplicate `ID` after merging is one of the common mistakes.
+- Both sampleA groups share `LB:libA`, so their errors and duplicates are modelled together.
+- `PU` still separates the lanes, so lane-specific effects stay visible after merging.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Li, H., Handsaker, B., Wysoker, A. et al. (2009). The Sequence Alignment/Map format and SAMtools. *Bioinformatics*, 25, 2078–2079. [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)

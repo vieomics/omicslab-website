@@ -47,6 +47,40 @@ MAPQ cũng không phải chất lượng base và không phải điểm chất l
 - Xem các vùng MAPQ thấp trước khi diễn giải độ sâu hoặc lời gọi ở đó.
 - Không so MAPQ giữa các aligner mà không kiểm tra cách mỗi công cụ định nghĩa nó.
 
+## Thực hành
+
+Chín dòng căn chỉnh nhúng mang MAPQ từ 0 đến 60, và script đếm theo các bin rồi áp một ngưỡng:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/mapq_summary.py
+```
+
+Đầu ra dự kiến:
+
+```text
+alignments: 9
+
+MAPQ bin  count  percent
+0         2      22.2%
+1-9       1      11.1%
+10-29     2      22.2%
+30-59     1      11.1%
+60        3      33.3%
+
+alignments with MAPQ >= 20: 5/9 (55.6%)
+```
+
+Cần chú ý:
+
+- Hai căn chỉnh nằm ở MAPQ 0: vị trí mơ hồ chứ không phải read kém — đúng thứ mà repeat tạo ra.
+- Lọc ở MAPQ 20 giữ 5/9; cùng các căn chỉnh ở ngưỡng 0 giữ cả 9, nên độ sâu và số biến thể đổi theo ngưỡng.
+- MAPQ 60 là mức trần của BWA-MEM, không phải trần phổ biến; 60 từ aligner khác là một thang khác.
+- MAPQ diễn tả độ tin cậy về vị trí, không phải chất lượng base — hai thứ được lọc riêng nhau.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Li, H., Handsaker, B., Wysoker, A. et al. (2009). The Sequence Alignment/Map format and SAMtools. *Bioinformatics*, 25, 2078–2079. [doi:10.1093/bioinformatics/btp352](https://doi.org/10.1093/bioinformatics/btp352)

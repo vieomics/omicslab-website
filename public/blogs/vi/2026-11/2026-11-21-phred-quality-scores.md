@@ -46,6 +46,40 @@ Cắt tỉa ở Q20 hoặc Q30 là mặc định hợp lý trong nhiều pipelin
 
 Cũng nên nói rõ đang báo con số nào: chất lượng trung bình trên toàn bộ base, trung bình trên các read giữ lại, hay tỉ lệ base trên Q30. Đây là các tóm tắt khác nhau và chúng có thể đi theo hướng khác nhau sau khi cắt tỉa.
 
+## Thực hành
+
+Bản script đổi thang Q10–Q40 sang xác suất lỗi, rồi giải mã một chuỗi chất lượng theo cách một trình đọc FASTQ làm:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/phred.py
+```
+
+Đầu ra dự kiến:
+
+```text
+score  P(error)  accuracy
+Q10    0.1        90.00%
+Q20    0.01       99.00%
+Q30    0.001      99.90%
+Q40    0.0001     99.99%
+
+quality string: IIII5555####
+base Q:         40 40 40 40 20 20 20 20 2 2 2 2
+mean Q:         20.7
+bases >= Q30:   4/12 (33.3%)
+```
+
+Cần chú ý:
+
+- Mỗi mười điểm Q chia xác suất lỗi cho mười: Q20 là 1 lỗi trên 100, Q30 là 1 trên 1.000.
+- Ký tự là ASCII trừ 33: `I` (73) là Q40, `5` (53) là Q20, `#` (35) là Q2 — thang bắt đầu ở Q2, không phải Q0.
+- Q trung bình (20.7) và tỉ lệ base trên Q30 (33.3%) tóm tắt cùng mười hai base theo hai cách khác nhau; hãy nói rõ đang báo con số nào.
+- Base Q30 có 99.9% khả năng đúng theo mô hình của bộ gọi base, không phải được bảo đảm đúng.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Ewing, B., Hillier, L., Wendl, M. C. & Green, P. (1998). Base-calling of automated sequencer traces using phred. I. Accuracy assessment. *Genome Research*, 8, 175–185. [doi:10.1101/gr.8.3.175](https://doi.org/10.1101/gr.8.3.175)

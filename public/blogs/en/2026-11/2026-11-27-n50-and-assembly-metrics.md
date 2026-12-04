@@ -47,6 +47,35 @@ A bacterial isolate with a 5 Mb genome and an N50 of 2.5 Mb is a different resul
 
 The same caution applies to completeness tools. BUSCO percentages and N50 answer different questions: one asks whether expected genes are present, the other asks how the sequence is arranged. Neither replaces the other, and neither replaces a reference comparison when one is available.
 
+## Practice
+
+The script builds the four-contig assembly from the worked example — 4, 3, 2 and 1 kb — and computes N50 and L50:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/n50.py
+```
+
+Expected output:
+
+```text
+contigs:      4
+total length: 10000 bp
+largest:      4000 bp
+N50:          3000 bp
+L50:          2 contigs (half of the assembly is 5000 bp)
+```
+
+What to look for:
+
+- N50 is 3000 bp and L50 is 2: the running total passes 5 kb at the 3 kb contig, the arithmetic shown above.
+- Total length and contig count travel with N50 — dropping the short contigs would raise N50 and lower the total.
+- The mean contig length is 2500 bp, below the N50: N50 is length-weighted, not an average.
+- Nothing here says the contigs are correct; genome fraction and mismatch counts need a reference.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Gurevich, A., Saveliev, V., Vyahhi, N. & Tesler, G. (2013). QUAST: quality assessment tool for genome assemblies. *Bioinformatics*, 29, 1072–1075. [doi:10.1093/bioinformatics/btt086](https://doi.org/10.1093/bioinformatics/btt086)

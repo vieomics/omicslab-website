@@ -60,6 +60,51 @@ The header carries the read identity and, for paired-end data, the mate number. 
 
 For small examples, writing FASTQ by hand is fine. For real data, validate the record structure once at the start of the pipeline and fail early if it does not hold.
 
+## Practice
+
+The example parses three embedded 16 bp records and prints each one back the way a parser sees it, so the four-line structure is visible line by line.
+
+![Workflow: generated FASTQ, metric script, table](./imgs/fundamental-workflow.svg)
+
+*Figure — The example in three steps: a three-record FASTQ is embedded in the script, parsed four lines at a time, and printed as headers, sequences and quality strings.*
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/inspect_fastq.py
+```
+
+Expected output:
+
+```text
+--- record 1
+header   A00123:45:H7G2LDSX2:1:1101:1000:2000 1:N:0:ACGTACGT
+sequence GCTAAAGACAATTACA
+quality  IIIIIIIIIIIIIIII
+length   16 bp
+--- record 2
+header   A00123:45:H7G2LDSX2:1:1101:1001:2001 1:N:0:ACGTACGT
+sequence GATCACAGTCTACACT
+quality  55555IIIIIIIIIII
+length   16 bp
+--- record 3
+header   A00123:45:H7G2LDSX2:1:1101:1002:2002 1:N:0:ACGTACGT
+sequence AGATCGGAAGAGCACA
+quality  IIIIIIII########
+length   16 bp
+
+3 records; sequence and quality lengths match in all of them
+```
+
+What to look for:
+
+- The header is the only line starting with `@`; the separator stays a bare `+`.
+- Sequence and quality lines are both 16 characters — the length check most parsers run first.
+- In record 3 the quality falls to `#` (Q2) over the last six bases: one ASCII value per base, in sequence order.
+- A record with unequal lengths stops the parser instead of shifting every following record.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Cock, P. J. A., Antao, T., Chang, J. T. et al. (2009). Biopython: freely available Python tools for computational molecular biology and bioinformatics. *Bioinformatics*, 25, 1422–1423. [doi:10.1093/bioinformatics/btp163](https://doi.org/10.1093/bioinformatics/btp163)

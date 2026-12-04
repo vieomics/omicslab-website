@@ -47,6 +47,35 @@ Một isolate vi khuẩn với hệ gen 5 Mb và N50 2,5 Mb là kết quả khá
 
 Cùng lưu ý đó áp dụng cho công cụ đánh giá độ đầy đủ. Phần trăm BUSCO và N50 trả lời hai câu hỏi khác nhau: một cái hỏi các gen kỳ vọng có mặt không, cái kia hỏi trình tự được sắp xếp thế nào. Không cái nào thay thế cái kia, và khi có reference, cả hai không thay thế phép so với reference.
 
+## Thực hành
+
+Script dựng lắp ráp bốn contig từ ví dụ tính tay — 4, 3, 2 và 1 kb — rồi tính N50 và L50:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/n50.py
+```
+
+Đầu ra dự kiến:
+
+```text
+contigs:      4
+total length: 10000 bp
+largest:      4000 bp
+N50:          3000 bp
+L50:          2 contigs (half of the assembly is 5000 bp)
+```
+
+Cần chú ý:
+
+- N50 là 3000 bp và L50 là 2: tổng chạy qua 5 kb tại contig 3 kb — đúng phép tính ở trên.
+- Tổng độ dài và số contig đi kèm N50 — bỏ các contig ngắn sẽ nâng N50 và hạ tổng.
+- Độ dài trung bình contig là 2500 bp, thấp hơn N50: N50 có trọng số theo độ dài, không phải trung bình.
+- Không điều nào ở đây nói contig là đúng; genome fraction và số mismatch cần hệ tham chiếu.
+
+Ví dụ đầy đủ: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## Tài liệu tham khảo
 
 - Gurevich, A., Saveliev, V., Vyahhi, N. & Tesler, G. (2013). QUAST: quality assessment tool for genome assemblies. *Bioinformatics*, 29, 1072–1075. [doi:10.1093/bioinformatics/btt086](https://doi.org/10.1093/bioinformatics/btt086)

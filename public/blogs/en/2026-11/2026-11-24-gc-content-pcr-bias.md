@@ -52,6 +52,37 @@ Tools such as `computeGCBias` and `correctGCBias` in deepTools implement a corre
 
 A GC shift is not automatically contamination, and a flat GC profile is not automatically clean. Amplicon sequencing, metagenomic samples and organisms with extreme base composition all produce non-default distributions. The useful question is whether the observed GC pattern matches what the library and the sample were expected to produce.
 
+## Practice
+
+Four embedded 10 bp reads have deliberately different composition, and the script reports GC per read and for the whole set:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/fundamental-metrics
+python3 bin/gc_content.py
+```
+
+Expected output:
+
+```text
+read   length  GC  GC%
+read1  10      6   60.0%
+read2  10      0   0.0%
+read3  10      6   60.0%
+read4  10      5   50.0%
+
+overall: 17/40 bases GC = 42.5%
+```
+
+What to look for:
+
+- Per-read GC spans 0–60% while the overall value is 42.5%: the mean hides the spread, in both directions.
+- The reads are the same length and differ only in composition, so the spread comes from the sequences, not the lengths.
+- A distribution shifted from the expectation is a prompt to compare with the reference and the other libraries, not a contamination diagnosis.
+- PCR bias acts on fragments before they become reads, so reads over a GC-rich region inherit that region's GC.
+
+Full example: [fundamental-metrics](https://github.com/vieomics/solutions/tree/main/fundamental-metrics).
+
 ## References
 
 - Aird, D., Ross, M. G., Chen, W.-S. et al. (2011). Analyzing and minimizing PCR amplification bias in Illumina sequencing libraries. *Genome Biology*, 12, R18. [doi:10.1186/gb-2011-12-2-r18](https://doi.org/10.1186/gb-2011-12-2-r18)
