@@ -23,6 +23,10 @@ Trong ung thư, một vùng có thể có tổng số bản sao bằng tham chi�
 
 Cặp read thêm tín hiệu thứ hai. Khi khoảng cách giữa hai read lớn hơn hoặc nhỏ hơn dự kiến, hoặc hướng của chúng sai, cặp read có thể bắc qua một mất đoạn, nhân đoạn hoặc đảo đoạn. Read tách thêm tín hiệu thứ ba: một read căn chỉnh thành hai phần qua điểm gãy có thể định vị điểm gãy đến từng cặp base. Vì vậy công cụ dùng cặp read và read tách tốt hơn ở điểm gãy, còn công cụ dựa trên độ sâu tốt hơn ở việc đo số bản sao của một đoạn.
 
+![Reads căn chỉnh vào tham chiếu cho thấy dấu hiệu số đếm read, cặp read và split read của mất đoạn, chèn đoạn, đảo đoạn và lặp song song](./imgs/sv-signatures-read-count-pairs-split.jpg)
+
+*Hình — Dấu hiệu mà các tín hiệu short-read để lại cho bốn lớp biến thể cấu trúc. Hàng là mất đoạn (A), chèn trình tự mới (B), đảo đoạn (C) và lặp song song (D); cột là số đếm read (RC), cặp read (RP), split read (SR) và lắp ráp de novo (AS). Số đếm read thay đổi mức của cả một đoạn, còn cặp read và split read đánh dấu điểm nối, nên công cụ dựa trên độ sâu đo số bản sao còn công cụ dựa trên cặp read hoặc split read định vị breakpoint. Từ [Tattini và cộng sự (2015)](https://doi.org/10.3389/fbioe.2015.00092), *Frontiers in Bioengineering and Biotechnology*, CC BY 4.0; tệp qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Signatures_of_SVs_in_various_detection_methods.jpg).*
+
 | Tín hiệu | Đo điều gì | Độ phân giải điển hình | Điểm mù chính |
 |---|---|---|---|
 | Độ sâu đọc | Số bản sao so với tham chiếu | Mức exon hoặc kilobase, tùy thiết kế | Sự kiện cân bằng, độ tinh khiết thấp, thể khảm mức thấp |

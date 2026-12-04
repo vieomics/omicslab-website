@@ -27,6 +27,10 @@ Ngữ cảnh hotspot giúp ích: đột biến lặp lại tại vị trí đã 
 
 Trong phân tích ghép cặp, mẫu normal đặt tần suất allele germline kỳ vọng tại từng locus, kể cả locus có biến đổi số bản sao. Ở mẫu chỉ có u, tần suất quan sát là tích của độ tinh khiết, số bản sao cục bộ và tỉ lệ dòng tế bào, và không thể tách các thành phần này từ một phép đo. Một biến thể ở 0,5 có thể là vị trí dị hợp germline, biến thể somatic dòng trong vùng lưỡng bội tinh khiết, hoặc vị trí dị hợp germline bị đẩy lên do khuếch đại allele mang biến thể; một biến thể ở 0,2 có thể là dòng phụ trong mẫu tinh khiết hoặc biến cố dòng trong mẫu có độ tinh khiết thấp. Các công cụ copy number tumour-only thu hẹp khả năng, nhưng thừa hưởng cùng sự mơ hồ về độ tinh khiết.
 
+![Tần suất allele kỳ vọng của biến thể germline, somatic dòng chính và somatic dưới dòng theo số bản sao và độ tinh khiết](./imgs/tumor-only-vaf-purity-copy-number.jpg)
+
+*Hình — Vì sao một tần suất allele không đủ để xác định nguồn gốc biến thể. Mỗi cột là một tổ hợp số bản sao cục bộ (CN 1 hoặc 2) và độ tinh khiết khối u (25% hoặc 75%); các thanh là tần suất allele kỳ vọng cho kiểu gen germline (xanh), biến thể somatic dòng chính (đỏ) và somatic dưới dòng (vàng). Các khoảng này chồng lấn giữa các tổ hợp độ tinh khiết và số bản sao, nên một giá trị quan sát được có thể tương ứng với nhiều nguồn gốc. Cắt từ Hình 1C của [Sun và cộng sự (2018)](https://doi.org/10.1371/journal.pcbi.1005965), *PLOS Computational Biology*, CC BY 4.0.*
+
 ## Các cách xử lý và cái giá
 
 | Câu hỏi | Khi có normal ghép cặp | Thay thế trong tumour-only | Rủi ro còn lại |

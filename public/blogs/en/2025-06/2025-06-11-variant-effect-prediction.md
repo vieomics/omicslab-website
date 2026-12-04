@@ -23,6 +23,10 @@ A raw score has meaning only through its calibration. CADD expresses a rank agai
 
 The same number means different things in different tools, and a threshold rarely transfers unchanged to another gene or phenotype.
 
+![Variants ranked by predictor score, with posterior probability and PP3/BP4 evidence strength mapped onto score intervals](./imgs/vep-score-calibration.jpg)
+
+*Figure — How a score becomes a strength of evidence. Variants are ranked by score (left); within each score interval the posterior probability of pathogenicity is estimated from the ratio of pathogenic to benign variants (middle); the interval is then mapped to a PP3 or BP4 evidence strength (right). The mapping depends on the tool, the variant class and the calibration set, so a raw score is a rank rather than a probability. From [Pejaver et al. (2022)](https://doi.org/10.1016/j.ajhg.2022.10.013), *American Journal of Human Genetics*, CC BY 4.0 (Fig. 2).*
+
 ## Where the training labels come from
 
 Supervised predictors need labelled variants, and the labels usually come from ClinVar, locus-specific databases or deep mutational scanning. ClinVar contains interpretations that were themselves made with computational support, so a model trained on it can inherit the field's existing biases. Ascertainment matters too: variants reach clinical databases because someone tested a patient, which over-represents severe, early-onset disease and a small number of well-studied genes.

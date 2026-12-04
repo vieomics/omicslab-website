@@ -15,11 +15,19 @@ Whole-genome sequencing measures copy number indirectly, from read depth: a regi
 
 Depth is proportional to the number of copies present, but only after the reads have been placed in bins and corrected for the biases that make some regions accumulate more reads than others. Bins range from a few hundred base pairs to a megabase. Each bin contributes a count, and the count is converted to a ratio against the baseline.
 
+![Genome-wide log2 depth ratio across chromosomes 1 to 22 in a low-pass whole-genome sample, with gains and losses highlighted](./imgs/wgs-copy-ratio-profile-lowpass.jpg)
+
+*Figure 1 — A genome-wide depth profile at 0.1× coverage. Each point is a bin, plotted as log2 ratio against the neutral baseline across chromosomes 1–22; gains are highlighted in blue and losses in orange. Even at this low coverage the broad events are visible as shifts of the baseline, while focal events and single-bin noise are not separable. Cropped to panel A of Fig. 1 and enlarged 2× from [Salachan et al. (2023)](https://doi.org/10.1038/s41598-023-49811-w), *Scientific Reports*, CC BY 4.0.*
+
 Several biases act before any biology is visible. GC-rich and GC-poor regions amplify with different efficiency, producing a wave along each chromosome that can be larger than a single-copy change. Repeats and segmental duplications attract mismapped reads. Duplicate fragments and overlapping read pairs inflate depth in small bins. None of these is removed by changing the caller; they are handled in normalisation or by masking bins.
 
 ## Normalisation and baselines
 
 GC correction is usually a loess fit of depth against GC content per bin, applied within a sample or across a reference set. Mappability tracks exclude bins that cannot be reliably quantified. After that, the question is what "neutral" means.
+
+![Scatter plot of bin depth against GC fraction with a loess fit showing a coverage wave larger than one copy-number step](./imgs/gc-coverage-bias-bins.png)
+
+*Figure 2 — Depth is a function of GC content before it is a function of copy number. Each grey point is a capture bin in one tumour sample, plotted by GC fraction against log2 copy ratio; the red curve is the loess fit that is subtracted during correction. The bias spans more than one log2 unit, larger than a single-copy change, which is why correction precedes segmentation. The example is targeted-capture data; WGS bins are affected by the same GC-dependent bias, with an amplitude that depends on the library. Cropped to panel A of Fig. 3 from [Talevich et al. (2016)](https://doi.org/10.1371/journal.pcbi.1004873), *PLOS Computational Biology*, CC BY 4.0.*
 
 A matched normal defines it directly: the tumour-to-normal depth ratio is centred at one for diploid regions. A cohort of normals can play the same role when no matched sample exists, at the cost of importing the cohort's own variation. Some tools estimate a baseline from the sample itself, using the modal depth, which works when most of the genome is at the dominant ploidy and fails when it is not. Each choice changes which events are visible, so the baseline belongs in the methods section.
 

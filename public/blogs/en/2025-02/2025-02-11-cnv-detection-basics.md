@@ -23,6 +23,10 @@ Read depth is the most direct signal: the number of reads aligning to a region i
 
 Read pairs add a second signal. When the distance between paired reads is larger or smaller than expected, or when their orientation is wrong, the pair may span a deletion, duplication or inversion. Split reads add a third: a read that aligns in two pieces across a breakpoint can locate it at base-pair resolution. Paired-end and split-read callers are therefore better at breakpoints, while depth callers are better at measuring the copy number of a segment.
 
+![Reads aligned to a reference showing read-count, read-pair and split-read signatures for deletions, insertions, inversions and tandem duplications](./imgs/sv-signatures-read-count-pairs-split.jpg)
+
+*Figure — The signatures that short-read signals leave for four classes of structural variant. Rows are a deletion (A), a novel-sequence insertion (B), an inversion (C) and a tandem duplication (D); columns are read count (RC), read pairs (RP), split reads (SR) and de novo assembly (AS). Read count changes the level of a whole segment, while pairs and split reads mark the junction, which is why depth callers measure copy number and pair or split-read callers locate breakpoints. From [Tattini et al. (2015)](https://doi.org/10.3389/fbioe.2015.00092), *Frontiers in Bioengineering and Biotechnology*, CC BY 4.0; file via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Signatures_of_SVs_in_various_detection_methods.jpg).*
+
 | Signal | What it measures | Typical resolution | Main blind spot |
 |---|---|---|---|
 | Read depth | Copies relative to a reference | Exon or kilobase, depending on design | Balanced events, low purity, low-level mosaicism |

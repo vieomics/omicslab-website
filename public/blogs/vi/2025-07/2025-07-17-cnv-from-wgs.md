@@ -15,11 +15,19 @@ Giải trình tự toàn hệ gene đo số bản sao một cách gián tiếp, 
 
 Độ sâu tỉ lệ với số bản sao, nhưng chỉ sau khi read được gom vào bin và hiệu chỉnh các thiên lệch khiến một số vùng tích lũy nhiều read hơn. Bin có thể từ vài trăm base pair đến một megabase. Mỗi bin đóng góp một giá trị đếm, và giá trị đó được chuyển thành tỉ lệ so với baseline.
 
+![Tỉ lệ log2 độ sâu toàn hệ gen trên nhiễm sắc thể 1 đến 22 của mẫu whole-genome độ phủ thấp, với vùng tăng và mất được tô màu](./imgs/wgs-copy-ratio-profile-lowpass.jpg)
+
+*Hình 1 — Phổ độ sâu toàn hệ gen ở độ phủ 0,1×. Mỗi điểm là một bin, biểu diễn theo log2 tỉ lệ so với đường nền trung tính trên các nhiễm sắc thể 1–22; vùng tăng được tô xanh và vùng mất được tô cam. Ngay ở độ phủ thấp này, các biến cố rộng vẫn hiện ra như dịch chuyển của đường nền, còn biến cố khu trú và nhiễu từng bin thì không tách được. Cắt lấy panel A của Hình 1 và phóng to 2× từ [Salachan và cộng sự (2023)](https://doi.org/10.1038/s41598-023-49811-w), *Scientific Reports*, CC BY 4.0.*
+
 Nhiều thiên lệch tác động trước khi tín hiệu sinh học trở nên rõ. Vùng giàu GC và nghèo GC khuếch đại với hiệu suất khác nhau, tạo sóng dọc nhiễm sắc thể có thể lớn hơn một thay đổi một bản sao. Vùng lặp và đoạn nhân bản thu hút read mapping sai. Đoạn duplicate và cặp read chồng lấn làm phồng độ sâu ở bin nhỏ. Không yếu tố nào được loại bỏ bằng cách đổi công cụ gọi; chúng được xử lý trong bước chuẩn hóa hoặc bằng cách che các bin không đáng tin.
 
 ## Chuẩn hóa và baseline
 
 Hiệu chỉnh GC thường là một phép khớp loess của độ sâu theo hàm lượng GC từng bin, áp dụng trong một mẫu hoặc trên một bộ tham chiếu. Các track mappability (khả năng mapping) loại những bin không thể định lượng đáng tin. Sau đó, câu hỏi là "trung tính" nghĩa là gì.
+
+![Biểu đồ phân tán độ sâu từng bin theo tỉ lệ GC kèm khớp loess cho thấy sóng phủ lớn hơn một bậc số bản sao](./imgs/gc-coverage-bias-bins.png)
+
+*Hình 2 — Độ sâu phụ thuộc nội dung GC trước khi phụ thuộc số bản sao. Mỗi điểm xám là một bin capture trong một mẫu khối u, biểu diễn theo tỉ lệ GC và log2 tỉ lệ bản sao; đường đỏ là khớp loess được trừ đi khi hiệu chỉnh. Thiên lệch trải rộng hơn một đơn vị log2, lớn hơn thay đổi một bản sao, nên hiệu chỉnh phải làm trước khi phân đoạn. Ví dụ là dữ liệu capture chọn lọc; bin WGS chịu cùng kiểu thiên lệch phụ thuộc GC, với biên độ tùy thư viện. Cắt lấy panel A của Hình 3 từ [Talevich và cộng sự (2016)](https://doi.org/10.1371/journal.pcbi.1004873), *PLOS Computational Biology*, CC BY 4.0.*
 
 Mẫu normal ghép cặp định nghĩa trực tiếp: tỉ lệ độ sâu u/normal được đưa về một ở vùng lưỡng bội. Một nhóm mẫu normal có thể đóng vai trò tương tự khi không có mẫu ghép cặp, với cái giá là mang theo biến thiên của chính nhóm đó. Một số công cụ ước lượng baseline từ chính mẫu, dùng độ sâu phổ biến nhất, cách này hiệu quả khi phần lớn hệ gene ở độ bội trội và thất bại khi không phải vậy. Mỗi lựa chọn thay đổi những biến cố nhìn thấy được, nên baseline cần được ghi trong phần phương pháp.
 

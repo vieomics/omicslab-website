@@ -23,6 +23,10 @@ Diplotype là cặp allele một người mang, một từ mỗi nhiễm sắc t
 
 CPIC ánh xạ các điểm này sang thuật ngữ kiểu hình như chuyển hóa kém, trung gian, bình thường và nhanh, rồi sang khuyến cáo theo từng thuốc. Các thuật ngữ hữu ích như cách viết tắt, nhưng chúng mô tả năng lực chuyển hóa dự kiến chứ không phải hoạt tính enzyme đo được. Một chất ức chế CYP2D6 mạnh có thể làm người chuyển hóa bình thường về mặt di truyền trở nên giống người chuyển hóa kém, hiện tượng gọi là chuyển đổi kiểu hình. Bệnh gan, tuổi và việc tuân thủ điều trị làm tăng thêm khác biệt.
 
+![Quy trình pharmacogenomics lâm sàng từ kết quả kiểu gen qua diplotype và kiểu hình đến mức ưu tiên báo cáo](./imgs/pharmacogenomics-genotype-to-report.jpg)
+
+*Hình — Con đường từ kết quả kiểu gen đến hành động lâm sàng. Biến thể được chuyển thành haplotype, diplotype được chuyển thành kiểu hình (CYP2D6 *1/*4 → chuyển hóa trung gian), và một quyết định ưu tiên xác định liệu kết quả được báo cáo kèm hướng dẫn liều và hỗ trợ quyết định, hay chỉ kèm thông tin gen–thuốc và giáo dục bệnh nhân. Bước kiểu gen sang kiểu hình phụ thuộc vào định nghĩa allele và vào những gì xét nghiệm có thể phân giải. Từ [Crews và cộng sự (2012)](https://doi.org/10.1038/clpt.2012.120), *Clinical Pharmacology & Therapeutics*, CC BY 3.0; tệp qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intermediate_Metabolizer_Genotype_to_Reporting_example.jpg).*
+
 ## Các gene và bối cảnh chúng cung cấp
 
 Những gene thường được xét nghiệm minh họa các loại bằng chứng khác nhau. CYP2D6 và CYP2C19 ảnh hưởng hoạt hóa và thải trừ thuốc, DPYD và TPMT/NUDT15 dự đoán nguy cơ độc tính, còn allele HLA-B dự đoán quá mẫn qua trung gian miễn dịch.

@@ -15,6 +15,10 @@ Formalin fixation preserves tissue architecture but damages DNA: it cross-links 
 
 Two lesions matter most. Cytosine deamination converts cytosine to uracil, which the polymerase reads as thymine, producing C:G→T:A transitions that are indistinguishable from a real mutation unless the uracil is removed or the pattern is modelled. Oxidation produces 8-oxoguanine, which can pair with adenine and give G:C→T:A changes.
 
+![Chemical structure of cytosine converting to uracil through hydrolytic deamination](./imgs/cytosine-deamination-uracil.png)
+
+*Figure — Cytosine deamination. Hydrolytic deamination replaces the amino group at position 4 of cytosine with a carbonyl, converting it to uracil; the polymerase reads uracil as thymine, so the original C:G pair is copied as T:A. The same reaction acting on 5-methylcytosine produces thymine directly. Diagram by Yikrazuul, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DesaminierungCtoU.png), public domain.*
+
 Fixation also creates cross-links and single-strand breaks. The resulting fragments are typically a few hundred base pairs or shorter, and the fragment-size distribution is itself a quality signal: a library with a median insert below roughly 100 bp leaves little room for alignment and duplicate discrimination.
 
 ## Short fragments and library behaviour

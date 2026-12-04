@@ -23,6 +23,10 @@ Dự đoán mức độ có hại, mức độ gây bệnh và mất chức năn
 
 Vì vậy cùng một con số mang nghĩa khác nhau ở các công cụ khác nhau, và một ngưỡng lấy từ tài liệu này hiếm khi chuyển nguyên vẹn sang gen khác hay kiểu hình khác.
 
+![Các biến thể xếp theo điểm dự đoán, với xác suất hậu nghiệm và mức bằng chứng PP3/BP4 được ánh xạ lên các khoảng điểm](./imgs/vep-score-calibration.jpg)
+
+*Hình — Cách một điểm số trở thành một mức bằng chứng. Các biến thể được xếp hạng theo điểm (trái); trong mỗi khoảng điểm, xác suất hậu nghiệm gây bệnh được ước lượng từ tỉ lệ biến thể gây bệnh so với biến thể lành tính (giữa); khoảng đó sau đó được ánh xạ sang mức bằng chứng PP3 hoặc BP4 (phải). Việc ánh xạ phụ thuộc vào công cụ, loại biến thể và tập hiệu chuẩn, nên điểm thô là một thứ hạng chứ không phải xác suất. Từ [Pejaver và cộng sự (2022)](https://doi.org/10.1016/j.ajhg.2022.10.013), *American Journal of Human Genetics*, CC BY 4.0 (Hình 2).*
+
 ## Nhãn huấn luyện đến từ đâu
 
 Công cụ có giám sát cần biến thể đã được gán nhãn, và nhãn thường đến từ ClinVar, cơ sở dữ liệu theo locus hoặc deep mutational scanning. ClinVar chứa những diễn giải mà bản thân chúng đã được đưa ra với sự hỗ trợ của máy tính, nên một mô hình huấn luyện trên đó có thể thừa hưởng thiên lệch sẵn có của lĩnh vực. Cách chọn mẫu cũng quan trọng: biến thể vào được cơ sở dữ liệu lâm sàng vì có ai đó đã xét nghiệm một bệnh nhân, điều này làm quá đại diện cho bệnh nặng, khởi phát sớm và một số ít gen được nghiên cứu kỹ.

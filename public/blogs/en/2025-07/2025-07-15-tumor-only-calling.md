@@ -27,6 +27,10 @@ Hotspot context helps: recurrent mutations at known positions in COSMIC are more
 
 In a paired analysis, the normal sets the expected germline allele fraction at each locus, including loci with copy-number change. In a tumour-only sample, the observed fraction is the product of purity, local copy number and clonal fraction, and these cannot be separated from a single measurement. A variant at 0.5 could be a germline heterozygous site, a clonal somatic variant in a pure diploid region, or a germline heterozygous site raised by a copy gain of the variant allele; a variant at 0.2 could be a subclone in a pure sample or a clonal event in a sample of low purity. Tumour-only copy-number tools can narrow the possibilities, but they inherit the same purity ambiguity.
 
+![Expected variant allele fractions for germline, clonal somatic and subclonal somatic variants across copy-number and purity states](./imgs/tumor-only-vaf-purity-copy-number.jpg)
+
+*Figure — Why one allele fraction does not identify a variant's origin. Each column is a combination of local copy number (CN 1 or 2) and tumour purity (25% or 75%); bars show the allele fraction expected for germline genotypes (blue), clonal somatic variants (red) and subclonal somatic variants (yellow). The ranges overlap between purity and copy-number states, so a single observed fraction is compatible with more than one origin. Cropped from Fig. 1C of [Sun et al. (2018)](https://doi.org/10.1371/journal.pcbi.1005965), *PLOS Computational Biology*, CC BY 4.0.*
+
 ## Workarounds and their costs
 
 | Question | With a matched normal | Tumour-only substitute | Residual risk |

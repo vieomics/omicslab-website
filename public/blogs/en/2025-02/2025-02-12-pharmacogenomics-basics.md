@@ -23,6 +23,10 @@ A diplotype is the pair of alleles a person carries, one from each chromosome: f
 
 CPIC maps these scores to phenotype terms such as poor, intermediate, normal and ultrarapid metaboliser, and then to drug-specific recommendations. The terms are useful shorthand, but they describe an expected metabolic capacity, not a measured enzyme activity. A strong CYP2D6 inhibitor can make a genetically normal metaboliser behave like a poor metaboliser, a phenomenon called phenoconversion. Liver disease, age and adherence add further variation.
 
+![Clinical pharmacogenomics workflow from genotype result through diplotype and phenotype to a reporting priority](./imgs/pharmacogenomics-genotype-to-report.jpg)
+
+*Figure — The path from a genotype result to a clinical action. Variants are translated into haplotypes, the diplotype is translated into a phenotype (CYP2D6 *1/*4 → intermediate metaboliser), and a priority decision determines whether the result is reported with dosing guidance and decision support, or with drug–gene information and patient education alone. The genotype-to-phenotype step depends on the allele definitions and on what the assay could resolve. From [Crews et al. (2012)](https://doi.org/10.1038/clpt.2012.120), *Clinical Pharmacology & Therapeutics*, CC BY 3.0; file via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intermediate_Metabolizer_Genotype_to_Reporting_example.jpg).*
+
 ## Genes and the contexts they inform
 
 The genes most often tested illustrate different kinds of evidence. CYP2D6 and CYP2C19 affect drug activation and clearance, DPYD and TPMT/NUDT15 predict toxicity risk, and HLA-B alleles predict immune-mediated hypersensitivity.

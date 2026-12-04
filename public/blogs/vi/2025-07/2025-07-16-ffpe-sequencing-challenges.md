@@ -15,6 +15,10 @@ Cố định bằng formalin bảo toàn cấu trúc mô nhưng làm hỏng DNA:
 
 Hai tổn thương quan trọng nhất. Khử amin cytosine chuyển cytosine thành uracil, và polymerase đọc uracil như thymine, tạo đột biến thay C:G→T:A không phân biệt được với đột biến thật trừ khi uracil được loại bỏ hoặc mẫu hình đó được mô hình hóa. Oxy hóa tạo 8-oxoguanine, có thể bắt cặp với adenine và cho thay đổi G:C→T:A.
 
+![Cấu trúc hóa học của cytosine chuyển thành uracil qua khử amin thủy phân](./imgs/cytosine-deamination-uracil.png)
+
+*Hình — Khử amin cytosine. Phản ứng thủy phân thay nhóm amin ở vị trí 4 của cytosine bằng nhóm carbonyl, biến nó thành uracil; polymerase đọc uracil như thymine, nên cặp C:G ban đầu được sao chép thành T:A. Cùng phản ứng này trên 5-methylcytosine tạo ra thymine trực tiếp. Sơ đồ của Yikrazuul, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DesaminierungCtoU.png), phạm vi công cộng.*
+
 Cố định cũng tạo liên kết chéo và đứt mạch một sợi. Các đoạn thu được thường dài vài trăm base pair hoặc ngắn hơn, và phân bố kích thước đoạn tự nó là một chỉ báo chất lượng: thư viện có insert trung vị dưới khoảng 100 bp để lại rất ít chỗ cho alignment và phân biệt duplicate.
 
 ## Đoạn ngắn và hành vi của thư viện
