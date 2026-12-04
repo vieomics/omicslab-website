@@ -178,6 +178,7 @@ export const en = {
     blog: "Blog",
     blogHowTos: "How Tos",
     blogArticles: "Articles",
+    blogFundamentals: "Fundamentals",
     blogProducts: "Products",
     docs: "Docs",
     mobileMenu: "Mobile Menu",
