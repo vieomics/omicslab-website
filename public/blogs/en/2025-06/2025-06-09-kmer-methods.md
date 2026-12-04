@@ -51,6 +51,10 @@ The structures differ in what they guarantee, not only in speed.
 Whichever is used, the methods section should record k, whether k-mers were canonicalised, the downsampling or sketch size, the tool and its version, and the reference or database release. Those parameters change the answer more than most readers expect, and without them a k-mer result cannot be reproduced or compared with another study.
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [kmer-counting](https://github.com/vieomics/solutions/tree/main/kmer-counting). It counts 15-mers on a sequence with a repeated motif — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs annotation and model-based analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 

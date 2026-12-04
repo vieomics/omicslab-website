@@ -51,6 +51,10 @@ Các cấu trúc khác nhau ở điều chúng bảo đảm, không chỉ ở t�
 Dù dùng cấu trúc nào, phần phương pháp cũng nên ghi lại k, việc k-mer có được chuẩn hóa hay không, kích thước downsampling hoặc sketch, công cụ và phiên bản, cùng phiên bản tham chiếu hoặc cơ sở dữ liệu. Những tham số này thay đổi kết quả nhiều hơn phần lớn người đọc kỳ vọng, và nếu thiếu chúng thì kết quả k-mer không thể tái lập hay so sánh với một nghiên cứu khác.
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [kmer-counting](https://github.com/vieomics/solutions/tree/main/kmer-counting). Repo đếm 15-mer trên trình tự có motif lặp — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy chú giải và các phân tích dựa trên mô hình trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
