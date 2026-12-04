@@ -40,15 +40,7 @@ Khi câu hỏi là phát hiện biến thể tần suất thấp hay đếm phâ
 
 *Bảng 1 — Hành vi duplicate kỳ vọng và cách xử lý theo từng loại thư viện phổ biến.*
 
-## Trên nền tảng
-
-`nf-core/sarek` đánh dấu duplicate bằng GATK MarkDuplicates trong bước tiền xử lý và đưa các chỉ số kết quả vào tóm tắt MultiQC; bước này cũng có thể dùng làm điểm vào quy trình với `--step markduplicates`. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), nên các chỉ số duplicate có sẵn trong báo cáo chạy trước khi bước gọi biến thể diễn ra.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 Generator ghi 100 cặp read rồi 100 bản sao y hệt, nên tỉ lệ duplicate biết trước khi đánh dấu: 50%. Ví dụ cho thấy chỗ thường sai — đánh dấu cần thông tin mate, nghĩa là phải sort theo tên và chạy `fixmate -m` trước khi sort theo toạ độ.
 
@@ -63,11 +55,18 @@ orig_0  99   ref  100  60  100M  =  300   300  GGATGAAGGCTTCCGATCCGTCGTCGCGTCGTA
 orig_0  147  ref  300  60  100M  =  100  -300  GGATGAAGGCTTCCGATCCGTCGTCGCGTCGTAGTTAAAAGC
 ```
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/duplication-markdup
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 samtools sort -n -o namesort.bam data/reads.sam
 samtools fixmate -m namesort.bam fixmate.bam
@@ -86,6 +85,16 @@ Dự kiến:
 Đánh dấu không phải loại bỏ. `samtools view -F 1024` mới là bước bỏ các read đã gắn cờ, và đó là quyết định riêng: duplicate vẫn có thông tin về độ phủ và chất lượng thư viện.
 
 Ví dụ đầy đủ: [duplication-markdup](https://github.com/vieomics/solutions/tree/main/duplication-markdup).
+
+## Trên nền tảng
+
+`nf-core/sarek` đánh dấu duplicate bằng GATK MarkDuplicates trong bước tiền xử lý và đưa các chỉ số kết quả vào tóm tắt MultiQC; bước này cũng có thể dùng làm điểm vào quy trình với `--step markduplicates`. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), nên các chỉ số duplicate có sẵn trong báo cáo chạy trước khi bước gọi biến thể diễn ra.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 

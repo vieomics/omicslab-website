@@ -54,7 +54,7 @@ Whichever is used, the methods section should record k, whether k-mers were cano
 **Have your own data?** Omicslab runs annotation and model-based analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
-## Reproduce it
+## Practice
 
 The sequence contains a repeated 16 bp motif, so 15-mer counts have an obvious answer: four k-mers dominate. That is the property k-mer methods rely on, and the property that makes their memory cost grow with the number of distinct k-mers.
 
@@ -62,11 +62,18 @@ The sequence contains a repeated 16 bp motif, so 15-mer counts have an obvious a
 
 *Figure — Shared sequence produces shared k-mers; the table size is the resource cost.*
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/kmer-counting
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --out data/sequence.fa
 python bin/count_kmers.py data/sequence.fa --k 15

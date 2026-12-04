@@ -51,15 +51,7 @@ Với phân tích tổng hợp, ASV dễ kết hợp hơn, nhưng ghép giữa c
 
 Chúng tôi dùng ASV cho công việc mới, vì bảng tái lập được và so sánh được, và vì cách còn lại đòi hỏi một ngưỡng mà chúng tôi sẽ phải biện luận. Chúng tôi báo cáo tham số khử nhiễu, vùng và cặp mồi, số đoạn đọc giữ lại sau lọc. Khi một kết quả phụ thuộc vào định nghĩa đơn vị, chúng tôi nói rõ, và khi dùng lại một bảng OTU đã công bố, chúng tôi giữ nguyên đơn vị gốc thay vì chuyển đổi.
 
-## Trên nền tảng
-
-Bước khử nhiễu và bảng feature được tạo bởi [nf-core/ampliseq](https://nf-co.re/ampliseq), quy trình hỗ trợ DADA2 và hiện thực các bước lọc, khử nhiễu và loại chimera thành những giai đoạn có thể cấu hình. Trên Omicslab, tham số và bảng feature kèm theo được lưu cùng lần chạy, để có thể kiểm tra lại định nghĩa đơn vị phía sau một hình.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab chạy phân tích microbiome trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 Thống kê độ dài là bước kiểm tra đầu tiên trước mọi quyết định phân loại. Ví dụ tạo 50 amplicon toàn chiều dài và hỏi `seqkit stats`, đúng câu lệnh sẽ chạy trên dữ liệu thật.
 
@@ -67,11 +59,18 @@ Thống kê độ dài là bước kiểm tra đầu tiên trước mọi quyế
 
 *Hình — N50 trả lời câu hỏi hẹp hơn bộ phân loại: lượt chạy có tạo ra amplicon toàn chiều dài không?*
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/seqkit-16s-stats
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --out data/amplicons.fasta
 seqkit stats -a data/amplicons.fasta
@@ -87,6 +86,16 @@ num_seqs  sum_len  min_len  avg_len  max_len  N50
 Trình tự tổng hợp là ngẫu nhiên nên GC gần 50% và không có gap; trên dữ liệu thật, cùng câu lệnh phơi ra sự phân mảnh, read ngắn và phân bố độ dài mà bảng phân loại che mất.
 
 Ví dụ đầy đủ: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats).
+
+## Trên nền tảng
+
+Bước khử nhiễu và bảng feature được tạo bởi [nf-core/ampliseq](https://nf-co.re/ampliseq), quy trình hỗ trợ DADA2 và hiện thực các bước lọc, khử nhiễu và loại chimera thành những giai đoạn có thể cấu hình. Trên Omicslab, tham số và bảng feature kèm theo được lưu cùng lần chạy, để có thể kiểm tra lại định nghĩa đơn vị phía sau một hình.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy phân tích microbiome trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 

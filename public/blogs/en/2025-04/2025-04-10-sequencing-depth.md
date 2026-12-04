@@ -36,15 +36,7 @@ The clearest signal that depth is no longer buying information is a duplication 
 
 We usually work backwards from the smallest signal the project must detect: a variant frequency, a fold change, or a minimum coverage for assembly continuity. That determines the design more than a depth number does — for instance, a fixed sample budget spent on more replicates rather than deeper sequencing is often the better call for differential expression, and the reverse holds for rare-variant detection. When depth has already been decided by an existing dataset, the checks we run are the duplication rate, the breadth-versus-mean coverage curve, and per-gene or per-region count distributions, which together show whether the measured depth matches the depth the design assumed.
 
-## On the platform
-
-[nf-core/rnaseq](https://nf-co.re/rnaseq) reports per-sample alignment and feature counts as part of the run, so the read counts feeding a depth decision are produced alongside the analysis rather than afterwards. On Omicslab the pipeline runs as an Analysis job, and the metrics land in the same place as the results they explain.
-
-:::info
-**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 Depth is easy to state and easy to misread. The example fixes both sides: one 1 kb reference and 300 reads of 100 bp, so the expected mean is 30x and every deviation comes from the reads, not from the arithmetic.
 
@@ -52,9 +44,18 @@ Depth is easy to state and easy to misread. The example fixes both sides: one 1 
 
 *Figure — With a known reference length and read count, the mean depth is checkable by hand.*
 
+Clone the repository first and run the example from its folder:
+
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/coverage-mosdepth
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 samtools view -b data/reads.sam | samtools sort -o results/reads.bam
 samtools index results/reads.bam
@@ -72,6 +73,15 @@ Mean 30x with `min 0` is the normal case, not a bug: the first and last position
 
 Full example: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth).
 
+## On the platform
+
+[nf-core/rnaseq](https://nf-co.re/rnaseq) reports per-sample alignment and feature counts as part of the run, so the read counts feeding a depth decision are produced alongside the analysis rather than afterwards. On Omicslab the pipeline runs as an Analysis job, and the metrics land in the same place as the results they explain.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

@@ -51,15 +51,7 @@ For a meta-analysis, ASVs are easier to combine, but combining them across studi
 
 We use ASVs for new work, because the table is reproducible and comparable, and because the alternative requires a threshold we would have to defend. We report the denoising parameters, the region and primers, and the number of reads retained after filtering. When a result depends on the unit definition, we say so, and where a published OTU table is reused we keep its original units rather than converting them.
 
-## On the platform
-
-Amplicon denoising and feature tables are produced by [nf-core/ampliseq](https://nf-co.re/ampliseq), which supports DADA2 and implements the filtering, denoising and chimera removal steps as configurable stages. On Omicslab the parameters and the resulting feature table are stored with the run, so the unit definition behind a figure can be checked later.
-
-:::info
-**Have your own data?** Omicslab runs microbiome analyses on private datasets. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 Length statistics are the first check before any classification decision. The example writes 50 full-length amplicons and asks `seqkit stats` for the summary, which is the same command you would run on a real run.
 
@@ -67,11 +59,18 @@ Length statistics are the first check before any classification decision. The ex
 
 *Figure — N50 answers a narrower question than the classifier: did the run produce full-length amplicons at all?*
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/seqkit-16s-stats
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --out data/amplicons.fasta
 seqkit stats -a data/amplicons.fasta
@@ -87,6 +86,16 @@ num_seqs  sum_len  min_len  avg_len  max_len  N50
 The synthetic sequences are random, so GC is near 50% and there are no gaps; on real data the same command exposes fragmentation, short reads and length distributions that a classification table hides.
 
 Full example: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats).
+
+## On the platform
+
+Amplicon denoising and feature tables are produced by [nf-core/ampliseq](https://nf-co.re/ampliseq), which supports DADA2 and implements the filtering, denoising and chimera removal steps as configurable stages. On Omicslab the parameters and the resulting feature table are stored with the run, so the unit definition behind a figure can be checked later.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Have your own data?** Omicslab runs microbiome analyses on private datasets. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

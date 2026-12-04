@@ -684,7 +684,7 @@ Workflow bash với Pixi cung cấp môi trường tái lập được, nhưng v
 Các framework quản lý workflow hiện đại như WDL, Snakemake, Galaxy và Nextflow giải quyết những hạn chế này. Trong bài tiếp theo, chúng tôi chuyển workflow bash này thành pipeline Nextflow để cải thiện tự động hóa và khả năng mở rộng.
 :::
 
-## Tái lập
+## Thực hành
 
 Ví dụ cài một SNP tại vị trí 1000 trên reference 2 kb và đưa nó vào mọi read phủ vị trí đó, khoảng 30x. Vì vậy phép gọi là kiểm tra câu lệnh và định dạng đầu ra, không phải kiểm tra độ nhạy của bộ gọi.
 
@@ -701,11 +701,18 @@ CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGA
 read_0  0  ref  1  60  100M  *  0  0  CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGAT
 ```
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/variant-calling-bcftools
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 samtools view -b data/reads.sam | samtools sort -o results/reads.bam
 samtools index results/reads.bam

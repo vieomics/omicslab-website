@@ -45,7 +45,7 @@ Script chạy trên Python 3.10 có thể hành xử khác trên 3.12, và khác
 **Đang xây quy trình cho nhóm?** Omicslab vận hành và tài liệu hóa pipeline cho dự án riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
-## Tái lập
+## Thực hành
 
 Script cố tình ngắn: một generator đọc FASTQ từng bản ghi, một hàm tính GC, đầu ra là TSV mở được bằng mọi công cụ. Read tạo ra có hai nhóm GC, nên bảng có quy luật để kiểm tra.
 
@@ -53,11 +53,18 @@ Script cố tình ngắn: một generator đọc FASTQ từng bản ghi, một h
 
 *Hình — Generator là toàn bộ ý tưởng: bản ghi được yield, không lưu cả tệp.*
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/python-for-biologists
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --out data/reads.fastq
 python bin/gc.py data/reads.fastq > results/gc.tsv

@@ -38,15 +38,7 @@ A report is more useful when it separates the two questions. In our experience t
 
 Reporting mean depth alone is where the common misreading starts: a doubling of mean depth can come from a doubling of data, or from reads piling onto the same regions while new regions stay dark. The breadth figures are what distinguish those cases.
 
-## On the platform
-
-`nf-core/sarek` computes alignment summaries and per-base coverage profiles with samtools stats and mosdepth at the mark-duplicates and recalibration stages, and collects both into a MultiQC report, so mean depth and breadth are produced in the same run as the variant calls. The pipeline, its parameters and its containers are described at [nf-co.re/sarek](https://nf-co.re/sarek). On Omicslab these coverage summaries appear in the run's QC report, next to the duplication metrics discussed in the previous post.
-
-:::info
-**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 The coverage example is synthetic on purpose: one 1 kb reference and 300 reads of 100 bp tile it every 10 bp, so the expected mean depth can be computed before running anything — 300 × 100 / 1000 = 30x.
 
@@ -64,11 +56,18 @@ read_0  0  ref  1   60  100M  *  0  0  CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTT
 read_1  0  ref  4   60  100M  *  0  0  TAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGATCAG
 ```
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/coverage-mosdepth
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --ref data/ref.fa --sam data/reads.sam
 samtools view -b data/reads.sam | samtools sort -o results/reads.bam
@@ -87,6 +86,16 @@ total  1000    30000   30.00 0    34
 `min 0` is real: the reads start every 10 bp and are 100 bp long, so the first and last positions are covered less. Mean coverage hides that; breadth and the distribution are what a report should carry.
 
 Full example: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth).
+
+## On the platform
+
+`nf-core/sarek` computes alignment summaries and per-base coverage profiles with samtools stats and mosdepth at the mark-duplicates and recalibration stages, and collects both into a MultiQC report, so mean depth and breadth are produced in the same run as the variant calls. The pipeline, its parameters and its containers are described at [nf-co.re/sarek](https://nf-co.re/sarek). On Omicslab these coverage summaries appear in the run's QC report, next to the duplication metrics discussed in the previous post.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

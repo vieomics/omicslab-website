@@ -44,7 +44,7 @@ Thiết kế bắt cặp hoặc chia khối loại bỏ biến thiên giữa cá
 **Đang lên kế hoạch nghiên cứu?** Omicslab hỗ trợ thiết kế, power và phân tích trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
-## Tái lập
+## Thực hành
 
 Hai mô phỏng đủ nhỏ để đọc và có seed cố định, nên các số trong bài lần được theo từng dòng. `fdr.py` chạy 1.000 phép thử và áp Benjamini–Hochberg; `power.py` lặp lại phép so hai nhóm ở vài cỡ mẫu.
 
@@ -52,11 +52,18 @@ Hai mô phỏng đủ nhỏ để đọc và có seed cố định, nên các s�
 
 *Hình — Hai script, hai câu hỏi: bao nhiêu hit sống sót sau hiệu chỉnh, và cần bao nhiêu mẫu để thấy một hit.*
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/fdr.py > results/fdr.txt
 python bin/power.py > results/power.txt

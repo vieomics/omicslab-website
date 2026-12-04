@@ -44,7 +44,7 @@ Paired or blocked designs remove between-subject variation from the comparison a
 **Planning a study?** Omicslab helps with design, power and analysis on private data. [Contact us](/contact) to discuss scope.
 :::
 
-## Reproduce it
+## Practice
 
 The two simulations are small enough to read and deterministic, so the numbers in the post can be traced line by line. `fdr.py` runs 1,000 tests and applies Benjamini–Hochberg; `power.py` repeats a two-group test at several sample sizes.
 
@@ -54,9 +54,18 @@ The two simulations are small enough to read and deterministic, so the numbers i
 
 Run them:
 
+Clone the repository first and run the example from its folder:
+
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/fdr.py > results/fdr.txt
 python bin/power.py > results/power.txt

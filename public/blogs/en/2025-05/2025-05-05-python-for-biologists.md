@@ -45,7 +45,7 @@ A script that runs on Python 3.10 may behave differently on 3.12, and the differ
 **Building a team workflow?** Omicslab runs and documents pipelines for private projects. [Contact us](/contact) to discuss scope.
 :::
 
-## Reproduce it
+## Practice
 
 The script is short on purpose: a generator reads the FASTQ one record at a time, a function computes GC, and the output is a TSV you can open in any tool. The generated reads have two GC classes, so the table has a pattern to check.
 
@@ -53,11 +53,18 @@ The script is short on purpose: a generator reads the FASTQ one record at a time
 
 *Figure — The generator is the whole idea: records are yielded, not stored.*
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/python-for-biologists
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --out data/reads.fastq
 python bin/gc.py data/reads.fastq > results/gc.tsv

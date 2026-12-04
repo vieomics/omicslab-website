@@ -43,7 +43,7 @@ The shell is good at files and streams and poor at data structures, statistics a
 **Building a team workflow?** Omicslab runs and documents pipelines for private projects. [Contact us](/contact) to discuss scope.
 :::
 
-## Reproduce it
+## Practice
 
 The example is a three-row TSV and one script. It exists to show two idioms that cause most shell bugs: splitting on tabs with `IFS`, and passing shell values into `awk` with `-v` instead of building the program by string concatenation.
 
@@ -60,11 +60,18 @@ S2      300
 S3      85
 ```
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/shell-basics
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 bash bin/report.sh data/counts.tsv
 ```

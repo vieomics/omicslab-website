@@ -45,7 +45,7 @@ Shell giỏi ở tệp và stream, và kém ở cấu trúc dữ liệu, thống
 **Đang xây quy trình cho nhóm?** Omicslab vận hành và tài liệu hóa pipeline cho dự án riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
-## Tái lập
+## Thực hành
 
 Ví dụ là một TSV ba dòng và một script. Nó tồn tại để chỉ hai thói quen gây phần lớn lỗi shell: tách theo tab bằng `IFS`, và đưa biến shell vào `awk` bằng `-v` thay vì ghép chuỗi để dựng chương trình.
 
@@ -62,11 +62,18 @@ S2      300
 S3      85
 ```
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/shell-basics
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 bash bin/report.sh data/counts.tsv
 ```

@@ -37,15 +37,7 @@ Dữ liệu amplicon ngắn cũng được hưởng lợi từ một thập kỷ
 
 Dù chọn hướng nào, hãy báo cáo mồi, vùng, bộ phân loại, phiên bản cơ sở dữ liệu và số read sau lọc. Năm mục đó quyết định hai nghiên cứu có so sánh được hay không.
 
-## Trên nền tảng
-
-Cả hai thiết kế đều dùng được `nf-core/ampliseq`, xử lý cắt mồi, suy luận ASV và gán taxon cho amplicon ngắn và toàn chiều dài ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
-
-:::info
-**Đang lên kế hoạch nghiên cứu microbiome?** Omicslab chạy amplicon và shotgun trên nền tảng, từ read thô đến bảng kết quả. [Liên hệ](/contact) để chọn thiết kế.
-:::
-
-## Tái lập
+## Thực hành
 
 Thống kê độ dài là bước kiểm tra đầu tiên trước mọi quyết định phân loại. Ví dụ tạo 50 amplicon toàn chiều dài và hỏi `seqkit stats`, đúng câu lệnh sẽ chạy trên dữ liệu thật.
 
@@ -53,11 +45,18 @@ Thống kê độ dài là bước kiểm tra đầu tiên trước mọi quyế
 
 *Hình — N50 trả lời câu hỏi hẹp hơn bộ phân loại: lượt chạy có tạo ra amplicon toàn chiều dài không?*
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/seqkit-16s-stats
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --out data/amplicons.fasta
 seqkit stats -a data/amplicons.fasta
@@ -73,6 +72,16 @@ num_seqs  sum_len  min_len  avg_len  max_len  N50
 Trình tự tổng hợp là ngẫu nhiên nên GC gần 50% và không có gap; trên dữ liệu thật, cùng câu lệnh phơi ra sự phân mảnh, read ngắn và phân bố độ dài mà bảng phân loại che mất.
 
 Ví dụ đầy đủ: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats).
+
+## Trên nền tảng
+
+Cả hai thiết kế đều dùng được `nf-core/ampliseq`, xử lý cắt mồi, suy luận ASV và gán taxon cho amplicon ngắn và toàn chiều dài ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Đang lên kế hoạch nghiên cứu microbiome?** Omicslab chạy amplicon và shotgun trên nền tảng, từ read thô đến bảng kết quả. [Liên hệ](/contact) để chọn thiết kế.
+:::
 
 ## Tài liệu tham khảo
 

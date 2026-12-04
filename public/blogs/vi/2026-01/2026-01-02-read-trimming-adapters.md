@@ -44,15 +44,7 @@ Tự phát hiện dựa vào trình tự xuất hiện quá mức hoặc adapter
 
 Cắt mạnh có cái giá. Loại bỏ đuôi dài làm thay đổi phân bố độ dài đọc, có thể ảnh hưởng đến ước lượng kích thước insert và, với một số aligner, cách tính điểm. Lọc bỏ đọc dưới ngưỡng độ dài làm mất các fragment ngắn có thật — trong thư viện small RNA, những fragment đó chính là tín hiệu, nên ngưỡng phải khớp với loại thư viện. Và vì cắt trimming rẻ để chạy lại, việc chọn bộ thông số cực đoan một lần rồi không xem lại nữa gần như không mang lại lợi ích: bước kiểm tra hữu ích là báo cáo FastQC trước và sau cắt, không phải độ gắt của tham số.
 
-## Trên nền tảng
-
-`nf-core/rnaseq` chạy cắt adapter và lọc chất lượng ngay đầu quy trình, chọn công cụ bằng `--trimmer` (`fastp` hoặc `trim_galore`), và tạo báo cáo FastQC trước lẫn sau cắt, nên tác động của thông số hiển thị ngay trong cùng lần chạy. Pipeline, tham số và container được mô tả tại [nf-co.re/rnaseq](https://nf-co.re/rnaseq). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), và hành vi cắt trimming theo tham số của pipeline chứ không nằm ở một bước tiền xử lý ẩn.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 Ví dụ tạo read với adapter đã biết, nên kết quả cắt là dự đoán được chứ không phải giai thoại. `bin/make_example.py` ghi 300 read dài 93 bp: 60 bp đoạn chèn, tiếp theo là 33 bp adapter TruSeq của Illumina, với đuôi chất lượng thấp. fastp cắt cả hai.
 
@@ -69,11 +61,18 @@ TTTCCTCATGCAATTCAAAACCATGTCCGTAATGTAGGCGAAATAGTAAACCATTTTACGAGATCGGAAGAGCACACGTC
 IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII####################
 ```
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/read-trimming-fastp
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --out data/raw.fastq
 fastp -i data/raw.fastq -o results/trimmed.fastq \
@@ -92,6 +91,16 @@ after_filtering.total_reads          300
 Cả 300 read đều giữ lại và độ dài trung bình giảm đúng bằng chiều dài adapter. Đó là phép kiểm tra nên tự động hoá: nếu độ dài không đổi, adapter chưa được nhận diện, và báo cáo sẽ cho thấy điều đó.
 
 Ví dụ đầy đủ: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp).
+
+## Trên nền tảng
+
+`nf-core/rnaseq` chạy cắt adapter và lọc chất lượng ngay đầu quy trình, chọn công cụ bằng `--trimmer` (`fastp` hoặc `trim_galore`), và tạo báo cáo FastQC trước lẫn sau cắt, nên tác động của thông số hiển thị ngay trong cùng lần chạy. Pipeline, tham số và container được mô tả tại [nf-co.re/rnaseq](https://nf-co.re/rnaseq). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), và hành vi cắt trimming theo tham số của pipeline chứ không nằm ở một bước tiền xử lý ẩn.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 

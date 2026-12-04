@@ -36,15 +36,7 @@ Most plots are more informative as comparisons than as single numbers. A duplica
 
 MultiQC aggregates the numbers the tools chose to report, and several things worth knowing are absent. Sample identity is not checked: an index misassignment or a swapped label produces a perfectly healthy-looking report. Downstream results — variant concordance, differential expression reproducibility — are not in it. And a metric being high does not mean the analysis worked; coverage can be deep and evenly distributed while still concentrated on the wrong reference. We therefore treat the report as the entry point for a check, not as the check itself, and record which sections were reviewed and what was decided from them.
 
-## On the platform
-
-[nf-core/rnaseq](https://nf-co.re/rnaseq) emits its MultiQC report as one of the final outputs, so the read-level and alignment sections described here are available alongside the count tables without extra steps. On Omicslab the report arrives with the Analysis job results, together with the versions of every tool that produced its plots.
-
-:::info
-**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 MultiQC is the step that turns several tool reports into one page. The example is deliberately small — one sample, one tool — so the report has nothing to hide behind: you can check every number against the fastp JSON.
 
@@ -52,11 +44,18 @@ MultiQC is the step that turns several tool reports into one page. The example i
 
 *Figure — MultiQC reads tool outputs; it does not recompute them. That is why a wrong input produces a confident-looking wrong report.*
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/multiqc-reporting
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --out data/reads.fastq
 fastp -i data/reads.fastq -o results/trimmed.fastq \
@@ -75,6 +74,16 @@ results/multiqc/multiqc_data/
 In the report, open **General Statistics** (300 reads, mean length after trimming) and **FastQC / fastp** sections. Then add a second tool output to `results/` — a `samtools stats` file is enough — rerun only `multiqc results`, and watch the report grow without touching the pipeline.
 
 Full example: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting).
+
+## On the platform
+
+[nf-core/rnaseq](https://nf-co.re/rnaseq) emits its MultiQC report as one of the final outputs, so the read-level and alignment sections described here are available alongside the count tables without extra steps. On Omicslab the report arrives with the Analysis job results, together with the versions of every tool that produced its plots.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

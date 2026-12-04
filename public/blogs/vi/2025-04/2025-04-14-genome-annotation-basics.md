@@ -48,15 +48,7 @@ Gene chồng lấn và khung đọc mở rất ngắn nằm ở rìa khả năng
 
 Locus tag đáng được một câu riêng. Đây là định danh ổn định duy nhất giữa các lần chạy, và chú giải lại bằng công cụ hoặc phiên bản cơ sở dữ liệu khác thường làm chúng thay đổi, khiến mọi bảng khóa theo mã cũ bị lệch.
 
-## Trên nền tảng
-
-Lắp ráp và chú giải có thể chạy trong một quy trình với [nf-core/bacass](https://nf-co.re/bacass). Quy trình chú giải bằng Prokka theo mặc định và có thể chuyển sang Bakta, DFAST hoặc LIFTOFF, đồng thời QUAST và BUSCO chạy trên cùng bản lắp ráp, nên số gene và các chỉ số lắp ráp được báo cáo cùng nhau. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job), và phiên bản công cụ cùng cơ sở dữ liệu được ghi trong báo cáo MultiQC.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab chạy lắp ráp và chú giải trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 Contig là tổng hợp nhưng có dạng vi khuẩn: năm ORF với codon mở đầu và kết thúc, ngăn bởi trình tự ngẫu nhiên. Prokka dự đoán và chú giải, báo cáo cho thấy cả những gì tìm được và những gì không đặt tên được.
 
@@ -64,11 +56,18 @@ Contig là tổng hợp nhưng có dạng vi khuẩn: năm ORF với codon mở 
 
 *Hình — Dự đoán và chú giải là hai bước; bước thứ hai phụ thuộc cơ sở dữ liệu.*
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/annotation-prokka
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --out data/contigs.fa
 prokka data/contigs.fa --outdir results/prokka --prefix demo --kingdom Bacteria
@@ -85,6 +84,16 @@ CDS: 5
 Cả năm ORF đã cài đều được tìm thấy. Tên sản phẩm phần lớn là "hypothetical protein" vì trình tự ngẫu nhiên — GenBank không có gì để khớp. Đó là cách đọc trung thực một chú giải: gọi CDS là dự đoán, đặt tên sản phẩm là tra cơ sở dữ liệu.
 
 Ví dụ đầy đủ: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka).
+
+## Trên nền tảng
+
+Lắp ráp và chú giải có thể chạy trong một quy trình với [nf-core/bacass](https://nf-co.re/bacass). Quy trình chú giải bằng Prokka theo mặc định và có thể chuyển sang Bakta, DFAST hoặc LIFTOFF, đồng thời QUAST và BUSCO chạy trên cùng bản lắp ráp, nên số gene và các chỉ số lắp ráp được báo cáo cùng nhau. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job), và phiên bản công cụ cùng cơ sở dữ liệu được ghi trong báo cáo MultiQC.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy lắp ráp và chú giải trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 

@@ -44,15 +44,7 @@ A schema turns a convention into a check. Data-management guidance treats docume
 
 Spreadsheet software adds its own failure modes. Gene names such as *MARCH1* and *SEPT2* may be converted to dates, long identifiers lose precision, and a comma inside a quoted field can shift every column after it. Exporting to CSV UTF-8 and re-reading the file catches some of these; a schema catches the rest. Avoid merged cells and multiple header rows, and do not use colour as the only record of a condition.
 
-## On the platform
-
-Omicslab runs nf-core pipelines, and their sample sheets are validated before launch. The sheet is stored with the run, so the link between files and design remains after the analysis. Starting from the pipeline's documented columns is usually faster than inventing a local format.
-
-:::info
-**Have your own data?** Omicslab helps teams structure, store and archive genomic data. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 The validator is a small script, but it encodes the checks that matter: required columns, unique sample names, paired files present, and files that actually exist. The example sheet contains one valid row and three typical mistakes.
 
@@ -70,11 +62,18 @@ S2,S2_R1.fastq.gz,,treated
 ,S3_R1.fastq.gz,S3_R2.fastq.gz,control
 ```
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/samplesheet-validation
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --out data/samplesheet.csv
 python bin/validate.py data/samplesheet.csv --root data
@@ -93,6 +92,16 @@ Expected:
 Four of the eight are missing files because the example does not create FASTQs. The other four are the sheet's own errors. Fix them and the script prints `samplesheet ok`.
 
 Full example: [samplesheet-validation](https://github.com/vieomics/solutions/tree/main/samplesheet-validation).
+
+## On the platform
+
+Omicslab runs nf-core pipelines, and their sample sheets are validated before launch. The sheet is stored with the run, so the link between files and design remains after the analysis. Starting from the pipeline's documented columns is usually faster than inventing a local format.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Have your own data?** Omicslab helps teams structure, store and archive genomic data. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

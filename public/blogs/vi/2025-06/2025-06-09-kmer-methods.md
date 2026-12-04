@@ -54,7 +54,7 @@ Dù dùng cấu trúc nào, phần phương pháp cũng nên ghi lại k, việc
 **Bạn có dữ liệu riêng?** Omicslab chạy chú giải và các phân tích dựa trên mô hình trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
-## Tái lập
+## Thực hành
 
 Trình tự chứa motif 16 bp lặp, nên số đếm 15-mer có đáp án rõ: bốn k-mer trội. Đó là tính chất các phương pháp k-mer dựa vào, và cũng là tính chất khiến chi phí bộ nhớ tăng theo số k-mer khác nhau.
 
@@ -62,11 +62,18 @@ Trình tự chứa motif 16 bp lặp, nên số đếm 15-mer có đáp án rõ:
 
 *Hình — Trình tự chung tạo k-mer chung; kích thước bảng chính là chi phí tài nguyên.*
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/kmer-counting
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --out data/sequence.fa
 python bin/count_kmers.py data/sequence.fa --k 15

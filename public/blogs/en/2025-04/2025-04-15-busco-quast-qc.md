@@ -48,15 +48,7 @@ We report the tools and versions, the BUSCO lineage and mode (genome or protein)
 
 Metrics belong next to the assembly, not in a separate message. A number without its lineage dataset and tool version cannot be compared with anyone else's.
 
-## On the platform
-
-[nf-core/bacass](https://nf-co.re/bacass) runs QUAST and BUSCO on every assembly it produces and collects the results in one report, so contiguity and gene-space completeness are read together rather than in isolation. On Omicslab the pipeline runs as an Analysis job and the MultiQC report keeps the versions alongside the numbers.
-
-:::info
-**Have your own data?** Omicslab runs assembly and annotation on private datasets. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 QUAST becomes useful when there is a reference to compare against. The example writes a 5 kb reference and a two-contig draft with one SNP and a 5 bp deletion planted in the first contig, so the report has a known answer.
 
@@ -64,11 +56,18 @@ QUAST becomes useful when there is a reference to compare against. The example w
 
 *Figure — N50 alone says how contiguous the assembly is; the reference says whether it is right.*
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/assembly-qc-quast
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --ref data/ref.fa --assembly data/assembly.fa
 quast data/assembly.fa -r data/ref.fa -o results/quast --min-contig 50
@@ -89,6 +88,16 @@ Genome fraction (%) 99.9
 The planted deletion removes five bases, which is why the total is 4,995 rather than 5,000. Without `-r`, the same command reports N50 and lengths but not mismatches or genome fraction — the numbers that tell you whether to trust the contigs.
 
 Full example: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast).
+
+## On the platform
+
+[nf-core/bacass](https://nf-co.re/bacass) runs QUAST and BUSCO on every assembly it produces and collects the results in one report, so contiguity and gene-space completeness are read together rather than in isolation. On Omicslab the pipeline runs as an Analysis job and the MultiQC report keeps the versions alongside the numbers.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Have your own data?** Omicslab runs assembly and annotation on private datasets. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

@@ -44,15 +44,7 @@ Auto-detection relies on overrepresented sequences or known kit adapters, so it 
 
 Aggressive trimming has costs. Removing long tails shifts the read-length distribution, which can change insert-size estimates and, for some aligners, scoring. Filtering out reads below a length threshold discards genuine short fragments — in small-RNA libraries those fragments are the signal, so thresholds have to match the library type. And because trimming is cheap to re-run, there is little to gain from extreme settings chosen once and never revisited: the useful check is the FastQC report before and after trimming, not the strictness of the parameters.
 
-## On the platform
-
-`nf-core/rnaseq` runs adapter and quality trimming at the start of the workflow, with the trimmer selected by `--trimmer` (`fastp` or `trim_galore`) and FastQC reports produced before and after trimming, so the effect of the settings is visible in the same run. The pipeline, its parameters and its containers are described at [nf-co.re/rnaseq](https://nf-co.re/rnaseq). On Omicslab it runs as an Analysis job, and the trimming behaviour follows the pipeline parameters rather than a hidden pre-processing step.
-
-:::info
-**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 The example generates reads with a known adapter, so the trimming result is predictable rather than anecdotal. `bin/make_example.py` writes 300 reads of 93 bp: 60 bp of insert followed by 33 bp of the Illumina TruSeq adapter, with a low-quality tail. fastp removes both.
 
@@ -69,11 +61,18 @@ TTTCCTCATGCAATTCAAAACCATGTCCGTAATGTAGGCGAAATAGTAAACCATTTTACGAGATCGGAAGAGCACACGTC
 IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII####################
 ```
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/read-trimming-fastp
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --out data/raw.fastq
 fastp -i data/raw.fastq -o results/trimmed.fastq \
@@ -92,6 +91,16 @@ after_filtering.total_reads          300
 All 300 reads survive and the mean length drops by exactly the adapter length. That is the check worth automating: if the length does not change, the adapter was not detected, and the report will show it.
 
 Full example: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp).
+
+## On the platform
+
+`nf-core/rnaseq` runs adapter and quality trimming at the start of the workflow, with the trimmer selected by `--trimmer` (`fastp` or `trim_galore`) and FastQC reports produced before and after trimming, so the effect of the settings is visible in the same run. The pipeline, its parameters and its containers are described at [nf-co.re/rnaseq](https://nf-co.re/rnaseq). On Omicslab it runs as an Analysis job, and the trimming behaviour follows the pipeline parameters rather than a hidden pre-processing step.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

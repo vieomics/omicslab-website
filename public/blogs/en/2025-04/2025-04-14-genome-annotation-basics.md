@@ -48,15 +48,7 @@ Overlapping genes and very short open reading frames sit at the edge of what the
 
 Locus tags are worth a sentence of their own. They are the only stable handle between runs, and regenerating an annotation with a different tool or database version usually changes them, which breaks any table keyed on the old identifiers.
 
-## On the platform
-
-Assembly and annotation can run as one workflow with [nf-core/bacass](https://nf-co.re/bacass). It annotates with Prokka by default and can be switched to Bakta, DFAST or LIFTOFF, while QUAST and BUSCO run on the same assembly, so the gene count and the assembly metrics are reported together. On Omicslab it runs as an Analysis job, and the tool and database versions are recorded in the MultiQC report.
-
-:::info
-**Have your own data?** Omicslab runs assembly and annotation on private datasets. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 The contig is synthetic but bacterial in shape: five ORFs with start and stop codons, separated by random sequence. Prokka then predicts and annotates them, and the report shows both what it found and what it could not name.
 
@@ -64,11 +56,18 @@ The contig is synthetic but bacterial in shape: five ORFs with start and stop co
 
 *Figure — Prediction and annotation are separate steps; the second one depends on a database.*
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/annotation-prokka
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --out data/contigs.fa
 prokka data/contigs.fa --outdir results/prokka --prefix demo --kingdom Bacteria
@@ -85,6 +84,16 @@ CDS: 5
 All five planted ORFs are found. Their product names are mostly "hypothetical protein" because the sequences are random — GenBank has nothing to match. That is the honest reading of an annotation: a CDS call is a prediction, a product name is a database lookup.
 
 Full example: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka).
+
+## On the platform
+
+Assembly and annotation can run as one workflow with [nf-core/bacass](https://nf-co.re/bacass). It annotates with Prokka by default and can be switched to Bakta, DFAST or LIFTOFF, while QUAST and BUSCO run on the same assembly, so the gene count and the assembly metrics are reported together. On Omicslab it runs as an Analysis job, and the tool and database versions are recorded in the MultiQC report.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Have your own data?** Omicslab runs assembly and annotation on private datasets. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

@@ -41,15 +41,7 @@ Lọc đặc trưng vì một lý do không dùng đến so sánh nhóm, chẳng
 
 *Bảng 1 — Các thủ tục kiểm định đa giả thuyết thường dùng, tỷ lệ lỗi mỗi thủ tục kiểm soát và điều kiện để chọn thủ tục đó.*
 
-## Trên nền tảng
-
-Pipeline `nf-core/differentialabundance` ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) báo cáo p-value đã hiệu chỉnh từ DESeq2 hoặc limma và mang công thức thiết kế theo samplesheet. Phương pháp hiệu chỉnh và ngưỡng vẫn là quyết định phân tích cần được nêu trong phần phương pháp.
-
-:::info
-**Đang lên kế hoạch nghiên cứu?** Omicslab hỗ trợ thiết kế, power và phân tích trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 Hai mô phỏng đủ nhỏ để đọc và có seed cố định, nên các số trong bài lần được theo từng dòng. `fdr.py` chạy 1.000 phép thử và áp Benjamini–Hochberg; `power.py` lặp lại phép so hai nhóm ở vài cỡ mẫu.
 
@@ -57,11 +49,18 @@ Hai mô phỏng đủ nhỏ để đọc và có seed cố định, nên các s�
 
 *Hình — Hai script, hai câu hỏi: bao nhiêu hit sống sót sau hiệu chỉnh, và cần bao nhiêu mẫu để thấy một hit.*
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/fdr.py > results/fdr.txt
 python bin/power.py > results/power.txt
@@ -81,6 +80,16 @@ true_positive_rate_bh=0.970
 p-value trong `power.py` dùng xấp xỉ chuẩn và README ghi rõ; hãy thay bằng phân phối t trước khi dùng cho tính toán thật.
 
 Ví dụ đầy đủ: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
+## Trên nền tảng
+
+Pipeline `nf-core/differentialabundance` ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) báo cáo p-value đã hiệu chỉnh từ DESeq2 hoặc limma và mang công thức thiết kế theo samplesheet. Phương pháp hiệu chỉnh và ngưỡng vẫn là quyết định phân tích cần được nêu trong phần phương pháp.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Đang lên kế hoạch nghiên cứu?** Omicslab hỗ trợ thiết kế, power và phân tích trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 

@@ -32,15 +32,7 @@ Mapping the reads back to the assembly shows whether coverage is even and whethe
 
 *Table 1 — The assembly checks we report, and the problem each one addresses.*
 
-## On the platform
-
-Assembly and its quality control can be run together with [nf-core/bacass](https://nf-co.re/bacass), which includes QUAST and BUSCO in the standard workflow. On Omicslab it runs as an analysis job, so the metrics and the assembly are stored alongside each other and can be compared across runs.
-
-:::info
-**Have your own data?** Omicslab runs these analyses on private datasets. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 QUAST becomes useful when there is a reference to compare against. The example writes a 5 kb reference and a two-contig draft with one SNP and a 5 bp deletion planted in the first contig, so the report has a known answer.
 
@@ -48,11 +40,18 @@ QUAST becomes useful when there is a reference to compare against. The example w
 
 *Figure — N50 alone says how contiguous the assembly is; the reference says whether it is right.*
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/assembly-qc-quast
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --ref data/ref.fa --assembly data/assembly.fa
 quast data/assembly.fa -r data/ref.fa -o results/quast --min-contig 50
@@ -73,6 +72,16 @@ Genome fraction (%) 99.9
 The planted deletion removes five bases, which is why the total is 4,995 rather than 5,000. Without `-r`, the same command reports N50 and lengths but not mismatches or genome fraction — the numbers that tell you whether to trust the contigs.
 
 Full example: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast).
+
+## On the platform
+
+Assembly and its quality control can be run together with [nf-core/bacass](https://nf-co.re/bacass), which includes QUAST and BUSCO in the standard workflow. On Omicslab it runs as an analysis job, so the metrics and the assembly are stored alongside each other and can be compared across runs.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Have your own data?** Omicslab runs these analyses on private datasets. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

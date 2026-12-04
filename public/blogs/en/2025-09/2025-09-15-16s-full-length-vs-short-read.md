@@ -37,15 +37,7 @@ Short-read amplicon data also benefits from a decade of tooling: DADA2 and simil
 
 Whichever route, report the primers, the region, the classifier, the database version and the read counts after filtering. Those five items decide whether two studies are comparable.
 
-## On the platform
-
-Both designs are supported by `nf-core/ampliseq`, which handles primer trimming, ASV inference and taxonomic assignment for short and full-length amplicons ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
-
-:::info
-**Planning a microbiome study?** Omicslab runs amplicon and shotgun workflows on the platform, from raw reads to tables. [Contact us](/contact) to choose the design.
-:::
-
-## Reproduce it
+## Practice
 
 Length statistics are the first check before any classification decision. The example writes 50 full-length amplicons and asks `seqkit stats` for the summary, which is the same command you would run on a real run.
 
@@ -53,11 +45,18 @@ Length statistics are the first check before any classification decision. The ex
 
 *Figure — N50 answers a narrower question than the classifier: did the run produce full-length amplicons at all?*
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/seqkit-16s-stats
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/make_example.py --out data/amplicons.fasta
 seqkit stats -a data/amplicons.fasta
@@ -73,6 +72,16 @@ num_seqs  sum_len  min_len  avg_len  max_len  N50
 The synthetic sequences are random, so GC is near 50% and there are no gaps; on real data the same command exposes fragmentation, short reads and length distributions that a classification table hides.
 
 Full example: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats).
+
+## On the platform
+
+Both designs are supported by `nf-core/ampliseq`, which handles primer trimming, ASV inference and taxonomic assignment for short and full-length amplicons ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Planning a microbiome study?** Omicslab runs amplicon and shotgun workflows on the platform, from raw reads to tables. [Contact us](/contact) to choose the design.
+:::
 
 ## References
 

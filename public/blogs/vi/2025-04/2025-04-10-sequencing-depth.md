@@ -36,15 +36,7 @@ Tín hiệu rõ nhất cho thấy độ sâu không còn mua thêm thông tin l�
 
 Chúng tôi thường làm ngược từ tín hiệu nhỏ nhất mà dự án phải phát hiện được: một tần suất biến thể, một độ gấp lần thay đổi, hoặc một độ phủ tối thiểu để duy trì tính liên tục của bản lắp ráp. Yếu tố này quyết định thiết kế nhiều hơn con số độ sâu — chẳng hạn, một ngân sách mẫu cố định chi cho nhiều replicate thay vì giải trình tự sâu hơn thường là lựa chọn tốt hơn cho biểu hiện khác biệt, và điều ngược lại đúng với phát hiện biến hiếm. Khi độ sâu đã bị bộ dữ liệu sẵn có quyết định, các bước kiểm tra chúng tôi chạy là tỉ lệ trùng lặp, đường cong độ rộng so với trung bình của độ phủ, và phân bố đếm theo gene hoặc theo vùng, nhằm cho biết độ sâu đo được có khớp với độ sâu mà thiết kế đã giả định hay không.
 
-## Trên nền tảng
-
-[nf-core/rnaseq](https://nf-co.re/rnaseq) báo cáo kết quả ánh xạ và đếm feature cho từng mẫu ngay trong lần chạy, nên các số read phục vụ quyết định độ sâu được tạo ra cùng lúc với phân tích thay vì sau đó. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job), và các chỉ số nằm cùng chỗ với kết quả mà chúng giải thích.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 Độ phủ dễ nói và dễ đọc sai. Ví dụ cố định cả hai phía: một reference 1 kb và 300 read 100 bp, nên trung bình dự kiến là 30x và mọi sai lệch đến từ read, không phải số học.
 
@@ -52,9 +44,18 @@ Chúng tôi thường làm ngược từ tín hiệu nhỏ nhất mà dự án p
 
 *Hình — Với chiều dài reference và số read đã biết, độ phủ trung bình kiểm tra được bằng tay.*
 
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/coverage-mosdepth
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 samtools view -b data/reads.sam | samtools sort -o results/reads.bam
 samtools index results/reads.bam
@@ -72,6 +73,15 @@ Trung bình 30x với `min 0` là bình thường, không phải lỗi: các v�
 
 Ví dụ đầy đủ: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth).
 
+## Trên nền tảng
+
+[nf-core/rnaseq](https://nf-co.re/rnaseq) báo cáo kết quả ánh xạ và đếm feature cho từng mẫu ngay trong lần chạy, nên các số read phục vụ quyết định độ sâu được tạo ra cùng lúc với phân tích thay vì sau đó. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job), và các chỉ số nằm cùng chỗ với kết quả mà chúng giải thích.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 

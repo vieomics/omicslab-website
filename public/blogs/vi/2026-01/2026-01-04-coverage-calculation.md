@@ -38,15 +38,7 @@ Báo cáo hữu ích hơn khi tách hai câu hỏi trên. Theo trải nghiệm c
 
 Chỉ báo độ sâu trung bình là nơi cách hiểu sai phổ biến bắt đầu: độ sâu trung bình tăng gấp đôi có thể đến từ dữ liệu tăng gấp đôi, hoặc từ read dồn vào cùng các vùng trong khi những vùng mới vẫn trống. Các con số độ rộng phủ là thứ phân biệt được hai trường hợp đó.
 
-## Trên nền tảng
-
-`nf-core/sarek` tính tóm tắt alignment và biểu đồ độ phủ từng base bằng samtools stats và mosdepth ở các bước mark-duplicates và recalibration, và gom cả hai vào báo cáo MultiQC, nên độ sâu trung bình và độ rộng phủ được tạo ra trong cùng lần chạy với kết quả gọi biến thể. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, các tóm tắt coverage này xuất hiện trong báo cáo QC của lần chạy, cạnh các chỉ số duplication đã bàn ở bài trước.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 Ví dụ độ phủ là tổng hợp có chủ đích: một reference 1 kb và 300 read 100 bp trải đều mỗi 10 bp, nên độ phủ trung bình tính được trước khi chạy — 300 × 100 / 1000 = 30x.
 
@@ -64,11 +56,18 @@ read_0  0  ref  1   60  100M  *  0  0  CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTT
 read_1  0  ref  4   60  100M  *  0  0  TAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGATCAG
 ```
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/coverage-mosdepth
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --ref data/ref.fa --sam data/reads.sam
 samtools view -b data/reads.sam | samtools sort -o results/reads.bam
@@ -87,6 +86,16 @@ total  1000    30000   30.00 0    34
 `min 0` là thật: read bắt đầu mỗi 10 bp và dài 100 bp, nên các vị trí đầu và cuối được phủ ít hơn. Độ phủ trung bình che mất điều đó; breadth và phân bố mới là thứ báo cáo nên có.
 
 Ví dụ đầy đủ: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth).
+
+## Trên nền tảng
+
+`nf-core/sarek` tính tóm tắt alignment và biểu đồ độ phủ từng base bằng samtools stats và mosdepth ở các bước mark-duplicates và recalibration, và gom cả hai vào báo cáo MultiQC, nên độ sâu trung bình và độ rộng phủ được tạo ra trong cùng lần chạy với kết quả gọi biến thể. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, các tóm tắt coverage này xuất hiện trong báo cáo QC của lần chạy, cạnh các chỉ số duplication đã bàn ở bài trước.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 

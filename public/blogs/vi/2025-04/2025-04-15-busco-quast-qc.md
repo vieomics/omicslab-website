@@ -48,15 +48,7 @@ Chúng tôi báo công cụ và phiên bản, bộ dòng BUSCO và chế độ c
 
 Các chỉ số nên nằm cạnh bản lắp ráp, không phải trong một tin nhắn riêng. Một con số thiếu bộ dòng và phiên bản công cụ thì không so sánh được với kết quả của nơi khác.
 
-## Trên nền tảng
-
-[nf-core/bacass](https://nf-co.re/bacass) chạy QUAST và BUSCO trên mọi bản lắp ráp mà quy trình tạo ra và gom kết quả vào một báo cáo, nên độ liền mạch và độ đầy đủ không gian gene được đọc cùng nhau thay vì tách rời. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job) và báo cáo MultiQC giữ phiên bản công cụ bên cạnh các con số.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab chạy lắp ráp và chú giải trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 QUAST chỉ hữu ích khi có reference để so. Ví dụ tạo reference 5 kb và bản nháp hai contig với một SNP và một deletion 5 bp cài trong contig đầu, nên báo cáo có đáp án biết trước.
 
@@ -64,11 +56,18 @@ QUAST chỉ hữu ích khi có reference để so. Ví dụ tạo reference 5 kb
 
 *Hình — N50 chỉ cho biết độ liền mạch; reference cho biết bản lắp ráp có đúng không.*
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/assembly-qc-quast
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --ref data/ref.fa --assembly data/assembly.fa
 quast data/assembly.fa -r data/ref.fa -o results/quast --min-contig 50
@@ -89,6 +88,16 @@ Genome fraction (%) 99.9
 Deletion cài sẵn bỏ năm base, nên tổng là 4.995 thay vì 5.000. Không có `-r`, cùng câu lệnh vẫn báo N50 và độ dài nhưng không có mismatch hay genome fraction — những số cho biết có nên tin các contig hay không.
 
 Ví dụ đầy đủ: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast).
+
+## Trên nền tảng
+
+[nf-core/bacass](https://nf-co.re/bacass) chạy QUAST và BUSCO trên mọi bản lắp ráp mà quy trình tạo ra và gom kết quả vào một báo cáo, nên độ liền mạch và độ đầy đủ không gian gene được đọc cùng nhau thay vì tách rời. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job) và báo cáo MultiQC giữ phiên bản công cụ bên cạnh các con số.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy lắp ráp và chú giải trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 

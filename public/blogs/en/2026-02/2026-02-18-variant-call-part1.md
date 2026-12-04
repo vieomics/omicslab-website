@@ -684,7 +684,7 @@ Bash workflows with Pixi provide reproducible environments, but they have limita
 Modern workflow management frameworks such as WDL, Snakemake, Galaxy and Nextflow address these limitations. In the next post we convert this bash workflow into a Nextflow pipeline for improved automation and scalability.
 :::
 
-## Reproduce it
+## Practice
 
 The example plants a single SNP at position 1000 of a 2 kb reference and puts it in every read that covers the site, at roughly 30x. The call is therefore a check of the commands and the output format, not a test of a caller's sensitivity.
 
@@ -701,11 +701,18 @@ CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGA
 read_0  0  ref  1  60  100M  *  0  0  CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGAT
 ```
 
-Run it:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/variant-calling-bcftools
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 samtools view -b data/reads.sam | samtools sort -o results/reads.bam
 samtools index results/reads.bam

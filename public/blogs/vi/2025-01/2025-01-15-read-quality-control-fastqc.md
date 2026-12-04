@@ -107,6 +107,8 @@ Ví dụ đầy đủ, gồm generator và định nghĩa task, nằm tại [rea
 
 `nf-core/rnaseq` chạy FastQC trên đọc thô và đọc đã cắt tỉa, thực hiện cắt adapter và cắt theo chất lượng, rồi tập hợp kết quả trong báo cáo MultiQC; quy trình và tham số được mô tả tại [nf-co.re/rnaseq](https://nf-co.re/rnaseq). `nf-core/sarek` áp dụng cùng các kiểm tra mức đọc trước căn chỉnh cho DNA. Trên Omicslab, báo cáo được tạo như một phần của tác vụ phân tích, nên hai góc nhìn trước và sau cắt tỉa luôn có cùng nhau.
 
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::

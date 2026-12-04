@@ -36,15 +36,7 @@ Hầu hết biểu đồ có nhiều thông tin hơn khi được so sánh thay 
 
 MultiQC gom những con số mà các công cụ lựa chọn báo cáo, và một số điều đáng biết thì vắng mặt. Danh tính mẫu không được kiểm tra: một index bị gán sai hay nhãn bị hoán đổi cho ra một báo cáo trông hoàn toàn khỏe mạnh. Kết quả phía sau — mức khớp của biến thể, tính tái lập của biểu hiện khác biệt — không nằm trong đó. Và một chỉ số cao không có nghĩa là phân tích đã đúng; độ phủ có thể sâu và phân bố đều mà vẫn dồn nhầm vào tham chiếu sai. Vì vậy chúng tôi coi báo cáo là điểm khởi đầu của một bước kiểm tra, chứ không phải là bước kiểm tra, và ghi lại những phần nào đã được xem và đã quyết định điều gì từ chúng.
 
-## Trên nền tảng
-
-[nf-core/rnaseq](https://nf-co.re/rnaseq) xuất báo cáo MultiQC là một trong những kết quả cuối, nên các phần mức read và ánh xạ mô tả ở đây có sẵn cùng với các bảng đếm mà không cần bước phụ. Trên Omicslab, báo cáo về cùng kết quả của tác vụ phân tích (Analysis job), kèm phiên bản của mọi công cụ đã tạo ra các biểu đồ trong đó.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 MultiQC là bước biến nhiều báo cáo công cụ thành một trang. Ví dụ cố tình nhỏ — một mẫu, một công cụ — để báo cáo không thể che sau con số nào: bạn kiểm tra được từng số với JSON của fastp.
 
@@ -52,11 +44,18 @@ MultiQC là bước biến nhiều báo cáo công cụ thành một trang. Ví 
 
 *Hình — MultiQC đọc đầu ra của công cụ; nó không tính lại. Vì thế đầu vào sai sẽ tạo báo cáo sai nhưng trông rất chắc chắn.*
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/multiqc-reporting
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --out data/reads.fastq
 fastp -i data/reads.fastq -o results/trimmed.fastq \
@@ -75,6 +74,16 @@ results/multiqc/multiqc_data/
 Trong báo cáo, mở **General Statistics** (300 read, độ dài trung bình sau cắt) và phần **FastQC / fastp**. Sau đó thêm đầu ra của công cụ thứ hai vào `results/` — một tệp `samtools stats` là đủ — chạy lại `multiqc results`, và thấy báo cáo lớn lên mà không cần đổi pipeline.
 
 Ví dụ đầy đủ: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting).
+
+## Trên nền tảng
+
+[nf-core/rnaseq](https://nf-co.re/rnaseq) xuất báo cáo MultiQC là một trong những kết quả cuối, nên các phần mức read và ánh xạ mô tả ở đây có sẵn cùng với các bảng đếm mà không cần bước phụ. Trên Omicslab, báo cáo về cùng kết quả của tác vụ phân tích (Analysis job), kèm phiên bản của mọi công cụ đã tạo ra các biểu đồ trong đó.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 

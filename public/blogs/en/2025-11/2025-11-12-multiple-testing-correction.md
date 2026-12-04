@@ -41,15 +41,7 @@ Filter features for a reason that does not use the group comparison, such as min
 
 *Table 1 — Common multiple-testing procedures, the error rate each controls, and the conditions under which each is usually chosen.*
 
-## On the platform
-
-The `nf-core/differentialabundance` pipeline ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) reports adjusted p-values from DESeq2 or limma and carries the design formula through the sample sheet. The correction method and threshold remain analysis decisions that should be stated in the methods.
-
-:::info
-**Planning a study?** Omicslab helps with design, power and analysis on private data. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 The two simulations are small enough to read and deterministic, so the numbers in the post can be traced line by line. `fdr.py` runs 1,000 tests and applies Benjamini–Hochberg; `power.py` repeats a two-group test at several sample sizes.
 
@@ -59,9 +51,18 @@ The two simulations are small enough to read and deterministic, so the numbers i
 
 Run them:
 
+Clone the repository first and run the example from its folder:
+
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/stats-simulations
 pixi install
 pixi run all
+```
+
+Equivalent commands inside the environment:
+
+```bash
 # equivalent to:
 python bin/fdr.py > results/fdr.txt
 python bin/power.py > results/power.txt
@@ -81,6 +82,16 @@ Expected `power.txt` starts at `3  0.134` and reaches `30  0.470`. The second nu
 The p-value in `power.py` uses a normal approximation and the README says so; swap in a t distribution before using it for a real calculation.
 
 Full example: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
+
+## On the platform
+
+The `nf-core/differentialabundance` pipeline ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) reports adjusted p-values from DESeq2 or limma and carries the design formula through the sample sheet. The correction method and threshold remain analysis decisions that should be stated in the methods.
+
+Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) and [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Planning a study?** Omicslab helps with design, power and analysis on private data. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

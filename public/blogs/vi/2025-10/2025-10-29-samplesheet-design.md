@@ -44,15 +44,7 @@ Schema biến một quy ước thành một phép kiểm tra. Hướng dẫn qu�
 
 Phần mềm bảng tính thêm những kiểu lỗi riêng. Tên gene như *MARCH1* và *SEPT2* có thể bị chuyển thành ngày, định danh dài mất độ chính xác, và dấu phẩy trong một trường có ngoặc kép có thể làm lệch mọi cột phía sau. Xuất sang CSV UTF-8 rồi đọc lại tệp sẽ bắt được một phần; schema bắt phần còn lại. Tránh ô gộp và nhiều dòng tiêu đề, và không dùng màu làm cách ghi duy nhất cho một điều kiện.
 
-## Trên nền tảng
-
-Omicslab chạy các pipeline nf-core, và sample sheet của chúng được kiểm tra trước khi khởi chạy. Sheet được lưu cùng lần chạy, nên liên kết giữa tệp và thiết kế vẫn còn sau phân tích. Với dự án mới, bắt đầu từ các cột đã được pipeline ghi tài liệu thường nhanh hơn tự tạo một định dạng nội bộ.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab hỗ trợ tổ chức, lưu trữ và archive dữ liệu genomics. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 Validator là script nhỏ nhưng mã hoá đúng các kiểm tra cần thiết: cột bắt buộc, tên mẫu duy nhất, đủ cặp read, và tệp có thật. Samplesheet ví dụ có một dòng đúng và ba lỗi thường gặp.
 
@@ -70,11 +62,18 @@ S2,S2_R1.fastq.gz,,treated
 ,S3_R1.fastq.gz,S3_R2.fastq.gz,control
 ```
 
-Chạy:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/samplesheet-validation
 pixi install
 pixi run all
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 # tương đương:
 python bin/make_example.py --out data/samplesheet.csv
 python bin/validate.py data/samplesheet.csv --root data
@@ -93,6 +92,16 @@ Dự kiến:
 Bốn trong tám lỗi là tệp thiếu vì ví dụ không tạo FASTQ. Bốn lỗi còn lại thuộc về samplesheet. Sửa xong, script in `samplesheet ok`.
 
 Ví dụ đầy đủ: [samplesheet-validation](https://github.com/vieomics/solutions/tree/main/samplesheet-validation).
+
+## Trên nền tảng
+
+Omicslab chạy các pipeline nf-core, và sample sheet của chúng được kiểm tra trước khi khởi chạy. Sheet được lưu cùng lần chạy, nên liên kết giữa tệp và thiết kế vẫn còn sau phân tích. Với dự án mới, bắt đầu từ các cột đã được pipeline ghi tài liệu thường nhanh hơn tự tạo một định dạng nội bộ.
+
+Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview) và [Studio sessions](https://docs.omicslab.io/en/tools/studio/overview).
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab hỗ trợ tổ chức, lưu trữ và archive dữ liệu genomics. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 
