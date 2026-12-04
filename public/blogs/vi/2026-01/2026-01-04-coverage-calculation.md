@@ -43,12 +43,50 @@ Chỉ báo độ sâu trung bình là nơi cách hiểu sai phổ biến bắt �
 `nf-core/sarek` tính tóm tắt alignment và biểu đồ độ phủ từng base bằng samtools stats và mosdepth ở các bước mark-duplicates và recalibration, và gom cả hai vào báo cáo MultiQC, nên độ sâu trung bình và độ rộng phủ được tạo ra trong cùng lần chạy với kết quả gọi biến thể. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, các tóm tắt coverage này xuất hiện trong báo cáo QC của lần chạy, cạnh các chỉ số duplication đã bàn ở bài trước.
 
 :::info
-**Tái lập.** Ví dụ chạy được của bài này nằm trong kho solutions: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth). Repo tạo reference 1 kb và 300 read, rồi đo độ phủ bằng mosdepth — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Ví dụ độ phủ là tổng hợp có chủ đích: một reference 1 kb và 300 read 100 bp trải đều mỗi 10 bp, nên độ phủ trung bình tính được trước khi chạy — 300 × 100 / 1000 = 30x.
+
+![Quy trình: reference và read, samtools sort/index, tổng hợp mosdepth](./imgs/coverage-workflow.svg)
+
+*Hình — Read trải đều trên reference, nên mosdepth phải trả về đúng trung bình số học, không phải ước lượng.*
+
+Dữ liệu thử:
+
+```text
+>ref
+CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGA
+
+read_0  0  ref  1   60  100M  *  0  0  CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGAT
+read_1  0  ref  4   60  100M  *  0  0  TAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGATCAG
+```
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --ref data/ref.fa --sam data/reads.sam
+samtools view -b data/reads.sam | samtools sort -o results/reads.bam
+samtools index results/reads.bam
+mosdepth results/coverage results/reads.bam
+```
+
+Tóm tắt dự kiến:
+
+```text
+chrom  length  bases   mean  min  max
+ref    1000    30000   30.00 0    34
+total  1000    30000   30.00 0    34
+```
+
+`min 0` là thật: read bắt đầu mỗi 10 bp và dài 100 bp, nên các vị trí đầu và cuối được phủ ít hơn. Độ phủ trung bình che mất điều đó; breadth và phân bố mới là thứ báo cáo nên có.
+
+Ví dụ đầy đủ: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth).
 
 ## Tài liệu tham khảo
 

@@ -43,12 +43,50 @@ Reporting mean depth alone is where the common misreading starts: a doubling of 
 `nf-core/sarek` computes alignment summaries and per-base coverage profiles with samtools stats and mosdepth at the mark-duplicates and recalibration stages, and collects both into a MultiQC report, so mean depth and breadth are produced in the same run as the variant calls. The pipeline, its parameters and its containers are described at [nf-co.re/sarek](https://nf-co.re/sarek). On Omicslab these coverage summaries appear in the run's QC report, next to the duplication metrics discussed in the previous post.
 
 :::info
-**Reproduce it.** The runnable example behind this post is in the solutions repository: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth). It writes a 1 kb reference and 300 reads, then measures depth with mosdepth — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The coverage example is synthetic on purpose: one 1 kb reference and 300 reads of 100 bp tile it every 10 bp, so the expected mean depth can be computed before running anything — 300 × 100 / 1000 = 30x.
+
+![Workflow: reference and reads, samtools sort and index, mosdepth summary](./imgs/coverage-workflow.svg)
+
+*Figure — The reads tile the reference evenly, so mosdepth should return the arithmetic mean, not an estimate.*
+
+Test data:
+
+```text
+>ref
+CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGA
+
+read_0  0  ref  1   60  100M  *  0  0  CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGAT
+read_1  0  ref  4   60  100M  *  0  0  TAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGATCAG
+```
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --ref data/ref.fa --sam data/reads.sam
+samtools view -b data/reads.sam | samtools sort -o results/reads.bam
+samtools index results/reads.bam
+mosdepth results/coverage results/reads.bam
+```
+
+Expected summary:
+
+```text
+chrom  length  bases   mean  min  max
+ref    1000    30000   30.00 0    34
+total  1000    30000   30.00 0    34
+```
+
+`min 0` is real: the reads start every 10 bp and are 100 bp long, so the first and last positions are covered less. Mean coverage hides that; breadth and the distribution are what a report should carry.
+
+Full example: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth).
 
 ## References
 

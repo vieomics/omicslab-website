@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Reads with adapter are trimmed by fastp, producing shorter reads and a report">
+  <rect width="1200" height="340" fill="#fafafa"/>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#111111">
+    <rect x="40" y="120" width="300" height="110" fill="#fff" stroke="#111" stroke-width="2"/>
+    <text x="60" y="154">raw reads · 93 bp</text>
+    <rect x="60" y="172" width="180" height="16" fill="#111"/>
+    <rect x="240" y="172" width="80" height="16" fill="#c6c6c6"/>
+    <text x="60" y="212" font-size="13" fill="#6c6c6c">insert</text>
+    <text x="240" y="212" font-size="13" fill="#6c6c6c">adapter</text>
+
+    <rect x="440" y="120" width="240" height="110" fill="#fff" stroke="#111" stroke-width="2"/>
+    <text x="460" y="154">fastp</text>
+    <text x="460" y="180" font-size="13" fill="#6c6c6c">adapter + quality</text>
+    <text x="460" y="200" font-size="13" fill="#6c6c6c">trimming</text>
+
+    <rect x="780" y="120" width="320" height="110" fill="#fff" stroke="#111" stroke-width="2"/>
+    <text x="800" y="154">trimmed reads · 60 bp</text>
+    <rect x="800" y="172" width="180" height="16" fill="#111"/>
+    <text x="800" y="212" font-size="13" fill="#6c6c6c">+ fastp.html / .json</text>
+
+    <line x1="340" y1="175" x2="430" y2="175" stroke="#111" stroke-width="3"/><polygon points="430,166 448,175 430,184" fill="#111"/>
+    <line x1="680" y1="175" x2="770" y2="175" stroke="#111" stroke-width="3"/><polygon points="770,166 788,175 770,184" fill="#111"/>
+    <text x="40" y="80" font-size="12" letter-spacing="3" fill="#6c6c6c">INPUT</text>
+    <text x="440" y="80" font-size="12" letter-spacing="3" fill="#6c6c6c">TRIM</text>
+    <text x="780" y="80" font-size="12" letter-spacing="3" fill="#6c6c6c">OUTPUT</text>
+    <text x="40" y="300" font-size="14" fill="#6c6c6c">The adapter is fixed, so the expected length change is known: 93 → 60 bp.</text>
+  </g>
+</svg>

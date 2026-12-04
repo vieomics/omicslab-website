@@ -49,12 +49,49 @@ Cắt mạnh có cái giá. Loại bỏ đuôi dài làm thay đổi phân bố 
 `nf-core/rnaseq` chạy cắt adapter và lọc chất lượng ngay đầu quy trình, chọn công cụ bằng `--trimmer` (`fastp` hoặc `trim_galore`), và tạo báo cáo FastQC trước lẫn sau cắt, nên tác động của thông số hiển thị ngay trong cùng lần chạy. Pipeline, tham số và container được mô tả tại [nf-co.re/rnaseq](https://nf-co.re/rnaseq). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), và hành vi cắt trimming theo tham số của pipeline chứ không nằm ở một bước tiền xử lý ẩn.
 
 :::info
-**Tái lập.** Ví dụ chạy được của bài này nằm trong kho solutions: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp). Repo tạo read có adapter, cắt bằng fastp và báo cáo độ dài trước/sau — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Ví dụ tạo read với adapter đã biết, nên kết quả cắt là dự đoán được chứ không phải giai thoại. `bin/make_example.py` ghi 300 read dài 93 bp: 60 bp đoạn chèn, tiếp theo là 33 bp adapter TruSeq của Illumina, với đuôi chất lượng thấp. fastp cắt cả hai.
+
+![Quy trình: read 93 bp có adapter, fastp cắt, read 60 bp và báo cáo](./imgs/trimming-workflow.svg)
+
+*Hình — Đầu vào có adapter cố định, nên độ dài đầu ra biết trước khi chạy.*
+
+Dữ liệu tạo ra bắt đầu như sau — adapter là đoạn cố định ở đầu 3':
+
+```text
+@raw_0
+TTTCCTCATGCAATTCAAAACCATGTCCGTAATGTAGGCGAAATAGTAAACCATTTTACGAGATCGGAAGAGCACACGTC
++
+IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII####################
+```
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/raw.fastq
+fastp -i data/raw.fastq -o results/trimmed.fastq \
+  --adapter_sequence AGATCGGAAGAGCACACGTCTGAACTCCAGTCA \
+  --html results/fastp.html --json results/fastp.json
+```
+
+Con số dự kiến, lấy từ JSON của fastp:
+
+```text
+before_filtering.read1_mean_length   93
+after_filtering.read1_mean_length    60
+after_filtering.total_reads          300
+```
+
+Cả 300 read đều giữ lại và độ dài trung bình giảm đúng bằng chiều dài adapter. Đó là phép kiểm tra nên tự động hoá: nếu độ dài không đổi, adapter chưa được nhận diện, và báo cáo sẽ cho thấy điều đó.
+
+Ví dụ đầy đủ: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp).
 
 ## Tài liệu tham khảo
 

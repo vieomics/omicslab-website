@@ -49,12 +49,49 @@ Aggressive trimming has costs. Removing long tails shifts the read-length distri
 `nf-core/rnaseq` runs adapter and quality trimming at the start of the workflow, with the trimmer selected by `--trimmer` (`fastp` or `trim_galore`) and FastQC reports produced before and after trimming, so the effect of the settings is visible in the same run. The pipeline, its parameters and its containers are described at [nf-co.re/rnaseq](https://nf-co.re/rnaseq). On Omicslab it runs as an Analysis job, and the trimming behaviour follows the pipeline parameters rather than a hidden pre-processing step.
 
 :::info
-**Reproduce it.** The runnable example behind this post is in the solutions repository: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp). It generates reads with an adapter, trims them with fastp and reports the length change — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The example generates reads with a known adapter, so the trimming result is predictable rather than anecdotal. `bin/make_example.py` writes 300 reads of 93 bp: 60 bp of insert followed by 33 bp of the Illumina TruSeq adapter, with a low-quality tail. fastp removes both.
+
+![Workflow: 93 bp reads with an adapter, fastp trimming, 60 bp reads and a report](./imgs/trimming-workflow.svg)
+
+*Figure — The input has a fixed adapter, so the expected output length is known before the run.*
+
+The generated data starts like this — the adapter is the fixed sequence at the 3' end:
+
+```text
+@raw_0
+TTTCCTCATGCAATTCAAAACCATGTCCGTAATGTAGGCGAAATAGTAAACCATTTTACGAGATCGGAAGAGCACACGTC
++
+IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII####################
+```
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/raw.fastq
+fastp -i data/raw.fastq -o results/trimmed.fastq \
+  --adapter_sequence AGATCGGAAGAGCACACGTCTGAACTCCAGTCA \
+  --html results/fastp.html --json results/fastp.json
+```
+
+Expected numbers, from the fastp JSON:
+
+```text
+before_filtering.read1_mean_length   93
+after_filtering.read1_mean_length    60
+after_filtering.total_reads          300
+```
+
+All 300 reads survive and the mean length drops by exactly the adapter length. That is the check worth automating: if the length does not change, the adapter was not detected, and the report will show it.
+
+Full example: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp).
 
 ## References
 
