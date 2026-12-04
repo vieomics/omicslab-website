@@ -98,10 +98,10 @@ export default function BlogPostView({
 
       <section className="section-pad">
         <div className="page-width">
-          <header>
+          <header className="lg:grid lg:grid-cols-12 lg:gap-x-14">
             <nav
               aria-label={dict.common.breadcrumb}
-              className="micro-label text-muted mb-8 flex flex-wrap items-center gap-2"
+              className="micro-label text-muted mb-8 flex flex-wrap items-center gap-2 lg:col-span-8"
             >
               <Link
                 href={localizePath("/", locale)}
@@ -120,11 +120,11 @@ export default function BlogPostView({
               <span className="text-ink line-clamp-1">{title}</span>
             </nav>
 
-            <h1 className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl">
+            <h1 className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:col-span-8 lg:text-5xl">
               {title}
             </h1>
 
-            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted">
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted lg:col-span-8">
               <div className="flex items-center gap-3">
                 <div className="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-line">
                   <Image
