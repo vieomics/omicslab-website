@@ -58,6 +58,50 @@ Dữ liệu single-cell cũng không khôi phục những gì nó chưa từng �
 
 Chúng tôi báo cáo số donor mỗi nhóm trước số tế bào, vì yếu tố đầu quyết định năng lực suy luận. Ngưỡng lọc, tỉ lệ doublet và tỉ lệ tế bào bị loại được nêu trong phương pháp, cùng số tế bào giữ lại mỗi donor. Biểu hiện khác biệt được báo cáo kèm độ lớn hiệu ứng và bất định ở mức donor, và mọi khẳng định dựa trên ít donor được ghi rõ là sơ bộ.
 
+## Thực hành
+
+Ví dụ trong kho solutions gắn cờ doublet trên một ma trận tổng hợp 20 tế bào, giảm chiều sâu số đếm để thấy dropout, và dựng pseudobulk theo donor để cho thấy bộ dữ liệu thật sự có bao nhiêu lặp:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run artefacts
+```
+
+Kết quả mong đợi:
+
+```text
+doublet check (markers of >=2 cell types expressed):
+
+D01   T cell (CD3D, CD8A, NKG7); B cell (MS4A1) metadata says: doublet (T+B)
+
+1 of 18 cells flagged as candidate doublets
+
+dropout (binomial downsampling of the counts):
+
+ depth  mean genes/cell  zero fraction  LYZ detected in T cells
+  100%              4.8          40.3%                4/7
+   50%              4.3          46.5%                3/7
+   25%              4.0          50.0%                1/7
+
+pseudobulk per donor (counts summed over cells):
+
+ donor cells  total_counts  top_gene
+    D1     6           779     PTPRC
+    D2     6           829       LYZ
+    D3     6           938     PTPRC
+
+cell-level n = 18, donor-level n = 3; tests across donors use 3 replicates, not 18 cells.
+```
+
+- Heuristic doublet — marker của hai loại tế bào trong cùng một barcode — bắt được D01 vì `CD3D` và `MS4A1` cùng vượt ngưỡng; một doublet đồng loại của hai tế bào T sẽ lọt qua âm thầm, đúng phần tồn dư mà bài mô tả.
+- Giảm xuống 25% chiều sâu để lại trung bình 4.0 gene mỗi tế bào thay vì 4.8, và mức phát hiện `LYZ` ở tế bào T rơi từ 4/7 xuống 1/7: việc phát hiện là hàm của chiều sâu, nên một gene có thể "mất đi" mà biểu hiện không hề đổi.
+- Sau QC, pseudobulk vẫn chỉ còn ba donor. Một kiểm định giữa các điều kiện trên bộ dữ liệu này có n=3 chứ không phải n=18, và dòng cuối của đầu ra là dòng nên xuất hiện trong mục phương pháp.
+- Nâng `THRESHOLD` hay đổi `DEPTHS` ở đầu script rồi chạy lại: cờ di chuyển, số donor thì không.
+
+Ví dụ đầy đủ, gồm các bảng dữ liệu và định nghĩa task chính xác, nằm tại [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## Trên nền tảng
 
 `nf-core/scrnaseq` giữ ma trận đếm và chỉ số kiểm soát chất lượng riêng theo từng mẫu, nhờ đó bảo toàn cấu trúc donor mà giả lặp phụ thuộc vào ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Chúng tôi giữ nhãn mẫu đó xuyên suốt chuẩn hóa và kiểm định, và báo cáo kết quả ở mức donor thay vì mức tế bào.

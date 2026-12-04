@@ -57,6 +57,48 @@ Ma trận chứa số đếm tương đối theo tế bào và gene. Nó không 
 
 *Bảng 1 — Năm giai đoạn của một lượt droplet và lựa chọn mà mỗi giai đoạn để lại trong ma trận.*
 
+## Thực hành
+
+Ví dụ trong kho solutions chạy bốn bước phân tích của bài trên một ma trận tổng hợp 20 tế bào × 8 gene, mỗi bước là một script riêng nên đổi ngưỡng xong chạy lại chỉ mất vài giây:
+
+![Quy trình thực hành: ma trận đếm, QC theo tế bào, chuẩn hóa và phân cụm, chú giải theo marker](./imgs/scrna-practice-workflow.svg)
+
+*Hình — Chuỗi thực hành: ma trận đếm đi qua QC theo tế bào (tổng đếm, số gene, tỉ lệ mitochondrial), chuẩn hóa CP10K + log1p với phân cụm k-means, rồi chú giải bằng điểm marker. Mỗi ô là một script trong kho solutions; không cần tải dữ liệu nên mọi con số đều kiểm tra được bằng tay.*
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run workflow
+```
+
+Kết quả mong đợi (rút gọn):
+
+```text
+kept 18/20 cells
+removed Q01: low counts, high mito (total=26, genes=4, mito=0.77)
+removed Q02: low counts, high mito (total=9, genes=3, mito=0.44)
+
+cluster  cells
+      0  T01, T02, T03, T04, T05, T06, T07, D01
+      1  E01
+      2  B01, B02, B03, B04
+      3  M01, M02, M03, M04, M05
+
+cluster   n  best_match   score runner_up  truth_majority  agree
+      0   8  T cell         7.2 monocyte   T cell          yes
+      1   1  epithelial     9.1 monocyte   epithelial      yes
+      2   4  B cell         8.6 monocyte   B cell          yes
+      3   5  monocyte       8.7 B cell     monocyte        yes
+```
+
+- Chuỗi này tái lập đúng thứ tự của bài: QC quyết định barcode nào tồn tại, chuẩn hóa cố định không gian, phân cụm vẽ ranh giới, và chú giải gọi tên những gì nằm trong ranh giới đó.
+- Doublet D01 qua QC rất sạch — 205 đếm, tỉ lệ mitochondrial bình thường — và rơi vào trong cụm tế bào T; vì điểm marker là trung bình trên 8 tế bào nên nhãn che luôn nó. Đây là lý do phát hiện doublet là một bước riêng chứ không phải một chỉ số QC.
+- E01 trở thành cụm một tế bào. Với dữ liệu thật, một cụm chỉ có một tế bào phải đối chiếu marker trước khi gọi là kiểu tế bào hiếm.
+- Ngưỡng của từng bước là hằng số đặt ở đầu mỗi script; đổi một giá trị rồi chạy lại sẽ thấy tế bào nào di chuyển — cùng kiểu phán đoán mà một thông số Cell Ranger hay Scrublet tạo ra ở quy mô lớn.
+
+Ví dụ đầy đủ, gồm các bảng dữ liệu và định nghĩa task chính xác, nằm tại [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## Trên nền tảng
 
 `nf-core/scrnaseq` bao nửa đầu của quy trình này cho 10x và các hóa học tương đương, với Cell Ranger, STARsolo hoặc Kallisto|Bustools làm backend và bộ đầu ra kiểm soát chất lượng chuẩn ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Chuẩn hóa, phân cụm và chú giải được chạy riêng, vì những lựa chọn đó thay đổi thường xuyên hơn pipeline và phụ thuộc vào câu hỏi.

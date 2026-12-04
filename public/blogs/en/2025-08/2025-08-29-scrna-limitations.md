@@ -58,6 +58,50 @@ Nor does single-cell data recover what it never measured: protein levels, spatia
 
 We report the number of donors per group before the number of cells, because the first determines the inferential power. Filtering thresholds, the doublet rate and the fraction of cells removed are stated in the methods, together with the number of cells retained per donor. Differential expression is reported with effect sizes and donor-level uncertainty, and any claim that rests on a small number of donors is labelled as preliminary.
 
+## Practice
+
+The example in the solutions repository flags doublets in a synthetic matrix of 20 cells, downsamples the counts to show dropout, and builds donor pseudobulk to show how few replicates the dataset really has:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run artefacts
+```
+
+Expected output:
+
+```text
+doublet check (markers of >=2 cell types expressed):
+
+D01   T cell (CD3D, CD8A, NKG7); B cell (MS4A1) metadata says: doublet (T+B)
+
+1 of 18 cells flagged as candidate doublets
+
+dropout (binomial downsampling of the counts):
+
+ depth  mean genes/cell  zero fraction  LYZ detected in T cells
+  100%              4.8          40.3%                4/7
+   50%              4.3          46.5%                3/7
+   25%              4.0          50.0%                1/7
+
+pseudobulk per donor (counts summed over cells):
+
+ donor cells  total_counts  top_gene
+    D1     6           779     PTPRC
+    D2     6           829       LYZ
+    D3     6           938     PTPRC
+
+cell-level n = 18, donor-level n = 3; tests across donors use 3 replicates, not 18 cells.
+```
+
+- The doublet heuristic — markers of two cell types in one barcode — catches D01 because `CD3D` and `MS4A1` are both above threshold; a homotypic doublet of two T cells would pass it silently, which is the residue the post describes.
+- Downsampling to 25% depth leaves mean genes per cell at 4.0 instead of 4.8 and drops `LYZ` detection in T cells from 4/7 to 1/7: detection is a function of depth, so a gene can be "lost" without any change in expression.
+- After QC, pseudobulk still leaves three donors. A test across conditions on this dataset has n=3, not n=18, and the line at the bottom of the output is the one that should appear in the methods section.
+- Raise `THRESHOLD` or change `DEPTHS` at the top of the script and rerun: the flags move, the donor count does not.
+
+The full example, including the data tables and the exact task definitions, is at [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## On the platform
 
 `nf-core/scrnaseq` keeps per-sample count matrices and quality-control metrics separate, which preserves the donor structure that pseudoreplication depends on ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). We keep those sample labels through normalisation and testing, and report results at the donor level rather than the cell level.

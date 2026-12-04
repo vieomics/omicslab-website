@@ -41,6 +41,56 @@ A defensible sequence is filter, remove doublets, normalise, select variable gen
 
 *Table 1 — Three upstream choices that later analyses depend on.*
 
+## Practice
+
+The example in the solutions repository uses a synthetic count matrix of 20 cells and 8 genes, so there is nothing to download and per-cell quality control can be checked by hand with `counts_qc.py`:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run qc
+```
+
+Expected output:
+
+```text
+thresholds: counts>=50  genes>=3  mito<=0.20
+
+cell   total genes  mito mito_frac  status
+T01      135     6    11      0.08  pass
+T02      136     5     9      0.07  pass
+T03      137     6    13      0.09  pass
+T04      147     6    10      0.07  pass
+T05      129     6     8      0.06  pass
+T06      151     5    12      0.08  pass
+T07      129     6    10      0.08  pass
+B01      103     4     9      0.09  pass
+B02      118     4    11      0.09  pass
+B03       90     3     7      0.08  pass
+B04      112     6    10      0.09  pass
+M01      172     4    16      0.09  pass
+M02      191     4    18      0.09  pass
+M03      153     3    14      0.09  pass
+M04      179     4    15      0.08  pass
+M05      164     4    17      0.10  pass
+E01       95     3    10      0.11  pass
+D01      205     7    19      0.09  pass
+Q01       26     4    20      0.77  FAIL: low counts, high mito
+Q02        9     3     4      0.44  FAIL: low counts, high mito
+
+kept 18/20 cells
+removed Q01: low counts, high mito (total=26, genes=4, mito=0.77)
+removed Q02: low counts, high mito (total=9, genes=3, mito=0.44)
+```
+
+- Library sizes span 9–205 counts in this run, an order of magnitude from capture efficiency alone, before any biological difference between cells.
+- Both removed barcodes fail on counts and mitochondrial fraction: Q01 is a dying cell with 77% of its counts from `MT-CO1`, Q02 carries almost nothing — the kind of barcode that a filtered matrix may or may not keep, which is why the raw matrix is worth keeping.
+- E01 survives with 95 counts and 3 detected genes; raising `MIN_GENES` by one would remove a real, rare cell along with the noise.
+- Lower `MAX_MITO` to 0.05 and rerun: several T cells then sit at the boundary, which is why the mitochondrial cut is set per tissue and per protocol rather than copied from a tutorial.
+
+The full example, including the data tables and the exact task definitions, is at [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## On the platform
 
 `nf-core/scrnaseq` covers the upstream half: barcode handling, alignment or pseudoalignment, and a count matrix with quality control for 10x and similar chemistries, with Cell Ranger, STARsolo or Kallisto|Bustools as the backend ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Clustering and annotation belong to a separate session, because those choices change more often than the pipeline.

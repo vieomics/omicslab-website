@@ -57,6 +57,44 @@ Four limits remain. The section is two-dimensional and usually a few micrometres
 
 There is also a cost that is easy to miss. Tissue handling, fixation and staining affect RNA quality, and a section that looks well preserved under the microscope can yield low counts in the array. We report per-spot counts and the fraction of spots below a usable threshold alongside the spatial map.
 
+## Practice
+
+The example in the solutions repository prints a 36-spot synthetic section as a text map — each spot is one character, decided by total counts and by which marker dominates — so the adjacency question can be inspected without any plotting library:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run spatial
+```
+
+Expected output:
+
+```text
+spatial map ('.' low counts, 'M' LYZ-high, 'E' EPCAM-high):
+
+    x0 x1 x2 x3 x4 x5
+y5  M  M  M  E  E  E
+y4  M  M  M  E  E  E
+y3  M  M  M  E  E  E
+y2  M  M  M  E  E  E
+y1  M  M  M  E  E  E
+y0  .  .  .  .  .  .
+
+per-region summary:
+region             spots mean_LYZ  mean_EPCAM mean_total
+LYZ-high (M)          15       87           1        139
+EPCAM-high (E)        15        1         102        148
+low counts (.)         6        2           1         13
+```
+
+- The map is characters, not a plot: the `LYZ`-high myeloid compartment at x0–x2 and the `EPCAM`-high epithelial compartment at x3–x5 are readable in a terminal, and each claim can be traced back to a row of `data/spatial.csv`.
+- The bottom row has total counts of 9–18 and draws as `.`: a spot below the count floor gets no compartment call, which is the per-spot quality filter from the post applied before any biology is read off the grid.
+- Adjacency is trivially visible here because the compartments were built that way; on real data the same question — do these two populations sit next to each other more often than chance — needs the permutation tests described above.
+- Rerunning with a lower `MIN_TOTAL` would fill the bottom row with markers read off noise, which is the spot-level version of deconvolving a spot that contains almost no tissue.
+
+The full example, including the data tables and the exact task definitions, is at [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## On the platform
 
 The matched single-cell reference that deconvolution depends on is usually processed with `nf-core/scrnaseq`, which handles barcode processing, alignment and per-sample quality control for 10x and similar chemistries ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Spatial preprocessing itself is platform-specific and is run as a separate analysis, with the reference and the deconvolution model recorded together.

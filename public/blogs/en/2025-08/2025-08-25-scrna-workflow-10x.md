@@ -57,6 +57,48 @@ The matrix holds relative counts per cell and gene. It does not hold the number 
 
 *Table 1 — Five stages of a droplet run and the choice each one leaves in the matrix.*
 
+## Practice
+
+The example in the solutions repository runs the post's four analysis stages on a synthetic matrix of 20 cells and 8 genes, and each stage is a separate script so a changed threshold reruns in seconds:
+
+![Practice workflow: count matrix, per-cell QC, normalise and cluster, annotate from markers](./imgs/scrna-practice-workflow.svg)
+
+*Figure — The practice chain: a count matrix goes through per-cell QC (library size, genes detected, mitochondrial fraction), CP10K + log1p normalisation with k-means clustering, then marker-score annotation. Each box is one script in the solutions repository; there is nothing to download, so every number can be checked by hand.*
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run workflow
+```
+
+Condensed expected output:
+
+```text
+kept 18/20 cells
+removed Q01: low counts, high mito (total=26, genes=4, mito=0.77)
+removed Q02: low counts, high mito (total=9, genes=3, mito=0.44)
+
+cluster  cells
+      0  T01, T02, T03, T04, T05, T06, T07, D01
+      1  E01
+      2  B01, B02, B03, B04
+      3  M01, M02, M03, M04, M05
+
+cluster   n  best_match   score runner_up  truth_majority  agree
+      0   8  T cell         7.2 monocyte   T cell          yes
+      1   1  epithelial     9.1 monocyte   epithelial      yes
+      2   4  B cell         8.6 monocyte   B cell          yes
+      3   5  monocyte       8.7 B cell     monocyte        yes
+```
+
+- The chain reproduces the order of the post: QC decides which barcodes exist, normalisation fixes the space, clustering draws the boundaries, and annotation names what the boundaries contain.
+- The doublet D01 passes QC cleanly — 205 counts, a normal mitochondrial fraction — and lands inside the T-cell cluster; because the marker score is an average over 8 cells, the label hides it. This is why doublet detection is a separate step rather than a QC metric.
+- E01 becomes a singleton cluster. With real data, a cluster of one would be checked against markers before being called a rare cell type.
+- Each stage's thresholds are constants at the top of its script; changing one and rerunning shows which cells move, which is the same judgement a Cell Ranger or Scrublet setting makes at scale.
+
+The full example, including the data tables and the exact task definitions, is at [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## On the platform
 
 `nf-core/scrnaseq` covers the upstream half of this workflow for 10x and comparable chemistries, with Cell Ranger, STARsolo or Kallisto|Bustools as the backend and a standard set of quality-control outputs ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Normalisation, clustering and annotation are run separately, because those choices change more often than the pipeline and depend on the question.

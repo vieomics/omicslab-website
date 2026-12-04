@@ -60,6 +60,43 @@ Chúng tôi ưu tiên nhãn phân cấp với mức độ rõ ràng: `tế bào 
 
 Với một hình, bảng marker kèm giá trị biểu hiện theo cụm hữu ích hơn một UMAP tô màu đơn thuần, vì người đọc có thể kiểm tra khẳng định. Khi nhãn phân nhóm ảnh hưởng đến kết luận, chúng tôi xác nhận bằng một phương thức độc lập — protein, vị trí không gian hoặc một thử nghiệm nhắm đích — thay vì chạy phân cụm lần hai trên cùng các tế bào.
 
+## Thực hành
+
+Ví dụ trong kho solutions phân cụm một ma trận tổng hợp 20 tế bào × 8 gene, rồi tính điểm marker cho từng cụm và giữ loại có điểm cao nhất — bản thu nhỏ của logic dot plot ở trên:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/single-cell-examples
+pixi install
+pixi run annotate
+```
+
+Kết quả mong đợi:
+
+```text
+4 clusters scored against 6 markers
+
+cluster   n  best_match   score runner_up  truth_majority  agree
+      0   8  T cell         7.2 monocyte   T cell          yes
+      1   1  epithelial     9.1 monocyte   epithelial      yes
+      2   4  B cell         8.6 monocyte   B cell          yes
+      3   5  monocyte       8.7 B cell     monocyte        yes
+
+marker means per cluster (log1p CP10K):
+cluster    CD3D    CD8A    NKG7   MS4A1     LYZ   EPCAM
+      0     8.3     7.0     6.4     1.5     2.8     0.0
+      1     0.0     0.0     0.0     0.0     0.0     9.1
+      2     1.1     0.0     1.1     8.6     3.7     0.0
+      3     0.8     0.8     0.0     1.6     8.7     0.0
+```
+
+- Mỗi nhãn là một trung bình trên cả cụm: bảng marker cho thấy `CD3D`/`CD8A`/`NKG7` cao ở cụm 0, `MS4A1` ở cụm 2, `LYZ` ở cụm 3, `EPCAM` ở cụm 1 — một dot plot marker nén thành số.
+- Cụm 0 chứa một doublet T+B, và trung bình vẫn cho "tế bào T" với điểm khá chắc. Marker đơn lẻ lấy trung bình trên một cụm lẫn đúng là loại bằng chứng yếu mà bài mô tả; độ tin cậy của điểm không nhìn thấy sự nhiễm.
+- Cụm 1 chỉ có một tế bào. Điểm cao nhất bảng, nhưng chỗ dựa là một barcode duy nhất — nhãn ở n=1 là giả thuyết, bất kể điểm nói gì.
+- Xóa một marker khỏi `data/markers.csv` rồi chạy lại: một nhãn phụ thuộc vào một gene bao nhiêu sẽ thấy trong vài giây — đúng điều mà việc đổi tham chiếu làm với một chú giải được chuyển giao.
+
+Ví dụ đầy đủ, gồm các bảng dữ liệu và định nghĩa task chính xác, nằm tại [single-cell-examples](https://github.com/vieomics/solutions/tree/main/single-cell-examples).
+
 ## Trên nền tảng
 
 Chú giải bắt đầu từ ma trận đếm và đầu ra kiểm soát chất lượng do `nf-core/scrnaseq` tạo ra, pipeline xử lý barcode, căn chỉnh và chỉ số theo mẫu cho 10x và các hóa học tương đương ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Việc gán nhãn được chạy riêng, với atlas tham chiếu và bộ marker được ghi lại để nhãn có thể tái tạo.
