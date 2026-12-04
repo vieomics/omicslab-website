@@ -23,6 +23,8 @@ An exome analysis for rare disease follows a conventional chain of steps. Reads 
 
 Each candidate is then assessed under published criteria such as ACMG/AMP guidelines for sequence variants (Richards et al., 2015). The final report typically describes a small number of candidate findings, plus any incidental findings covered by the laboratory's stated secondary-findings policy.
 
+Omicslab's `nf-variants` pipeline (repository `vieomics/nf-variants`) packages this chain as one all-in-one workflow: variant calling across normal, tumour, tumour-only and FFPE inputs; Illumina, Oxford Nanopore and MGI data; and ACMG/AMP annotation and classification in the same run. It is the production counterpart of the open-source pipelines and is not public yet — the [nf-variants page](/en/blogs/nf-variants) describes its scope, and [contact](/en/contact) is the route for early evaluation.
+
 ## What the early cohorts reported
 
 Diagnostic yield is the number most often quoted, and the early numbers were consistent with each other. A first clinical series at Baylor reported a diagnosis in about a quarter of referred patients with suspected Mendelian disorders (Yang et al., 2013). A clinical exome programme at UCLA reported a similar diagnostic rate in a large consecutive series (Lee et al., 2014). Broader clinical rollout across phased cohorts reported comparable figures with wide variation by phenotype (Retterer et al., 2016). These yields were achieved in referred, often long-undiagnosed populations; they should not be read as a promise for every patient, since phenotype selection, family structure and pipeline versions all shift the numbers.
@@ -46,6 +48,8 @@ Because gene–disease knowledge keeps growing, the standard practice is to rean
 ## On the platform
 
 `nf-core/raredisease` implements this chain — alignment, small-variant and structural-variant calling, annotation and phenotype-aware prioritisation — as a documented, versioned workflow for rare-disease sequencing. The pipeline and its parameters are described at [nf-co.re/raredisease](https://nf-co.re/raredisease). As with any pipeline, laboratory validation against its own data and reporting requirements remains necessary before clinical use.
+
+`nf-variants` is the all-in-one production alternative for the same analysis: sample type and platform are inputs to one workflow, and ACMG/AMP annotation is part of the output rather than a separate downstream step.
 
 :::info
 **Have your own data?** Omicslab runs clinical-genomics analyses on private datasets. [Contact us](/contact) to discuss scope.

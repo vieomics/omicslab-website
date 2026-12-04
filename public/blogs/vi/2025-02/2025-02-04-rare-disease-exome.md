@@ -23,6 +23,8 @@ Một phân tích exome cho bệnh hiếm đi theo chuỗi bước thông thư�
 
 Mỗi biến thể nghi ngờ sau đó được đánh giá theo tiêu chí công bố như hướng dẫn ACMG/AMP cho biến thể trình tự (Richards và cộng sự, 2015). Báo cáo cuối thường mô tả một số nhỏ kết quả nghi ngờ, cùng các phát hiện thứ phát được phòng lab đưa vào chính sách công bố của mình.
 
+Pipeline `nf-variants` của Omicslab (kho `vieomics/nf-variants`) đóng gói chuỗi này thành một quy trình all-in-one: gọi biến thể cho mẫu normal, tumour, tumour-only và FFPE; dữ liệu Illumina, Oxford Nanopore và MGI; cùng chú giải và phân loại ACMG/AMP trong cùng một lần chạy. Đây là bản production tương ứng với các pipeline mã nguồn mở và chưa công khai — [trang nf-variants](/blogs/nf-variants) mô tả phạm vi, còn [liên hệ](/contact) là đường đánh giá sớm.
+
 ## Các nhóm nghiên cứu đầu tiên báo cáo gì
 
 Hiệu năng chẩn đoán là con số được trích nhiều nhất, và các con số đầu tiên nhất quán với nhau. Chuỗi lâm sàng đầu tiên tại Baylor báo cáo chẩn đoán cho khoảng một phần tư bệnh nhân được giới thiệu với rối loạn Mendel nghi ngờ (Yang và cộng sự, 2013). Chương trình exome lâm sàng tại UCLA báo cáo tỉ lệ chẩn đoán tương tự trong một chuỗi liên tiếp lớn (Lee và cộng sự, 2014). Việc triển khai lâm sàng rộng hơn trên các nhóm theo pha báo cáo các con số tương đương với biến động lớn theo kiểu hình (Retterer và cộng sự, 2016). Các hiệu năng này đạt được trên quần thể đã được giới thiệu, thường đã đi chẩn đoán nhiều năm; không nên đọc chúng như một lời hứa cho mọi bệnh nhân, vì lựa chọn kiểu hình, cấu trúc gia đình và phiên bản pipeline đều làm dịch các con số.
@@ -46,6 +48,8 @@ Vì tri thức gene–bệnh liên tục tăng, thực hành chuẩn là phân t
 ## Trên nền tảng
 
 `nf-core/raredisease` triển khai chuỗi trên — căn chỉnh, gọi biến thể nhỏ và biến thể cấu trúc, chú giải và ưu tiên theo kiểu hình — thành một quy trình có tài liệu, có phiên bản cho dữ liệu giải trình tự bệnh hiếm. Pipeline và tham số được mô tả tại [nf-co.re/raredisease](https://nf-co.re/raredisease). Cũng như mọi pipeline, phòng lab vẫn cần xác nhận (validation) trên dữ liệu và yêu cầu báo cáo của mình trước khi dùng lâm sàng.
+
+`nf-variants` là lựa chọn production all-in-one cho cùng phân tích: loại mẫu và nền tảng là đầu vào của một quy trình, còn chú giải ACMG/AMP nằm trong đầu ra thay vì là bước hạ nguồn riêng.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích genomics lâm sàng trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
