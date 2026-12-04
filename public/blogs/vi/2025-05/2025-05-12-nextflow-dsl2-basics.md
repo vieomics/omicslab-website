@@ -45,12 +45,38 @@ Các vấn đề lặp lại gồm process ghi vào đường dẫn mà `publish
 [Danh mục module nf-core](https://nf-co.re/modules) là tài liệu tham chiếu hữu ích cho giao diện process, còn [bộ sưu tập pipeline nf-core](https://nf-co.re/pipelines) cho thấy cách các module được lắp thành workflow hoàn chỉnh. Omicslab chạy pipeline nf-core và DSL2 tùy chỉnh dưới dạng tác vụ CPU hoặc GPU, với image container được ghim cho từng lượt chạy.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [nextflow-dsl2-example](https://github.com/vieomics/solutions/tree/main/nextflow-dsl2-example). Pipeline hai process chạy trong một phút — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Chạy pipeline ở quy mô lớn?** Omicslab vận hành lượt chạy CPU và GPU với phiên bản và manifest được ghim. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Pipeline có hai process và cố tình không dùng công cụ nào: `COUNT_READS` khai báo input/output đường dẫn, `SUMMARY` nhận channel đầu ra. Nếu phần nối này rõ, việc thay script đơn giản bằng công cụ trong container chỉ là thao tác cơ học.
+
+![Quy trình: FASTQ vào COUNT_READS, channel tới SUMMARY, in tóm tắt](./imgs/nextflow-workflow.svg)
+
+*Hình — Toán tử pipe giữa các process là ý tưởng DSL2; phần shell bên trong chỉ là phụ.*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/reads.fastq
+nextflow run main.nf --reads data/reads.fastq -with-trace results/trace.txt
+```
+
+Đầu ra console kết thúc bằng:
+
+```text
+reads   300
+
+[SUCCESS] completed=2 failed=0 cached=0
+```
+
+Chạy lần hai với `-resume`, Nextflow báo `cached=2`: cả hai task được dùng lại vì input và script không đổi. Cache đó là thứ khiến pipeline khởi động lại được sau lỗi.
+
+Ví dụ đầy đủ: [nextflow-dsl2-example](https://github.com/vieomics/solutions/tree/main/nextflow-dsl2-example).
 
 ## Tài liệu tham khảo
 

@@ -40,12 +40,48 @@ The shell is good at files and streams and poor at data structures, statistics a
 *Table 1 — Shell habits for bioinformatics work, and the failure mode each one prevents.*
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [shell-basics](https://github.com/vieomics/solutions/tree/main/shell-basics). It summarises a TSV with a `while read` loop and one `awk` call — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Building a team workflow?** Omicslab runs and documents pipelines for private projects. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The example is a three-row TSV and one script. It exists to show two idioms that cause most shell bugs: splitting on tabs with `IFS`, and passing shell values into `awk` with `-v` instead of building the program by string concatenation.
+
+![Workflow: TSV through a while loop and awk to a report](./imgs/shell-workflow.svg)
+
+*Figure — `set -euo pipefail` is what turns a silent typo into a failed step.*
+
+The data:
+
+```text
+sample  reads
+S1      120
+S2      300
+S3      85
+```
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+bash bin/report.sh data/counts.tsv
+```
+
+Expected:
+
+```text
+S1          120
+S2          300
+S3           85
+total       505
+samples=3 mean=168.3
+```
+
+`LC_ALL=C` is set in the script: without it, `printf %.1f` printed `168,3` on a locale that uses a decimal comma, and the same report fails when it is parsed downstream.
+
+Full example: [shell-basics](https://github.com/vieomics/solutions/tree/main/shell-basics).
 
 ## References
 

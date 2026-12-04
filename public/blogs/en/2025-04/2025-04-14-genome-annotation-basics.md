@@ -53,12 +53,38 @@ Locus tags are worth a sentence of their own. They are the only stable handle be
 Assembly and annotation can run as one workflow with [nf-core/bacass](https://nf-co.re/bacass). It annotates with Prokka by default and can be switched to Bakta, DFAST or LIFTOFF, while QUAST and BUSCO run on the same assembly, so the gene count and the assembly metrics are reported together. On Omicslab it runs as an Analysis job, and the tool and database versions are recorded in the MultiQC report.
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka). A 9 kb contig with five ORFs is annotated by Prokka — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs assembly and annotation on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The contig is synthetic but bacterial in shape: five ORFs with start and stop codons, separated by random sequence. Prokka then predicts and annotates them, and the report shows both what it found and what it could not name.
+
+![Workflow: contigs through Prokka to GFF and protein FASTA](./imgs/prokka-workflow.svg)
+
+*Figure — Prediction and annotation are separate steps; the second one depends on a database.*
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/contigs.fa
+prokka data/contigs.fa --outdir results/prokka --prefix demo --kingdom Bacteria
+```
+
+Expected summary in `results/prokka/demo.txt`:
+
+```text
+contigs: 1
+bases: 4290
+CDS: 5
+```
+
+All five planted ORFs are found. Their product names are mostly "hypothetical protein" because the sequences are random — GenBank has nothing to match. That is the honest reading of an annotation: a CDS call is a prediction, a product name is a database lookup.
+
+Full example: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka).
 
 ## References
 

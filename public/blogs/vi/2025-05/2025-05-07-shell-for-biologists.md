@@ -42,12 +42,48 @@ Shell giỏi ở tệp và stream, và kém ở cấu trúc dữ liệu, thống
 *Bảng 1 — Những thói quen shell cho công việc tin sinh học, và lỗi mà mỗi thói quen ngăn được.*
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [shell-basics](https://github.com/vieomics/solutions/tree/main/shell-basics). Repo tổng hợp TSV bằng vòng `while read` và một lệnh `awk` — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Đang xây quy trình cho nhóm?** Omicslab vận hành và tài liệu hóa pipeline cho dự án riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Ví dụ là một TSV ba dòng và một script. Nó tồn tại để chỉ hai thói quen gây phần lớn lỗi shell: tách theo tab bằng `IFS`, và đưa biến shell vào `awk` bằng `-v` thay vì ghép chuỗi để dựng chương trình.
+
+![Quy trình: TSV qua vòng while và awk tới báo cáo](./imgs/shell-workflow.svg)
+
+*Hình — `set -euo pipefail` là thứ biến một lỗi gõ im lặng thành bước thất bại.*
+
+Dữ liệu:
+
+```text
+sample  reads
+S1      120
+S2      300
+S3      85
+```
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+bash bin/report.sh data/counts.tsv
+```
+
+Dự kiến:
+
+```text
+S1          120
+S2          300
+S3           85
+total       505
+samples=3 mean=168.3
+```
+
+`LC_ALL=C` được đặt trong script: nếu không, `printf %.1f` in `168,3` trên locale dùng dấu phẩy thập phân, và báo cáo đó sẽ lỗi khi được phân tích tiếp.
+
+Ví dụ đầy đủ: [shell-basics](https://github.com/vieomics/solutions/tree/main/shell-basics).
 
 ## Tài liệu tham khảo
 

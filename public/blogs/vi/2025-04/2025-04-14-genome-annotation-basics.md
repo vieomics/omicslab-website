@@ -53,12 +53,38 @@ Locus tag đáng được một câu riêng. Đây là định danh ổn định
 Lắp ráp và chú giải có thể chạy trong một quy trình với [nf-core/bacass](https://nf-co.re/bacass). Quy trình chú giải bằng Prokka theo mặc định và có thể chuyển sang Bakta, DFAST hoặc LIFTOFF, đồng thời QUAST và BUSCO chạy trên cùng bản lắp ráp, nên số gene và các chỉ số lắp ráp được báo cáo cùng nhau. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job), và phiên bản công cụ cùng cơ sở dữ liệu được ghi trong báo cáo MultiQC.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka). Contig 9 kb với năm ORF được Prokka chú giải — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy lắp ráp và chú giải trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Contig là tổng hợp nhưng có dạng vi khuẩn: năm ORF với codon mở đầu và kết thúc, ngăn bởi trình tự ngẫu nhiên. Prokka dự đoán và chú giải, báo cáo cho thấy cả những gì tìm được và những gì không đặt tên được.
+
+![Quy trình: contig qua Prokka tới GFF và FASTA protein](./imgs/prokka-workflow.svg)
+
+*Hình — Dự đoán và chú giải là hai bước; bước thứ hai phụ thuộc cơ sở dữ liệu.*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/contigs.fa
+prokka data/contigs.fa --outdir results/prokka --prefix demo --kingdom Bacteria
+```
+
+Tóm tắt dự kiến trong `results/prokka/demo.txt`:
+
+```text
+contigs: 1
+bases: 4290
+CDS: 5
+```
+
+Cả năm ORF đã cài đều được tìm thấy. Tên sản phẩm phần lớn là "hypothetical protein" vì trình tự ngẫu nhiên — GenBank không có gì để khớp. Đó là cách đọc trung thực một chú giải: gọi CDS là dự đoán, đặt tên sản phẩm là tra cơ sở dữ liệu.
+
+Ví dụ đầy đủ: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka).
 
 ## Tài liệu tham khảo
 

@@ -51,12 +51,41 @@ Các cấu trúc khác nhau ở điều chúng bảo đảm, không chỉ ở t�
 Dù dùng cấu trúc nào, phần phương pháp cũng nên ghi lại k, việc k-mer có được chuẩn hóa hay không, kích thước downsampling hoặc sketch, công cụ và phiên bản, cùng phiên bản tham chiếu hoặc cơ sở dữ liệu. Những tham số này thay đổi kết quả nhiều hơn phần lớn người đọc kỳ vọng, và nếu thiếu chúng thì kết quả k-mer không thể tái lập hay so sánh với một nghiên cứu khác.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [kmer-counting](https://github.com/vieomics/solutions/tree/main/kmer-counting). Repo đếm 15-mer trên trình tự có motif lặp — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy chú giải và các phân tích dựa trên mô hình trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Trình tự chứa motif 16 bp lặp, nên số đếm 15-mer có đáp án rõ: bốn k-mer trội. Đó là tính chất các phương pháp k-mer dựa vào, và cũng là tính chất khiến chi phí bộ nhớ tăng theo số k-mer khác nhau.
+
+![Quy trình: trình tự có motif qua bộ đếm k-mer tới bảng](./imgs/kmer-workflow.svg)
+
+*Hình — Trình tự chung tạo k-mer chung; kích thước bảng chính là chi phí tài nguyên.*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/sequence.fa
+python bin/count_kmers.py data/sequence.fa --k 15
+```
+
+Các dòng đầu dự kiến:
+
+```text
+kmer             count
+ACGTACGTACGTACG  77
+CGTACGTACGTACGT  77
+GTACGTACGTACGTA  77
+TACGTACGTACGTAC  76
+AGCTGATTATGTTCA  1
+```
+
+Các số 77 đến từ motif lặp; số 1 từ trình tự ngẫu nhiên. Trên genome thật, cùng bảng đó có hàng triệu dòng, nên công cụ production dùng hash gọn và bộ đếm trên đĩa thay vì `Counter` của Python.
+
+Ví dụ đầy đủ: [kmer-counting](https://github.com/vieomics/solutions/tree/main/kmer-counting).
 
 ## Tài liệu tham khảo
 

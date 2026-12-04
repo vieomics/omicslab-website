@@ -51,12 +51,41 @@ The structures differ in what they guarantee, not only in speed.
 Whichever is used, the methods section should record k, whether k-mers were canonicalised, the downsampling or sketch size, the tool and its version, and the reference or database release. Those parameters change the answer more than most readers expect, and without them a k-mer result cannot be reproduced or compared with another study.
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [kmer-counting](https://github.com/vieomics/solutions/tree/main/kmer-counting). It counts 15-mers on a sequence with a repeated motif — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs annotation and model-based analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The sequence contains a repeated 16 bp motif, so 15-mer counts have an obvious answer: four k-mers dominate. That is the property k-mer methods rely on, and the property that makes their memory cost grow with the number of distinct k-mers.
+
+![Workflow: sequence with a motif through a k-mer counter to a table](./imgs/kmer-workflow.svg)
+
+*Figure — Shared sequence produces shared k-mers; the table size is the resource cost.*
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/sequence.fa
+python bin/count_kmers.py data/sequence.fa --k 15
+```
+
+Expected top rows:
+
+```text
+kmer             count
+ACGTACGTACGTACG  77
+CGTACGTACGTACGT  77
+GTACGTACGTACGTA  77
+TACGTACGTACGTAC  76
+AGCTGATTATGTTCA  1
+```
+
+The 77s come from the repeated motif; the 1s from random sequence. On a real genome the same table has millions of rows, which is why production tools use compact hashes and disk-backed counters rather than a Python `Counter`.
+
+Full example: [kmer-counting](https://github.com/vieomics/solutions/tree/main/kmer-counting).
 
 ## References
 

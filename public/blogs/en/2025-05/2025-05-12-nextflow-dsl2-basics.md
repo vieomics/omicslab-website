@@ -45,12 +45,38 @@ Recurring problems include a process writing to a path that `publishDir` also ma
 The [nf-core modules catalogue](https://nf-co.re/modules) is a useful reference for process interfaces, and the [nf-core pipeline collection](https://nf-co.re/pipelines) shows how modules are assembled into complete workflows. Omicslab runs nf-core and custom DSL2 pipelines as CPU or GPU jobs, with container images pinned for each run.
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [nextflow-dsl2-example](https://github.com/vieomics/solutions/tree/main/nextflow-dsl2-example). A two-process pipeline you can run in a minute — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Running pipelines at scale?** Omicslab hosts CPU and GPU runs with pinned versions and manifests. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The pipeline has two processes and no tools on purpose: `COUNT_READS` declares a path input and a path output, `SUMMARY` receives the output channel. If that wiring is clear, replacing the trivial scripts with containerised tools is mechanical.
+
+![Workflow: FASTQ into COUNT_READS, channel to SUMMARY, summary printed](./imgs/nextflow-workflow.svg)
+
+*Figure — The pipe operator between processes is the DSL2 idea; the shell inside each process is incidental.*
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/reads.fastq
+nextflow run main.nf --reads data/reads.fastq -with-trace results/trace.txt
+```
+
+Expected console output ends with:
+
+```text
+reads   300
+
+[SUCCESS] completed=2 failed=0 cached=0
+```
+
+Run it a second time with `-resume` and Nextflow reports `cached=2`: both tasks are reused because the inputs and scripts did not change. That cache is what makes a pipeline restartable after a failure.
+
+Full example: [nextflow-dsl2-example](https://github.com/vieomics/solutions/tree/main/nextflow-dsl2-example).
 
 ## References
 
