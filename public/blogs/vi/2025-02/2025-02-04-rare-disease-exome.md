@@ -45,6 +45,24 @@ Vì tri thức gene–bệnh liên tục tăng, thực hành chuẩn là phân t
 
 *Bảng 1 — Các giai đoạn của phân tích exome bệnh hiếm, cùng những lỗi thường gây bỏ sót hoặc kết quả mơ hồ.*
 
+## Một ví dụ Việt Nam: thalassemia
+
+Thalassemia phổ biến ở Việt Nam: một tổng quan quốc gia ước tính tỉ lệ mang gene trung bình 13,8%, với khác biệt lớn giữa các nhóm dân tộc (Bach và cộng sự, 2022). Các biến thể thường gặp là một tập nhỏ — mất đoạn α-thalassemia như `--SEA`, `-α3.7` và `-α4.2`; đột biến điểm β-thalassemia như Hb E, CD41/42, IVS1-5, IVS2-654 và -28; và Hb Constant Spring. Vì vậy panel gap-PCR hoặc ARMS kết hợp giải trình tự đọc ngắn là bậc đầu tiên hiệu quả cho phần lớn bệnh nhân.
+
+![Hai cụm gene globin α và β](./imgs/rare-disease-globin-clusters.png)
+
+*Hình 1 — Cụm α-globin trên nhiễm sắc thể 16 và cụm β-globin trên nhiễm sắc thể 11. Các mất đoạn thalassemia thường gặp loại bỏ một hoặc nhiều gene α-globin hoặc một phần cụm β-globin, còn đột biến điểm nằm rải rác trong các gene. Sơ đồ: [Yuhrt](https://commons.wikimedia.org/wiki/File:Globin_Gene_Cluster.png), Wikimedia Commons, CC BY-SA 3.0.*
+
+Hạn chế nằm ngay trong panel. Xét nghiệm PCR chỉ tìm các biến thể mà nó được thiết kế để tìm; một mất đoạn hiếm, điểm gãy mới, tái sắp xếp phức tạp hoặc biến thể nằm ngoài panel sẽ không được phát hiện, và WES cũng có thể bỏ sót vì độ phủ capture không đều trên các cụm globin và mất đoạn là biến cố số bản sao chứ không phải biến thể nhỏ. Vì thế một kết quả bậc đầu âm tính không loại trừ thalassemia khi kiểu hình và tiền sử gia đình vẫn gợi ý.
+
+Đọc dài thay đổi đơn vị quan sát. Một read nanopore có thể bao trọn cụm α- hoặc β-globin, nên mất đoạn được đo trực tiếp và điểm gãy, phạm vi cùng pha đều nhìn thấy. Trong một nghiên cứu Thái Lan năm 2026, giải trình tự nanopore đọc dài phát hiện biến thể thalassemia mất đoạn và không mất đoạn với độ đồng thuận 100% so với chẩn đoán phân tử trước đó, đồng thời xử lý các ca phức tạp trong cùng lần chạy (Rujirachaivej và cộng sự, 2026). Với chẩn đoán trước sinh, khi câu hỏi thường là các biến thể nằm cùng pha hay đối pha, đó là khác biệt giữa một panel cho ca thường gặp và một ca cần xét nghiệm khác.
+
+![Các read nanopore dài băng qua cụm α-globin](./imgs/rare-disease-thal-longreads.png)
+
+*Hình 2 — Các read nanopore dài băng qua cụm α-globin. Mỗi thanh xám ngang là một read; mất đoạn như `--SEA`, `--THAI` và `-α3.7`, cùng đột biến điểm, hiện ra trong một read, nên điểm gãy và pha không phải suy ra từ độ sâu hay panel PCR. Từ [Rujirachaivej và cộng sự (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13475388/), PeerJ, CC BY 4.0; đã cắt lấy panel A.*
+
+Đọc dài không phải xét nghiệm đầu tiên cho mọi người: panel biến thể thường gặp rẻ và nhanh hơn. Giá trị của đọc dài là bậc thứ hai khi bậc đầu âm tính hoặc không nhất quán, hoặc khi cần điểm gãy chính xác để diễn giải trước sinh.
+
 ## Trên nền tảng
 
 `nf-core/raredisease` triển khai chuỗi trên — căn chỉnh, gọi biến thể nhỏ và biến thể cấu trúc, chú giải và ưu tiên theo kiểu hình — thành một quy trình có tài liệu, có phiên bản cho dữ liệu giải trình tự bệnh hiếm. Pipeline và tham số được mô tả tại [nf-co.re/raredisease](https://nf-co.re/raredisease). Cũng như mọi pipeline, phòng lab vẫn cần xác nhận (validation) trên dữ liệu và yêu cầu báo cáo của mình trước khi dùng lâm sàng.
@@ -61,3 +79,5 @@ Vì tri thức gene–bệnh liên tục tăng, thực hành chuẩn là phân t
 - Lee và cộng sự (2014), *JAMA* — [doi:10.1001/jama.2014.14604](https://doi.org/10.1001/jama.2014.14604)
 - Richards và cộng sự (2015), *Genetics in Medicine* — [doi:10.1038/gim.2015.30](https://doi.org/10.1038/gim.2015.30)
 - Retterer và cộng sự (2016), *Genetics in Medicine* — [doi:10.1038/gim.2015.148](https://doi.org/10.1038/gim.2015.148)
+- Bach, K. Q., Nguyen, H. T. T., Nguyen, T. H., Nguyen, M. B. & Nguyen, T. A. (2022). Thalassemia in Viet Nam. *Hemoglobin*, 62–65. [doi:10.1080/03630269.2022.2069032](https://doi.org/10.1080/03630269.2022.2069032)
+- Rujirachaivej, P., Phermthong, G., Rattanakoch, P. và cộng sự (2026). Simultaneous detection of thalassemia, hemoglobinopathies, and G6PD variants using long-read nanopore sequencing. *PeerJ*, 14, e21605. [PMC13475388](https://pmc.ncbi.nlm.nih.gov/articles/PMC13475388/)

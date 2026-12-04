@@ -45,6 +45,24 @@ Because gene–disease knowledge keeps growing, the standard practice is to rean
 
 *Table 1 — Stages of a rare-disease exome analysis, with the pitfalls that most often cause missed or ambiguous results.*
 
+## A Vietnamese example: thalassemia
+
+Thalassemia is common in Vietnam: a national review estimated an average carrier rate of 13.8%, with wide variation between ethnic groups (Bach et al., 2022). The common variants are a small set — α-thalassemia deletions such as `--SEA`, `-α3.7` and `-α4.2`; β-thalassemia point mutations such as Hb E, CD41/42, IVS1-5, IVS2-654 and -28; and Hb Constant Spring. That is why targeted gap-PCR or ARMS panels, alongside short-read sequencing, are an efficient first tier for most patients.
+
+![The α- and β-globin gene clusters](./imgs/rare-disease-globin-clusters.png)
+
+*Figure 1 — The α-globin cluster on chromosome 16 and the β-globin cluster on chromosome 11. Common thalassemia deletions remove one or more α-globin genes or part of the β-globin cluster, while point mutations are scattered across the genes. Diagram: [Yuhrt](https://commons.wikimedia.org/wiki/File:Globin_Gene_Cluster.png), Wikimedia Commons, CC BY-SA 3.0.*
+
+The limitation is built into the panel. A PCR assay finds the variants it was designed to find; a rare deletion, a novel breakpoint, a complex rearrangement or a variant outside the panel is not detected, and WES may also miss it because capture is uneven across the globin clusters and a deletion is a copy-number event, not a small variant. A negative first-tier result therefore does not exclude thalassemia when the phenotype and family history remain suggestive.
+
+Long reads change the unit of observation. A single nanopore read can span the α- or β-globin cluster, so a deletion is measured directly and its breakpoint, extent and phase are visible. In a 2026 Thai study, long-read nanopore sequencing detected deletional and non-deletional thalassemia variants with 100% concordance to prior molecular diagnoses and resolved complex cases in the same run (Rujirachaivej et al., 2026). For prenatal diagnosis, where the question is often whether variants are in cis or trans, that is the difference between a common-case panel and a case that needs a different assay.
+
+![Long nanopore reads spanning the α-globin cluster](./imgs/rare-disease-thal-longreads.png)
+
+*Figure 2 — Long nanopore reads across the α-globin cluster. Each horizontal grey bar is one read; deletions such as `--SEA`, `--THAI` and `-α3.7`, and point variants, are visible within a single read, so the breakpoint and phase do not have to be inferred from depth or a PCR panel. From [Rujirachaivej et al. (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13475388/), PeerJ, CC BY 4.0; cropped to panel A.*
+
+Long reads are not the first test for everyone: the common-variant panel is cheaper and faster. The case for them is a second-tier assay when the first tier is negative or discordant, or when a precise breakpoint is needed for prenatal interpretation.
+
 ## On the platform
 
 `nf-core/raredisease` implements this chain — alignment, small-variant and structural-variant calling, annotation and phenotype-aware prioritisation — as a documented, versioned workflow for rare-disease sequencing. The pipeline and its parameters are described at [nf-co.re/raredisease](https://nf-co.re/raredisease). As with any pipeline, laboratory validation against its own data and reporting requirements remains necessary before clinical use.
@@ -61,3 +79,5 @@ Because gene–disease knowledge keeps growing, the standard practice is to rean
 - Lee et al. (2014), *JAMA* — [doi:10.1001/jama.2014.14604](https://doi.org/10.1001/jama.2014.14604)
 - Richards et al. (2015), *Genetics in Medicine* — [doi:10.1038/gim.2015.30](https://doi.org/10.1038/gim.2015.30)
 - Retterer et al. (2016), *Genetics in Medicine* — [doi:10.1038/gim.2015.148](https://doi.org/10.1038/gim.2015.148)
+- Bach, K. Q., Nguyen, H. T. T., Nguyen, T. H., Nguyen, M. B. & Nguyen, T. A. (2022). Thalassemia in Viet Nam. *Hemoglobin*, 62–65. [doi:10.1080/03630269.2022.2069032](https://doi.org/10.1080/03630269.2022.2069032)
+- Rujirachaivej, P., Phermthong, G., Rattanakoch, P. et al. (2026). Simultaneous detection of thalassemia, hemoglobinopathies, and G6PD variants using long-read nanopore sequencing. *PeerJ*, 14, e21605. [PMC13475388](https://pmc.ncbi.nlm.nih.gov/articles/PMC13475388/)
