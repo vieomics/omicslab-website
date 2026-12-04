@@ -37,12 +37,42 @@ BUSCO ước tính độ đầy đủ từ tập gene bảo tồn theo dòng ti�
 Có thể chạy lắp ráp cùng kiểm soát chất lượng bằng [nf-core/bacass](https://nf-co.re/bacass), quy trình có QUAST và BUSCO trong luồng chuẩn. Trên Omicslab, quy trình chạy như tác vụ phân tích, chỉ số và bộ lắp ráp lưu cạnh nhau để so sánh giữa các lần chạy.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast). Repo tạo reference 5 kb và bản nháp hai contig với lỗi đã biết, rồi chạy QUAST — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy các phân tích này trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+QUAST chỉ hữu ích khi có reference để so. Ví dụ tạo reference 5 kb và bản nháp hai contig với một SNP và một deletion 5 bp cài trong contig đầu, nên báo cáo có đáp án biết trước.
+
+![Quy trình: reference và bản nháp, QUAST, báo cáo chỉ số](./imgs/assembly-qc-workflow.svg)
+
+*Hình — N50 chỉ cho biết độ liền mạch; reference cho biết bản lắp ráp có đúng không.*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --ref data/ref.fa --assembly data/assembly.fa
+quast data/assembly.fa -r data/ref.fa -o results/quast --min-contig 50
+```
+
+Các dòng đầu của báo cáo:
+
+```text
+# contigs          2
+Total length       4995
+Reference length   5000
+N50                2500
+Genome fraction (%) 99.9
+# mismatches       1
+# indels           1
+```
+
+Deletion cài sẵn bỏ năm base, nên tổng là 4.995 thay vì 5.000. Không có `-r`, cùng câu lệnh vẫn báo N50 và độ dài nhưng không có mismatch hay genome fraction — những số cho biết có nên tin các contig hay không.
+
+Ví dụ đầy đủ: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast).
 
 ## Tài liệu tham khảo
 

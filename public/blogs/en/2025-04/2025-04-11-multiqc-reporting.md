@@ -41,12 +41,40 @@ MultiQC aggregates the numbers the tools chose to report, and several things wor
 [nf-core/rnaseq](https://nf-co.re/rnaseq) emits its MultiQC report as one of the final outputs, so the read-level and alignment sections described here are available alongside the count tables without extra steps. On Omicslab the report arrives with the Analysis job results, together with the versions of every tool that produced its plots.
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting). It runs fastp on generated reads and aggregates the JSON with MultiQC — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+MultiQC is the step that turns several tool reports into one page. The example is deliberately small — one sample, one tool — so the report has nothing to hide behind: you can check every number against the fastp JSON.
+
+![Workflow: fastp output collected by MultiQC into one report](./imgs/multiqc-workflow.svg)
+
+*Figure — MultiQC reads tool outputs; it does not recompute them. That is why a wrong input produces a confident-looking wrong report.*
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --out data/reads.fastq
+fastp -i data/reads.fastq -o results/trimmed.fastq \
+  --html results/fastp.html --json results/fastp.json \
+  --adapter_sequence AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+multiqc results --outdir results/multiqc --force
+```
+
+Expected:
+
+```text
+results/multiqc/multiqc_report.html
+results/multiqc/multiqc_data/
+```
+
+In the report, open **General Statistics** (300 reads, mean length after trimming) and **FastQC / fastp** sections. Then add a second tool output to `results/` — a `samtools stats` file is enough — rerun only `multiqc results`, and watch the report grow without touching the pipeline.
+
+Full example: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting).
 
 ## References
 

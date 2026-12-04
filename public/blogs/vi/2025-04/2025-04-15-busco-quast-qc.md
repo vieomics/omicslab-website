@@ -53,16 +53,46 @@ Các chỉ số nên nằm cạnh bản lắp ráp, không phải trong một ti
 [nf-core/bacass](https://nf-co.re/bacass) chạy QUAST và BUSCO trên mọi bản lắp ráp mà quy trình tạo ra và gom kết quả vào một báo cáo, nên độ liền mạch và độ đầy đủ không gian gene được đọc cùng nhau thay vì tách rời. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job) và báo cáo MultiQC giữ phiên bản công cụ bên cạnh các con số.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast). Repo chạy QUAST với reference nhỏ và bản nháp hai contig — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Tái lập.** Ví dụ chạy được nằm trong kho solutions: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka). Contig 9 kb với năm ORF được Prokka chú giải — `pixi install`, sau đó `pixi run all`.
 :::
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy lắp ráp và chú giải trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+QUAST chỉ hữu ích khi có reference để so. Ví dụ tạo reference 5 kb và bản nháp hai contig với một SNP và một deletion 5 bp cài trong contig đầu, nên báo cáo có đáp án biết trước.
+
+![Quy trình: reference và bản nháp, QUAST, báo cáo chỉ số](./imgs/assembly-qc-workflow.svg)
+
+*Hình — N50 chỉ cho biết độ liền mạch; reference cho biết bản lắp ráp có đúng không.*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --ref data/ref.fa --assembly data/assembly.fa
+quast data/assembly.fa -r data/ref.fa -o results/quast --min-contig 50
+```
+
+Các dòng đầu của báo cáo:
+
+```text
+# contigs          2
+Total length       4995
+Reference length   5000
+N50                2500
+Genome fraction (%) 99.9
+# mismatches       1
+# indels           1
+```
+
+Deletion cài sẵn bỏ năm base, nên tổng là 4.995 thay vì 5.000. Không có `-r`, cùng câu lệnh vẫn báo N50 và độ dài nhưng không có mismatch hay genome fraction — những số cho biết có nên tin các contig hay không.
+
+Ví dụ đầy đủ: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast).
 
 ## Tài liệu tham khảo
 

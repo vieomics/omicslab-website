@@ -41,12 +41,41 @@ Paired or blocked designs remove between-subject variation from the comparison a
 *Table 1 — Which kind of replication reduces each source of variation.*
 
 :::info
-**Reproduce it.** The runnable simulation is in the solutions repository: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations). It compares raw p-values with Benjamini–Hochberg on 1000 simulated tests — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Planning a study?** Omicslab helps with design, power and analysis on private data. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The two simulations are small enough to read and deterministic, so the numbers in the post can be traced line by line. `fdr.py` runs 1,000 tests and applies Benjamini–Hochberg; `power.py` repeats a two-group test at several sample sizes.
+
+![Workflow: simulated tests, correction, false-discovery and power](./imgs/stats-workflow.svg)
+
+*Figure — Two scripts, two questions: how many hits survive correction, and how many samples are needed to see one.*
+
+Run them:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/fdr.py > results/fdr.txt
+python bin/power.py > results/power.txt
+```
+
+Expected `fdr.txt`:
+
+```text
+tests=1000 true_effects=100
+raw_significant=149 raw_false=49 raw_fdp=0.329
+bh_significant=103 bh_false=6 bh_fdp=0.058
+true_positive_rate_bh=0.970
+```
+
+Expected `power.txt` starts at `3  0.134` and reaches `30  0.470`. The second number is the useful one: at Cohen's d = 0.5, 30 per group still gives under 50% power — the figure that changes study design more often than the FDR correction does.
+
+The p-value in `power.py` uses a normal approximation and the README says so; swap in a t distribution before using it for a real calculation.
+
+Full example: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
 
 ## References
 

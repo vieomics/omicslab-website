@@ -41,12 +41,40 @@ MultiQC gom những con số mà các công cụ lựa chọn báo cáo, và m�
 [nf-core/rnaseq](https://nf-co.re/rnaseq) xuất báo cáo MultiQC là một trong những kết quả cuối, nên các phần mức read và ánh xạ mô tả ở đây có sẵn cùng với các bảng đếm mà không cần bước phụ. Trên Omicslab, báo cáo về cùng kết quả của tác vụ phân tích (Analysis job), kèm phiên bản của mọi công cụ đã tạo ra các biểu đồ trong đó.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting). Repo chạy fastp trên read tạo sẵn và tổng hợp JSON bằng MultiQC — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+MultiQC là bước biến nhiều báo cáo công cụ thành một trang. Ví dụ cố tình nhỏ — một mẫu, một công cụ — để báo cáo không thể che sau con số nào: bạn kiểm tra được từng số với JSON của fastp.
+
+![Quy trình: đầu ra fastp được MultiQC thu vào một báo cáo](./imgs/multiqc-workflow.svg)
+
+*Hình — MultiQC đọc đầu ra của công cụ; nó không tính lại. Vì thế đầu vào sai sẽ tạo báo cáo sai nhưng trông rất chắc chắn.*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/make_example.py --out data/reads.fastq
+fastp -i data/reads.fastq -o results/trimmed.fastq \
+  --html results/fastp.html --json results/fastp.json \
+  --adapter_sequence AGATCGGAAGAGCACACGTCTGAACTCCAGTCA
+multiqc results --outdir results/multiqc --force
+```
+
+Dự kiến:
+
+```text
+results/multiqc/multiqc_report.html
+results/multiqc/multiqc_data/
+```
+
+Trong báo cáo, mở **General Statistics** (300 read, độ dài trung bình sau cắt) và phần **FastQC / fastp**. Sau đó thêm đầu ra của công cụ thứ hai vào `results/` — một tệp `samtools stats` là đủ — chạy lại `multiqc results`, và thấy báo cáo lớn lên mà không cần đổi pipeline.
+
+Ví dụ đầy đủ: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting).
 
 ## Tài liệu tham khảo
 

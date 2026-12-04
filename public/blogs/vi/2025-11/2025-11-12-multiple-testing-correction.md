@@ -46,12 +46,41 @@ Lọc đặc trưng vì một lý do không dùng đến so sánh nhóm, chẳng
 Pipeline `nf-core/differentialabundance` ([nf-co.re/differentialabundance](https://nf-co.re/differentialabundance)) báo cáo p-value đã hiệu chỉnh từ DESeq2 hoặc limma và mang công thức thiết kế theo samplesheet. Phương pháp hiệu chỉnh và ngưỡng vẫn là quyết định phân tích cần được nêu trong phần phương pháp.
 
 :::info
-**Tái lập.** Mô phỏng chạy được nằm trong kho solutions: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations). Repo so sánh p-value thô với Benjamini–Hochberg trên 1000 phép thử mô phỏng — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Đang lên kế hoạch nghiên cứu?** Omicslab hỗ trợ thiết kế, power và phân tích trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Hai mô phỏng đủ nhỏ để đọc và có seed cố định, nên các số trong bài lần được theo từng dòng. `fdr.py` chạy 1.000 phép thử và áp Benjamini–Hochberg; `power.py` lặp lại phép so hai nhóm ở vài cỡ mẫu.
+
+![Quy trình: phép thử mô phỏng, hiệu chỉnh, false-discovery và power](./imgs/stats-workflow.svg)
+
+*Hình — Hai script, hai câu hỏi: bao nhiêu hit sống sót sau hiệu chỉnh, và cần bao nhiêu mẫu để thấy một hit.*
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+python bin/fdr.py > results/fdr.txt
+python bin/power.py > results/power.txt
+```
+
+`fdr.txt` dự kiến:
+
+```text
+tests=1000 true_effects=100
+raw_significant=149 raw_false=49 raw_fdp=0.329
+bh_significant=103 bh_false=6 bh_fdp=0.058
+true_positive_rate_bh=0.970
+```
+
+`power.txt` bắt đầu ở `3  0.134` và lên `30  0.470`. Con số thứ hai mới hữu ích: với Cohen's d = 0.5, 30 mẫu mỗi nhóm vẫn dưới 50% power — điều thay đổi thiết kế nghiên cứu thường xuyên hơn cả hiệu chỉnh FDR.
+
+p-value trong `power.py` dùng xấp xỉ chuẩn và README ghi rõ; hãy thay bằng phân phối t trước khi dùng cho tính toán thật.
+
+Ví dụ đầy đủ: [stats-simulations](https://github.com/vieomics/solutions/tree/main/stats-simulations).
 
 ## Tài liệu tham khảo
 

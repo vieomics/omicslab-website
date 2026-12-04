@@ -37,12 +37,42 @@ Mapping the reads back to the assembly shows whether coverage is even and whethe
 Assembly and its quality control can be run together with [nf-core/bacass](https://nf-co.re/bacass), which includes QUAST and BUSCO in the standard workflow. On Omicslab it runs as an analysis job, so the metrics and the assembly are stored alongside each other and can be compared across runs.
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast). It builds a 5 kb reference and a two-contig draft with known errors, then runs QUAST — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs these analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+QUAST becomes useful when there is a reference to compare against. The example writes a 5 kb reference and a two-contig draft with one SNP and a 5 bp deletion planted in the first contig, so the report has a known answer.
+
+![Workflow: reference and draft, QUAST, metrics report](./imgs/assembly-qc-workflow.svg)
+
+*Figure — N50 alone says how contiguous the assembly is; the reference says whether it is right.*
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+python bin/make_example.py --ref data/ref.fa --assembly data/assembly.fa
+quast data/assembly.fa -r data/ref.fa -o results/quast --min-contig 50
+```
+
+Expected report, first rows:
+
+```text
+# contigs          2
+Total length       4995
+Reference length   5000
+N50                2500
+Genome fraction (%) 99.9
+# mismatches       1
+# indels           1
+```
+
+The planted deletion removes five bases, which is why the total is 4,995 rather than 5,000. Without `-r`, the same command reports N50 and lengths but not mismatches or genome fraction — the numbers that tell you whether to trust the contigs.
+
+Full example: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast).
 
 ## References
 
