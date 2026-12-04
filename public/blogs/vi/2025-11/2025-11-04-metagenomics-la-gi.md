@@ -36,6 +36,10 @@ Metagenomics thay phân lập bằng lấy mẫu: tách DNA từ cả quần xã
 
 Không có phương pháp nào tốt hơn tuyệt đối. Nếu câu hỏi là thành phần — ảnh hưởng của một can thiệp lên cấu trúc quần xã — amplicon với mồi tốt và đủ lặp lại thường trả lời được. Nếu câu hỏi cần gene, yếu tố kháng thuốc hay hệ gen nháp, shotgun là con đường duy nhất, và cần độ sâu lớn hơn.
 
+![Hồ sơ phân loại ở cấp ngành của các quần xã vi sinh](./imgs/taxonomic-profile-phyla.jpg)
+
+*Hình — Loại kết quả cả hai thiết kế đều cho ra: độ phong phú tương đối của các ngành vi khuẩn chính trong quần xã vi sinh từ 81 loài bọt biển, nước biển và trầm tích biển; thang màu là độ phong phú tương đối trong từng mẫu, các ngành trội ở vài môi trường sống lại vắng ở nơi khác. Từ Thomas và cộng sự (2016), *Nature Communications* 7:11870, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Taxonnomic_profile_of_microbial_communities.jpg) — tác giả Thomas, Moitinho-Silva, Lurgi và cộng sự, giấy phép CC BY 4.0.*
+
 ## Từ mẫu đến kết quả
 
 1. **Lấy mẫu và tách chiết.** Đây là nguồn thiên lệch lớn nhất, trước cả khi giải trình tự. Hiệu quả ly giải khác nhau giữa Gram dương và Gram âm, và mẫu ít sinh khối dễ bị DNA từ kit lấn át.
@@ -43,6 +47,10 @@ Không có phương pháp nào tốt hơn tuyệt đối. Nếu câu hỏi là t
 3. **Định danh phân loại.** Bộ phân loại theo k-mer hoặc gene đánh dấu gán read vào taxon [3, 5]. Nhanh và tái lập, nhưng độ chính xác bị chặn bởi cơ sở dữ liệu.
 4. **Lắp ráp và binning.** Contig được lắp ráp rồi nhóm thành hệ gen nháp (MAG) theo độ phủ và thành phần [4]. MAG là bản nháp: phải báo cáo độ hoàn chỉnh và nhiễm.
 5. **Chú giải chức năng.** Gene được ánh xạ vào KEGG, eggNOG, CAZy. Kết quả là một danh mục tiềm năng, không phải phép đo hoạt động.
+
+![Quy trình shotgun metagenomics: lấy mẫu, tách DNA, giải trình tự, lắp ráp, binning](./imgs/shotgun-metagenomics-workflow.jpg)
+
+*Hình — Một lượt shotgun metagenomics khi thực hiện thật: tách DNA tổng thể từ ba lớp mẫu môi trường, giải trình tự metagenome, lắp ráp chung, rồi binning thành hệ gen nháp với các mức chất lượng. Cắt lấy đúng nửa metagenomics của Hình 1d trong Jarett và cộng sự (2020), *The ISME Journal* 14:2527–2541, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:41396_2020_705_fig1_%28cropped%29.jpg) — tác giả Jessica K. Jarett và cộng sự, giấy phép CC BY 4.0.*
 
 ## Những gì nó không nói được
 

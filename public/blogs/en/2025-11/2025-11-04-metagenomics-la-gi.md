@@ -36,6 +36,10 @@ Metagenomics replaces isolation with sampling: extract DNA from the whole commun
 
 The choice is not about which method is better. If the question is compositional — a treatment effect on community structure — amplicon data with good primers and enough replicates often answers it. If the question needs genes, resistance determinants or draft genomes, shotgun data is the only route, and it needs more depth.
 
+![A phylum-level taxonomic profile of microbial communities](./imgs/taxonomic-profile-phyla.jpg)
+
+*Figure — The kind of output both designs produce: relative abundance of major bacterial phyla across microbial communities from 81 sponge species, seawater and marine sediments; the colour scale is relative abundance within each sample, and phyla that dominate in some habitats are absent in others. From Thomas et al. (2016), *Nature Communications* 7:11870, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Taxonnomic_profile_of_microbial_communities.jpg) — authors Thomas, Moitinho-Silva, Lurgi et al., licence CC BY 4.0.*
+
 ## From sample to answer
 
 1. **Sampling and extraction.** The largest source of bias sits here, before any sequencing. Lysis efficiency differs between Gram-positive and Gram-negative cells, and low-biomass samples are easily dominated by kit contamination.
@@ -43,6 +47,10 @@ The choice is not about which method is better. If the question is compositional
 3. **Taxonomic profiling.** K-mer or marker-gene classifiers assign reads to taxa [3, 5]. They are fast and reproducible, and their accuracy is bounded by the reference database.
 4. **Assembly and binning.** Reads are assembled into contigs and grouped into metagenome-assembled genomes (MAGs) by coverage and composition [4]. MAGs are drafts: completeness and contamination must be reported.
 5. **Functional annotation.** Genes are mapped to databases (KEGG, eggNOG, CAZy). The result is a catalogue of potential, not a measurement of activity.
+
+![Shotgun metagenomics workflow: sampling, DNA extraction, sequencing, assembly, binning](./imgs/shotgun-metagenomics-workflow.jpg)
+
+*Figure — A shotgun metagenomics run as actually executed: bulk DNA extracted from three sampled environmental layers, metagenome sequencing, combined assembly, then binning into metagenome-assembled genomes and their quality classes. Cropped to the metagenomics panel of Fig. 1d from Jarett et al. (2020), *The ISME Journal* 14:2527–2541, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:41396_2020_705_fig1_%28cropped%29.jpg) — authors Jessica K. Jarett et al., licence CC BY 4.0.*
 
 ## What it cannot tell you
 
