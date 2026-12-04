@@ -51,6 +51,45 @@ Every filter trades sensitivity for specificity. De novo-only filtering misses i
 
 Family structure also matters practically. A trio assumes both parents are the biological parents, and sample mix-ups or non-paternity are usually detected by the same kinship checks that confirm the pedigree — which is why those checks belong in the validation of any clinical trio workflow, alongside the regulatory question of what may be reported to families about parental findings.
 
+## Practice
+
+The example classifies eight trio genotypes into de novo, recessive homozygous, compound heterozygous and inherited, using only the three-way genotype comparison a clinical filter performs.
+
+![Workflow: input VCF through filter and inheritance to a shortlist table](./imgs/clinical-variant-workflow.svg)
+
+*Figure — The trio post covers the inheritance step: after frequency and consequence filtering, genotypes in the child and both parents decide which model each variant fits.*
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run trio
+```
+
+Expected output — one row per variant, with the model it fits:
+
+| VARIANT | GENE | FATHER | MOTHER | CHILD | CLASSIFICATION |
+|---|---|---|---|---|---|
+| v1 | GENE_A | 0/0 | 0/0 | 0/1 | de novo |
+| v2 | GENE_B | 0/1 | 0/1 | 1/1 | recessive homozygous (both parents carriers) |
+| v3 | GENE_C | 0/1 | 0/0 | 0/1 | inherited from father |
+| v4 | GENE_D | 0/0 | 0/1 | 0/1 | inherited from mother |
+| v5 | GENE_E | 0/1 | 0/0 | 0/1 | compound het (in trans, one per parent) |
+| v6 | GENE_E | 0/0 | 0/1 | 0/1 | compound het (in trans, one per parent) |
+| v7 | GENE_F | 0/0 | 0/0 | 0/0 | not in child |
+| v8 | GENE_G | 0/1 | 0/1 | ./. | uninformative (no call in child) |
+
+*Expected output of `pixi run trio` — `8 variants, 1 de novo, 2 compound het`.*
+
+- The compound-het verdict needs both variants together: v5 and v6 alone would each look like an ordinary inherited heterozygote; only their combination — one per parent, in the same gene — makes them in trans.
+- De novo (v1) is the highest-weight filter for dominant disease, and the one most exposed to parental mosaicism: a variant in a small fraction of a parent's cells can look absent at standard read depth.
+- Rows like v7 and v8 are the honest part of the output: a reference call or a missing genotype is uninformative, not evidence of absence.
+- Genotype logic alone does not decide anything — penetrance, phenotype and the pedigree's own consistency are checked after this table, not by it.
+
+Full example: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## On the platform
 
 `nf-core/raredisease` supports family-based analysis with pedigree-aware calling and inheritance-aware filtering for small variants, structural variants and mitochondrial variants, and documents its parameters publicly at [nf-co.re/raredisease](https://nf-co.re/raredisease). Validation of the configured pipeline against a laboratory's own reference trios remains the laboratory's responsibility before clinical use.

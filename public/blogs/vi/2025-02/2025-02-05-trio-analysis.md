@@ -51,6 +51,45 @@ Mỗi bộ lọc đổi độ nhạy lấy độ đặc hiệu. Lọc chỉ-de n
 
 Cấu trúc gia đình cũng quan trọng về mặt thực tế. Một trio giả định cả hai cha mẹ là cha mẹ sinh học, và việc trộn nhầm mẫu hoặc không phải cha đẻ thường được phát hiện bởi chính các kiểm tra quan hệ huyết thống xác nhận phả hệ — vì vậy những kiểm tra đó thuộc về việc xác nhận (validation) của mọi quy trình trio lâm sàng, cùng với câu hỏi pháp lý địa phương về những gì được phép báo cáo cho gia đình về kết quả của cha mẹ.
 
+## Thực hành
+
+Ví dụ phân loại tám kiểu gen của trio thành de novo, đồng hợp tử lặn, ghép dị hợp (compound het) và kế thừa, chỉ dùng phép so sánh ba chiều kiểu gen mà bộ lọc lâm sàng thực hiện.
+
+![Quy trình: VCF đầu vào qua lọc và kiểu di truyền tới bảng rút gọn](./imgs/clinical-variant-workflow.svg)
+
+*Hình — Bài đăng trio phủ bước kiểu di truyền: sau khi lọc tần số và hệ quả, kiểu gen ở con và cả hai cha mẹ quyết định mỗi biến thể khớp mô hình nào.*
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run trio
+```
+
+Dự kiến — mỗi biến thể một dòng, kèm mô hình nó khớp:
+
+| VARIANT | GENE | FATHER | MOTHER | CHILD | CLASSIFICATION |
+|---|---|---|---|---|---|
+| v1 | GENE_A | 0/0 | 0/0 | 0/1 | de novo |
+| v2 | GENE_B | 0/1 | 0/1 | 1/1 | recessive homozygous (both parents carriers) |
+| v3 | GENE_C | 0/1 | 0/0 | 0/1 | inherited from father |
+| v4 | GENE_D | 0/0 | 0/1 | 0/1 | inherited from mother |
+| v5 | GENE_E | 0/1 | 0/0 | 0/1 | compound het (in trans, one per parent) |
+| v6 | GENE_E | 0/0 | 0/1 | 0/1 | compound het (in trans, one per parent) |
+| v7 | GENE_F | 0/0 | 0/0 | 0/0 | not in child |
+| v8 | GENE_G | 0/1 | 0/1 | ./. | uninformative (no call in child) |
+
+*Dự kiến của `pixi run trio` — `8 variants, 1 de novo, 2 compound het`.*
+
+- Kết luận ghép dị hợp cần cả hai biến thể cùng nhau: riêng v5 và v6 đều giống một dị hợp kế thừa bình thường; chỉ khi kết hợp — mỗi biến thể từ một cha mẹ, cùng một gene — chúng mới là in trans.
+- De novo (v1) là bộ lọc trọng số cao cho bệnh trội, và cũng là bộ lọc dễ tổn thương nhất trước khả năng khả mã của cha mẹ: một biến thể ở một phần nhỏ tế bào của cha mẹ có thể trông như vắng mặt ở độ sâu đọc tiêu chuẩn.
+- Các dòng như v7 và v8 là phần trung thực của đầu ra: một kiểu gọi về trạng thái tham chiếu hay kiểu gen thiếu không phải bằng chứng về sự vắng mặt.
+- Tính logic kiểu gen đơn lẻ không quyết định điều gì — khả năng thấu triệt, kiểu hình và sự nhất quán của chính phả hệ được kiểm tra sau bảng này, không phải bằng nó.
+
+Ví dụ đầy đủ: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## Trên nền tảng
 
 `nf-core/raredisease` hỗ trợ phân tích dựa trên gia đình với gọi biến thể theo phả hệ và lọc có xét kiểu di truyền cho biến thể nhỏ, biến thể cấu trúc và biến thể ty thể, với tham số được công bố công khai tại [nf-co.re/raredisease](https://nf-co.re/raredisease). Việc xác nhận pipeline đã cấu hình trên các trio tham chiếu của riêng phòng lab vẫn là trách nhiệm của phòng lab trước khi dùng lâm sàng.

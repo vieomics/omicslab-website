@@ -63,6 +63,47 @@ Hạn chế nằm ngay trong panel. Xét nghiệm PCR chỉ tìm các biến th�
 
 Đọc dài không phải xét nghiệm đầu tiên cho mọi người: panel biến thể thường gặp rẻ và nhanh hơn. Giá trị của đọc dài là bậc thứ hai khi bậc đầu âm tính hoặc không nhất quán, hoặc khi cần điểm gãy chính xác để diễn giải trước sinh.
 
+## Thực hành
+
+Ví dụ áp dụng hai bộ lọc chiếm phần lớn của danh sách rút gọn bệnh hiếm — tần số trong dân số và hệ quả dự đoán — lên một VCF mười biến thể, chỉ dùng thư viện chuẩn của Python.
+
+![Quy trình: VCF đầu vào qua lọc và kiểu di truyền tới bảng rút gọn](./imgs/clinical-variant-workflow.svg)
+
+*Hình — Chuỗi danh sách rút gọn: một VCF đã chú giải đi qua lọc tần số và hệ quả, rồi qua logic kiểu di truyền của trio, và ra một bảng xếp hạng để xem lại.*
+
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run filter
+```
+
+Dự kiến — mỗi biến thể một dòng, kèm lý do bị loại:
+
+| CHROM | POS | REF>ALT | GENE | AF | CONSEQUENCE | DECISION |
+|---|---|---|---|---|---|---|
+| chr1 | 100124 | A>G | GENE1 | 0.42 | missense_variant | DROP: AF 0.42 > 0.01 |
+| chr1 | 124500 | AT>A | GENE2 | 2e-05 | frameshift_variant | KEEP |
+| chr2 | 305112 | T>C | GENE3 | 0.003 | synonymous_variant | DROP: synonymous_variant not damaging |
+| chr2 | 411800 | G>T | GENE4 | 1e-05 | splice_donor_variant | KEEP |
+| chr3 | 512344 | G>T | GENE5 | 0.011 | missense_variant | DROP: AF 0.011 > 0.01 |
+| chr3 | 620099 | A>G | GENE6 | 5e-05 | intron_variant | DROP: intron_variant not damaging |
+| chr4 | 701233 | C>T | GENE7 | 8e-06 | stop_gained | KEEP |
+| chr4 | 812456 | T>A | GENE8 | 0.0002 | missense_variant | KEEP |
+| chr5 | 903777 | A>T | GENE9 | 0.004 | 5_prime_UTR_variant | DROP: 5_prime_UTR_variant not damaging |
+| chr5 | 950102 | G>C | GENE10 | 3e-05 | missense_variant | KEEP |
+
+*Dự kiến của `pixi run filter` — `kept 5 of 10 variants (AF <= 0.01, damaging consequence)`.*
+
+- Cả hai bộ lọc đều có việc: ngưỡng tần số loại biến thể phổ biến (AF 0.42 và 0.011), tập hệ quả loại biến thể đồng nghĩa, nội nội tử và UTR bất kể hiếm đến đâu.
+- `chr3:512344` nằm ở AF 0.011, vừa trên ngưỡng 0.01 — ngưỡng là một lựa chọn, nên ngưỡng đã dùng phải đi cùng với danh sách nó tạo ra.
+- Những gì sống sót là danh sách rút gọn, không phải chẩn đoán: mỗi dòng KEEP vẫn cần chú giải, khớp kiểu hình và đánh giá ACMG/AMP.
+- Mọi thứ chạy ngoại tuyến trên Python chuẩn, nên mọi con số trong bảng đều kiểm tra được bằng tay.
+
+Ví dụ đầy đủ: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## Trên nền tảng
 
 `nf-core/raredisease` triển khai chuỗi trên — căn chỉnh, gọi biến thể nhỏ và biến thể cấu trúc, chú giải và ưu tiên theo kiểu hình — thành một quy trình có tài liệu, có phiên bản cho dữ liệu giải trình tự bệnh hiếm. Pipeline và tham số được mô tả tại [nf-co.re/raredisease](https://nf-co.re/raredisease). Cũng như mọi pipeline, phòng lab vẫn cần xác nhận (validation) trên dữ liệu và yêu cầu báo cáo của mình trước khi dùng lâm sàng.

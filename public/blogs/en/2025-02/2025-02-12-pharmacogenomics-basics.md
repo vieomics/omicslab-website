@@ -53,6 +53,36 @@ A useful report states the gene, the allele-definition version, the diplotype, t
 
 The report is an interpretation aid, not a prescription. Clinical use requires an accredited laboratory, validated thresholds and compliance with local regulation; in Vietnam, laboratory testing is regulated by the Ministry of Health, and ISO 15189 accreditation is the recognised quality standard for medical laboratories. Confirmatory testing is appropriate when the result conflicts with the clinical picture or when a structural allele is suspected.
 
+## Practice
+
+The example resolves three diplotypes — `CYP2C19 *1/*2`, `CYP2D6 *4/*10` and `DPYD *1/*2A` — from a ten-row star-allele table to summed activity and a metabolizer phenotype.
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run pgx
+```
+
+Expected output — one row per call:
+
+| GENE | DIPLOTYPE | ALLELES | ACTIVITY | PHENOTYPE |
+|---|---|---|---|---|
+| CYP2C19 | *1/*2 | *1=normal, *2=loss_of_function | 1 | intermediate metabolizer |
+| CYP2D6 | *4/*10 | *4=loss_of_function, *10=decreased_function | 0.5 | intermediate metabolizer |
+| DPYD | *1/*2A | *1=normal, *2A=loss_of_function | 1 | intermediate metabolizer |
+
+*Expected output of `pixi run pgx` — `activity = sum of the two allele activities (simplified CPIC-style)`.*
+
+- The lookup is per allele, not per variant: `*10` is defined by its own variant set, and the diplotype is the pair of star alleles the assay reports.
+- Activity is additive: one loss-of-function copy halves the score, two impaired copies at CYP2D6 leave 0.5, and the same total can arise from different allele pairs.
+- The phenotype thresholds are a simplified CPIC-style teaching model — real reporting uses the gene-specific CPIC/DPWG tables, and the same diplotype is not interpreted the same way in every gene.
+- All three examples are called `intermediate metabolizer`, which is a reminder that the phenotype label compresses a range of activity, not a measurement of enzyme rates.
+
+Full example: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## On the platform
 
 `nf-core/sarek` produces germline variant calls that can serve as the input to a pharmacogenomic interpretation, and the pipeline is documented at [nf-co.re/sarek](https://nf-co.re/sarek). Star-allele assignment itself is a separate step performed by a dedicated tool such as PharmCAT; structural alleles at CYP2D6 may require a copy-number or long-read assay. On Omicslab, sarek runs as an Analysis job, and the pharmacogenomic interpretation is reviewed separately rather than reported automatically.

@@ -53,6 +53,41 @@ Chromosomal microarray remains a first-tier test for developmental delay and con
 
 A report should state the reference assembly, caller and version, coordinates and size, estimated copy number, quality metrics and whether the call was confirmed. Classification follows ACMG/ClinGen technical standards and depends on gene content, inheritance and phenotype. A depth change in a single exon is not sufficient on its own, particularly when the exon is GC-rich or the coverage is low.
 
+## Practice
+
+The example reads eight small segments from a proband and both parents, turns copy number into a DEL/DUP call, and measures how much of each parental segment overlaps a proband call of the same type.
+
+Clone the repository first and run the example from its folder:
+
+```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/clinical-variant-examples
+pixi install
+pixi run cnv
+```
+
+Expected output — one row per segment:
+
+| SAMPLE | LOCUS | SIZE_kb | CN | CALL | OVERLAP_WITH_PROBAND |
+|---|---|---|---|---|---|
+| proband | chr1:100000-135000 | 35.0 | 1 | DEL | proband |
+| proband | chr1:500000-560000 | 60.0 | 3 | DUP | proband |
+| proband | chr2:200000-245000 | 45.0 | 1 | DEL | proband |
+| proband | chr3:800000-810000 | 10.0 | 3 | DUP | proband |
+| father | chr1:105000-130000 | 25.0 | 1 | DEL | 100% (25 kb, DEL) |
+| father | chr2:200000-245000 | 45.0 | 1 | DEL | 100% (45 kb, DEL) |
+| mother | chr3:800000-808000 | 8.0 | 3 | DUP | 100% (8 kb, DUP) |
+| mother | chr5:400000-460000 | 60.0 | 1 | DEL | none |
+
+*Expected output of `pixi run cnv` — overlaps are same-chromosome, same-type; `none` means no shared event.*
+
+- Copy number alone gives the call: 1 is a deletion, 3 a duplication, and the proband carries four of them.
+- Three proband events are fully covered by a parental segment of the same type — inherited events; the proband's chr1:500000 duplication has no parental match and is the de novo candidate.
+- Overlap is checked only between same-type segments on the same chromosome, so mother's chr5 deletion is reported as `none` rather than being matched to the proband's duplications.
+- A 100% overlap here is a bookkeeping check, not confirmation: real breakpoints are imprecise, and clinical reporting still requires orthogonal confirmation.
+
+Full example: [clinical-variant-examples](https://github.com/vieomics/solutions/tree/main/clinical-variant-examples).
+
 ## On the platform
 
 `nf-core/sarek` includes CNVkit for depth-based copy-number analysis and Manta or Delly for structural variants, depending on the configuration, so the calls are produced alongside small-variant calling. The pipeline is documented at [nf-co.re/sarek](https://nf-co.re/sarek). On Omicslab it runs as an Analysis job; the output still needs review, filtering against population data and orthogonal confirmation before any clinical interpretation.
