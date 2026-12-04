@@ -91,6 +91,14 @@ results/fastqc/example_fastqc.zip
 results/multiqc/multiqc_report.html
 ```
 
+![Báo cáo MultiQC của lượt chạy: thống kê chung và số read](./imgs/read-qc-multiqc.png)
+
+*Hình — Báo cáo MultiQC của lượt chạy ví dụ: một mẫu, 400 read, GC 50%, không có duplicate.*
+
+![Chất lượng theo từng base của FastQC: cao ở đầu, giảm sau base 20](./imgs/read-qc-fastqc.png)
+
+*Hình — Chất lượng theo từng base của cùng tệp. Phần giảm là đuôi chất lượng đã cài; cột summary cho biết module nào không đạt.*
+
 Trong báo cáo FastQC, xem ba module: **Per base sequence quality** (cao ở đầu, giảm về cuối 3'), **Adapter content** (phần adapter thấy được từ các read đã cài) và **Sequence duplication** (thấp, vì đoạn chèn là ngẫu nhiên). MultiQC hiển thị đúng các module đó cho cùng mẫu; khác biệt là nó sẽ hiển thị mọi mẫu trong một lượt chạy.
 
 Ví dụ đầy đủ, gồm generator và định nghĩa task, nằm tại [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc).

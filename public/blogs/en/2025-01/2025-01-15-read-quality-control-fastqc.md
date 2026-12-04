@@ -91,6 +91,14 @@ results/fastqc/example_fastqc.zip
 results/multiqc/multiqc_report.html
 ```
 
+![MultiQC report for the generated run: general statistics and sequence counts](./imgs/read-qc-multiqc.png)
+
+*Figure — The MultiQC report for the example run: one sample, 400 reads, GC 50%, no duplicates.*
+
+![FastQC per-base quality: high at the start, falling after base 20](./imgs/read-qc-fastqc.png)
+
+*Figure — FastQC's per-base quality for the same file. The drop is the injected quality tail; the summary column is what tells you which modules failed.*
+
 In the FastQC report, check three modules: **Per base sequence quality** (high at the start, falling towards the 3' end), **Adapter content** (a visible fraction from the injected reads) and **Sequence duplication** (low, because the inserts are random). MultiQC shows the same modules for the same sample; the difference is that it would show every sample in a run.
 
 The full example, including the generator and the exact task definitions, is at [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc).
