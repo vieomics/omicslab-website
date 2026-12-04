@@ -53,10 +53,6 @@ Các chỉ số nên nằm cạnh bản lắp ráp, không phải trong một ti
 [nf-core/bacass](https://nf-co.re/bacass) chạy QUAST và BUSCO trên mọi bản lắp ráp mà quy trình tạo ra và gom kết quả vào một báo cáo, nên độ liền mạch và độ đầy đủ không gian gene được đọc cùng nhau thay vì tách rời. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job) và báo cáo MultiQC giữ phiên bản công cụ bên cạnh các con số.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka). Contig 9 kb với năm ORF được Prokka chú giải — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy lắp ráp và chú giải trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

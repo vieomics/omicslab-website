@@ -41,12 +41,37 @@ Chúng tôi thường làm ngược từ tín hiệu nhỏ nhất mà dự án p
 [nf-core/rnaseq](https://nf-co.re/rnaseq) báo cáo kết quả ánh xạ và đếm feature cho từng mẫu ngay trong lần chạy, nên các số read phục vụ quyết định độ sâu được tạo ra cùng lúc với phân tích thay vì sau đó. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job), và các chỉ số nằm cùng chỗ với kết quả mà chúng giải thích.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth). Repo đo độ phủ trên reference 1 kb với độ phủ đã biết — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Độ phủ dễ nói và dễ đọc sai. Ví dụ cố định cả hai phía: một reference 1 kb và 300 read 100 bp, nên trung bình dự kiến là 30x và mọi sai lệch đến từ read, không phải số học.
+
+![Quy trình: reference và read, samtools, tóm tắt mosdepth](./imgs/coverage-workflow.svg)
+
+*Hình — Với chiều dài reference và số read đã biết, độ phủ trung bình kiểm tra được bằng tay.*
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+samtools view -b data/reads.sam | samtools sort -o results/reads.bam
+samtools index results/reads.bam
+mosdepth results/coverage results/reads.bam
+```
+
+Dự kiến:
+
+```text
+chrom  length  bases   mean  min  max
+ref    1000    30000   30.00 0    34
+```
+
+Trung bình 30x với `min 0` là bình thường, không phải lỗi: các vị trí đầu và cuối được ít read phủ hơn. Hãy báo phân bố hoặc breadth khi quyết định phụ thuộc vào độ phủ đều.
+
+Ví dụ đầy đủ: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth).
+
 
 ## Tài liệu tham khảo
 

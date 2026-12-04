@@ -41,12 +41,37 @@ We usually work backwards from the smallest signal the project must detect: a va
 [nf-core/rnaseq](https://nf-co.re/rnaseq) reports per-sample alignment and feature counts as part of the run, so the read counts feeding a depth decision are produced alongside the analysis rather than afterwards. On Omicslab the pipeline runs as an Analysis job, and the metrics land in the same place as the results they explain.
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth). It measures depth on a 1 kb reference with known coverage — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+Depth is easy to state and easy to misread. The example fixes both sides: one 1 kb reference and 300 reads of 100 bp, so the expected mean is 30x and every deviation comes from the reads, not from the arithmetic.
+
+![Workflow: reference and reads, samtools, mosdepth summary](./imgs/coverage-workflow.svg)
+
+*Figure — With a known reference length and read count, the mean depth is checkable by hand.*
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+samtools view -b data/reads.sam | samtools sort -o results/reads.bam
+samtools index results/reads.bam
+mosdepth results/coverage results/reads.bam
+```
+
+Expected:
+
+```text
+chrom  length  bases   mean  min  max
+ref    1000    30000   30.00 0    34
+```
+
+Mean 30x with `min 0` is the normal case, not a bug: the first and last positions are covered by fewer reads. Report the distribution or breadth when the decision depends on uniform coverage.
+
+Full example: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth).
+
 
 ## References
 
