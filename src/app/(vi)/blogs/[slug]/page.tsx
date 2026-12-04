@@ -123,6 +123,7 @@ export default async function Post({ params }: Props) {
       authorImage={
         (authorData?.image_url as string) || "/images/team/omicslab-team.svg"
       }
+      authorWall={(authorData?.wall as string) || null}
       authorTitle={getAuthorTitle(authorKey, authorData?.title, dict)}
       authorScholar={authorData?.socials?.scholar || null}
       authorLinkedin={authorData?.socials?.linkedin || null}

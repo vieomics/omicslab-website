@@ -25,6 +25,7 @@ interface BlogPostViewProps {
   coverImage: string;
   author: string;
   authorImage: string;
+  authorWall?: string | null;
   authorTitle?: string | null;
   authorScholar?: string | null;
   authorLinkedin?: string | null;
@@ -50,6 +51,7 @@ export default function BlogPostView({
   coverImage,
   author,
   authorImage,
+  authorWall,
   authorTitle,
   authorScholar,
   authorLinkedin,
@@ -191,62 +193,82 @@ export default function BlogPostView({
 
             <aside className="min-w-0 lg:col-span-4">
               <div className="space-y-10 lg:sticky lg:top-24">
-                <div className="rounded-3xl border border-line bg-paper-light p-6 text-center">
-                  <div className="mx-auto h-16 w-16 overflow-hidden rounded-full border border-line">
-                    <Image
-                      src={authorImage}
-                      alt={author}
-                      width={64}
-                      height={64}
-                      className="h-full w-full object-cover"
-                      unoptimized
-                    />
-                  </div>
-                  <p className="mt-4 text-xl font-bold text-ink">{author}</p>
-                  {authorTitle && (
-                    <p className="mt-2 text-sm text-muted">{authorTitle}</p>
+                <div className="overflow-hidden rounded-3xl border border-line bg-paper-light text-center">
+                  {authorWall && (
+                    <div className="relative h-28 w-full">
+                      <Image
+                        src={authorWall}
+                        alt={`${author} — profile wallpaper`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 360px"
+                        className="object-cover object-center"
+                        unoptimized
+                      />
+                    </div>
                   )}
-                  <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
-                    {authorScholar && (
-                      <a
-                        href={authorScholar}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
-                      >
-                        {dict.common.googleScholar} ↗
-                      </a>
+                  <div className="px-6 pb-6">
+                    <div
+                      className={`mx-auto h-16 w-16 overflow-hidden rounded-full border border-line ${
+                        authorWall
+                          ? "relative z-10 -mt-8 ring-4 ring-paper-light"
+                          : "mt-6"
+                      }`}
+                    >
+                      <Image
+                        src={authorImage}
+                        alt={author}
+                        width={64}
+                        height={64}
+                        className="h-full w-full object-cover"
+                        unoptimized
+                      />
+                    </div>
+                    <p className="mt-4 text-xl font-bold text-ink">{author}</p>
+                    {authorTitle && (
+                      <p className="mt-2 text-sm text-muted">{authorTitle}</p>
                     )}
-                    {authorLinkedin && (
-                      <a
-                        href={authorLinkedin}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
-                      >
-                        {dict.common.linkedin} ↗
-                      </a>
-                    )}
-                    {authorGithub && (
-                      <a
-                        href={authorGithub}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
-                      >
-                        {dict.common.github} ↗
-                      </a>
-                    )}
-                    {authorOrcid && (
-                      <a
-                        href={authorOrcid}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
-                      >
-                        ORCID ↗
-                      </a>
-                    )}
+                    <div className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2">
+                      {authorScholar && (
+                        <a
+                          href={authorScholar}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+                        >
+                          {dict.common.googleScholar} ↗
+                        </a>
+                      )}
+                      {authorLinkedin && (
+                        <a
+                          href={authorLinkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+                        >
+                          {dict.common.linkedin} ↗
+                        </a>
+                      )}
+                      {authorGithub && (
+                        <a
+                          href={authorGithub}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+                        >
+                          {dict.common.github} ↗
+                        </a>
+                      )}
+                      {authorOrcid && (
+                        <a
+                          href={authorOrcid}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="micro-label text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+                        >
+                          ORCID ↗
+                        </a>
+                      )}
+                  </div>
                   </div>
                 </div>
 
