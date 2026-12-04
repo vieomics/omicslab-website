@@ -42,6 +42,10 @@ Whichever route, report the primers, the region, the classifier, the database ve
 Both designs are supported by `nf-core/ampliseq`, which handles primer trimming, ASV inference and taxonomic assignment for short and full-length amplicons ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats). It generates full-length amplicons and reports length and N50 with seqkit — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Planning a microbiome study?** Omicslab runs amplicon and shotgun workflows on the platform, from raw reads to tables. [Contact us](/contact) to choose the design.
 :::
 

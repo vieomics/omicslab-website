@@ -42,6 +42,10 @@ Dù chọn hướng nào, hãy báo cáo mồi, vùng, bộ phân loại, phiên
 Cả hai thiết kế đều dùng được `nf-core/ampliseq`, xử lý cắt mồi, suy luận ASV và gán taxon cho amplicon ngắn và toàn chiều dài ([nf-co.re/ampliseq](https://nf-co.re/ampliseq)).
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats). Repo tạo amplicon toàn chiều dài và báo độ dài, N50 bằng seqkit — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Đang lên kế hoạch nghiên cứu microbiome?** Omicslab chạy amplicon và shotgun trên nền tảng, từ read thô đến bảng kết quả. [Liên hệ](/contact) để chọn thiết kế.
 :::
 

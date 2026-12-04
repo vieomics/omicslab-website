@@ -49,6 +49,10 @@ Spreadsheet software adds its own failure modes. Gene names such as *MARCH1* and
 Omicslab runs nf-core pipelines, and their sample sheets are validated before launch. The sheet is stored with the run, so the link between files and design remains after the analysis. Starting from the pipeline's documented columns is usually faster than inventing a local format.
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [samplesheet-validation](https://github.com/vieomics/solutions/tree/main/samplesheet-validation). It writes a samplesheet with deliberate mistakes and a validator that exits non-zero — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab helps teams structure, store and archive genomic data. [Contact us](/contact) to discuss scope.
 :::
 

@@ -49,6 +49,10 @@ Phần mềm bảng tính thêm những kiểu lỗi riêng. Tên gene như *MAR
 Omicslab chạy các pipeline nf-core, và sample sheet của chúng được kiểm tra trước khi khởi chạy. Sheet được lưu cùng lần chạy, nên liên kết giữa tệp và thiết kế vẫn còn sau phân tích. Với dự án mới, bắt đầu từ các cột đã được pipeline ghi tài liệu thường nhanh hơn tự tạo một định dạng nội bộ.
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [samplesheet-validation](https://github.com/vieomics/solutions/tree/main/samplesheet-validation). Repo tạo samplesheet có lỗi cố ý và validator trả mã lỗi — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab hỗ trợ tổ chức, lưu trữ và archive dữ liệu genomics. [Liên hệ](/contact) để trao đổi.
 :::
 
