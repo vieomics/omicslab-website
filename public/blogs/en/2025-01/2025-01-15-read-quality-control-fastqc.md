@@ -49,15 +49,7 @@ MultiQC aggregates FastQC output across samples and tools, which makes run-level
 
 *Table 1 — FastQC modules, the patterns worth acting on, and responses that match the cause.*
 
-## On the platform
-
-`nf-core/rnaseq` runs FastQC on raw and trimmed reads, performs adapter and quality trimming, and collects the results in a MultiQC report; the workflow and its parameters are documented at [nf-co.re/rnaseq](https://nf-co.re/rnaseq). `nf-core/sarek` applies the same read-level checks before alignment for DNA. On Omicslab the report is produced as part of the Analysis job, so the pre-trimming and post-trimming views remain available together.
-
-:::info
-**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
-:::
-
-## Reproduce it
+## Practice
 
 The example in the solutions repository generates its own reads, so there is nothing to download and the arithmetic is checkable. `bin/make_example.py` writes 400 reads of 75 bp; every tenth read carries the Illumina TruSeq adapter, and the base quality drops after position 20. FastQC measures each property separately and MultiQC collects the reports.
 
@@ -74,12 +66,18 @@ GCTAAAGACAATTACATAACATACACGTCAGCACGAAAGATCGGAAGAGCACACGTCTGAACTCCAGTCA
 GGGGGGGGGGGGGGGGGGGGGFEDCBA@?>=<;:9876543210/.-,+*)('&%$##############
 ```
 
-Run it with the environment pinned in the repository:
+Clone the repository first and run the example from its folder:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/read-qc-fastqc
 pixi install
 pixi run all
-# equivalent to:
+```
+
+Equivalent commands inside the environment:
+
+```bash
 python bin/make_example.py --out data/example.fastq
 fastqc --outdir results/fastqc data/example.fastq
 multiqc results --outdir results/multiqc --force
@@ -96,6 +94,14 @@ results/multiqc/multiqc_report.html
 In the FastQC report, check three modules: **Per base sequence quality** (high at the start, falling towards the 3' end), **Adapter content** (a visible fraction from the injected reads) and **Sequence duplication** (low, because the inserts are random). MultiQC shows the same modules for the same sample; the difference is that it would show every sample in a run.
 
 The full example, including the generator and the exact task definitions, is at [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc).
+
+## On the platform
+
+`nf-core/rnaseq` runs FastQC on raw and trimmed reads, performs adapter and quality trimming, and collects the results in a MultiQC report; the workflow and its parameters are documented at [nf-co.re/rnaseq](https://nf-co.re/rnaseq). `nf-core/sarek` applies the same read-level checks before alignment for DNA. On Omicslab the report is produced as part of the Analysis job, so the pre-trimming and post-trimming views remain available together ([Analysis jobs](https://docs.omicslab.io/en/tools/analysis/overview)).
+
+:::info
+**Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
+:::
 
 ## References
 

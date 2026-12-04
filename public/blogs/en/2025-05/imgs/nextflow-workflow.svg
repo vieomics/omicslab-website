@@ -1,20 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="Workflow">
-  <rect width="1200" height="320" fill="#fafafa"/>
-  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#111111">
-<rect x="40" y="110" width="300" height="120" fill="#fff" stroke="#111" stroke-width="2"/>
-<text x="60" y="146">reads.fastq</text>
-<text x="60" y="176" font-size="13" fill="#6c6c6c">300 reads</text>
-<text x="60" y="80" font-size="12" letter-spacing="3" fill="#6c6c6c">INPUT</text>
-<line x1="340" y1="170" x2="420" y2="170" stroke="#111" stroke-width="3"/><polygon points="420,161 438,170 420,179" fill="#111"/>
-<rect x="420" y="110" width="300" height="120" fill="#fff" stroke="#111" stroke-width="2"/>
-<text x="440" y="146">COUNT_READS</text>
-<text x="440" y="176" font-size="13" fill="#6c6c6c">grep -c per file</text>
-<text x="440" y="80" font-size="12" letter-spacing="3" fill="#6c6c6c">PROCESS</text>
-<line x1="720" y1="170" x2="800" y2="170" stroke="#111" stroke-width="3"/><polygon points="800,161 818,170 800,179" fill="#111"/>
-<rect x="800" y="110" width="300" height="120" fill="#fff" stroke="#111" stroke-width="2"/>
-<text x="820" y="146">SUMMARY</text>
-<text x="820" y="176" font-size="13" fill="#6c6c6c">channel → summary.txt</text>
-<text x="820" y="80" font-size="12" letter-spacing="3" fill="#6c6c6c">OUTPUT</text>
-    <text x="40" y="290" font-size="14" fill="#6c6c6c">Two processes and one channel: the wiring is the lesson, not the shell inside.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="578" viewBox="0 0 640 578" role="img" aria-label="Workflow diagram">
+  <rect width="640" height="578" fill="#ffffff"/>
+  <g font-family="Inter, Arial, sans-serif">
+<rect x="150" y="70" width="340" height="78" rx="10" fill="#e7f2e4" stroke="#9dc196" stroke-width="1.5"/>
+<text x="320" y="102" text-anchor="middle" font-size="17" font-weight="600" fill="#111">Input</text>
+<text x="320" y="126" text-anchor="middle" font-size="13" font-style="italic" fill="#6c6c6c">reads.fastq</text>
+<line x1="320" y1="148" x2="320" y2="176" stroke="#555" stroke-width="1.6"/>
+<polygon points="313,176 327,176 320,190" fill="#555"/>
+<rect x="150" y="190" width="340" height="78" rx="10" fill="#f2f2f2" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="320" y="222" text-anchor="middle" font-size="17" font-weight="600" fill="#111">COUNT_READS</text>
+<text x="320" y="246" text-anchor="middle" font-size="13" font-style="italic" fill="#6c6c6c">grep -c per file</text>
+<line x1="320" y1="268" x2="320" y2="296" stroke="#555" stroke-width="1.6"/>
+<polygon points="313,296 327,296 320,310" fill="#555"/>
+<rect x="150" y="310" width="340" height="78" rx="10" fill="#f2f2f2" stroke="#bdbdbd" stroke-width="1.5"/>
+<text x="320" y="342" text-anchor="middle" font-size="17" font-weight="600" fill="#111">SUMMARY</text>
+<text x="320" y="366" text-anchor="middle" font-size="13" font-style="italic" fill="#6c6c6c">channel input</text>
+<line x1="320" y1="388" x2="320" y2="416" stroke="#555" stroke-width="1.6"/>
+<polygon points="313,416 327,416 320,430" fill="#555"/>
+<rect x="150" y="430" width="340" height="78" rx="10" fill="#e7f2e4" stroke="#9dc196" stroke-width="1.5"/>
+<text x="320" y="462" text-anchor="middle" font-size="17" font-weight="600" fill="#111">Output</text>
+<text x="320" y="486" text-anchor="middle" font-size="13" font-style="italic" fill="#6c6c6c">reads 300</text>
   </g>
 </svg>

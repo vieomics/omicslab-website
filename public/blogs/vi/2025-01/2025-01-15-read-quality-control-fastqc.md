@@ -49,15 +49,7 @@ MultiQC tổng hợp đầu ra FastQC qua nhiều mẫu và nhiều công cụ, 
 
 *Bảng 1 — Các module của FastQC, những mẫu hình đáng xử lý và cách phản hồi tương ứng với nguyên nhân.*
 
-## Trên nền tảng
-
-`nf-core/rnaseq` chạy FastQC trên đọc thô và đọc đã cắt tỉa, thực hiện cắt adapter và cắt theo chất lượng, rồi tập hợp kết quả trong báo cáo MultiQC; quy trình và tham số được mô tả tại [nf-co.re/rnaseq](https://nf-co.re/rnaseq). `nf-core/sarek` áp dụng cùng các kiểm tra mức đọc trước căn chỉnh cho DNA. Trên Omicslab, báo cáo được tạo như một phần của tác vụ phân tích, nên hai góc nhìn trước và sau cắt tỉa luôn có cùng nhau.
-
-:::info
-**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
-:::
-
-## Tái lập
+## Thực hành
 
 Ví dụ trong kho solutions tự tạo read, nên không cần tải dữ liệu và có thể kiểm tra số liệu bằng tay. `bin/make_example.py` ghi 400 read dài 75 bp; cứ mười read thì một read mang adapter TruSeq của Illumina, và chất lượng base giảm sau vị trí 20. FastQC đo từng thuộc tính riêng, MultiQC thu các báo cáo lại.
 
@@ -74,12 +66,18 @@ GCTAAAGACAATTACATAACATACACGTCAGCACGAAAGATCGGAAGAGCACACGTCTGAACTCCAGTCA
 GGGGGGGGGGGGGGGGGGGGGFEDCBA@?>=<;:9876543210/.-,+*)('&%$##############
 ```
 
-Chạy bằng môi trường đã ghim trong repo:
+Clone kho mã trước và chạy ví dụ trong thư mục của nó:
 
 ```bash
+git clone https://github.com/vieomics/solutions.git
+cd solutions/read-qc-fastqc
 pixi install
 pixi run all
-# tương đương:
+```
+
+Các lệnh tương đương bên trong môi trường:
+
+```bash
 python bin/make_example.py --out data/example.fastq
 fastqc --outdir results/fastqc data/example.fastq
 multiqc results --outdir results/multiqc --force
@@ -96,6 +94,14 @@ results/multiqc/multiqc_report.html
 Trong báo cáo FastQC, xem ba module: **Per base sequence quality** (cao ở đầu, giảm về cuối 3'), **Adapter content** (phần adapter thấy được từ các read đã cài) và **Sequence duplication** (thấp, vì đoạn chèn là ngẫu nhiên). MultiQC hiển thị đúng các module đó cho cùng mẫu; khác biệt là nó sẽ hiển thị mọi mẫu trong một lượt chạy.
 
 Ví dụ đầy đủ, gồm generator và định nghĩa task, nằm tại [read-qc-fastqc](https://github.com/vieomics/solutions/tree/main/read-qc-fastqc).
+
+## Trên nền tảng
+
+`nf-core/rnaseq` chạy FastQC trên đọc thô và đọc đã cắt tỉa, thực hiện cắt adapter và cắt theo chất lượng, rồi tập hợp kết quả trong báo cáo MultiQC; quy trình và tham số được mô tả tại [nf-co.re/rnaseq](https://nf-co.re/rnaseq). `nf-core/sarek` áp dụng cùng các kiểm tra mức đọc trước căn chỉnh cho DNA. Trên Omicslab, báo cáo được tạo như một phần của tác vụ phân tích, nên hai góc nhìn trước và sau cắt tỉa luôn có cùng nhau.
+
+:::info
+**Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
+:::
 
 ## Tài liệu tham khảo
 
