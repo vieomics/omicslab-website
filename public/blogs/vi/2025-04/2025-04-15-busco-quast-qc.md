@@ -85,6 +85,10 @@ Genome fraction (%) 99.9
 # indels           1
 ```
 
+![Báo cáo QUAST: genome fraction 100%, N50 2500, tổng chiều dài 4.995 trên 5.000 bp](./imgs/assembly-quast.png)
+
+*Hình — Báo cáo QUAST của ví dụ. Genome fraction và số mismatch chỉ xuất hiện vì `-r` đã cung cấp reference.*
+
 Deletion cài sẵn bỏ năm base, nên tổng là 4.995 thay vì 5.000. Không có `-r`, cùng câu lệnh vẫn báo N50 và độ dài nhưng không có mismatch hay genome fraction — những số cho biết có nên tin các contig hay không.
 
 Ví dụ đầy đủ: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast).

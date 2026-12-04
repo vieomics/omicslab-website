@@ -71,6 +71,10 @@ results/multiqc/multiqc_report.html
 results/multiqc/multiqc_data/
 ```
 
+![MultiQC report: general statistics and the fastp section for the example run](./imgs/multiqc-report.png)
+
+*Figure — The generated report: General Statistics and the fastp section, both read from the files already in `results/`.*
+
 In the report, open **General Statistics** (300 reads, mean length after trimming) and **FastQC / fastp** sections. Then add a second tool output to `results/` — a `samtools stats` file is enough — rerun only `multiqc results`, and watch the report grow without touching the pipeline.
 
 Full example: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting).

@@ -69,6 +69,10 @@ Genome fraction (%) 99.9
 # indels           1
 ```
 
+![QUAST report: genome fraction 100%, N50 2500, total length 4995 of 5000 bp](./imgs/assembly-quast.png)
+
+*Figure — The QUAST report for the example. Genome fraction and mismatch counts appear only because `-r` supplied a reference.*
+
 The planted deletion removes five bases, which is why the total is 4,995 rather than 5,000. Without `-r`, the same command reports N50 and lengths but not mismatches or genome fraction — the numbers that tell you whether to trust the contigs.
 
 Full example: [assembly-qc-quast](https://github.com/vieomics/solutions/tree/main/assembly-qc-quast).

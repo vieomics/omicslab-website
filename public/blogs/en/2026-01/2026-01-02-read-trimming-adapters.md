@@ -88,6 +88,10 @@ after_filtering.read1_mean_length    60
 after_filtering.total_reads          300
 ```
 
+![fastp report: mean length 93 bp before and 60 bp after, adapter counted 300 times](./imgs/trimming-fastp.png)
+
+*Figure — The fastp report for the same file. The adapter table counts 300 occurrences and the mean length falls from 93 to 60 bp.*
+
 All 300 reads survive and the mean length drops by exactly the adapter length. That is the check worth automating: if the length does not change, the adapter was not detected, and the report will show it.
 
 Full example: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp).

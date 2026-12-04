@@ -71,6 +71,10 @@ results/multiqc/multiqc_report.html
 results/multiqc/multiqc_data/
 ```
 
+![Báo cáo MultiQC: thống kê chung và phần fastp của lượt chạy ví dụ](./imgs/multiqc-report.png)
+
+*Hình — Báo cáo được tạo: General Statistics và phần fastp, cả hai đọc từ các tệp đã có trong `results/`.*
+
 Trong báo cáo, mở **General Statistics** (300 read, độ dài trung bình sau cắt) và phần **FastQC / fastp**. Sau đó thêm đầu ra của công cụ thứ hai vào `results/` — một tệp `samtools stats` là đủ — chạy lại `multiqc results`, và thấy báo cáo lớn lên mà không cần đổi pipeline.
 
 Ví dụ đầy đủ: [multiqc-reporting](https://github.com/vieomics/solutions/tree/main/multiqc-reporting).

@@ -88,6 +88,10 @@ after_filtering.read1_mean_length    60
 after_filtering.total_reads          300
 ```
 
+![Báo cáo fastp: độ dài trung bình 93 bp trước và 60 bp sau, adapter được đếm 300 lần](./imgs/trimming-fastp.png)
+
+*Hình — Báo cáo fastp của cùng tệp. Bảng adapter đếm 300 lần và độ dài trung bình giảm từ 93 xuống 60 bp.*
+
 Cả 300 read đều giữ lại và độ dài trung bình giảm đúng bằng chiều dài adapter. Đó là phép kiểm tra nên tự động hoá: nếu độ dài không đổi, adapter chưa được nhận diện, và báo cáo sẽ cho thấy điều đó.
 
 Ví dụ đầy đủ: [read-trimming-fastp](https://github.com/vieomics/solutions/tree/main/read-trimming-fastp).
