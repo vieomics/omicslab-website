@@ -57,6 +57,10 @@ Các chỉ số nên nằm cạnh bản lắp ráp, không phải trong một ti
 :::
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka). Contig 9 kb với năm ORF được Prokka chú giải — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy lắp ráp và chú giải trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

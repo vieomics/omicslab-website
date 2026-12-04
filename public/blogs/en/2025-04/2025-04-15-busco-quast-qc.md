@@ -57,6 +57,10 @@ Metrics belong next to the assembly, not in a separate message. A number without
 :::
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka). A 9 kb contig with five ORFs is annotated by Prokka — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs assembly and annotation on private datasets. [Contact us](/contact) to discuss scope.
 :::
 

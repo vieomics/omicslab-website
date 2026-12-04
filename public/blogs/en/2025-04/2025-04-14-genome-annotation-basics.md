@@ -53,6 +53,10 @@ Locus tags are worth a sentence of their own. They are the only stable handle be
 Assembly and annotation can run as one workflow with [nf-core/bacass](https://nf-co.re/bacass). It annotates with Prokka by default and can be switched to Bakta, DFAST or LIFTOFF, while QUAST and BUSCO run on the same assembly, so the gene count and the assembly metrics are reported together. On Omicslab it runs as an Analysis job, and the tool and database versions are recorded in the MultiQC report.
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [annotation-prokka](https://github.com/vieomics/solutions/tree/main/annotation-prokka). A 9 kb contig with five ORFs is annotated by Prokka — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs assembly and annotation on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
