@@ -3,7 +3,7 @@ slug: metabolomics-basics
 title: "Metabolomics: identification confidence and limits"
 description: "Metabolomics infers the identity and amount of small molecules from spectral features. A short guide to the graded confidence levels behind each identification, and the reasons many features remain unnamed."
 authors: [vieomics]
-tags: [multi-omics, metabolomics, article]
+tags: [genomics, article]
 image: ./imgs/metabolomics-basics-cover.jpg
 ---
 

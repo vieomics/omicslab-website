@@ -2,7 +2,7 @@
 slug: scrna-normalization-clustering
 title: "Chuẩn hóa và phân cụm trong RNA-seq đơn tế bào"
 description: "Chuẩn hóa theo kích thước thư viện, biến đổi ổn định phương sai và phân cụm trên đồ thị đều giả định điều gì đó về dữ liệu. Bài viết so sánh các lựa chọn phổ biến, kết quả benchmark và mức độ phụ thuộc của nhãn cụm vào chúng."
-tags: [single-cell, clustering, article]
+tags: [single-cell, article]
 authors: [vieomics]
 image: ./imgs/scrna-normalization-clustering-cover.jpg
 ---

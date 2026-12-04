@@ -3,7 +3,7 @@ slug: batch-correction-methods
 title: "Hiệu chỉnh lô: ComBat và các phương pháp liên quan loại bỏ điều gì"
 description: "ComBat và các phương pháp liên quan loại bỏ dịch chuyển cộng tính và nhân tính đi theo nhóm xử lý. Chúng không loại bỏ được hiệu ứng nhóm bị nhiễu với lô, và hiệu chỉnh quá mức có thể xoá cả sinh học."
 authors: [vieomics]
-tags: [statistics, batch-correction-methods, article]
+tags: [statistics, article]
 image: ./imgs/batch-correction-methods-cover.jpg
 ---
 

@@ -2,7 +2,7 @@
 slug: metagenomics-contamination
 title: "Nhiễm tạp và đối chứng âm trong metagenomics sinh khối thấp"
 description: "Khi mẫu chứa ít DNA, thuốc thử và phòng thí nghiệm có thể đóng góp nhiều trình tự hơn cả quần xã. Bài viết mô tả nơi nhiễm tạp xâm nhập, các đối chứng chúng tôi chạy và cách báo cáo hồ sơ sau khi loại bỏ."
-tags: [metagenomics, contamination, article]
+tags: [metagenomics, sequencing, article]
 authors: [vieomics]
 image: ./imgs/metagenomics-contamination-cover.jpg
 ---

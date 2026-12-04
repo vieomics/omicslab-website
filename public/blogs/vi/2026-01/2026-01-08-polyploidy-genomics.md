@@ -3,7 +3,7 @@ slug: polyploidy-genomics
 title: "Hệ gen đa bội: vì sao gọi biến thể khó hơn"
 description: "Ở cây trồng đa bội, một biến thể không phải là có hoặc không mà là một liều; bài viết về subgenome, hành vi pairing, và những gì pipeline gọi biến thể theo hướng lưỡng bội sai ở tetraploid và hexaploid."
 authors: [vieomics]
-tags: [plant-genomics, polyploidy-genomics, article]
+tags: [genomics, article]
 image: ./imgs/polyploidy-genomics-cover.jpg
 ---
 

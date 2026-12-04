@@ -2,7 +2,7 @@
 slug: cnv-detection-basics
 title: "Biến thể số bản sao từ reads ngắn: tín hiệu, công cụ gọi và giới hạn"
 description: "Giải trình tự reads ngắn suy ra biến thể số bản sao một cách gián tiếp, từ độ sâu đọc, cặp read hoặc read tách. Bài viết mô tả ba tín hiệu, các giả định của công cụ gọi và lý do một lời gọi cần được xác nhận trước khi vào báo cáo."
-tags: [clinical-genomics, copy-number-variants, variant-calling, article]
+tags: [clinical-genomics, variant-calling, article]
 authors: [vieomics]
 image: ./imgs/cnv-detection-basics-cover.jpg
 ---

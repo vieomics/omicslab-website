@@ -3,7 +3,7 @@ slug: single-cell-rnaseq-basics
 title: "RNA-seq đơn tế bào: ma trận đếm đo được điều gì"
 description: "RNA-seq đơn tế bào dựa trên droplet biến hàng nghìn tế bào riêng lẻ thành một ma trận đếm. Bài ngắn về ý nghĩa của các con số, nguồn bất định và một thứ tự phân tích hợp lý."
 authors: [vieomics]
-tags: [single-cell, rna-seq, transcriptomics, article]
+tags: [single-cell, genomics, article]
 image: ./imgs/single-cell-rnaseq-basics-cover.jpg
 ---
 

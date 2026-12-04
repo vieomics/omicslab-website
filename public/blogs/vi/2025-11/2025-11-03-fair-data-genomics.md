@@ -3,7 +3,7 @@ slug: fair-data-genomics
 title: "Dữ liệu FAIR trong genomics: định danh, metadata và truy cập"
 description: "FAIR là một tập thuộc tính của dữ liệu và metadata, không đồng nghĩa với mở. Trong genomics, nó phụ thuộc vào accession tồn tại lâu, metadata mà nhóm khác tái sử dụng được và quy tắc truy cập được ghi thành văn."
 authors: [vieomics]
-tags: [data-management, fair-data, article]
+tags: [data-governance, article]
 image: ./imgs/fair-data-genomics-cover.jpg
 ---
 

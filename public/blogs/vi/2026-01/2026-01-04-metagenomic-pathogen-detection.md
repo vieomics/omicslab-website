@@ -2,7 +2,7 @@
 slug: metagenomic-pathogen-detection
 title: "Phát hiện tác nhân gây bệnh bằng metagenomics"
 description: "Metagenomic sequencing có thể tìm cả tác nhân đã biết và ngoài dự kiến trong một lần chạy, nhưng một phát hiện trước hết là nhận định về tương đồng trình tự. Bài viết mô tả hai hướng chính — phân loại theo read và tái tạo theo assembly — và cách chúng tôi cân nhắc một kết quả."
-tags: [viral-genomics, metagenomics, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/metagenomic-pathogen-detection-cover.jpg
 ---

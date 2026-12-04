@@ -3,7 +3,7 @@ slug: differential-expression-basics
 title: "Biểu hiện khác biệt: thiết kế, lặp sinh học và cách đọc kết quả"
 description: "Kiểm định biểu hiện khác biệt so sánh khác biệt giữa các nhóm với biến động bên trong mỗi nhóm. Vì sao thiết kế quan trọng hơn phần mềm, nên chạy bao nhiêu lặp, và đọc bảng kết quả thế nào."
 authors: [vieomics]
-tags: [rna-seq, differential-expression, statistics, article]
+tags: [genomics, statistics, article]
 image: ./imgs/differential-expression-basics-cover.jpg
 ---
 

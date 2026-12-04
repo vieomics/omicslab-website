@@ -2,7 +2,7 @@
 slug: bacterial-assembly-qc
 title: "Kiểm soát chất lượng bộ lắp ráp genome vi khuẩn"
 description: "Kích thước, độ liền mạch, độ đầy đủ, nhiễm tạp và độ chính xác base là những câu hỏi riêng. Bài viết mô tả các bước kiểm tra, ngưỡng dùng làm điểm khởi đầu và điều mỗi chỉ số có thể che giấu."
-tags: [bacterial-genomics, genome-assembly, quality-control, article]
+tags: [genomics, genome-assembly, sequencing, article]
 authors: [vieomics]
 image: ./imgs/bacterial-assembly-qc-cover.jpg
 ---

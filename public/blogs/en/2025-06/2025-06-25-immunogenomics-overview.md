@@ -2,7 +2,7 @@
 slug: immunogenomics-overview
 title: "Immunogenomics: the questions sequencing can help answer"
 description: "Immunogenomics spans HLA genotypes, immune repertoires, germline immune genes and the tumour–immune interface. This post maps the main data types, the questions each can address, and what sequencing alone cannot settle."
-tags: [immunogenomics, overview, article]
+tags: [clinical-genomics, platform, article]
 authors: [vieomics]
 image: ./imgs/immunogenomics-overview-cover.jpg
 ---

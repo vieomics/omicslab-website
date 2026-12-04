@@ -2,7 +2,7 @@
 slug: trio-analysis
 title: "Phân tích trio: các bộ lọc kiểu di truyền giúp thu hẹp tìm kiếm"
 description: "Giải trình tự một trẻ cùng cả hai cha mẹ biến danh sách biến thể thành danh sách mô hình truyền. Bài viết mô tả các kiểu di truyền mà dữ liệu trio kiểm chứng được, những bộ lọc mang trọng số lớn nhất, và các cách chúng có thể dẫn sai."
-tags: [clinical-genomics, trio-sequencing, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/trio-analysis-cover.jpg
 ---

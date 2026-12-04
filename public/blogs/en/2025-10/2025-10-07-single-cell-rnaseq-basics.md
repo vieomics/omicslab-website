@@ -3,7 +3,7 @@ slug: single-cell-rnaseq-basics
 title: "Single-cell RNA-seq: what the counts measure"
 description: "Droplet-based single-cell RNA-seq turns thousands of individual cells into a count matrix. A short guide to what those numbers represent, where the uncertainty comes from, and an order of analysis that holds up."
 authors: [vieomics]
-tags: [single-cell, rna-seq, transcriptomics, article]
+tags: [single-cell, genomics, article]
 image: ./imgs/single-cell-rnaseq-basics-cover.jpg
 ---
 

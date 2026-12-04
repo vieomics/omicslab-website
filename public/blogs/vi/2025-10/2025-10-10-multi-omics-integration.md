@@ -3,7 +3,7 @@ slug: multi-omics-integration
 title: "Tích hợp các lớp multi-omics: chiến lược và bẫy thường gặp"
 description: "Đo đồng thời nhiều lớp omics trên cùng mẫu làm tăng tín hiệu nhưng cũng tăng cách làm sai. Bài ngắn về các chiến lược tích hợp chính và những bẫy lặp lại giữa các dự án."
 authors: [vieomics]
-tags: [multi-omics, integration, article]
+tags: [genomics, article]
 image: ./imgs/multi-omics-integration-cover.jpg
 ---
 

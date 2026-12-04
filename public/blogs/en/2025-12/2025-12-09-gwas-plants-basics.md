@@ -3,7 +3,7 @@ slug: gwas-plants-basics
 title: "GWAS in plants: design choices, population structure and how to read a peak"
 description: "A concise guide to genome-wide association studies in plants: what panel size and linkage disequilibrium allow, how structure and kinship are controlled, and why a peak is a region rather than a gene."
 authors: [vieomics]
-tags: [gwas, plant-genomics, quantitative-genetics, article]
+tags: [variant-calling, genomics, article]
 image: ./imgs/gwas-plants-basics-cover.jpg
 ---
 

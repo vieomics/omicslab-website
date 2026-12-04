@@ -2,7 +2,7 @@
 slug: mag-quality-check
 title: "Judging a MAG: completeness, contamination and strain resolution"
 description: "Completeness and contamination are estimates from marker genes, and they do not capture strain mixtures. This post describes how we read those numbers, which thresholds we apply, and when a MAG needs a closer look."
-tags: [metagenomics, mag-quality, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/mag-quality-check-cover.jpg
 ---

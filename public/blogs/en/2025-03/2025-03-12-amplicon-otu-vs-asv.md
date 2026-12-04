@@ -2,7 +2,7 @@
 slug: amplicon-otu-vs-asv
 title: "OTUs and ASVs: what the difference means for a result"
 description: "Operational taxonomic units and amplicon sequence variants define the unit of analysis differently. This post covers what clustering removed, what exact variants preserve, and why the choice changes some conclusions but not others."
-tags: [microbiome, amplicon-sequencing, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/amplicon-otu-vs-asv-cover.jpg
 ---

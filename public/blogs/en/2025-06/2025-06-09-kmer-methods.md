@@ -2,7 +2,7 @@
 slug: kmer-methods
 title: "K-mers in sequence analysis: what they buy and what they cost"
 description: "K-mer indexes make quantification, classification and assembly fast by replacing alignment with substring lookup. This post covers what an index stores, how k is chosen, and which questions a k-mer count cannot answer."
-tags: [kmer, sequence-analysis, algorithms, article]
+tags: [genomics, article, AI]
 authors: [vieomics]
 image: ./imgs/kmer-methods-cover.jpg
 ---

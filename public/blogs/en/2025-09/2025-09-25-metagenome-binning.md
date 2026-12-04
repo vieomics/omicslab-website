@@ -2,7 +2,7 @@
 slug: metagenome-binning
 title: "Binning a metagenome assembly into MAGs"
 description: "Binning uses sequence composition and coverage to group contigs into population genomes. This post covers the signals, the tools, the refinement steps, and the populations that binning tends to miss."
-tags: [metagenomics, genome-binning, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/metagenome-binning-cover.jpg
 ---

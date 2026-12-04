@@ -2,7 +2,7 @@
 slug: genomic-report-structure
 title: "The structure of a genomic test report"
 description: "A clinical genomic report follows a broadly standard skeleton — specimen and test details, variant findings in HGVS nomenclature, a classification, methods and limitations. This post walks through the sections and what each one is for."
-tags: [clinical-genomics, clinical-reporting, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/genomic-report-structure-cover.jpg
 ---

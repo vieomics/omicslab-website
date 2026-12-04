@@ -2,7 +2,7 @@
 slug: functional-prediction-16s
 title: "Predicting function from 16S: what PICRUSt2 and Tax4Fun2 assume"
 description: "Tools such as PICRUSt2 and Tax4Fun2 infer gene content from marker-gene data. This post explains the assumptions behind that inference, where it tends to fail, and how to report a predicted function without treating it as a measurement."
-tags: [microbiome, functional-prediction, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/functional-prediction-16s-cover.jpg
 ---

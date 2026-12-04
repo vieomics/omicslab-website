@@ -2,7 +2,7 @@
 slug: liquid-biopsy-ctdna
 title: "Circulating tumour DNA: what a liquid biopsy can and cannot support"
 description: "Circulating tumour DNA is a small fraction of the cell-free DNA in plasma. This post describes what the test measures, which clinical questions it can support, and why a negative result does not exclude cancer."
-tags: [cancer-genomics, liquid-biopsy, ctdna, article]
+tags: [cancer-genomics, article]
 authors: [vieomics]
 image: ./imgs/liquid-biopsy-ctdna-cover.jpg
 ---

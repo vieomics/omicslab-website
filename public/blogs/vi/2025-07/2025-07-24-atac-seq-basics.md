@@ -3,7 +3,7 @@ slug: atac-seq-basics
 title: "ATAC-seq: chromatin mở và các thiên lệch của nó"
 description: "ATAC-seq dùng transposase đọc độ tiếp cận chromatin như thế nào, các chỉ số chất lượng nào mô tả một lượt chạy, và thiên lệch riêng của assay cần lưu ý ở đâu."
 authors: [vieomics]
-tags: [epigenetics, atac-seq, article]
+tags: [genomics, article]
 image: ./imgs/atac-seq-basics-cover.jpg
 ---
 

@@ -3,7 +3,7 @@ slug: coverage-calculation
 title: "Calculating coverage: mean depth, breadth of coverage and what to report"
 description: "How mean depth and breadth of coverage answer different questions, how each number is computed, and which metrics a sequencing report should include."
 authors: [vieomics]
-tags: [coverage, sequencing-qc, article]
+tags: [sequencing, article]
 image: ./imgs/coverage-calculation-cover.jpg
 ---
 

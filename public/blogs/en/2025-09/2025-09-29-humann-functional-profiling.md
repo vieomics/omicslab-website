@@ -2,7 +2,7 @@
 slug: humann-functional-profiling
 title: "Functional profiling with HUMAnN: pathways from reads"
 description: "HUMAnN maps metagenomic reads to species pangenomes and gene families, then summarises them as pathways. This post describes what the output contains, how to read the stratified tables, and where the inference stops."
-tags: [metagenomics, functional-profiling, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/humann-functional-profiling-cover.jpg
 ---

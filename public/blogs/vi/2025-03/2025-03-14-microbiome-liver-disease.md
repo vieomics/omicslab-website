@@ -2,7 +2,7 @@
 slug: microbiome-liver-disease
 title: "Microbiome và bệnh gan: dữ liệu 16S đỡ được điều gì"
 description: "Các nghiên cứu về microbiome đường ruột trong bệnh gan thường mô tả khác biệt giữa các nhóm. Bài viết mô tả những khác biệt đó đỡ được gì, yếu tố gây nhiễu nào đi kèm bệnh gan, và vì sao chỉ dữ liệu 16S không đủ để khẳng định vai trò nhân quả."
-tags: [microbiome, liver-disease, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/microbiome-liver-disease-cover.jpg
 ---

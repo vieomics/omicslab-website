@@ -3,7 +3,7 @@ slug: ngs-platforms-comparison
 title: "So sánh nền tảng giải trình tự: Illumina, Nanopore và MGI theo thiết kế nghiên cứu"
 description: "Độ dài đọc, kiểu sai số, thông lượng và cấu trúc chi phí phân biệt ba nhóm nền tảng chính. Một so sánh đặt theo câu hỏi mà mỗi thiết kế nghiên cứu cần trả lời."
 authors: [vieomics]
-tags: [sequencing-platforms, article]
+tags: [sequencing, article]
 image: ./imgs/ngs-platforms-comparison-cover.jpg
 ---
 

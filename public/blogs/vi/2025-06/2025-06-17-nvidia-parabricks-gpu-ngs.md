@@ -2,7 +2,7 @@
 slug: nvidia-parabricks-gpu-ngs
 title: "NVIDIA Parabricks: GPU thay đổi điều gì trong một lượt gọi biến thể"
 description: "Parabricks thay một số công cụ short-read quen thuộc bằng bản chạy trên GPU với cùng định dạng đầu ra. Bài ngắn về phạm vi, khi nào đáng dùng và những giới hạn cần kiểm tra."
-tags: [gpu, pipelines, article]
+tags: [HPC, nextflow, article]
 authors: [vieomics]
 image: ./imgs/nvidia-parabricks-gpu-ngs-cover.jpg
 citations:

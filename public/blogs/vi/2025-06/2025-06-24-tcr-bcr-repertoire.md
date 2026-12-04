@@ -2,7 +2,7 @@
 slug: tcr-bcr-repertoire
 title: "Giải trình tự repertoire thụ thể tế bào T và B: dữ liệu cho thấy gì"
 description: "Giải trình tự thụ thể miễn dịch biến một đáp ứng miễn dịch thích nghi thành bảng đếm clonotype. Bài viết trình bày một thư viện thực tế đo được gì, các chỉ số đa dạng nào được dùng, những phát hiện nào đã được lặp lại, và ở đâu việc diễn giải trở nên khó khăn."
-tags: [immunogenomics, immune-repertoire, article]
+tags: [clinical-genomics, genomics, article]
 authors: [vieomics]
 image: ./imgs/tcr-bcr-repertoire-cover.jpg
 ---

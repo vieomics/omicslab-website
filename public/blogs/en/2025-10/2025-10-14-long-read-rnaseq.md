@@ -3,7 +3,7 @@ slug: long-read-rnaseq
 title: "Long-read RNA-seq: isoform questions the reads can support"
 description: "Nanopore reads span complete transcripts, so a read can be assigned to a full-length structure instead of an exon. What that changes in the question, the analysis and the limits of the data."
 authors: [vieomics]
-tags: [long-read, nanopore, rna-seq, transcriptomics, article]
+tags: [sequencing, genomics, article]
 image: ./imgs/long-read-rnaseq-cover.jpg
 ---
 

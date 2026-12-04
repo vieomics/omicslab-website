@@ -3,7 +3,7 @@ slug: proteomics-basics
 title: "Mass-spectrometry proteomics: what the data are"
 description: "Most proteomics data come from mass spectrometers that measure peptides rather than proteins. A short guide to the levels of a dataset, why identifications are statistical, and what a protein intensity actually represents."
 authors: [vieomics]
-tags: [multi-omics, proteomics, article]
+tags: [genomics, article]
 image: ./imgs/proteomics-basics-cover.jpg
 ---
 

@@ -2,7 +2,7 @@
 slug: single-cell-foundation-models
 title: "Mô hình nền tảng single-cell: hứa hẹn và đánh giá"
 description: "Các mô hình huấn luyện trước trên hàng chục triệu tế bào hứa hẹn chuyển giao giữa mô, người hiến và bài toán. Bài viết trình bày chúng học gì, được đánh giá ra sao, và vì sao các baseline đơn giản vẫn khó bị vượt qua."
-tags: [single-cell, foundation-models, machine-learning, article]
+tags: [single-cell, genomics, article, AI]
 authors: [vieomics]
 image: ./imgs/single-cell-foundation-models-cover.jpg
 ---

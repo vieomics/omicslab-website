@@ -2,7 +2,7 @@
 slug: nvidia-parabricks-gpu-ngs
 title: "NVIDIA Parabricks: what a GPU actually changes in a variant-calling run"
 description: "Parabricks replaces several standard short-read tools with GPU implementations that produce the same outputs. A short guide to what it covers, when the speed-up is worth it, and where the limits are."
-tags: [gpu, pipelines, article]
+tags: [HPC, nextflow, article]
 authors: [vieomics]
 image: ./imgs/nvidia-parabricks-gpu-ngs-cover.jpg
 citations:

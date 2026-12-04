@@ -2,7 +2,7 @@
 slug: wastewater-surveillance
 title: "Sequencing nước thải để giám sát tác nhân gây bệnh"
 description: "Nước thải là mẫu gộp ở mức quần thể: sequencing nó có thể cho biết các biến thể tác nhân nào đang lưu hành trong cộng đồng mà không cần xét nghiệm từng người. Bài viết mô tả cách đo hoạt động và tín hiệu hỗ trợ được những gì."
-tags: [viral-genomics, wastewater-epidemiology, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/wastewater-surveillance-cover.jpg
 ---

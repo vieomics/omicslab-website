@@ -2,7 +2,7 @@
 slug: kmer-methods
 title: "K-mer trong phân tích trình tự: được gì và mất gì"
 description: "Chỉ mục k-mer giúp định lượng, phân loại và lắp ráp nhanh hơn bằng cách thay alignment bằng tra cứu chuỗi con. Bài viết trình bày chỉ mục lưu gì, cách chọn k, và những câu hỏi mà số đếm k-mer không trả lời được."
-tags: [kmer, sequence-analysis, algorithms, article]
+tags: [genomics, article, AI]
 authors: [vieomics]
 image: ./imgs/kmer-methods-cover.jpg
 ---

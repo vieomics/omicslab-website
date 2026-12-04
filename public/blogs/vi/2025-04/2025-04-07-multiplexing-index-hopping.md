@@ -3,7 +3,7 @@ slug: multiplexing-index-hopping
 title: "Ghép mẫu (multiplexing) và hiện tượng index hopping"
 description: "Gộp các thư viện bằng dãy index giúp một lần giải trình tự phục vụ nhiều mẫu. Index hopping là điểm yếu của cách làm tiết kiệm này: một phần read bị gán cho mẫu sai."
 authors: [vieomics]
-tags: [sequencing, multiplexing, article]
+tags: [sequencing, article]
 image: ./imgs/multiplexing-index-hopping-cover.jpg
 ---
 

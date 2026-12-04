@@ -3,7 +3,7 @@ slug: ont-methylation-calling
 title: "Methylation calling from Nanopore reads"
 description: "How base modification callers turn Nanopore electrical signals into per-read methylation calls, and where those calls remain uncertain."
 authors: [vieomics]
-tags: [epigenetics, nanopore, article]
+tags: [genomics, sequencing, article]
 image: ./imgs/ont-methylation-calling-cover.jpg
 ---
 

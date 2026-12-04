@@ -2,7 +2,7 @@
 slug: immunogenomics-overview
 title: "Immunogenomics: những câu hỏi giải trình tự có thể giúp trả lời"
 description: "Immunogenomics bao gồm kiểu gen HLA, repertoire miễn dịch, biến thể hạt mầm ở gen miễn dịch và mặt tiếp xúc giữa u và hệ miễn dịch. Bài viết phác họa các loại dữ liệu chính, câu hỏi mà mỗi loại có thể trả lời, và những gì giải trình tự một mình không giải quyết được."
-tags: [immunogenomics, overview, article]
+tags: [clinical-genomics, platform, article]
 authors: [vieomics]
 image: ./imgs/immunogenomics-overview-cover.jpg
 ---

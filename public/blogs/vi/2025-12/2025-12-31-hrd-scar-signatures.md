@@ -3,7 +3,7 @@ slug: hrd-scar-signatures
 title: "Thiếu hụt tái hợp đồng nguồn: sẹo genome và chữ ký đột biến"
 description: "Thiếu hụt tái hợp đồng nguồn để lại các mẫu hình đo được — mất dị hợp, mất cân bằng allele đầu telomere và chuyển mạch quy mô lớn — như thế nào, và điểm sẹo cùng các bộ phân loại dựa trên chữ ký được dựng từ dữ liệu giải trình tự ra sao."
 authors: [vieomics]
-tags: [cancer-genomics, hrd, article]
+tags: [cancer-genomics, article]
 image: ./imgs/hrd-scar-signatures-cover.jpg
 ---
 

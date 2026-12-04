@@ -2,7 +2,7 @@
 slug: container-registries
 title: "Chọn container registry cho bioinformatics"
 description: "Registry lưu các lớp của container image và phân phối chúng theo tag hoặc digest. Bài viết so sánh registry công khai, riêng tư và nội bộ, cùng những chi tiết quyết định pipeline còn chạy được vào năm sau hay không."
-tags: [nextflow, containers, article]
+tags: [nextflow, HPC, article]
 authors: [vieomics]
 image: ./imgs/container-registries-cover.jpg
 ---

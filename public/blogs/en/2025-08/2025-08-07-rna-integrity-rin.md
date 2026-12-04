@@ -2,7 +2,7 @@
 slug: rna-integrity-rin
 title: "RNA integrity (RIN) and what it predicts"
 description: "RIN compresses an RNA electropherogram into a 1–10 score. This post covers how the number is produced, what degradation does to RNA-seq measurements, and where a single score stops being informative."
-tags: [sample-quality, rna-integrity, article]
+tags: [sequencing, article]
 authors: [vieomics]
 image: ./imgs/rna-integrity-rin-cover.jpg
 ---

@@ -3,7 +3,7 @@ slug: cost-control-cloud-jobs
 title: "Kiểm soát chi phí cloud cho job phân tích: ngân sách thực sự đi đâu"
 description: "Compute hiếm khi là toàn bộ hóa đơn. Nhìn vào các yếu tố chi phí trong genomics trên cloud — orchestration nhàn rỗi, lớp lưu trữ, egress và retry — và những biện pháp đã thay đổi con số trong các lần chạy của chúng tôi."
 authors: [vieomics]
-tags: [platform, cloud-cost, article]
+tags: [platform, HPC, article]
 image: ./imgs/cost-control-cloud-jobs-cover.jpg
 ---
 

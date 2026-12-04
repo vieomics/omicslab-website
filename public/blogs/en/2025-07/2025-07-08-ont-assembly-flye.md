@@ -2,7 +2,7 @@
 slug: ont-assembly-flye
 title: "Flye and Oxford Nanopore reads: assembling a genome that short reads cannot close"
 description: "Long reads span repeats that break short-read assemblies. Flye turns them into contigs, but the assembly needs polishing and its quality depends on coverage and read length."
-tags: [nanopore, pipelines, article]
+tags: [sequencing, nextflow, article]
 authors: [vieomics]
 image: ./imgs/ont-assembly-flye-cover.jpg
 citations:

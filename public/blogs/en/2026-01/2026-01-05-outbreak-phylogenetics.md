@@ -2,7 +2,7 @@
 slug: outbreak-phylogenetics
 title: "Outbreak phylogenetics: from sequences to transmission hypotheses"
 description: "Genomes sampled during an outbreak constrain how its cases can be related, but they do not by themselves identify who infected whom. We describe how outbreak trees are built, what the topology supports, and where inference needs epidemiological data."
-tags: [viral-genomics, phylogenetics, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/outbreak-phylogenetics-cover.jpg
 ---

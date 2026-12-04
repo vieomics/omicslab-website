@@ -3,7 +3,7 @@ slug: ffpe-sequencing-challenges
 title: "FFPE samples: what degradation does to a variant call"
 description: "Formalin fixation fragments DNA and leaves chemical lesions that mimic mutations. What that means for coverage, allele fractions and the calls that should be trusted."
 authors: [vieomics]
-tags: [ffpe, cancer-genomics, article]
+tags: [clinical-genomics, cancer-genomics, article]
 image: ./imgs/ffpe-sequencing-challenges-cover.jpg
 ---
 

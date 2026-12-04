@@ -3,7 +3,7 @@ slug: msi-detection
 title: "Bất ổn microsatellite từ dữ liệu giải trình tự"
 description: "Bất ổn microsatellite được ước lượng từ dữ liệu giải trình tự khối u bằng cách so sánh phân bố độ dài allele tại các vị trí microsatellite như thế nào, MSIsensor, MANTIS và mSINGS đo gì, và ngưỡng của chúng đến từ đâu."
 authors: [vieomics]
-tags: [cancer-genomics, microsatellite-instability, article]
+tags: [cancer-genomics, article]
 image: ./imgs/msi-detection-cover.jpg
 ---
 

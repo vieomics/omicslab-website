@@ -2,7 +2,7 @@
 slug: neoantigen-prediction
 title: "Dự đoán neoantigen: pipeline và mức bất định của nó"
 description: "Từ biến thể u đến peptide ứng viên rồi đến dự đoán gắn MHC, dự đoán neoantigen là một chuỗi các ước lượng. Bài viết đi qua pipeline chuẩn và mô tả mức bất định xâm nhập ở từng bước."
-tags: [immunogenomics, neoantigen, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/neoantigen-prediction-cover.jpg
 ---

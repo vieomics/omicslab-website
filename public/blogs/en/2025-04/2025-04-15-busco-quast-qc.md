@@ -3,7 +3,7 @@ slug: busco-quast-qc
 title: "Assembly QC with QUAST and BUSCO: what the numbers mean"
 description: "QUAST describes an assembly and BUSCO tests it against a lineage-specific gene set. The two answer different questions, and neither reports whether the assembly is correct."
 authors: [vieomics]
-tags: [genome-assembly, assembly-qc, article]
+tags: [genome-assembly, article]
 image: ./imgs/busco-quast-qc-cover.jpg
 ---
 

@@ -3,7 +3,7 @@ slug: chromatin-states
 title: "Chromatin states: segmenting the genome"
 description: "How chromatin-state models combine several histone marks into genome segments, what the canonical states mean, and why a state label is a summary rather than a function."
 authors: [vieomics]
-tags: [epigenetics, chromatin, article]
+tags: [genomics, article]
 image: ./imgs/chromatin-states-cover.jpg
 ---
 

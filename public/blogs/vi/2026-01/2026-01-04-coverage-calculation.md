@@ -3,7 +3,7 @@ slug: coverage-calculation
 title: "Tính độ phủ: độ sâu trung bình, độ rộng phủ và cần báo cáo những gì"
 description: "Độ sâu trung bình và độ rộng phủ trả lời hai câu hỏi khác nhau như thế nào, mỗi con số được tính ra sao, và báo cáo giải trình tự nên chứa những chỉ số nào."
 authors: [vieomics]
-tags: [coverage, sequencing-qc, article]
+tags: [sequencing, article]
 image: ./imgs/coverage-calculation-cover.jpg
 ---
 

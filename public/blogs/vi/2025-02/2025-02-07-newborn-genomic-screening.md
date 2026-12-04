@@ -2,7 +2,7 @@
 slug: newborn-genomic-screening
 title: "Sàng lọc hệ gen sơ sinh: tiềm năng và giới hạn"
 description: "Giải trình tự hệ gen lúc sơ sinh về nguyên tắc có thể mở rộng sàng lọc sơ sinh vượt ngoài các panel sinh hóa dùng hiện nay. Các nghiên cứu thí điểm báo cáo rủi ro bệnh không lường trước ở một phần không lớn số trẻ sơ sinh không chọn lọc, trong khi các câu hỏi về chi phí, tính khả thi hành động và đồng thuận giữ việc sử dụng ở cấp quần thể còn hạn chế. Bài viết tổng hợp các thử nghiệm đã tìm thấy và vị trí hiện tại của lĩnh vực."
-tags: [clinical-genomics, newborn-screening, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/newborn-genomic-screening-cover.jpg
 ---

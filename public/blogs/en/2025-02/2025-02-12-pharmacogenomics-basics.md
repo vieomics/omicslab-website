@@ -2,7 +2,7 @@
 slug: pharmacogenomics-basics
 title: "Pharmacogenomics: star alleles, diplotypes and what a report can say"
 description: "Pharmacogenomic testing names haplotypes of drug-metabolism genes, pairs them into a diplotype and derives a predicted phenotype. This post explains the nomenclature, the activity scores behind it, and the technical limits that a report should state."
-tags: [pharmacogenomics, clinical-genomics, variant-interpretation, article]
+tags: [clinical-genomics, variant-calling, article]
 authors: [vieomics]
 image: ./imgs/pharmacogenomics-basics-cover.jpg
 ---

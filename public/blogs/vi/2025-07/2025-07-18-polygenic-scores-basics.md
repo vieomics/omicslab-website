@@ -3,7 +3,7 @@ slug: polygenic-scores-basics
 title: "Điểm đa gene: con số nói gì và không nói gì"
 description: "Điểm đa gene cộng nhiều hiệu ứng nhỏ thành một con số. Con số đó có nghĩa gì, vì sao nó chuyển kém giữa các quần thể, và báo cáo thế nào để không nói quá."
 authors: [vieomics]
-tags: [polygenic-scores, statistical-genetics, article]
+tags: [clinical-genomics, article]
 image: ./imgs/polygenic-scores-basics-cover.jpg
 ---
 

@@ -2,7 +2,7 @@
 slug: amr-gene-detection
 title: "Phát hiện gene kháng kháng sinh từ bộ genome đã lắp ráp"
 description: "AMRFinderPlus và các công cụ tương tự so sánh bộ genome với cơ sở dữ liệu kháng thuốc có kiểm duyệt. Bài viết mô tả cách một kết quả được tạo ra, vì sao gene được phát hiện không phải kiểu hình, và khi nào chúng tôi kiểm tra lại ở mức read."
-tags: [bacterial-genomics, antimicrobial-resistance, functional-annotation, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/amr-gene-detection-cover.jpg
 ---

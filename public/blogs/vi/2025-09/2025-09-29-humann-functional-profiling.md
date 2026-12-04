@@ -2,7 +2,7 @@
 slug: humann-functional-profiling
 title: "Phân tích chức năng bằng HUMAnN: con đường chuyển hóa từ read"
 description: "HUMAnN ánh xạ read metagenome vào pangenome loài và họ gene, rồi tổng hợp thành con đường chuyển hóa. Bài viết mô tả đầu ra gồm những gì, cách đọc bảng phân tầng và nơi suy luận dừng lại."
-tags: [metagenomics, functional-profiling, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/humann-functional-profiling-cover.jpg
 ---

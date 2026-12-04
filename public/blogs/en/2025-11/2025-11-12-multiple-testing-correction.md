@@ -3,7 +3,7 @@ slug: multiple-testing-correction
 title: "Multiple testing in genomics: FDR and its assumptions"
 description: "A genomics study tests thousands of features at once. Controlling the false discovery rate is not one procedure but a set of assumptions about dependence, and those assumptions shape what a q-value means."
 authors: [vieomics]
-tags: [statistics, multiple-testing, article]
+tags: [statistics, article]
 image: ./imgs/multiple-testing-correction-cover.jpg
 ---
 

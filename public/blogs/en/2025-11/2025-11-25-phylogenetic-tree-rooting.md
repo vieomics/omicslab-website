@@ -3,7 +3,7 @@ slug: phylogenetic-tree-rooting
 title: "Rooting a phylogenetic tree: outgroup and midpoint methods, and what each assumes"
 description: "An unrooted tree shows relationships but not direction. This note compares outgroup and midpoint rooting, the assumptions behind each, and the checks that make a rooting choice defensible."
 authors: [vieomics]
-tags: [phylogenetics, tree-building, methods, article]
+tags: [genomics, platform, article]
 image: ./imgs/phylogenetic-tree-rooting-cover.jpg
 ---
 

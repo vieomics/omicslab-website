@@ -2,7 +2,7 @@
 slug: rare-disease-exome
 title: "Exome sequencing for rare disease: from raw reads to a shortlist of variants"
 description: "Whole-exome sequencing is a common first-tier test for suspected rare genetic disorders. This post follows the steps from sequencing data to a shortlist of candidate variants, summarises reported diagnostic yields, and notes where the exome remains blind."
-tags: [clinical-genomics, rare-disease, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/rare-disease-exome-cover.jpg
 ---

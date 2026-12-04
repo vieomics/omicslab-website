@@ -3,7 +3,7 @@ slug: batch-correction-methods
 title: "Batch correction: what ComBat and friends remove"
 description: "ComBat and related methods remove additive and multiplicative shifts that follow processing groups. They cannot remove a group effect that is confounded with a batch, and over-correction can erase biology."
 authors: [vieomics]
-tags: [statistics, batch-correction-methods, article]
+tags: [statistics, article]
 image: ./imgs/batch-correction-methods-cover.jpg
 ---
 

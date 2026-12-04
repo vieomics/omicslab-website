@@ -3,7 +3,7 @@ slug: driver-vs-passenger
 title: "Biến thể driver và passenger: cách phân biệt được thực hiện"
 description: "Các nghiên cứu giải trình tự phân biệt biến thể driver với passenger như thế nào, vì sao các mô hình thống kê khác nhau cho ra danh sách driver khác nhau, và nhãn driver cho biết gì, không cho biết gì."
 authors: [vieomics]
-tags: [cancer-genomics, driver-mutations, article]
+tags: [cancer-genomics, article]
 image: ./imgs/driver-vs-passenger-cover.jpg
 ---
 

@@ -3,7 +3,7 @@ slug: choosing-reference-genome
 title: "Choosing a reference genome for a project"
 description: "How to choose between reference assemblies for an organism, why the newest or most complete assembly is not automatically the right one, and what to record once the choice is made."
 authors: [vieomics]
-tags: [reference-genome, bioinformatics-planning, article]
+tags: [genomics, platform, article]
 image: ./imgs/choosing-reference-genome-cover.jpg
 ---
 

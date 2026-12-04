@@ -2,7 +2,7 @@
 slug: functional-prediction-16s
 title: "Dự đoán chức năng từ 16S: PICRUSt2 và Tax4Fun2 giả định điều gì"
 description: "Các công cụ như PICRUSt2 và Tax4Fun2 suy ra nội dung gene từ dữ liệu marker gene. Bài viết giải thích những giả định phía sau phép suy luận, chỗ thường sai và cách báo cáo chức năng dự đoán mà không coi đó là phép đo."
-tags: [microbiome, functional-prediction, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/functional-prediction-16s-cover.jpg
 ---

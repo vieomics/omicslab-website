@@ -3,7 +3,7 @@ slug: metadata-standards
 title: "Tiêu chuẩn metadata cho dự án genomics: chọn bộ tối thiểu"
 description: "Các checklist cộng đồng định nghĩa thông tin tối thiểu mà một bộ dữ liệu giải trình tự cần. Việc thực tế là chọn đúng tầng, ghi lại phiên bản chuẩn và giữ giá trị nhất quán đủ để tái sử dụng."
 authors: [vieomics]
-tags: [data-management, metadata, article]
+tags: [data-governance, article]
 image: ./imgs/metadata-standards-cover.jpg
 ---
 

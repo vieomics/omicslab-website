@@ -3,7 +3,7 @@ slug: compositional-data
 title: "Compositional data: why relative abundance needs care"
 description: "Sequencing counts add up to a fixed total, so a relative abundance is not an independent measurement. The constraint creates spurious correlations and changes what a differential abundance test can mean."
 authors: [vieomics]
-tags: [statistics, compositional-data, article]
+tags: [statistics, article]
 image: ./imgs/compositional-data-cover.jpg
 ---
 

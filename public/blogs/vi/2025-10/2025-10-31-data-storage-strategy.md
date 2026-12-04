@@ -3,7 +3,7 @@ slug: data-storage-strategy
 title: "Các tầng lưu trữ và chi phí cho dữ liệu giải trình tự"
 description: "Dự án giải trình tự tích luỹ read thô, alignment và tệp trung gian với tốc độ khác nhau. Một chính sách theo tầng quyết định dữ liệu nào giữ nhanh, dữ liệu nào sang object storage và dữ liệu nào vào băng từ, kèm cả chi phí truy xuất."
 authors: [vieomics]
-tags: [data-management, storage, article]
+tags: [data-governance, article]
 image: ./imgs/data-storage-strategy-cover.jpg
 ---
 

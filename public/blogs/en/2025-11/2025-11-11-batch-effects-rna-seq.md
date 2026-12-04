@@ -3,7 +3,7 @@ slug: batch-effects-rna-seq
 title: "Batch effects in RNA-seq: check them before you model them"
 description: "A batch is any group of samples processed together. When it coincides with the groups under comparison, its effect cannot be separated from the biology. How to look for batch structure, design around it, and correct it."
 authors: [vieomics]
-tags: [rna-seq, batch-effects, statistics, article]
+tags: [genomics, statistics, article]
 image: ./imgs/batch-effects-rna-seq-cover.jpg
 ---
 

@@ -3,7 +3,7 @@ slug: polygenic-scores-basics
 title: "Polygenic scores: what a score does and does not say"
 description: "A polygenic score sums many small genetic effects into one number. What that number means, why it transfers poorly across ancestries, and how to report it without overclaiming."
 authors: [vieomics]
-tags: [polygenic-scores, statistical-genetics, article]
+tags: [clinical-genomics, article]
 image: ./imgs/polygenic-scores-basics-cover.jpg
 ---
 

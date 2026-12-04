@@ -3,7 +3,7 @@ slug: tumour-cohort-summary
 title: "Tổng hợp một cohort khối u: từ bảng biến thể đến biểu đồ"
 description: "Các VCF từng mẫu trở thành góc nhìn cohort — tệp MAF, bảng tần suất, oncoplot và phổ đột biến — như thế nào, và những lựa chọn khi tổng hợp định hình điều gì biểu đồ tổng hợp cho thấy."
 authors: [vieomics]
-tags: [cancer-genomics, cohort-analysis, article]
+tags: [cancer-genomics, article]
 image: ./imgs/tumour-cohort-summary-cover.jpg
 ---
 

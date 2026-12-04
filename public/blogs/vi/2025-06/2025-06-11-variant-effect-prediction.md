@@ -2,7 +2,7 @@
 slug: variant-effect-prediction
 title: "Dự đoán ảnh hưởng của biến thể bằng máy tính: điểm số không phải bằng chứng"
 description: "Các công cụ dự đoán missense như REVEL, CADD và AlphaMissense cho ra điểm số, không phải kết luận. Bài viết trình bày chúng ước lượng gì, ngưỡng được hiệu chuẩn ra sao, và vì sao điểm số chỉ hỗ trợ chứ không thay thế việc phân loại."
-tags: [variant-interpretation, variant-effect-prediction, clinical-genomics, article]
+tags: [variant-calling, clinical-genomics, article, AI]
 authors: [vieomics]
 image: ./imgs/variant-effect-prediction-cover.jpg
 ---

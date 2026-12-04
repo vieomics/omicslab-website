@@ -2,7 +2,7 @@
 slug: tumor-mutational-burden
 title: "Gánh nặng đột biến khối u: cách đo và giới hạn của con số"
 description: "Gánh nặng đột biến khối u đếm đột biến sinh dưỡng trên mỗi megabase DNA có thể đánh giá. Bài viết giải thích những gì được đếm, vì sao các panel cho giá trị khác nhau và cách diễn giải con số cùng xét nghiệm và bối cảnh lâm sàng."
-tags: [cancer-genomics, tumor-mutational-burden, immunotherapy, article]
+tags: [cancer-genomics, article]
 authors: [vieomics]
 image: ./imgs/tumor-mutational-burden-cover.jpg
 ---

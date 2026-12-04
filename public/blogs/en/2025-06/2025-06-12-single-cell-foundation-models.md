@@ -2,7 +2,7 @@
 slug: single-cell-foundation-models
 title: "Single-cell foundation models: promise and evaluation"
 description: "Models pretrained on tens of millions of cells promise transfer across tissues, donors and tasks. This post covers what they learn, how they are evaluated, and why simple baselines remain difficult to beat."
-tags: [single-cell, foundation-models, machine-learning, article]
+tags: [single-cell, genomics, article, AI]
 authors: [vieomics]
 image: ./imgs/single-cell-foundation-models-cover.jpg
 ---

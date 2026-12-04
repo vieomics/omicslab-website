@@ -3,7 +3,7 @@ slug: marker-assisted-selection
 title: "Marker-assisted selection: when markers are enough"
 description: "Marker-assisted selection works where a small number of loci carry most of the genetic signal; a note on those settings, on backcrossing schemes, and on why broad quantitative traits moved to genomic prediction."
 authors: [vieomics]
-tags: [plant-genomics, marker-assisted-selection, article]
+tags: [genomics, article]
 image: ./imgs/marker-assisted-selection-cover.jpg
 ---
 

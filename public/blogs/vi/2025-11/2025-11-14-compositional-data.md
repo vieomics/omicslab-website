@@ -3,7 +3,7 @@ slug: compositional-data
 title: "Dữ liệu thành phần: vì sao độ phổ biến tương đối cần cẩn trọng"
 description: "Số đếm từ giải trình tự cộng lại thành một tổng cố định, nên độ phổ biến tương đối không phải phép đo độc lập. Ràng buộc này tạo tương quan giả và thay đổi ý nghĩa của kiểm định độ phổ biến khác biệt."
 authors: [vieomics]
-tags: [statistics, compositional-data, article]
+tags: [statistics, article]
 image: ./imgs/compositional-data-cover.jpg
 ---
 

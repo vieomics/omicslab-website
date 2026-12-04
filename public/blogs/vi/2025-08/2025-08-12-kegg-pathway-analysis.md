@@ -2,7 +2,7 @@
 slug: kegg-pathway-analysis
 title: "Dùng pathway KEGG để luận giải chức năng vi khuẩn"
 description: "KEGG nối gene với ortholog, module và bản đồ pathway. Bài viết mô tả cách gán ortholog, độ đầy đủ của pathway cho biết được gì và những chỗ việc luận giải thường đi quá xa."
-tags: [bacterial-genomics, functional-annotation, metabolic-pathways, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/kegg-pathway-analysis-cover.jpg
 ---

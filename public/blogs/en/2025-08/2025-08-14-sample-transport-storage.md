@@ -2,7 +2,7 @@
 slug: sample-transport-storage
 title: "Transporting and storing samples for genomics"
 description: "How a sample travels and waits changes what sequencing sees. This post summarises storage studies for faecal and tissue samples, the trade-offs of common stabilisers, and what is worth recording along the way."
-tags: [sample-quality, biobanking, article]
+tags: [sequencing, article]
 authors: [vieomics]
 image: ./imgs/sample-transport-storage-cover.jpg
 ---

@@ -3,7 +3,7 @@ slug: somatic-vs-germline-calling
 title: "Somatic and germline variant calling: why the workflows differ"
 description: "How a germline call differs from a somatic one, why a matched normal changes the statistics, and where the two workflows still share the same steps."
 authors: [vieomics]
-tags: [somatic-variant-calling, cancer-genomics, article]
+tags: [variant-calling, cancer-genomics, article]
 image: ./imgs/somatic-vs-germline-calling-cover.jpg
 ---
 

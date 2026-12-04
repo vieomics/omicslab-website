@@ -3,7 +3,7 @@ slug: transcriptome-assembly
 title: "Ghép transcriptome khi không có reference"
 description: "Ghép transcriptome de novo cho cây trồng không có hệ gen tham chiếu: Trinity dựng transcript từ reads như thế nào, lựa chọn k-mer và độ phủ thay đổi gì, và cách đánh giá một assembly khi không có reference để so sánh."
 authors: [vieomics]
-tags: [plant-genomics, transcriptome-assembly, article]
+tags: [genomics, article]
 image: ./imgs/transcriptome-assembly-cover.jpg
 ---
 

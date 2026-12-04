@@ -2,7 +2,7 @@
 slug: scrna-normalization-clustering
 title: "Normalisation and clustering choices in single-cell RNA-seq"
 description: "Library-size scaling, variance-stabilising transforms and graph clustering each assume something about the data. This post compares the common options, what the benchmarks report, and how much a cluster label depends on them."
-tags: [single-cell, clustering, article]
+tags: [single-cell, article]
 authors: [vieomics]
 image: ./imgs/scrna-normalization-clustering-cover.jpg
 ---

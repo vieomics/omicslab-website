@@ -2,7 +2,7 @@
 slug: repeat-expansion-disorders
 title: "Repeat expansion disorders from short reads: what current pipelines can see"
 description: "Tandem repeat expansions cause a growing list of neurological disorders, but short-read sequencing struggles where the repeat is long or GC-rich. This post explains why, describes how sequence-graph tools such as ExpansionHunter recover part of the gap, and notes where PCR or long reads remain necessary."
-tags: [clinical-genomics, repeat-expansion, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/repeat-expansion-disorders-cover.jpg
 ---

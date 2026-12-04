@@ -2,7 +2,7 @@
 slug: neoantigen-prediction
 title: "Neoantigen prediction: the pipeline and its uncertainty"
 description: "From tumour variants to candidate peptides to predicted MHC binding, neoantigen prediction is a chain of estimates. This post walks through the standard pipeline and describes where the uncertainty enters at each step."
-tags: [immunogenomics, neoantigen, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/neoantigen-prediction-cover.jpg
 ---

@@ -2,7 +2,7 @@
 slug: vfdb-virulence-factors
 title: "Chú giải yếu tố độc lực vi khuẩn bằng VFDB"
 description: "VFDB là cơ sở dữ liệu tham chiếu có kiểm duyệt về các yếu tố độc lực của vi khuẩn. Bài viết mô tả nội dung cơ sở dữ liệu, cách tìm kiếm tương đồng gán chức năng và các bước kiểm tra trước khi báo cáo một kết quả."
-tags: [bacterial-genomics, functional-annotation, virulence, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/vfdb-virulence-factors-cover.jpg
 ---

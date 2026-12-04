@@ -3,7 +3,7 @@ slug: gpu-scheduling-bioinformatics
 title: "Scheduling GPU jobs for bioinformatics: queues, memory and idle accelerators"
 description: "How GPU jobs differ from CPU jobs in a shared queue: requesting the right slice, avoiding out-of-memory failures, and measuring whether the accelerator is actually earning its cost."
 authors: [vieomics]
-tags: [platform, gpu-computing, article]
+tags: [platform, HPC, article]
 image: ./imgs/gpu-scheduling-bioinformatics-cover.jpg
 ---
 

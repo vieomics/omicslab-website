@@ -2,7 +2,7 @@
 slug: soil-metagenomics
 title: "Metagenomics of soil: sampling, depth and interpretation"
 description: "Soil is one of the most heterogeneous environments we sequence. This post covers how sampling design, depth and relic DNA shape a soil metagenome, and what the resulting profiles can and cannot support."
-tags: [microbiome, soil, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/soil-metagenomics-cover.jpg
 ---

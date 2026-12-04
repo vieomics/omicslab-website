@@ -2,7 +2,7 @@
 slug: soil-metagenomics
 title: "Metagenomics đất: lấy mẫu, độ sâu và diễn giải"
 description: "Đất là một trong những môi trường không đồng nhất nhất mà chúng ta giải trình tự. Bài viết mô tả cách thiết kế lấy mẫu, độ sâu và DNA tồn lưu định hình một metagenome đất, và hồ sơ thu được đỡ được những phát biểu nào."
-tags: [microbiome, soil, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/soil-metagenomics-cover.jpg
 ---

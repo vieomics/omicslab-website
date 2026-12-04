@@ -3,7 +3,7 @@ slug: tumor-only-calling
 title: "Gọi biến thể chỉ từ mẫu u: giới hạn và cách xử lý"
 description: "Gọi biến thể không có mẫu normal vẫn thực hiện được, nhưng biến thể germline, độ tinh khiết và số bản sao trở nên khó tách bạch hơn. Các giải pháp thay thế đánh đổi những gì?"
 authors: [vieomics]
-tags: [tumor-only-calling, cancer-genomics, article]
+tags: [variant-calling, cancer-genomics, article]
 image: ./imgs/tumor-only-calling-cover.jpg
 ---
 

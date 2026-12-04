@@ -3,7 +3,7 @@ slug: marker-assisted-selection
 title: "Chọn giống hỗ trợ marker: khi marker là đủ"
 description: "Chọn giống hỗ trợ marker (MAS) phát huy tác dụng khi một số ít locus mang phần lớn tín hiệu di truyền; bài viết về các trường hợp đó, các sơ đồ backcross, và vì sao tính trạng lượng rộng chuyển sang dự đoán hệ gen."
 authors: [vieomics]
-tags: [plant-genomics, marker-assisted-selection, article]
+tags: [genomics, article]
 image: ./imgs/marker-assisted-selection-cover.jpg
 ---
 

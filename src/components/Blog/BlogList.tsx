@@ -114,10 +114,23 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
     });
   }, [posts, selectedTag, normalizedQuery, matchedSlugs]);
 
-  // Product and custom solutions are entry points, so they lead the list.
+  // Counts are per locale and come from the posts, so a tag never shows a
+  // number it cannot back. Product and custom solutions stay first.
+  const tagCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const post of posts) {
+      for (const tag of post.tags ?? []) {
+        counts.set(tag, (counts.get(tag) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }, [posts]);
+
   const orderedTags = [
     ...["product", "custom-solutions"].filter((tag) => allTags.includes(tag)),
-    ...allTags.filter((tag) => !["product", "custom-solutions"].includes(tag)),
+    ...allTags
+      .filter((tag) => !["product", "custom-solutions"].includes(tag))
+      .sort((a, b) => (tagCounts.get(b) ?? 0) - (tagCounts.get(a) ?? 0)),
   ];
 
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));

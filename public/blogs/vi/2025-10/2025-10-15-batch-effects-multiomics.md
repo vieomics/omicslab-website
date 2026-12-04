@@ -3,7 +3,7 @@ slug: batch-effects-multiomics
 title: "Batch effects trên các lớp omics"
 description: "Trong nghiên cứu multi-omics, mỗi lớp mang batch riêng: lượt chạy máy, lô thuốc thử, lane giải trình tự. Bài ngắn về batch trong từng lớp, vì sao tích hợp có thể khuếch đại chúng, và những hiệu chỉnh nào giữ được độ vững."
 authors: [vieomics]
-tags: [multi-omics, batch-effects, article]
+tags: [genomics, statistics, article]
 image: ./imgs/batch-effects-multiomics-cover.jpg
 ---
 

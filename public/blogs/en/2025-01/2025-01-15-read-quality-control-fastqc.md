@@ -3,7 +3,7 @@ slug: read-quality-control-fastqc
 title: "Read-level quality control with FastQC: what to check before alignment"
 description: "Per-base quality, adapter content, duplication and overrepresented sequences describe the reads themselves. How to read a FastQC report before mapping, and when a warning is not a problem."
 authors: [vieomics]
-tags: [quality-control, article]
+tags: [sequencing, article]
 image: ./imgs/read-quality-control-fastqc-cover.jpg
 ---
 

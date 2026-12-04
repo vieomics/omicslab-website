@@ -2,7 +2,7 @@
 slug: qc-metrics-in-reports
 title: "Chỉ số QC nào thuộc về một báo cáo lâm sàng"
 description: "Độ phủ, base quality và các kiểm tra mức mẫu mô tả một kết quả giải trình tự được tạo ra thế nào. Bài viết liệt kê các chỉ số QC thường xuất hiện nhất trong báo cáo lâm sàng, mỗi chỉ số cho biết gì và không cho biết gì, và cách đọc các ngưỡng đi kèm."
-tags: [clinical-genomics, quality-control, article]
+tags: [clinical-genomics, sequencing, article]
 authors: [vieomics]
 image: ./imgs/qc-metrics-in-reports-cover.jpg
 ---

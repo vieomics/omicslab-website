@@ -2,7 +2,7 @@
 slug: slurm-deep-dive
 title: "Slurm từ phía người dùng: partition, QoS và fair share"
 description: "Một job Slurm đang chờ là kết quả của tài nguyên xin, partition, QoS và mức sử dụng gần đây của tài khoản. Bài viết giải thích bốn tín hiệu đó và các lệnh hiển thị chúng."
-tags: [nextflow, slurm, article]
+tags: [nextflow, HPC, article]
 authors: [vieomics]
 image: ./imgs/slurm-deep-dive-cover.jpg
 ---

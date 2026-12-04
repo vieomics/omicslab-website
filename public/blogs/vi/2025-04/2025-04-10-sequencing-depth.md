@@ -3,7 +3,7 @@ slug: sequencing-depth
 title: "Lựa chọn độ sâu giải trình tự"
 description: "Độ sâu giải trình tự thường được trích dẫn như một con số đơn lẻ, nhưng giá trị của một độ sâu nào đó phụ thuộc vào phân tích, vào genome và vào mức nhiễu của thí nghiệm. Bài viết tổng hợp khoảng độ sâu thường được ghi nhận cho vài thiết kế phổ biến và các tín hiệu cho biết thêm read có còn thay đổi gì hay không."
 authors: [vieomics]
-tags: [sequencing, sequencing-depth, article]
+tags: [sequencing, article]
 image: ./imgs/sequencing-depth-cover.jpg
 ---
 

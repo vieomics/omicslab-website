@@ -2,7 +2,7 @@
 slug: edna-biodiversity
 title: "DNA môi trường trong giám sát đa dạng sinh học"
 description: "Nước, đất và không khí mang DNA của những sinh vật sống trong đó. Bài viết mô tả cách xây dựng một khảo sát eDNA, những giả định nó dựa vào, và một phát hiện eDNA đỡ được và không đỡ được những phát biểu nào."
-tags: [environmental-genomics, edna, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/edna-biodiversity-cover.jpg
 ---

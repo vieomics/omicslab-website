@@ -2,7 +2,7 @@
 slug: silva-database-16s
 title: "SILVA và cơ sở dữ liệu tham chiếu cho định danh 16S"
 description: "SILVA cung cấp trình tự tham chiếu và taxonomy cho phần lớn các phép định danh 16S. Bài viết mô tả cách cơ sở dữ liệu được xây dựng, cách bộ phân loại dùng nó và cách báo cáo một phép định danh mà không nói quá."
-tags: [microbiome, 16s-rrna, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/silva-database-16s-cover.jpg
 ---

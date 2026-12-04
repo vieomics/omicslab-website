@@ -2,7 +2,7 @@
 slug: sample-contamination-screening
 title: "Sàng lọc mẫu nhiễm trước khi giải trình tự"
 description: "DNA từ thuốc thử, sự lan truyền giữa các giếng và môi trường đều để lại dấu vết trong dữ liệu giải trình tự, và ảnh hưởng tăng khi sinh khối mẫu giảm. Bài viết mô tả cách thiết kế batch và kiểm tra dịch chiết để nhiễm có thể luận giải được."
-tags: [sample-quality, contamination, article]
+tags: [sequencing, article]
 authors: [vieomics]
 image: ./imgs/sample-contamination-screening-cover.jpg
 ---

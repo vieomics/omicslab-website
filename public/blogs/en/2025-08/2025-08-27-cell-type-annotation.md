@@ -2,7 +2,7 @@
 slug: cell-type-annotation
 title: "Annotating cell types: markers, references and uncertainty"
 description: "Cell-type labels come from marker genes, reference atlases or both. This post describes how each source is used, where they disagree, and how to report labels that are only partly supported."
-tags: [single-cell, cell-type-annotation, article]
+tags: [single-cell, article]
 authors: [vieomics]
 image: ./imgs/cell-type-annotation-cover.jpg
 ---

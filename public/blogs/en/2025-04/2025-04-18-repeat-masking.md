@@ -3,7 +3,7 @@ slug: repeat-masking
 title: "Repeat masking before gene prediction: why lowercase matters"
 description: "Repeat masking marks repetitive sequence so gene predictors do not read it as coding. The library and the masking mode change how much is masked, and with it the gene set."
 authors: [vieomics]
-tags: [genome-assembly, repeat-masking, article]
+tags: [genome-assembly, article]
 image: ./imgs/repeat-masking-cover.jpg
 ---
 

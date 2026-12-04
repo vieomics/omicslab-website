@@ -3,7 +3,7 @@ slug: sequencing-depth
 title: "Choosing sequencing depth"
 description: "Sequencing depth is often quoted as a single number, but what a given depth is worth depends on the analysis, the genome and the noise level of the experiment. This post outlines the depth ranges reported for common designs and the checks that show whether more reads would change anything."
 authors: [vieomics]
-tags: [sequencing, sequencing-depth, article]
+tags: [sequencing, article]
 image: ./imgs/sequencing-depth-cover.jpg
 ---
 

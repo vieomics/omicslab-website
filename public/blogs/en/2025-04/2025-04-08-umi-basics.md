@@ -3,7 +3,7 @@ slug: umi-basics
 title: "Unique molecular identifiers in sequencing"
 description: "A unique molecular identifier is a random tag added to each molecule before amplification. It lets downstream analysis tell original molecules from PCR copies, and consensus reads from single reads."
 authors: [vieomics]
-tags: [sequencing, umi, article]
+tags: [sequencing, article]
 image: ./imgs/umi-basics-cover.jpg
 ---
 

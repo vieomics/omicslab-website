@@ -3,7 +3,7 @@ slug: phylogenetic-tree-rooting
 title: "Chọn gốc cho cây phát sinh loài: phương pháp outgroup và midpoint, và giả định của mỗi cách"
 description: "Cây không gốc cho biết quan hệ nhưng không cho biết chiều tiến hóa. Bài viết so sánh rooting bằng outgroup và bằng midpoint, các giả định phía sau, và những kiểm tra nên làm trước khi báo cáo."
 authors: [vieomics]
-tags: [phylogenetics, tree-building, methods, article]
+tags: [genomics, platform, article]
 image: ./imgs/phylogenetic-tree-rooting-cover.jpg
 ---
 

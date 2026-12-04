@@ -3,7 +3,7 @@ slug: multi-omics-study-design
 title: "Thiết kế một nghiên cứu multi-omics"
 description: "Một nghiên cứu multi-omics được quyết định phần lớn ở giai đoạn thiết kế: chọn lớp nào, trên mẫu nào, với siêu dữ liệu và kế hoạch phân tích ra sao. Bài ngắn về những quyết định kéo theo toàn bộ phần phía sau."
 authors: [vieomics]
-tags: [multi-omics, study-design, article]
+tags: [genomics, statistics, article]
 image: ./imgs/multi-omics-study-design-cover.jpg
 ---
 

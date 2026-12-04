@@ -3,7 +3,7 @@ slug: read-trimming-adapters
 title: "Adapter and quality trimming: what to remove and what not to"
 description: "What adapter and quality trimming removes from sequencing reads, where the common defaults come from, and why the trimming settings belong in the methods section."
 authors: [vieomics]
-tags: [trimming, read-qc, preprocessing, article]
+tags: [sequencing, article]
 image: ./imgs/read-trimming-adapters-cover.jpg
 ---
 

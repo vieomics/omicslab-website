@@ -3,7 +3,7 @@ slug: genomic-selection
 title: "Genomic selection: predicting breeding values from markers"
 description: "What genomic selection estimates, what a training set carries from one population or generation to another, and where prediction accuracy is commonly lost."
 authors: [vieomics]
-tags: [plant-genomics, genomic-selection, article]
+tags: [genomics, article]
 image: ./imgs/genomic-selection-cover.jpg
 ---
 

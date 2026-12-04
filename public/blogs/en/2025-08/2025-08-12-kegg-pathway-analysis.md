@@ -2,7 +2,7 @@
 slug: kegg-pathway-analysis
 title: "Using KEGG pathways to interpret bacterial functions"
 description: "KEGG links genes to orthologs, modules and pathway maps. This post covers how ortholog assignment works, what pathway completeness can support, and where interpretation usually goes too far."
-tags: [bacterial-genomics, functional-annotation, metabolic-pathways, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/kegg-pathway-analysis-cover.jpg
 ---

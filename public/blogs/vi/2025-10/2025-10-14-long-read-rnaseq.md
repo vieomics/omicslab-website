@@ -3,7 +3,7 @@ slug: long-read-rnaseq
 title: "RNA-seq đọc dài: những câu hỏi về isoform mà dữ liệu trả lời được"
 description: "Read của Nanopore đi qua trọn một bản phiên mã, nên có thể gán read cho một cấu trúc đầy đủ thay vì một exon. Điều đó thay đổi câu hỏi, cách phân tích và giới hạn của dữ liệu."
 authors: [vieomics]
-tags: [long-read, nanopore, rna-seq, transcriptomics, article]
+tags: [sequencing, genomics, article]
 image: ./imgs/long-read-rnaseq-cover.jpg
 ---
 

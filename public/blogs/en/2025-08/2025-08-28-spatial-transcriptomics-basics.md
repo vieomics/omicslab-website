@@ -2,7 +2,7 @@
 slug: spatial-transcriptomics-basics
 title: "Spatial transcriptomics: what the extra dimension buys"
 description: "Spatial assays keep the coordinates of each measurement. This post describes how the main platforms record position, what the added context supports, and which limits survive the extra dimension."
-tags: [single-cell, spatial-transcriptomics, article]
+tags: [single-cell, article]
 authors: [vieomics]
 image: ./imgs/spatial-transcriptomics-basics-cover.jpg
 ---

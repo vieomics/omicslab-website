@@ -2,7 +2,7 @@
 slug: protein-databases-uniprot
 title: "UniProt and InterPro: finding what a protein is"
 description: "UniProt records and InterPro signatures turn a sequence into a described protein. This post covers what each resource contains, where the annotation comes from, and why a domain hit is an inference rather than a measurement."
-tags: [protein-annotation, uniprot, interpro, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/protein-databases-uniprot-cover.jpg
 ---

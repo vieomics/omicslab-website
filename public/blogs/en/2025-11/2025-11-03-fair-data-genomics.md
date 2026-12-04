@@ -3,7 +3,7 @@ slug: fair-data-genomics
 title: "FAIR data in genomics: identifiers, metadata and access"
 description: "FAIR is a set of properties for data and metadata, not a synonym for open. In genomics it depends on persistent accessions, metadata that another team can reuse and access rules that are written down."
 authors: [vieomics]
-tags: [data-management, fair-data, article]
+tags: [data-governance, article]
 image: ./imgs/fair-data-genomics-cover.jpg
 ---
 

@@ -3,7 +3,7 @@ slug: differential-expression-basics
 title: "Differential expression: design, replicates and reading the result"
 description: "A differential expression test compares the difference between groups with the variation within them. Why the design matters more than the software, how many replicates are worth running, and how to read the output table."
 authors: [vieomics]
-tags: [rna-seq, differential-expression, statistics, article]
+tags: [genomics, statistics, article]
 image: ./imgs/differential-expression-basics-cover.jpg
 ---
 

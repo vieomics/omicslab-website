@@ -3,7 +3,7 @@ slug: plasmid-analysis
 title: "Finding and typing plasmids in bacterial assemblies"
 description: "Plasmids carry genes the chromosome does not, and a draft assembly rarely says which contig is which. This post covers detection, reconstruction and typing, and the ambiguity that remains."
 authors: [vieomics]
-tags: [genome-assembly, plasmid-analysis, article]
+tags: [genome-assembly, article]
 image: ./imgs/plasmid-analysis-cover.jpg
 ---
 

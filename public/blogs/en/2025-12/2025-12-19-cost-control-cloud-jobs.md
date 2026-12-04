@@ -3,7 +3,7 @@ slug: cost-control-cloud-jobs
 title: "Controlling cloud cost for analysis jobs: where the budget actually goes"
 description: "Compute is rarely the whole bill. A look at the cost drivers in cloud genomics — idle orchestration, storage class, egress and retries — and the controls that changed them in our runs."
 authors: [vieomics]
-tags: [platform, cloud-cost, article]
+tags: [platform, HPC, article]
 image: ./imgs/cost-control-cloud-jobs-cover.jpg
 ---
 

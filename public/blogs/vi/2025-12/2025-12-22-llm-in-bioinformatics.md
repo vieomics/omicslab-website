@@ -3,7 +3,7 @@ slug: llm-in-bioinformatics
 title: "Mô hình ngôn ngữ lớn trong bioinformatics: chỗ nào hữu ích, chỗ nào dễ gây nhầm"
 description: "Mô hình ngôn ngữ đa dụng hữu ích cho mã, tài liệu và sàng lọc tài liệu, và không đáng tin cho các khẳng định ở mức trình tự. Ghi chép ngắn về những tác vụ chúng tôi dùng chúng, kèm các bước kiểm tra giữ lỗi ra khỏi kết quả."
 authors: [vieomics]
-tags: [platform, large-language-models, article]
+tags: [platform, genomics, article, AI]
 image: ./imgs/llm-in-bioinformatics-cover.jpg
 ---
 

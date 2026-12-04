@@ -3,7 +3,7 @@ slug: beast2-bayesian-phylogenetics
 title: "BEAST 2 và suy luận Bayes trong phát sinh loài: prior, posterior và cây định thời"
 description: "Giới thiệu thực hành về BEAST 2 và suy luận Bayes trong phát sinh loài: mô hình đồng hồ, prior trên cây và mốc hiệu chuẩn định hình cây định thời như thế nào, và khi nào posterior đủ đáng để diễn giải."
 authors: [vieomics]
-tags: [phylogenetics, bayesian-inference, molecular-clock, article]
+tags: [genomics, article]
 image: ./imgs/beast2-bayesian-phylogenetics-cover.jpg
 ---
 

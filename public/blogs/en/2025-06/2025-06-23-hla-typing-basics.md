@@ -2,7 +2,7 @@
 slug: hla-typing-basics
 title: "HLA typing from sequencing data: methods and remaining ambiguity"
 description: "The HLA genes are among the hardest loci to genotype from short reads. This post outlines why, how read-based and assembly-based typing approaches work, and where ambiguity remains even with high-throughput data."
-tags: [immunogenomics, hla-typing, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/hla-typing-basics-cover.jpg
 ---

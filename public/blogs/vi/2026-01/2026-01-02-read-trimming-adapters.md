@@ -3,7 +3,7 @@ slug: read-trimming-adapters
 title: "Cắt adapter và lọc chất lượng đọc: bỏ gì và giữ gì"
 description: "Cắt adapter và lọc chất lượng loại bỏ những gì khỏi đọc giải trình tự, các mặc định phổ biến đến từ đâu, và vì sao thông số cắt cần được ghi trong phần phương pháp."
 authors: [vieomics]
-tags: [trimming, read-qc, preprocessing, article]
+tags: [sequencing, article]
 image: ./imgs/read-trimming-adapters-cover.jpg
 ---
 

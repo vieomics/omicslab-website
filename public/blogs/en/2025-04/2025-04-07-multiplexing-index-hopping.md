@@ -3,7 +3,7 @@ slug: multiplexing-index-hopping
 title: "Multiplexing and index hopping"
 description: "Pooling libraries with index sequences makes one sequencing run serve many samples. Index hopping is the failure mode of that economy: some reads end up attributed to the wrong sample."
 authors: [vieomics]
-tags: [sequencing, multiplexing, article]
+tags: [sequencing, article]
 image: ./imgs/multiplexing-index-hopping-cover.jpg
 ---
 

@@ -2,7 +2,7 @@
 slug: slurm-deep-dive
 title: "Slurm from the user side: partitions, QoS and fair share"
 description: "A pending Slurm job is the result of the resources it requests, the partition it targets, its QoS and the account's recent usage. This post explains those four signals and the commands that show them."
-tags: [nextflow, slurm, article]
+tags: [nextflow, HPC, article]
 authors: [vieomics]
 image: ./imgs/slurm-deep-dive-cover.jpg
 ---

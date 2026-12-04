@@ -3,7 +3,7 @@ slug: msi-detection
 title: "Microsatellite instability from sequencing data"
 description: "How microsatellite instability is estimated from tumour sequencing by comparing allele length distributions at microsatellite loci, what MSIsensor, MANTIS and mSINGS measure, and where their thresholds come from."
 authors: [vieomics]
-tags: [cancer-genomics, microsatellite-instability, article]
+tags: [cancer-genomics, article]
 image: ./imgs/msi-detection-cover.jpg
 ---
 

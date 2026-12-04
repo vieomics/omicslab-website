@@ -2,7 +2,7 @@
 slug: silva-database-16s
 title: "SILVA and reference databases for 16S assignment"
 description: "SILVA supplies the reference sequences and taxonomy behind most 16S assignments. This post covers how the database is built, how a classifier uses it, and how to report an assignment without overstating it."
-tags: [microbiome, 16s-rrna, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/silva-database-16s-cover.jpg
 ---

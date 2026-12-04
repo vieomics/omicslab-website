@@ -3,7 +3,7 @@ slug: amplicon-panels
 title: "Panel amplicon đích: thiết kế và giới hạn"
 description: "Panel amplicon khuếch đại một tập vị trí được chọn bằng PCR và chỉ giải trình tự những vùng đó. Chi phí trên mỗi mẫu thấp và kết quả dễ đọc, nhưng phần thiết kế quyết định phần lớn những gì panel thấy được và không thấy được."
 authors: [vieomics]
-tags: [sequencing, amplicon-sequencing, article]
+tags: [sequencing, metagenomics, article]
 image: ./imgs/amplicon-panels-cover.jpg
 ---
 

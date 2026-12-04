@@ -2,7 +2,7 @@
 slug: vfdb-virulence-factors
 title: "Annotating virulence factors with VFDB"
 description: "VFDB is a curated reference database of bacterial virulence factors. This post describes what it contains, how homology searches assign a function, and which checks we run before reporting a hit."
-tags: [bacterial-genomics, functional-annotation, virulence, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/vfdb-virulence-factors-cover.jpg
 ---

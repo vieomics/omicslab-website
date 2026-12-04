@@ -2,7 +2,7 @@
 slug: viral-genomics-workflow
 title: "Một quy trình genomics virus từ read đến consensus"
 description: "Điều gì xảy ra giữa mẫu virus và genome consensus: xử lý read, ánh xạ, gọi variant và các quyết định ở giữa. Bài viết mô tả các giai đoạn và những điểm kiểm tra nơi kết quả có thể bị dẫn dắt sai."
-tags: [viral-genomics, virus-sequencing, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/viral-genomics-workflow-cover.jpg
 ---

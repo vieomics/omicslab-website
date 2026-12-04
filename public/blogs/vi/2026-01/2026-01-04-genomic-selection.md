@@ -3,7 +3,7 @@ slug: genomic-selection
 title: "Chọn giống bằng hệ gen: dự đoán giá trị giống từ marker"
 description: "Chọn giống bằng hệ gen ước lượng điều gì, tập huấn luyện mang được thông tin gì từ quần thể này sang thế hệ khác, và độ chính xác của dự đoán thường mất ở đâu."
 authors: [vieomics]
-tags: [plant-genomics, genomic-selection, article]
+tags: [genomics, article]
 image: ./imgs/genomic-selection-cover.jpg
 ---
 

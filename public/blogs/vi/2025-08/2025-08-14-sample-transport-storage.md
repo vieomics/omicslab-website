@@ -2,7 +2,7 @@
 slug: sample-transport-storage
 title: "Vận chuyển và bảo quản mẫu cho phân tích genome"
 description: "Cách một mẫu di chuyển và chờ đợi thay đổi những gì giải trình tự nhìn thấy. Bài viết tóm tắt các nghiên cứu bảo quản trên mẫu phân và mô, sự đánh đổi của các chất ổn định thông dụng, và những gì nên ghi lại trên đường đi."
-tags: [sample-quality, biobanking, article]
+tags: [sequencing, article]
 authors: [vieomics]
 image: ./imgs/sample-transport-storage-cover.jpg
 ---

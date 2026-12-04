@@ -2,7 +2,7 @@
 slug: container-registries
 title: "Choosing a container registry for bioinformatics"
 description: "A registry stores container image layers and serves them by tag or digest. This post covers the differences between public, private and institutional registries, and the details that decide whether a pipeline can still be run next year."
-tags: [nextflow, containers, article]
+tags: [nextflow, HPC, article]
 authors: [vieomics]
 image: ./imgs/container-registries-cover.jpg
 ---

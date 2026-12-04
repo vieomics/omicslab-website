@@ -2,7 +2,7 @@
 slug: biosecurity-genomics
 title: "Biosecurity and genomic surveillance"
 description: "Pathogen sequencing has become part of outbreak investigation, from the anthrax letters to Ebola and SARS-CoV-2. This post describes what genomic surveillance has contributed to biosecurity and where its inferences stop being certain."
-tags: [environmental-genomics, biosecurity, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/biosecurity-genomics-cover.jpg
 ---

@@ -2,7 +2,7 @@
 slug: newborn-genomic-screening
 title: "Genomic newborn screening: promise and limits"
 description: "Genome sequencing at birth could in principle extend newborn screening beyond the biochemical panels used today. Pilot studies report unexpected disease risks in a modest fraction of unselected newborns, while cost, actionability and consent questions keep population-level use limited. This post summarises what the trials found and where the field stands."
-tags: [clinical-genomics, newborn-screening, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/newborn-genomic-screening-cover.jpg
 ---

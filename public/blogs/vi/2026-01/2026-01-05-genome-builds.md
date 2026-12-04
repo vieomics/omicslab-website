@@ -3,7 +3,7 @@ slug: genome-builds
 title: "Các phiên bản genome: GRCh37 so với GRCh38 và vì sao tọa độ bị lệch"
 description: "Genome build là gì, GRCh37 và GRCh38 khác nhau ở đâu, và vì sao một tệp BED hay một vị trí biến thể có thể chỉ vào chỗ khác sau khi đổi build."
 authors: [vieomics]
-tags: [genome-builds, reference-genome, article]
+tags: [genomics, article]
 image: ./imgs/genome-builds-cover.jpg
 ---
 

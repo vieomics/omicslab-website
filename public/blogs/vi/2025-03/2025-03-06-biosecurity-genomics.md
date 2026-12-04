@@ -2,7 +2,7 @@
 slug: biosecurity-genomics
 title: "An sinh sinh học và giám sát genomics"
 description: "Giải trình tự mầm bệnh đã trở thành một phần điều tra dịch bệnh, từ thư anthrax đến Ebola và SARS-CoV-2. Bài viết mô tả giám sát genomics đóng góp gì cho an sinh sinh học và suy luận của nó ngừng chắc chắn ở đâu."
-tags: [environmental-genomics, biosecurity, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/biosecurity-genomics-cover.jpg
 ---

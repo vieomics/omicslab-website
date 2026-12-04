@@ -2,7 +2,7 @@
 slug: hla-typing-basics
 title: "Định kiểu HLA từ dữ liệu giải trình tự: phương pháp và tính mơ hồ còn lại"
 description: "Các gen HLA thuộc nhóm khó định kiểu nhất khi dùng đọc ngắn. Bài viết trình bày vì sao như vậy, cách các phương pháp dựa trên read và lắp ghép hoạt động, và những điểm mơ hồ vẫn còn ngay cả với dữ liệu giải trình tự khối lượng lớn."
-tags: [immunogenomics, hla-typing, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/hla-typing-basics-cover.jpg
 ---

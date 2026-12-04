@@ -3,7 +3,7 @@ slug: data-archiving-policy
 title: "Archiving sequencing data: what to keep and for how long"
 description: "An archive keeps a defined subset of data interpretable for a defined period. The policy should name the files that carry the evidence, the retention period and the person who approves deletion."
 authors: [vieomics]
-tags: [data-management, archiving, article]
+tags: [data-governance, article]
 image: ./imgs/data-archiving-policy-cover.jpg
 ---
 

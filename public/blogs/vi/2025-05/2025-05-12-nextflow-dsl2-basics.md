@@ -2,7 +2,7 @@
 slug: nextflow-dsl2-basics
 title: "Nextflow DSL2: module, kênh và process"
 description: "DSL2 cho phép lắp ghép pipeline Nextflow từ module, process và kênh thay vì một script dài. Bài viết mô tả cấu trúc, các mẫu kênh chúng tôi dùng và những lỗi thường gặp."
-tags: [nextflow, dsl2, article]
+tags: [nextflow, article]
 authors: [vieomics]
 image: ./imgs/nextflow-dsl2-basics-cover.jpg
 ---

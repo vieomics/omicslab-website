@@ -2,7 +2,7 @@
 slug: nipt-basics
 title: "Xét nghiệm DNA tự do không xâm lấn từ máu mẹ: những gì nó cho biết và không cho biết"
 description: "Xét nghiệm không xâm lấn đọc các đoạn DNA tự do từ nhau thai trong huyết tương của người mẹ để sàng lọc các thể tam nhiễm thường gặp. Bài viết mô tả nguyên lý của xét nghiệm, hiệu năng được công bố trong nghiên cứu và vì sao sàng lọc không thay thế xét nghiệm chẩn đoán."
-tags: [clinical-genomics, nipt, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/nipt-basics-cover.jpg
 ---

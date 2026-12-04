@@ -2,7 +2,7 @@
 slug: scrna-workflow-10x
 title: "A 10x single-cell workflow, end to end"
 description: "A droplet-based single-cell run moves from dissociation to barcoding, alignment, filtering and doublet removal. This post follows each stage, the decisions it forces, and the matrix it leaves behind."
-tags: [single-cell, workflow, article]
+tags: [single-cell, nextflow, article]
 authors: [vieomics]
 image: ./imgs/scrna-workflow-10x-cover.jpg
 ---

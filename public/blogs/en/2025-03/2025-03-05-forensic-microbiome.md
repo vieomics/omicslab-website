@@ -2,7 +2,7 @@
 slug: forensic-microbiome
 title: "The microbiome in forensic identification"
 description: "Skin, nasal and environmental microbial communities have been studied as a complement to fingerprints and DNA profiling in investigations. This post describes what has been demonstrated, what has not, and why microbiome evidence is treated with caution."
-tags: [environmental-genomics, forensic-microbiome, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/forensic-microbiome-cover.jpg
 ---

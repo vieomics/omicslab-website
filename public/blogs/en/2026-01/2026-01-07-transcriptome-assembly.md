@@ -3,7 +3,7 @@ slug: transcriptome-assembly
 title: "Transcriptome assembly without a reference"
 description: "De novo transcriptome assembly for non-model crops: how Trinity builds transcripts from reads, what k-mer and coverage choices change, and how to evaluate an assembly when no reference genome exists to compare against."
 authors: [vieomics]
-tags: [plant-genomics, transcriptome-assembly, article]
+tags: [genomics, article]
 image: ./imgs/transcriptome-assembly-cover.jpg
 ---
 

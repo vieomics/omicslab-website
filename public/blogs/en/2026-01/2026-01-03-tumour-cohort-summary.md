@@ -3,7 +3,7 @@ slug: tumour-cohort-summary
 title: "Summarising a tumour cohort: variant tables to figures"
 description: "How per-sample VCFs become a cohort view — MAF files, prevalence tables, oncoplots and mutational spectra — and which choices in aggregation shape what the summary shows."
 authors: [vieomics]
-tags: [cancer-genomics, cohort-analysis, article]
+tags: [cancer-genomics, article]
 image: ./imgs/tumour-cohort-summary-cover.jpg
 ---
 

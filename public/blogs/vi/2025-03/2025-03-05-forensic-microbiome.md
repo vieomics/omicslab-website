@@ -2,7 +2,7 @@
 slug: forensic-microbiome
 title: "Vi sinh vật trong định danh pháp y"
 description: "Cộng đồng vi sinh vật da, mũi và môi trường đã được nghiên cứu như một bổ sung cho dấu vân tay và hồ sơ DNA trong điều tra. Bài viết mô tả những gì đã được chứng minh, những gì chưa, và vì sao bằng chứng vi sinh vật được xử lý thận trọng."
-tags: [environmental-genomics, forensic-microbiome, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/forensic-microbiome-cover.jpg
 ---

@@ -2,7 +2,7 @@
 slug: amplicon-otu-vs-asv
 title: "OTU và ASV: khác biệt này có nghĩa gì với một kết quả"
 description: "OTU và amplicon sequence variant định nghĩa đơn vị phân tích theo hai cách khác nhau. Bài viết mô tả việc gom nhóm đã loại bỏ gì, ASV giữ lại gì, và vì sao lựa chọn này thay đổi một số kết luận nhưng không thay đổi những kết luận khác."
-tags: [microbiome, amplicon-sequencing, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/amplicon-otu-vs-asv-cover.jpg
 ---

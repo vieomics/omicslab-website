@@ -2,7 +2,7 @@
 slug: shell-for-biologists
 title: "Kỹ năng shell cho công việc tin sinh học"
 description: "Shell sống lâu hơn mọi framework vì dữ liệu sequencing là các tệp, và cụm HPC giao tiếp bằng batch script. Bài viết đề cập những thói quen shell quan trọng trong tin sinh học: stream, công cụ văn bản nhỏ, script hỏng rõ ràng, và biết khi nào shell là công cụ sai."
-tags: [bioinformatics, shell, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/shell-for-biologists-cover.jpg
 ---

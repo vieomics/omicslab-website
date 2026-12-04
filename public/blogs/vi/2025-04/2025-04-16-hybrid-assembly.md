@@ -3,7 +3,7 @@ slug: hybrid-assembly
 title: "Lắp ráp lai: kết hợp trình tự ngắn và trình tự dài"
 description: "Trình tự ngắn cho độ chính xác, trình tự dài cho khả năng bắc qua vùng lặp. Lắp ráp lai dùng cả hai, và kết quả phụ thuộc vào thứ tự kết hợp cũng như mức tin cậy dành cho mỗi loại dữ liệu."
 authors: [vieomics]
-tags: [genome-assembly, hybrid-assembly, article]
+tags: [genome-assembly, article]
 image: ./imgs/hybrid-assembly-cover.jpg
 ---
 

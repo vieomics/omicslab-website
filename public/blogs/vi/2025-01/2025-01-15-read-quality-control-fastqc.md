@@ -3,7 +3,7 @@ slug: read-quality-control-fastqc
 title: "Kiểm soát chất lượng ở mức đọc với FastQC: cần xem gì trước khi căn chỉnh"
 description: "Chất lượng theo từng base, hàm lượng adapter, mức trùng lặp và các trình tự xuất hiện quá mức mô tả chính các đọc. Cách đọc báo cáo FastQC trước khi căn chỉnh, và khi nào một cảnh báo không phải là vấn đề."
 authors: [vieomics]
-tags: [quality-control, article]
+tags: [sequencing, article]
 image: ./imgs/read-quality-control-fastqc-cover.jpg
 ---
 

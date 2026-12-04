@@ -3,7 +3,7 @@ slug: genome-builds
 title: "Genome builds: GRCh37 versus GRCh38 and why coordinates break"
 description: "What a genome build is, what changed between GRCh37 and GRCh38, and why a BED file or a variant position can point somewhere else after a build change."
 authors: [vieomics]
-tags: [genome-builds, reference-genome, article]
+tags: [genomics, article]
 image: ./imgs/genome-builds-cover.jpg
 ---
 

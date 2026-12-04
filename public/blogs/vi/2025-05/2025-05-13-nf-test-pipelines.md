@@ -2,7 +2,7 @@
 slug: nf-test-pipelines
 title: "Kiểm thử pipeline Nextflow với nf-test"
 description: "nf-test chạy một process, workflow hoặc hàm với đầu vào xác định rồi so kết quả với assertion hoặc snapshot đã lưu. Bài viết mô tả những gì kiểm thử cho thấy, cách giữ snapshot có ý nghĩa và giới hạn của việc kiểm thử."
-tags: [nextflow, testing, article]
+tags: [nextflow, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/nf-test-pipelines-cover.jpg
 ---

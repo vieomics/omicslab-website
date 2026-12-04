@@ -2,7 +2,7 @@
 slug: data-residency-genomics
 title: "Data residency for genomic data: where the bytes actually live"
 description: "Residency for genomic data depends on where storage and compute physically sit and on who controls them. This post explains why the question arises for sequence data, how different deployment models place that control, and what to record when the location of data is part of a compliance requirement."
-tags: [data-governance, data-residency, article]
+tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/data-residency-genomics-cover.jpg
 ---

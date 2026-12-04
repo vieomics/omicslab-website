@@ -3,7 +3,7 @@ slug: driver-vs-passenger
 title: "Driver and passenger mutations: how the distinction is made"
 description: "How sequencing studies separate driver mutations from passengers, why different statistical models return different driver lists, and what a driver label does and does not tell you."
 authors: [vieomics]
-tags: [cancer-genomics, driver-mutations, article]
+tags: [cancer-genomics, article]
 image: ./imgs/driver-vs-passenger-cover.jpg
 ---
 

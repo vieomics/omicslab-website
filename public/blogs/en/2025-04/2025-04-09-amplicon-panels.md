@@ -3,7 +3,7 @@ slug: amplicon-panels
 title: "Targeted amplicon panels: design and limits"
 description: "Amplicon panels amplify a chosen set of loci with PCR and sequence only those regions. They are cheap per sample and easy to interpret, but the design decides most of what the panel can and cannot see."
 authors: [vieomics]
-tags: [sequencing, amplicon-sequencing, article]
+tags: [sequencing, metagenomics, article]
 image: ./imgs/amplicon-panels-cover.jpg
 ---
 

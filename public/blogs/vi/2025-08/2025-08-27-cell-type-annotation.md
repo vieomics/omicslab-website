@@ -2,7 +2,7 @@
 slug: cell-type-annotation
 title: "Chú giải loại tế bào: marker, tham chiếu và bất định"
 description: "Nhãn loại tế bào đến từ gen marker, từ atlas tham chiếu hoặc từ cả hai. Bài viết mô tả cách dùng mỗi nguồn, chỗ chúng bất đồng và cách báo cáo những nhãn chỉ được hỗ trợ một phần."
-tags: [single-cell, cell-type-annotation, article]
+tags: [single-cell, article]
 authors: [vieomics]
 image: ./imgs/cell-type-annotation-cover.jpg
 ---

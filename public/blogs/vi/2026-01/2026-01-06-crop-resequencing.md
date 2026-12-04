@@ -3,7 +3,7 @@ slug: crop-resequencing
 title: "Resequencing cây trồng: từ reads đến bảng biến thể"
 description: "Một dự án resequencing cây trồng biến reads thô thành bảng biến thể cho toàn panel như thế nào: lựa chọn reference, calling từng mẫu, và các bước gộp và lọc nơi chất lượng hay mất nhất."
 authors: [vieomics]
-tags: [plant-genomics, crop-resequencing, article]
+tags: [genomics, article]
 image: ./imgs/crop-resequencing-cover.jpg
 ---
 

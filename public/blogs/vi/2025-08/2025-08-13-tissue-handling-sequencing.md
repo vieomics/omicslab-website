@@ -2,7 +2,7 @@
 slug: tissue-handling-sequencing
 title: "Cách xử lý mô làm thay đổi kết quả giải trình tự"
 description: "Thời gian thiếu máu, quá trình cố định và lựa chọn phương pháp bảo quản đều để lại dấu vết phân tử mà giải trình tự phát hiện được. Bài viết tóm tắt những gì tài liệu biobank báo cáo và các quyết định xử lý quan trọng nhất với transcriptomics."
-tags: [sample-quality, pre-analytical, article]
+tags: [sequencing, genomics, article]
 authors: [vieomics]
 image: ./imgs/tissue-handling-sequencing-cover.jpg
 ---

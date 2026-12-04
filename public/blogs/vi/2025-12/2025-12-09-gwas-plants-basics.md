@@ -3,7 +3,7 @@ slug: gwas-plants-basics
 title: "GWAS ở thực vật: lựa chọn thiết kế, cấu trúc quần thể và cách đọc một đỉnh liên kết"
 description: "Hướng dẫn ngắn về phân tích liên kết toàn hệ gen ở thực vật: kích thước panel và mất cân bằng liên kết cho phép tìm gì, cách kiểm soát cấu trúc và quan hệ họ hàng, và vì sao một đỉnh là một vùng chứ không phải một gene."
 authors: [vieomics]
-tags: [gwas, plant-genomics, quantitative-genetics, article]
+tags: [variant-calling, genomics, article]
 image: ./imgs/gwas-plants-basics-cover.jpg
 ---
 

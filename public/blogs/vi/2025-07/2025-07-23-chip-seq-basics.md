@@ -3,7 +3,7 @@ slug: chip-seq-basics
 title: "ChIP-seq: peak, mẫu đối chứng và artefact"
 description: "Một thí nghiệm ChIP-seq biến DNA bắt bằng kháng thể thành peak như thế nào, các mẫu đối chứng có vai trò gì, và những artefact nào tạo ra peak không phải là liên kết."
 authors: [vieomics]
-tags: [epigenetics, chip-seq, article]
+tags: [genomics, article]
 image: ./imgs/chip-seq-basics-cover.jpg
 ---
 

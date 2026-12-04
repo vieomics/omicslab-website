@@ -3,7 +3,7 @@ slug: bisulfite-vs-emseq
 title: "Bisulfite sequencing and EM-seq: what changes in the data"
 description: "How whole-genome bisulfite and enzymatic methyl sequencing convert methylation into a sequence difference, and where the two library preparations diverge in coverage, damage and bias."
 authors: [vieomics]
-tags: [epigenetics, dna-methylation, article]
+tags: [genomics, article]
 image: ./imgs/bisulfite-vs-emseq-cover.jpg
 ---
 

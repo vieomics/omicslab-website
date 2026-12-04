@@ -3,7 +3,7 @@ slug: when-long-reads-matter
 title: "Khi nào đọc dài đáng chi phí"
 description: "Đọc dài gỡ được vùng lặp, biến thể cấu trúc và transcript toàn chiều dài mà đọc ngắn để lại mơ hồ. Lợi ích có xứng với chi phí hay không phụ thuộc vào hệ gene, câu hỏi và ngân sách phân tích."
 authors: [vieomics]
-tags: [long-read-sequencing, article]
+tags: [sequencing, article]
 image: ./imgs/when-long-reads-matter-cover.jpg
 ---
 

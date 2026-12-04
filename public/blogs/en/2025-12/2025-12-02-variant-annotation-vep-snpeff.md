@@ -3,7 +3,7 @@ slug: variant-annotation-vep-snpeff
 title: "Variant annotation with VEP and SnpEff: consequences, defaults and the limits of prediction"
 description: "How variant annotation turns a VCF into consequences and gene identifiers, where VEP and SnpEff differ by default, and why a predicted effect is not a measurement."
 authors: [vieomics]
-tags: [variant-calling, annotation, vep, snpeff, article]
+tags: [variant-calling, genome-assembly, article]
 image: ./imgs/variant-annotation-vep-snpeff-cover.jpg
 ---
 

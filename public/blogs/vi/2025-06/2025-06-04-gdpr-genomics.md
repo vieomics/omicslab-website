@@ -2,7 +2,7 @@
 slug: gdpr-genomics
 title: "GDPR và dữ liệu genome: điều gì được coi là dữ liệu nhóm đặc biệt"
 description: "Dưới GDPR, dữ liệu di truyền được đối xử như một nhóm dữ liệu cá nhân đặc biệt với định nghĩa và quy tắc xử lý riêng. Bài viết đi qua các định nghĩa và điều khoản quan trọng nhất với dữ liệu giải trình tự, ý nghĩa thực tế của chúng cho việc xử lý phục vụ nghiên cứu, và nơi các nghiên cứu tái định danh đã định hình cuộc tranh luận."
-tags: [data-governance, gdpr, article]
+tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/gdpr-genomics-cover.jpg
 ---

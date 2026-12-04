@@ -2,7 +2,7 @@
 slug: r-for-biologists
 title: "R cho nhà sinh học: data frame và mô hình"
 description: "R vẫn là môi trường quen thuộc của thống kê genome, và phần lớn việc dùng hằng ngày quy về hai ý tưởng: data frame và công thức mô hình. Bài viết mô tả hai thứ này gắn với nhau thế nào, và chỗ ép kiểu âm thầm cùng trạng thái môi trường hay gây sự cố."
-tags: [bioinformatics, r, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/r-for-biologists-cover.jpg
 ---

@@ -2,7 +2,7 @@
 slug: data-residency-genomics
 title: "Data residency với dữ liệu genome: những byte thực sự nằm ở đâu"
 description: "Residency của dữ liệu genome phụ thuộc vào nơi lưu trữ và xử lý vật lý nằm ở đâu, và ai kiểm soát chúng. Bài viết giải thích vì sao câu hỏi này xuất hiện với dữ liệu giải trình tự, các mô hình triển khai đặt quyền kiểm soát ra sao, và cần ghi lại gì khi vị trí dữ liệu là một yêu cầu tuân thủ."
-tags: [data-governance, data-residency, article]
+tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/data-residency-genomics-cover.jpg
 ---

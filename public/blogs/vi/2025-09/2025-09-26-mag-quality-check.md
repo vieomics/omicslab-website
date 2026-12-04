@@ -2,7 +2,7 @@
 slug: mag-quality-check
 title: "Đánh giá một MAG: độ đầy đủ, nhiễm tạp và độ phân giải chủng"
 description: "Độ đầy đủ và nhiễm tạp là ước lượng từ gene chỉ thị, và chúng không phản ánh hỗn hợp chủng. Bài viết mô tả cách đọc các con số này, ngưỡng chúng tôi áp dụng và khi nào một MAG cần xem kỹ hơn."
-tags: [metagenomics, mag-quality, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/mag-quality-check-cover.jpg
 ---

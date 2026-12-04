@@ -3,7 +3,7 @@ slug: gpu-scheduling-bioinformatics
 title: "Lập lịch job GPU cho bioinformatics: hàng đợi, bộ nhớ và GPU nhàn rỗi"
 description: "Job GPU khác job CPU trong một hàng đợi dùng chung ở điểm nào: yêu cầu đúng phần tài nguyên, tránh lỗi hết bộ nhớ, và đo xem bộ tăng tốc có thực sự đáng chi phí hay không."
 authors: [vieomics]
-tags: [platform, gpu-computing, article]
+tags: [platform, HPC, article]
 image: ./imgs/gpu-scheduling-bioinformatics-cover.jpg
 ---
 

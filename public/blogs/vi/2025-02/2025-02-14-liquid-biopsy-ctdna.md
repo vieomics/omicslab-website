@@ -2,7 +2,7 @@
 slug: liquid-biopsy-ctdna
 title: "ctDNA trong huyết tương: sinh thiết lỏng có thể hỗ trợ gì và không hỗ trợ gì"
 description: "ctDNA chỉ là một phần nhỏ của DNA không tế bào trong huyết tương. Bài viết mô tả xét nghiệm đo gì, có thể hỗ trợ những câu hỏi lâm sàng nào và vì sao kết quả âm tính không loại trừ ung thư."
-tags: [cancer-genomics, liquid-biopsy, ctdna, article]
+tags: [cancer-genomics, article]
 authors: [vieomics]
 image: ./imgs/liquid-biopsy-ctdna-cover.jpg
 ---

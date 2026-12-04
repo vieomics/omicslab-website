@@ -2,7 +2,7 @@
 slug: shell-for-biologists
 title: "Shell skills for bioinformatics work"
 description: "The shell outlives every framework because sequencing data is files, and HPC clusters speak batch scripts. This post covers the shell habits that matter for bioinformatics: streams, small text tools, scripts that fail loudly, and knowing when the shell is the wrong tool."
-tags: [bioinformatics, shell, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/shell-for-biologists-cover.jpg
 ---

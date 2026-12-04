@@ -3,7 +3,7 @@ slug: gene-fusion-detection
 title: "Fusion gene từ RNA-seq và giải trình tự DNA"
 description: "RNA-seq và giải trình tự DNA mỗi loại đóng góp gì cho phát hiện fusion gene, các bộ gọi dựa trên căn chỉnh read như STAR-Fusion và Arriba hoạt động ra sao, và vì sao bước lọc quyết định phần lớn chất lượng kết quả."
 authors: [vieomics]
-tags: [cancer-genomics, gene-fusions, article]
+tags: [cancer-genomics, article]
 image: ./imgs/gene-fusion-detection-cover.jpg
 ---
 

@@ -3,7 +3,7 @@ slug: duplication-rate
 title: "Đọc trùng lặp: tỉ lệ duplication đo được gì và khi nào cần xử lý"
 description: "Đọc trùng lặp đến từ đâu, tỉ lệ duplication cho và không cho biết điều gì về thư viện, và khi nào việc đánh dấu hay loại bỏ duplicate thay đổi kết quả."
 authors: [vieomics]
-tags: [duplicates, sequencing-qc, read-qc, article]
+tags: [sequencing, article]
 image: ./imgs/duplication-rate-cover.jpg
 ---
 

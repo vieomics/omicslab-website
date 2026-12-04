@@ -2,7 +2,7 @@
 slug: bacterial-assembly-qc
 title: "Quality control for bacterial genome assemblies"
 description: "Size, contiguity, completeness, contamination and base accuracy are separate questions. This post describes the assembly checks we run, the thresholds we use as a starting point, and what each metric can hide."
-tags: [bacterial-genomics, genome-assembly, quality-control, article]
+tags: [genomics, genome-assembly, sequencing, article]
 authors: [vieomics]
 image: ./imgs/bacterial-assembly-qc-cover.jpg
 ---

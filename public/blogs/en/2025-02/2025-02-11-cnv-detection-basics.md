@@ -2,7 +2,7 @@
 slug: cnv-detection-basics
 title: "Copy-number variants from short reads: signals, callers and limits"
 description: "Short-read sequencing infers copy-number variants indirectly, from read depth, read pairs or split reads. This post describes the three signals, the assumptions callers make, and why a copy-number call needs confirmation before it reaches a report."
-tags: [clinical-genomics, copy-number-variants, variant-calling, article]
+tags: [clinical-genomics, variant-calling, article]
 authors: [vieomics]
 image: ./imgs/cnv-detection-basics-cover.jpg
 ---

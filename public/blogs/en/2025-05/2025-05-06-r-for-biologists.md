@@ -2,7 +2,7 @@
 slug: r-for-biologists
 title: "R for biologists: data frames and models"
 description: "R remains the usual environment for statistical genomics, and most of its daily use comes down to two ideas: the data frame and the model formula. This post describes how they fit together, and where silent coercion and environment state cause trouble."
-tags: [bioinformatics, r, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/r-for-biologists-cover.jpg
 ---

@@ -2,7 +2,7 @@
 slug: spatial-transcriptomics-basics
 title: "Phiên mã không gian: chiều thêm vào mang lại gì"
 description: "Các phương pháp không gian giữ lại tọa độ của từng phép đo. Bài viết mô tả cách các nền tảng chính ghi nhận vị trí, ngữ cảnh thêm vào hỗ trợ được gì và những giới hạn còn lại."
-tags: [single-cell, spatial-transcriptomics, article]
+tags: [single-cell, article]
 authors: [vieomics]
 image: ./imgs/spatial-transcriptomics-basics-cover.jpg
 ---

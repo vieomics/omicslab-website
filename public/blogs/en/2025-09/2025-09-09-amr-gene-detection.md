@@ -2,7 +2,7 @@
 slug: amr-gene-detection
 title: "Detecting antimicrobial resistance genes from assembled genomes"
 description: "AMRFinderPlus and similar tools compare a genome with curated resistance databases. This post covers how a call is made, why a detected gene is not a phenotype, and when we validate at read level."
-tags: [bacterial-genomics, antimicrobial-resistance, functional-annotation, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/amr-gene-detection-cover.jpg
 ---

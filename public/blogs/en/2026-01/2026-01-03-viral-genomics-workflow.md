@@ -2,7 +2,7 @@
 slug: viral-genomics-workflow
 title: "A viral genomics workflow from reads to consensus"
 description: "What happens between a virus sample and a consensus genome: read processing, mapping, variant calling and the decisions in between. We describe the stages and the checkpoints where results can be misled."
-tags: [viral-genomics, virus-sequencing, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/viral-genomics-workflow-cover.jpg
 ---

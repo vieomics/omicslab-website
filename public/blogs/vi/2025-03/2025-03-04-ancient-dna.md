@@ -2,7 +2,7 @@
 slug: ancient-dna
 title: "DNA cổ: nhiễm và xác thực"
 description: "DNA cổ bị phân hủy, hiện diện với lượng nhỏ và dễ bị DNA hiện đại từ người thao tác và phòng thí nghiệm lấn át. Bài viết mô tả nhiễm đi vào ở đâu, các tín hiệu xác thực được dùng, và kết quả đỡ được những gì."
-tags: [environmental-genomics, ancient-dna, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/ancient-dna-cover.jpg
 ---

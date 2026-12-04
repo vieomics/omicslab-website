@@ -3,7 +3,7 @@ slug: llm-in-bioinformatics
 title: "Large language models in bioinformatics: where they help and where they mislead"
 description: "General-purpose language models are useful for code, documentation and literature triage, and unreliable for sequence-level claims. A short account of the tasks where we use them, with the checks that keep errors out of the results."
 authors: [vieomics]
-tags: [platform, large-language-models, article]
+tags: [platform, genomics, article, AI]
 image: ./imgs/llm-in-bioinformatics-cover.jpg
 ---
 

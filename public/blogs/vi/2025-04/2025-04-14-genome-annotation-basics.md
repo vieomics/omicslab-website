@@ -3,7 +3,7 @@ slug: genome-annotation-basics
 title: "Từ contig đến gene đã chú giải: chú giải tạo ra gì và giả định điều gì"
 description: "Chú giải biến một bản lắp ráp thành tọa độ gene, trình tự protein và chức năng đề xuất. Bài viết đi qua từng bước, bằng chứng đứng sau mỗi nhận định, và những phần vẫn là suy luận."
 authors: [vieomics]
-tags: [genome-assembly, genome-annotation, article]
+tags: [genome-assembly, article]
 image: ./imgs/genome-annotation-basics-cover.jpg
 ---
 

@@ -2,7 +2,7 @@
 slug: tumor-mutational-burden
 title: "Tumour mutational burden: how it is measured and how far the number travels"
 description: "Tumour mutational burden counts somatic mutations per megabase of callable DNA. This post explains what is counted, why panels produce different values, and how the number should be interpreted alongside the assay and the clinical context."
-tags: [cancer-genomics, tumor-mutational-burden, immunotherapy, article]
+tags: [cancer-genomics, article]
 authors: [vieomics]
 image: ./imgs/tumor-mutational-burden-cover.jpg
 ---

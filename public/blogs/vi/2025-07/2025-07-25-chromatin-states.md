@@ -3,7 +3,7 @@ slug: chromatin-states
 title: "Trạng thái chromatin: phân đoạn bộ gene"
 description: "Các mô hình trạng thái chromatin gộp nhiều histone mark thành phân đoạn genome như thế nào, các trạng thái chuẩn nghĩa là gì, và vì sao nhãn trạng thái là một tóm tắt chứ không phải một chức năng."
 authors: [vieomics]
-tags: [epigenetics, chromatin, article]
+tags: [genomics, article]
 image: ./imgs/chromatin-states-cover.jpg
 ---
 

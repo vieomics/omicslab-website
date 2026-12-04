@@ -2,7 +2,7 @@
 slug: 16s-full-length-vs-short-read
 title: "Full-length or short-read 16S: the choice changes the answer, not just the cost"
 description: "Short amplicons are cheap and well understood; full-length 16S on Nanopore resolves more species but carries more error. A short guide to choosing by question rather than by price."
-tags: [metagenomics, nanopore, article]
+tags: [metagenomics, sequencing, article]
 authors: [vieomics]
 image: ./imgs/16s-full-length-vs-short-read-cover.jpg
 citations:

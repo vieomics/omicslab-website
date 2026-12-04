@@ -2,7 +2,7 @@
 slug: scrna-workflow-10x
 title: "Quy trình single-cell 10x từ đầu đến cuối"
 description: "Một lượt single-cell dựa trên droplet đi từ phân ly tế bào, gắn barcode, căn chỉnh, lọc đến loại doublet. Bài viết đi theo từng bước, những lựa chọn ở mỗi bước và ma trận còn lại sau cùng."
-tags: [single-cell, workflow, article]
+tags: [single-cell, nextflow, article]
 authors: [vieomics]
 image: ./imgs/scrna-workflow-10x-cover.jpg
 ---

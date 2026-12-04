@@ -2,7 +2,7 @@
 slug: incidental-findings
 title: "Incidental findings in genomic testing: what sequencing can reveal without asking"
 description: "Genome and exome sequencing can uncover pathogenic variants in genes the test never targeted. This post explains what incidental and secondary findings are, how the ACMG recommendations treat the subset returned to patients, and which questions a laboratory or study has to answer before sequencing starts."
-tags: [data-governance, incidental-findings, article]
+tags: [data-governance, clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/incidental-findings-cover.jpg
 ---

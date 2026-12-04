@@ -3,7 +3,7 @@ slug: beast2-bayesian-phylogenetics
 title: "BEAST 2 and Bayesian phylogenetics: priors, posteriors and time-calibrated trees"
 description: "A practical introduction to BEAST 2 and Bayesian phylogenetics: how clock models, tree priors and calibrations shape a dated tree, and how to judge whether the posterior is worth interpreting."
 authors: [vieomics]
-tags: [phylogenetics, bayesian-inference, molecular-clock, article]
+tags: [genomics, article]
 image: ./imgs/beast2-bayesian-phylogenetics-cover.jpg
 ---
 

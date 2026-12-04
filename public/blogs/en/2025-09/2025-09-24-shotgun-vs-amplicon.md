@@ -2,7 +2,7 @@
 slug: shotgun-vs-amplicon
 title: "Shotgun metagenomics or amplicon sequencing: choosing by question"
 description: "Amplicon and shotgun sequencing answer different questions, need different depth, and fail in different ways. This post describes how we choose between them, and why the decision follows the study question rather than the instrument."
-tags: [metagenomics, study-design, article]
+tags: [metagenomics, statistics, article]
 authors: [vieomics]
 image: ./imgs/shotgun-vs-amplicon-cover.jpg
 ---

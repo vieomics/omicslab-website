@@ -3,7 +3,7 @@ slug: protein-language-models
 title: "Protein language models for sequence analysis: embeddings, ESM-2 and the limits of transfer"
 description: "What protein language models learn from sequence databases, how ESM-2 embeddings and ESMFold predictions are used in practice, and where the approach still depends on homology."
 authors: [vieomics]
-tags: [protein-language-models, machine-learning, protein-structure, article]
+tags: [genomics, article, AI]
 image: ./imgs/protein-language-models-cover.jpg
 ---
 

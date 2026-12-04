@@ -2,7 +2,7 @@
 slug: code-review-bioinformatics
 title: "Code review for bioinformatics"
 description: "In bioinformatics, the errors that matter most are often invisible to tests: a swapped sample sheet, a mismatched pairing, a covariate left out of the model. This post describes what code review adds over testing in analysis code, and how small changes and a checklist help."
-tags: [bioinformatics, code-review, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/code-review-bioinformatics-cover.jpg
 ---

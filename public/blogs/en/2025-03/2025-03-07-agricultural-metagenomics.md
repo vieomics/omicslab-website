@@ -2,7 +2,7 @@
 slug: agricultural-metagenomics
 title: "Metagenomics in agriculture and soil health"
 description: "Plant-associated microbiomes influence nutrition, disease pressure and soil structure. This post describes what metagenomics adds to agricultural monitoring, with examples from the rhizosphere and disease-suppressive soils, and where the inference is still indirect."
-tags: [environmental-genomics, agriculture, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/agricultural-metagenomics-cover.jpg
 ---

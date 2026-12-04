@@ -3,7 +3,7 @@ slug: repeat-masking
 title: "Che lấp trình tự lặp trước khi dự đoán gene: vì sao chữ thường quan trọng"
 description: "Che lấp trình tự lặp đánh dấu vùng lặp để công cụ dự đoán gene không đọc nhầm thành vùng mã hóa. Thư viện và chế độ che lấp thay đổi lượng trình tự bị che, và kéo theo tập gene."
 authors: [vieomics]
-tags: [genome-assembly, repeat-masking, article]
+tags: [genome-assembly, article]
 image: ./imgs/repeat-masking-cover.jpg
 ---
 

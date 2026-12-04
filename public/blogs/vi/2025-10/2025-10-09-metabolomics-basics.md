@@ -3,7 +3,7 @@ slug: metabolomics-basics
 title: "Metabolomics: độ tin cậy nhận diện và giới hạn"
 description: "Metabolomics suy ra danh tính và lượng của các phân tử nhỏ từ đặc trưng phổ. Bài ngắn về các mức độ tin cậy xếp bậc đằng sau mỗi lần nhận diện, và vì sao nhiều đặc trưng vẫn không có tên."
 authors: [vieomics]
-tags: [multi-omics, metabolomics, article]
+tags: [genomics, article]
 image: ./imgs/metabolomics-basics-cover.jpg
 ---
 

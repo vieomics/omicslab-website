@@ -2,7 +2,7 @@
 slug: genomic-report-structure
 title: "Cấu trúc của một báo cáo xét nghiệm di truyền"
 description: "Một báo cáo di truyền lâm sàng có khung khá chuẩn — thông tin mẫu và xét nghiệm, phát hiện variant theo danh pháp HGVS, phân loại, phương pháp và giới hạn. Bài viết đi qua từng phần và mục đích của nó."
-tags: [clinical-genomics, clinical-reporting, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/genomic-report-structure-cover.jpg
 ---

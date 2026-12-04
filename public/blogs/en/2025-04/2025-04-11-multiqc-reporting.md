@@ -3,7 +3,7 @@ slug: multiqc-reporting
 title: "Reading a MultiQC report"
 description: "A MultiQC report collects dozens of QC plots from many tools into one HTML page. Knowing which plots to look at first — and which ones only make sense in comparison — turns it from a pile of charts into a usable summary."
 authors: [vieomics]
-tags: [sequencing, quality-control, article]
+tags: [sequencing, article]
 image: ./imgs/multiqc-reporting-cover.jpg
 ---
 

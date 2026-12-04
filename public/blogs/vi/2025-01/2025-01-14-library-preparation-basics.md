@@ -3,7 +3,7 @@ slug: library-preparation-basics
 title: "Chuẩn bị thư viện: bước ở bàn thí nghiệm quyết định điều gì về dữ liệu"
 description: "Cắt đoạn, gắn adapter, chọn kích thước và khuếch đại để lại dấu vết trong từng đọc. Những lựa chọn thư viện định hình độ phủ, mức trùng lặp và thiên lệch trước khi giải trình tự bắt đầu."
 authors: [vieomics]
-tags: [library-preparation, article]
+tags: [sequencing, article]
 image: ./imgs/library-preparation-basics-cover.jpg
 ---
 

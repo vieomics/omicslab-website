@@ -2,7 +2,7 @@
 slug: agricultural-metagenomics
 title: "Metagenomics trong nông nghiệp và sức khỏe đất"
 description: "Vi sinh vật gắn với cây ảnh hưởng đến dinh dưỡng, áp lực bệnh và cấu trúc đất. Bài viết mô tả metagenomics bổ sung gì cho giám sát nông nghiệp, với ví dụ từ vùng rễ và đất ức chế bệnh, và nơi chuỗi suy luận từ quan sát tới quyết định canh tác vẫn còn gián tiếp."
-tags: [environmental-genomics, agriculture, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/agricultural-metagenomics-cover.jpg
 ---

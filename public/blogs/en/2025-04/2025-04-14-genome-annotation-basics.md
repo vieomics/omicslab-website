@@ -3,7 +3,7 @@ slug: genome-annotation-basics
 title: "From contigs to annotated genes: what annotation produces and what it assumes"
 description: "Annotation turns an assembly into gene coordinates, protein sequences and proposed functions. This post follows the steps, the evidence behind each call, and the parts that remain inference."
 authors: [vieomics]
-tags: [genome-assembly, genome-annotation, article]
+tags: [genome-assembly, article]
 image: ./imgs/genome-annotation-basics-cover.jpg
 ---
 

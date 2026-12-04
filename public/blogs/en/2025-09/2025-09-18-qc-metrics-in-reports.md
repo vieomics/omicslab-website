@@ -2,7 +2,7 @@
 slug: qc-metrics-in-reports
 title: "Which QC metrics belong in a clinical report"
 description: "Coverage, base quality and sample-level checks describe how a sequencing result was produced. This post lists the QC metrics that most often appear in clinical reports, what each one does and does not tell the reader, and how thresholds should be read."
-tags: [clinical-genomics, quality-control, article]
+tags: [clinical-genomics, sequencing, article]
 authors: [vieomics]
 image: ./imgs/qc-metrics-in-reports-cover.jpg
 ---

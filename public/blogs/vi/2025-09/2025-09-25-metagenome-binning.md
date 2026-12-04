@@ -2,7 +2,7 @@
 slug: metagenome-binning
 title: "Phân nhóm bộ lắp ráp metagenome thành MAG"
 description: "Phân nhóm bin dùng thành phần trình tự và độ phủ để gom contig thành genome quần thể. Bài viết mô tả các tín hiệu, công cụ, bước tinh chỉnh và những quần thể mà cách làm này thường bỏ sót."
-tags: [metagenomics, genome-binning, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/metagenome-binning-cover.jpg
 ---

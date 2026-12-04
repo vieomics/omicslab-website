@@ -3,7 +3,7 @@ slug: samplesheet-design
 title: "Thiết kế sample sheet chịu được dữ liệu thực tế"
 description: "Sample sheet nối tệp với ý nghĩa. Mỗi thư viện một dòng, định danh ổn định và một schema có thể kiểm tra giúp tránh phần lớn lỗi chỉ lộ ra sau nhiều tháng."
 authors: [vieomics]
-tags: [data-management, sample-sheet, article]
+tags: [data-governance, article]
 image: ./imgs/samplesheet-design-cover.jpg
 ---
 

@@ -2,7 +2,7 @@
 slug: 16s-full-length-vs-short-read
 title: "16S toàn chiều dài hay short-read: lựa chọn đổi câu trả lời, không chỉ đổi chi phí"
 description: "Amplicon ngắn rẻ và đã chín; 16S toàn chiều dài trên Nanopore phân giải nhiều loài hơn nhưng nhiều lỗi hơn. Bài ngắn về cách chọn theo câu hỏi thay vì theo giá."
-tags: [metagenomics, nanopore, article]
+tags: [metagenomics, sequencing, article]
 authors: [vieomics]
 image: ./imgs/16s-full-length-vs-short-read-cover.jpg
 citations:

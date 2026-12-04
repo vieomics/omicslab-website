@@ -2,7 +2,7 @@
 slug: repeat-expansion-disorders
 title: "Rối loạn giãn nở trình tự lặp lại từ reads ngắn: pipeline hiện tại thấy được gì"
 description: "Giãn nở trình tự lặp lại song song gây ra danh sách ngày càng dài các rối loạn thần kinh, nhưng giải trình tự reads ngắn gặp khó khi đoạn lặp dài hoặc giàu GC. Bài viết giải thích lý do, mô tả cách các công cụ đồ thị trình tự như ExpansionHunter thu hồi một phần khoảng trống, và ghi nhận những nơi PCR hoặc reads dài vẫn cần thiết."
-tags: [clinical-genomics, repeat-expansion, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/repeat-expansion-disorders-cover.jpg
 ---

@@ -2,7 +2,7 @@
 slug: rna-integrity-rin
 title: "Tính toàn vẹn RNA (RIN) và những gì nó dự báo"
 description: "RIN nén một điện di đồ RNA thành thang điểm 1–10. Bài viết mô tả cách điểm số được tạo ra, sự phân hủy RNA tác động thế nào lên dữ liệu RNA-seq và chỗ một con số đơn lẻ không còn đủ thông tin."
-tags: [sample-quality, rna-integrity, article]
+tags: [sequencing, article]
 authors: [vieomics]
 image: ./imgs/rna-integrity-rin-cover.jpg
 ---

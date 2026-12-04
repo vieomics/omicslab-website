@@ -3,7 +3,7 @@ slug: sanger-sequencing-today
 title: "Where Sanger sequencing still earns its place"
 description: "Capillary sequencing remains a fast, inspectable way to confirm a single variant, check a construct or close a small gap. Its limits are throughput and sensitivity, not relevance."
 authors: [vieomics]
-tags: [sanger-sequencing, article]
+tags: [sequencing, article]
 image: ./imgs/sanger-sequencing-today-cover.jpg
 ---
 

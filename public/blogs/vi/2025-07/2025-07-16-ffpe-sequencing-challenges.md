@@ -3,7 +3,7 @@ slug: ffpe-sequencing-challenges
 title: "Mẫu FFPE: suy giảm chất lượng ảnh hưởng thế nào đến kết quả gọi biến thể"
 description: "Formalin cắt nhỏ DNA và để lại các tổn thương hóa học trông giống đột biến. Điều đó ảnh hưởng gì đến độ phủ, tần suất allele và những call nên tin."
 authors: [vieomics]
-tags: [ffpe, cancer-genomics, article]
+tags: [clinical-genomics, cancer-genomics, article]
 image: ./imgs/ffpe-sequencing-challenges-cover.jpg
 ---
 

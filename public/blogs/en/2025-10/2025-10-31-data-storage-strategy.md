@@ -3,7 +3,7 @@ slug: data-storage-strategy
 title: "Storage tiers and cost for sequencing data"
 description: "Sequencing projects accumulate raw reads, alignments and intermediates at different rates. A tiered policy decides what stays fast, what moves to object storage and what goes to tape, with the retrieval bill included."
 authors: [vieomics]
-tags: [data-management, storage, article]
+tags: [data-governance, article]
 image: ./imgs/data-storage-strategy-cover.jpg
 ---
 

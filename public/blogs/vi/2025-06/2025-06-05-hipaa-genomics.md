@@ -2,7 +2,7 @@
 slug: hipaa-genomics
 title: "HIPAA và dữ liệu genome: khi nào quy tắc riêng tư được áp dụng"
 description: "Privacy Rule của HIPAA bảo vệ thông tin y tế định danh được các chủ thể Covered Entity nắm giữ, và thông tin di truyền nằm trong định nghĩa đó. Bài viết giải thích quy tắc áp dụng cho những tổ chức nào, dữ liệu giải trình tự trở thành PHI như thế nào, khử định danh hoạt động ra sao với bộ dữ liệu genome, và nơi HIPAA dừng lại."
-tags: [data-governance, hipaa, article]
+tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/hipaa-genomics-cover.jpg
 ---

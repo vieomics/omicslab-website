@@ -3,7 +3,7 @@ slug: library-preparation-basics
 title: "Library preparation: what the bench step decides about the data"
 description: "Fragmentation, adapters, size selection and amplification leave a signature in every read. How library choices shape coverage, duplicates and bias before sequencing begins."
 authors: [vieomics]
-tags: [library-preparation, article]
+tags: [sequencing, article]
 image: ./imgs/library-preparation-basics-cover.jpg
 ---
 

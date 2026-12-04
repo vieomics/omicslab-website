@@ -2,7 +2,7 @@
 slug: blast-alternatives
 title: "Beyond BLAST: when DIAMOND, MMseqs2 or HMMER fit better"
 description: "BLAST remains the reference for sequence search. For large databases, short queries or remote homology, three alternatives change the trade-off — and each one changes what a hit means."
-tags: [sequence-search, blast, diamond, hmmer, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/blast-alternatives-cover.jpg
 ---

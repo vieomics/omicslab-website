@@ -3,7 +3,7 @@ slug: cnv-from-wgs
 title: "Copy-number calling from whole-genome sequencing: depth, bins and baselines"
 description: "In WGS, copy number is measured from read depth. The hard part is not the caller but bin size, GC correction and the baseline that defines a neutral copy number."
 authors: [vieomics]
-tags: [cnv-calling, whole-genome-sequencing, article]
+tags: [variant-calling, genomics, article]
 image: ./imgs/cnv-from-wgs-cover.jpg
 ---
 

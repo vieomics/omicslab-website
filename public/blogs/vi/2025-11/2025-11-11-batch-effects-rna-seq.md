@@ -3,7 +3,7 @@ slug: batch-effects-rna-seq
 title: "Hiệu ứng lô trong RNA-seq: kiểm tra trước khi đưa vào mô hình"
 description: "Lô là nhóm mẫu được xử lý cùng nhau. Khi lô trùng với nhóm đang so sánh, tác động của nó không tách được khỏi sinh học. Cách tìm cấu trúc lô, thiết kế để tránh và hiệu chỉnh khi cần."
 authors: [vieomics]
-tags: [rna-seq, batch-effects, statistics, article]
+tags: [genomics, statistics, article]
 image: ./imgs/batch-effects-rna-seq-cover.jpg
 ---
 

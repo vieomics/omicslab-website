@@ -2,7 +2,7 @@
 slug: outbreak-phylogenetics
 title: "Phylogenetics trong điều tra dịch: từ trình tự đến giả thuyết lan truyền"
 description: "Genome lấy mẫu trong một đợt dịch giới hạn cách các ca có thể liên quan với nhau, nhưng tự nó không xác định ai lây cho ai. Bài viết mô tả cách xây cây trong điều tra dịch, topology hỗ trợ điều gì, và nơi suy luận cần dữ liệu dịch tễ học."
-tags: [viral-genomics, phylogenetics, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/outbreak-phylogenetics-cover.jpg
 ---

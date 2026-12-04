@@ -2,7 +2,7 @@
 slug: nipt-basics
 title: "Cell-free DNA prenatal testing: what a blood sample can and cannot show"
 description: "Non-invasive prenatal testing reads placental cell-free DNA fragments in maternal plasma to screen for common trisomies. This post describes how the test works, what reported performance looks like, and why a screen does not replace a diagnostic test."
-tags: [clinical-genomics, nipt, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/nipt-basics-cover.jpg
 ---

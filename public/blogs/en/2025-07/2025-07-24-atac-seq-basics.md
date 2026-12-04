@@ -3,7 +3,7 @@ slug: atac-seq-basics
 title: "ATAC-seq: open chromatin and its biases"
 description: "How ATAC-seq uses a transposase to read chromatin accessibility, which quality metrics describe a run, and where the assay's own biases need care."
 authors: [vieomics]
-tags: [epigenetics, atac-seq, article]
+tags: [genomics, article]
 image: ./imgs/atac-seq-basics-cover.jpg
 ---
 

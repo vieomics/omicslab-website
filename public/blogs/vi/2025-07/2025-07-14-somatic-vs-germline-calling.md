@@ -3,7 +3,7 @@ slug: somatic-vs-germline-calling
 title: "Gọi biến thể somatic và germline: vì sao hai quy trình khác nhau"
 description: "Một biến thể germline khác biệt thế nào so với somatic, vì sao mẫu normal ghép cặp làm thay đổi thống kê, và hai quy trình còn dùng chung những bước nào."
 authors: [vieomics]
-tags: [somatic-variant-calling, cancer-genomics, article]
+tags: [variant-calling, cancer-genomics, article]
 image: ./imgs/somatic-vs-germline-calling-cover.jpg
 ---
 

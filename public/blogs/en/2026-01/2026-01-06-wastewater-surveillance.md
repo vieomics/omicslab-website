@@ -2,7 +2,7 @@
 slug: wastewater-surveillance
 title: "Wastewater sequencing for pathogen surveillance"
 description: "Sewage is a pooled, population-level sample: sequencing it can show which pathogen variants circulate in a community without testing individuals. We describe how the measurement works and what the signal can and cannot support."
-tags: [viral-genomics, wastewater-epidemiology, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/wastewater-surveillance-cover.jpg
 ---

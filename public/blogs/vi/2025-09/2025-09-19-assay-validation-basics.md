@@ -2,7 +2,7 @@
 slug: assay-validation-basics
 title: "Kiểm định một xét nghiệm di truyền: độ nhạy và độ đặc hiệu"
 description: "Trước khi một xét nghiệm di truyền được dùng để báo cáo, hiệu năng phân tích của nó phải được chứng minh trên dữ liệu của chính phòng xét nghiệm. Bài viết giải thích độ nhạy, độ đặc hiệu và các đặc tính hiệu năng liên quan trong bối cảnh giải trình tự, và một nghiên cứu kiểm định thường được cấu trúc ra sao."
-tags: [clinical-genomics, assay-validation, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/assay-validation-basics-cover.jpg
 ---

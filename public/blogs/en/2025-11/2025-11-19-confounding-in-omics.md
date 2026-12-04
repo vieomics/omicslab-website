@@ -3,7 +3,7 @@ slug: confounding-in-omics
 title: "Confounding in omics studies: detection and design"
 description: "A confounder tracks both the group being compared and the outcome. In omics data it can be a batch, a site, an ancestry axis or a cell-type shift, and adjustment is only as good as the design that recorded it."
 authors: [vieomics]
-tags: [statistics, confounding-in-omics, article]
+tags: [statistics, article]
 image: ./imgs/confounding-in-omics-cover.jpg
 ---
 

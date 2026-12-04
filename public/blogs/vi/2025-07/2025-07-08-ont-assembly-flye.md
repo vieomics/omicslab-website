@@ -2,7 +2,7 @@
 slug: ont-assembly-flye
 title: "Flye và dữ liệu Oxford Nanopore: lắp ráp hệ gen mà short-read không đóng được"
 description: "Read dài đi qua các vùng lặp khiến lắp ráp short-read đứt gãy. Flye biến chúng thành contig, nhưng hệ gen vẫn cần polishing và chất lượng phụ thuộc độ phủ và độ dài read."
-tags: [nanopore, pipelines, article]
+tags: [sequencing, nextflow, article]
 authors: [vieomics]
 image: ./imgs/ont-assembly-flye-cover.jpg
 citations:

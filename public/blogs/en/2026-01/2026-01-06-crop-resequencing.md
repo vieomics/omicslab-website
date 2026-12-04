@@ -3,7 +3,7 @@ slug: crop-resequencing
 title: "Crop resequencing: from reads to variant tables"
 description: "How crop resequencing projects turn raw reads into a population variant table: reference choice, per-sample calling, and the merge and filtering steps where quality is most often lost."
 authors: [vieomics]
-tags: [plant-genomics, crop-resequencing, article]
+tags: [genomics, article]
 image: ./imgs/crop-resequencing-cover.jpg
 ---
 

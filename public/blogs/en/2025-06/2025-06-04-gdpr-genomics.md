@@ -2,7 +2,7 @@
 slug: gdpr-genomics
 title: "GDPR and genomic data: what counts as special category data"
 description: "Under the GDPR, genetic data is treated as a special category of personal data with its own definition and handling rules. This post walks through the definitions and articles that matter for sequencing data, what they mean in practice for research processing, and where re-identification research informed the debate."
-tags: [data-governance, gdpr, article]
+tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/gdpr-genomics-cover.jpg
 ---

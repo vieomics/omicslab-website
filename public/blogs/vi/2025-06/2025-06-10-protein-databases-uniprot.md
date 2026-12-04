@@ -2,7 +2,7 @@
 slug: protein-databases-uniprot
 title: "UniProt và InterPro: xác định một protein là gì"
 description: "Bản ghi UniProt và các signature của InterPro biến một trình tự thành một protein được mô tả. Bài viết trình bày mỗi nguồn chứa gì, chú giải đến từ đâu, và vì sao một domain hit là suy luận chứ không phải đo lường."
-tags: [protein-annotation, uniprot, interpro, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/protein-databases-uniprot-cover.jpg
 ---

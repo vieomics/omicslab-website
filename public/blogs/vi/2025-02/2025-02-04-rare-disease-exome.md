@@ -2,7 +2,7 @@
 slug: rare-disease-exome
 title: "Giải trình tự exome cho bệnh hiếm: từ dữ liệu đọc đến danh sách rút gọn các biến thể"
 description: "Giải trình tự toàn bộ vùng mã hóa là xét nghiệm bậc đầu thường gặp cho bệnh di truyền hiếm nghi ngờ. Bài viết theo các bước từ dữ liệu giải trình tự tới danh sách rút gọn biến thể nghi ngờ, tổng hợp hiệu năng chẩn đoán được công bố và ghi nhận những nơi exome vẫn mù."
-tags: [clinical-genomics, rare-disease, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/rare-disease-exome-cover.jpg
 ---

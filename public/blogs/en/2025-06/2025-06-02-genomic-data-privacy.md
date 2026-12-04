@@ -2,7 +2,7 @@
 slug: genomic-data-privacy
 title: "Genomic data privacy: what identifies a person"
 description: "A genome is personal data even before a name is attached to it. This post reviews which parts of a dataset can link sequence data back to an individual, what re-identification studies have demonstrated, and which identifiers matter when sequencing data is shared."
-tags: [data-governance, genomic-privacy, article]
+tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/genomic-data-privacy-cover.jpg
 ---

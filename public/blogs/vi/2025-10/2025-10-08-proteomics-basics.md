@@ -3,7 +3,7 @@ slug: proteomics-basics
 title: "Proteomics bằng khối phổ: dữ liệu là gì"
 description: "Phần lớn dữ liệu proteomics đến từ khối phổ đo peptide chứ không đo protein trực tiếp. Bài ngắn về các mức dữ liệu, lý do nhận diện mang tính thống kê, và cường độ protein thực chất đại diện cho điều gì."
 authors: [vieomics]
-tags: [multi-omics, proteomics, article]
+tags: [genomics, article]
 image: ./imgs/proteomics-basics-cover.jpg
 ---
 

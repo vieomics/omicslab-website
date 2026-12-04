@@ -3,7 +3,7 @@ slug: sanger-sequencing-today
 title: "Sanger vẫn có chỗ đứng ở đâu"
 description: "Giải trình tự mao quản vẫn là cách nhanh, dễ kiểm tra để xác nhận một biến thể, kiểm tra cấu trúc plasmid hay lấp một khoảng trống nhỏ. Giới hạn của nó là thông lượng và độ nhạy, không phải mức độ liên quan."
 authors: [vieomics]
-tags: [sanger-sequencing, article]
+tags: [sequencing, article]
 image: ./imgs/sanger-sequencing-today-cover.jpg
 ---
 

@@ -3,7 +3,7 @@ slug: plasmid-analysis
 title: "Tìm và định kiểu plasmid trong bản lắp ráp vi khuẩn"
 description: "Plasmid mang những gene mà nhiễm sắc thể không có, và một bản lắp ráp dạng draft hiếm khi cho biết contig nào là gì. Bài viết đi qua bước phát hiện, tái dựng và định kiểu, cùng những mơ hồ còn lại."
 authors: [vieomics]
-tags: [genome-assembly, plasmid-analysis, article]
+tags: [genome-assembly, article]
 image: ./imgs/plasmid-analysis-cover.jpg
 ---
 

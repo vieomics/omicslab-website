@@ -3,7 +3,7 @@ slug: cnv-from-wgs
 title: "Gọi biến đổi số bản sao từ WGS: độ sâu, bin và baseline"
 description: "Trong WGS, số bản sao được đo từ độ sâu đọc. Phần khó không nằm ở công cụ gọi mà ở kích thước bin, hiệu chỉnh GC và baseline định nghĩa hai bản sao."
 authors: [vieomics]
-tags: [cnv-calling, whole-genome-sequencing, article]
+tags: [variant-calling, genomics, article]
 image: ./imgs/cnv-from-wgs-cover.jpg
 ---
 

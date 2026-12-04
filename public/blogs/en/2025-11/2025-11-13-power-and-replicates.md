@@ -3,7 +3,7 @@ slug: power-and-replicates
 title: "Power and replicates: how many samples are enough"
 description: "Power is the probability of detecting an effect of a given size. It depends on biological variability, the effect worth finding and the number of independent samples, not on sequencing depth alone."
 authors: [vieomics]
-tags: [statistics, power-and-replicates, article]
+tags: [statistics, article]
 image: ./imgs/power-and-replicates-cover.jpg
 ---
 

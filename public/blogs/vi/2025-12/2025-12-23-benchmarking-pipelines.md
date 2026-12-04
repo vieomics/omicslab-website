@@ -3,7 +3,7 @@ slug: benchmarking-pipelines
 title: "Benchmark pipeline cho công bằng: đối chứng, lặp lại và những con số hay bị bỏ"
 description: "Phần lớn so sánh pipeline được quyết định bởi hệ tham chiếu, phần cứng và cache chứ không phải bởi công cụ. Một danh mục kiểm tra để benchmark chịu được người phản biện thứ hai."
 authors: [vieomics]
-tags: [platform, benchmarking, article]
+tags: [platform, HPC, article]
 image: ./imgs/benchmarking-pipelines-cover.jpg
 ---
 

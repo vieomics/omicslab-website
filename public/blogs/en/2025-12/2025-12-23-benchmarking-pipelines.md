@@ -3,7 +3,7 @@ slug: benchmarking-pipelines
 title: "Benchmarking pipelines fairly: controls, replicates and the numbers people forget"
 description: "Most pipeline comparisons are decided by the reference, the hardware and the cache rather than by the tools. A checklist for benchmarks that survive a second reviewer."
 authors: [vieomics]
-tags: [platform, benchmarking, article]
+tags: [platform, HPC, article]
 image: ./imgs/benchmarking-pipelines-cover.jpg
 ---
 

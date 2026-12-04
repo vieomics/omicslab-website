@@ -2,7 +2,7 @@
 slug: blast-alternatives
 title: "Ngoài BLAST: khi nào DIAMOND, MMseqs2 hay HMMER phù hợp hơn"
 description: "BLAST vẫn là chuẩn mực cho tìm kiếm trình tự. Với cơ sở dữ liệu lớn, truy vấn ngắn hay tương đồng xa, ba lựa chọn thay thế đổi cách đánh đổi — và mỗi lựa chọn đổi cả ý nghĩa của một hit."
-tags: [sequence-search, blast, diamond, hmmer, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/blast-alternatives-cover.jpg
 ---

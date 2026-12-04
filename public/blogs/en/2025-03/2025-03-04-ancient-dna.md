@@ -2,7 +2,7 @@
 slug: ancient-dna
 title: "Ancient DNA: contamination and authentication"
 description: "Ancient DNA is degraded, present in small amounts, and easily outnumbered by modern DNA from handlers and laboratories. This post describes where contamination enters, which authentication signals are used, and what the results support."
-tags: [environmental-genomics, ancient-dna, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/ancient-dna-cover.jpg
 ---

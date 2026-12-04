@@ -3,7 +3,7 @@ slug: ont-methylation-calling
 title: "Gọi methylation từ read Nanopore"
 description: "Các công cụ gọi biến đổi base chuyển tín hiệu điện Nanopore thành methylation ở từng read như thế nào, và những điểm chưa chắc chắn của kết quả."
 authors: [vieomics]
-tags: [epigenetics, nanopore, article]
+tags: [genomics, sequencing, article]
 image: ./imgs/ont-methylation-calling-cover.jpg
 ---
 

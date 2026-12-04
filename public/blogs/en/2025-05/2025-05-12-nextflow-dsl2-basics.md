@@ -2,7 +2,7 @@
 slug: nextflow-dsl2-basics
 title: "Nextflow DSL2: modules, channels and processes"
 description: "DSL2 lets a Nextflow pipeline be assembled from modules, processes and channels instead of one long script. This post covers the structure, the channel patterns we rely on and the failures we see most often."
-tags: [nextflow, dsl2, article]
+tags: [nextflow, article]
 authors: [vieomics]
 image: ./imgs/nextflow-dsl2-basics-cover.jpg
 ---

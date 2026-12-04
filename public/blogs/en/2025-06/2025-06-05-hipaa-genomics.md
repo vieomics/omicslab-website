@@ -2,7 +2,7 @@
 slug: hipaa-genomics
 title: "HIPAA and genomic data: when the privacy rule applies"
 description: "HIPAA's Privacy Rule protects health information held by covered entities, and genetic information falls inside that definition. This post explains which organisations the rule reaches, how sequencing data becomes protected health information, how de-identification works for genomic datasets, and where HIPAA's coverage stops."
-tags: [data-governance, hipaa, article]
+tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/hipaa-genomics-cover.jpg
 ---

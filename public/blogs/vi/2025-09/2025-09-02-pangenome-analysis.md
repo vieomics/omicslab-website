@@ -2,7 +2,7 @@
 slug: pangenome-analysis
 title: "Gene lõi và gene phụ trong pangenome vi khuẩn"
 description: "Pangenome tách các gene có ở mọi thành viên của một nhóm khỏi những gene chỉ có ở một số. Bài viết mô tả định nghĩa, các công cụ xây dựng tập gene và những so sánh chúng tôi tránh."
-tags: [bacterial-genomics, comparative-genomics, pangenome, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/pangenome-analysis-cover.jpg
 ---

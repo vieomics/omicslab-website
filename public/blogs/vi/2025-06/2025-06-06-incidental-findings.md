@@ -2,7 +2,7 @@
 slug: incidental-findings
 title: "Phát hiện tình cờ trong xét nghiệm genome: điều gì trình tự có thể tiết lộ mà không ai hỏi"
 description: "Giải trình tự hệ genome và exome có thể phát hiện biến dị gây bệnh ở những gen mà xét nghiệm không hề nhắm tới. Bài viết giải thích phát hiện tình cờ và phát hiện thứ cấp là gì, các khuyến nghị ACMG xử lý nhóm kết quả được trả về cho người bệnh ra sao, và những câu hỏi phòng xét nghiệm hoặc nghiên cứu phải trả lời trước khi giải trình tự bắt đầu."
-tags: [data-governance, incidental-findings, article]
+tags: [data-governance, clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/incidental-findings-cover.jpg
 ---

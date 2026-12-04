@@ -2,7 +2,7 @@
 slug: clinical-virome
 title: "Virome lâm sàng: sequencing bổ sung điều gì"
 description: "Sequencing mẫu lâm sàng không nhắm vào virus cụ thể cho thấy các virus đang hiện diện, gồm cả bacteriophage và các cư trú không triệu chứng vốn được chờ đợi, cùng những gì ngoài dự kiến. Bài viết mô tả cách tạo dữ liệu virome và một phát hiện đọc được xa đến đâu."
-tags: [viral-genomics, clinical-metagenomics, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/clinical-virome-cover.jpg
 ---

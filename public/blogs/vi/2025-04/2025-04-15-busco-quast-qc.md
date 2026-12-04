@@ -3,7 +3,7 @@ slug: busco-quast-qc
 title: "Kiểm tra chất lượng bản lắp ráp với QUAST và BUSCO: các con số có nghĩa gì"
 description: "QUAST mô tả bản lắp ráp, BUSCO kiểm tra nó bằng một tập gene bảo tồn theo dòng tiến hóa. Hai công cụ trả lời hai câu hỏi khác nhau, và không công cụ nào cho biết bản lắp ráp có đúng hay không."
 authors: [vieomics]
-tags: [genome-assembly, assembly-qc, article]
+tags: [genome-assembly, article]
 image: ./imgs/busco-quast-qc-cover.jpg
 ---
 

@@ -2,7 +2,7 @@
 slug: clinical-virome
 title: "The clinical virome: what sequencing adds"
 description: "Sequencing a clinical sample without a virus-specific target reveals the viruses present, including bacteriophages and expected asymptomatic residents, alongside anything unexpected. We describe how virome data are produced and how far a finding can be read."
-tags: [viral-genomics, clinical-metagenomics, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/clinical-virome-cover.jpg
 ---

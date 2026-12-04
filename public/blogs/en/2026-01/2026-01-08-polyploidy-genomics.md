@@ -3,7 +3,7 @@ slug: polyploidy-genomics
 title: "Polyploid genomes: why variant calling gets harder"
 description: "In polyploid crops a variant is not present or absent but a dosage; a note on subgenomes, pairing behaviour, and what diploid-oriented calling pipelines get wrong in tetraploids and hexaploids."
 authors: [vieomics]
-tags: [plant-genomics, polyploidy-genomics, article]
+tags: [genomics, article]
 image: ./imgs/polyploidy-genomics-cover.jpg
 ---
 

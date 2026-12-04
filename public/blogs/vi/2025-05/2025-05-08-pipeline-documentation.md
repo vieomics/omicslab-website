@@ -2,7 +2,7 @@
 slug: pipeline-documentation
 title: "Tài liệu hóa pipeline để người khác chạy lại được"
 description: "Tài liệu pipeline thường mô tả cách chạy phần mềm chứ không mô tả cách tái lập một kết quả cụ thể. Bài viết tách các loại tài liệu mà pipeline cần — hướng dẫn dùng, hồ sơ chạy, nhật ký quyết định — và nội dung tối thiểu của từng loại."
-tags: [bioinformatics, documentation, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/pipeline-documentation-cover.jpg
 ---

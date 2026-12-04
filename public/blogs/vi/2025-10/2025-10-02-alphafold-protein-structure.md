@@ -2,7 +2,7 @@
 slug: alphafold-protein-structure
 title: "AlphaFold: cấu trúc dự đoán chống đỡ được điều gì và không chống đỡ được điều gì"
 description: "AlphaFold dự đoán một cấu trúc tĩnh kèm điểm tin cậy cho từng residue. Nó hữu ích cho nhiều câu hỏi và gây hiểu nhầm cho những câu hỏi khác — nhất là biến thể, động học và phức hợp."
-tags: [ai, article]
+tags: [genomics, article, AI]
 authors: [vieomics]
 image: ./imgs/alphafold-protein-structure-cover.jpg
 citations:

@@ -3,7 +3,7 @@ slug: hrd-scar-signatures
 title: "Homologous recombination deficiency: scars and signatures"
 description: "How homologous recombination deficiency leaves measurable patterns — loss of heterozygosity, telomeric allelic imbalance and large-scale transitions — and how scar scores and signature-based classifiers are built from sequencing data."
 authors: [vieomics]
-tags: [cancer-genomics, hrd, article]
+tags: [cancer-genomics, article]
 image: ./imgs/hrd-scar-signatures-cover.jpg
 ---
 

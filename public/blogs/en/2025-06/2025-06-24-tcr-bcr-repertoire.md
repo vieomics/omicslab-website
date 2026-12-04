@@ -2,7 +2,7 @@
 slug: tcr-bcr-repertoire
 title: "T-cell and B-cell receptor repertoire sequencing: what the data show"
 description: "Immune receptor sequencing turns an adaptive immune response into counts of clonotypes. This post covers what a library actually measures, which diversity metrics are used, which findings have replicated, and where interpretation gets difficult."
-tags: [immunogenomics, immune-repertoire, article]
+tags: [clinical-genomics, genomics, article]
 authors: [vieomics]
 image: ./imgs/tcr-bcr-repertoire-cover.jpg
 ---

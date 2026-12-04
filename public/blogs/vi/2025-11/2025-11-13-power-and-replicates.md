@@ -3,7 +3,7 @@ slug: power-and-replicates
 title: "Power và số lần lặp: bao nhiêu mẫu là đủ"
 description: "Power là xác suất phát hiện một hiệu ứng có độ lớn cho trước. Nó phụ thuộc vào biến thiên sinh học, hiệu ứng cần tìm và số mẫu độc lập, không chỉ vào độ sâu giải trình tự."
 authors: [vieomics]
-tags: [statistics, power-and-replicates, article]
+tags: [statistics, article]
 image: ./imgs/power-and-replicates-cover.jpg
 ---
 

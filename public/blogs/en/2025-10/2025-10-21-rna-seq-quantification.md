@@ -3,7 +3,7 @@ slug: rna-seq-quantification
 title: "From reads to counts: alignment and selective alignment"
 description: "RNA-seq quantification counts reads per gene or transcript. How splice-aware alignment and selective alignment differ, what the counts represent, and which checks to run before differential expression."
 authors: [vieomics]
-tags: [rna-seq, quantification, transcriptomics, article]
+tags: [genomics, article]
 image: ./imgs/rna-seq-quantification-cover.jpg
 ---
 

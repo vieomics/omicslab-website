@@ -3,7 +3,7 @@ slug: rna-seq-quantification
 title: "Từ read đến count: alignment và selective alignment"
 description: "Định lượng RNA-seq đếm read theo gene hoặc bản phiên mã. Alignment có nhận biết điểm nối và selective alignment khác nhau ở đâu, số đếm biểu diễn điều gì, và nên kiểm tra gì trước khi phân tích biểu hiện khác biệt."
 authors: [vieomics]
-tags: [rna-seq, quantification, transcriptomics, article]
+tags: [genomics, article]
 image: ./imgs/rna-seq-quantification-cover.jpg
 ---
 

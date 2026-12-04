@@ -2,7 +2,7 @@
 slug: transplant-genomics
 title: "Transplant genomics: donor-derived cell-free DNA in blood"
 description: "Cell death in a transplanted organ releases donor DNA fragments into the recipient's blood, and their fraction can be measured from plasma sequencing. This post explains the measurement, what the early studies reported, and why interpretation is deliberately careful."
-tags: [immunogenomics, transplant, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/transplant-genomics-cover.jpg
 ---

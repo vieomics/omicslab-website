@@ -3,7 +3,7 @@ slug: metadata-standards
 title: "Metadata standards for genomics projects: choosing a minimum set"
 description: "Community checklists define the minimum information a sequencing dataset needs. The practical work is choosing the right layer, recording the standard version and keeping values consistent enough to reuse."
 authors: [vieomics]
-tags: [data-management, metadata, article]
+tags: [data-governance, article]
 image: ./imgs/metadata-standards-cover.jpg
 ---
 

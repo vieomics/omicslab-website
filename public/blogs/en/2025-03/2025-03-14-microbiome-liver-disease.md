@@ -2,7 +2,7 @@
 slug: microbiome-liver-disease
 title: "The microbiome and liver disease: what 16S data can support"
 description: "Studies of the gut microbiome in liver disease often describe differences between groups. This post covers what those differences can support, which confounders travel with liver disease, and why 16S data alone cannot establish a causal role."
-tags: [microbiome, liver-disease, article]
+tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/microbiome-liver-disease-cover.jpg
 ---

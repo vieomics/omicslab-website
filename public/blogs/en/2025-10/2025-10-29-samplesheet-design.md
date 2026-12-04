@@ -3,7 +3,7 @@ slug: samplesheet-design
 title: "Designing a sample sheet that survives real data"
 description: "A sample sheet joins files to meaning. One row per library, stable identifiers and a schema that can be validated prevent most of the failures that appear months later."
 authors: [vieomics]
-tags: [data-management, sample-sheet, article]
+tags: [data-governance, article]
 image: ./imgs/samplesheet-design-cover.jpg
 ---
 

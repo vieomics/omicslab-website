@@ -3,7 +3,7 @@ slug: choosing-reference-genome
 title: "Chọn genome tham chiếu cho một dự án"
 description: "Cách chọn giữa các assembly tham chiếu cho một sinh vật, vì sao assembly mới nhất hoặc đầy đủ nhất không tự động là lựa chọn phù hợp, và cần ghi lại gì sau khi đã chọn."
 authors: [vieomics]
-tags: [reference-genome, bioinformatics-planning, article]
+tags: [genomics, platform, article]
 image: ./imgs/choosing-reference-genome-cover.jpg
 ---
 

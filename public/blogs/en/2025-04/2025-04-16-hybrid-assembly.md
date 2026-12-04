@@ -3,7 +3,7 @@ slug: hybrid-assembly
 title: "Hybrid assembly: combining short and long reads"
 description: "Short reads give accuracy and long reads give span. A hybrid assembly uses both, and what it produces depends on the order of combination and on how heavily each data type is trusted."
 authors: [vieomics]
-tags: [genome-assembly, hybrid-assembly, article]
+tags: [genome-assembly, article]
 image: ./imgs/hybrid-assembly-cover.jpg
 ---
 

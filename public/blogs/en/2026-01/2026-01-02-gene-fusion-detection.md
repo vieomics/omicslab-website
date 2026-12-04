@@ -3,7 +3,7 @@ slug: gene-fusion-detection
 title: "Gene fusions from RNA-seq and DNA sequencing"
 description: "What RNA-seq and DNA sequencing each contribute to gene fusion detection, how read-mapping callers such as STAR-Fusion and Arriba work, and why filtering and validation decide most of the result quality."
 authors: [vieomics]
-tags: [cancer-genomics, gene-fusions, article]
+tags: [cancer-genomics, article]
 image: ./imgs/gene-fusion-detection-cover.jpg
 ---
 

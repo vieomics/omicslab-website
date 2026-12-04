@@ -2,7 +2,7 @@
 slug: alphafold-protein-structure
 title: "AlphaFold: what the predicted structure can and cannot support"
 description: "AlphaFold predicts a single, static structure with a per-residue confidence score. It is useful for many questions and misleading for others — especially for variants, dynamics and complexes."
-tags: [ai, article]
+tags: [genomics, article, AI]
 authors: [vieomics]
 image: ./imgs/alphafold-protein-structure-cover.jpg
 citations:

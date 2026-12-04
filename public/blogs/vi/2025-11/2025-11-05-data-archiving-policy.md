@@ -3,7 +3,7 @@ slug: data-archiving-policy
 title: "Lưu trữ dữ liệu giải trình tự: giữ gì và trong bao lâu"
 description: "Archive giữ một tập dữ liệu xác định ở trạng thái đọc và diễn giải được trong một khoảng thời gian xác định. Chính sách cần nêu tệp nào mang bằng chứng, thời hạn lưu và ai duyệt việc xoá."
 authors: [vieomics]
-tags: [data-management, archiving, article]
+tags: [data-governance, article]
 image: ./imgs/data-archiving-policy-cover.jpg
 ---
 

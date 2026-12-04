@@ -2,7 +2,7 @@
 slug: metagenomic-pathogen-detection
 title: "Detecting pathogens with metagenomics"
 description: "Metagenomic sequencing can find known and unexpected pathogens in one pass, but a detection is a sequence-similarity statement before it is anything else. We describe how read-based and assembly-based detection work and how we weigh a result."
-tags: [viral-genomics, metagenomics, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/metagenomic-pathogen-detection-cover.jpg
 ---

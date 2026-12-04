@@ -2,7 +2,7 @@
 slug: variant-curation-workflow
 title: "Quy trình kiểm duyệt variant với các cổng soát xét"
 description: "Biến danh sách variant được gọi thành một phân loại có thể báo cáo đòi hỏi chú giải, soát xét bằng chứng và ký duyệt. Bài viết mô tả quy trình kiểm duyệt với các cổng soát xét rõ ràng, và nơi quy trình đó thường chậm lại."
-tags: [clinical-genomics, variant-interpretation, article]
+tags: [clinical-genomics, variant-calling, article]
 authors: [vieomics]
 image: ./imgs/variant-curation-workflow-cover.jpg
 ---

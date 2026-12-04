@@ -3,7 +3,7 @@ slug: umi-basics
 title: "Định danh phân tử duy nhất (UMI) trong giải trình tự"
 description: "UMI là một mã ngắn ngẫu nhiên gắn vào mỗi phân tử trước khi khuếch đại. Nhờ đó, bước phân tích phía sau phân biệt được phân tử gốc với bản sao PCR, và read đồng thuận với read đơn."
 authors: [vieomics]
-tags: [sequencing, umi, article]
+tags: [sequencing, article]
 image: ./imgs/umi-basics-cover.jpg
 ---
 

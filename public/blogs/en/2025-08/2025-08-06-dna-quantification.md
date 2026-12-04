@@ -2,7 +2,7 @@
 slug: dna-quantification
 title: "DNA quantification: fluorometry vs spectrophotometry"
 description: "Absorbance-based and dye-based estimates of DNA concentration rarely agree exactly. This post describes what each method measures, where the two diverge, and how the choice affects library preparation."
-tags: [sample-quality, nucleic-acid-quantification, article]
+tags: [sequencing, article]
 authors: [vieomics]
 image: ./imgs/dna-quantification-cover.jpg
 ---

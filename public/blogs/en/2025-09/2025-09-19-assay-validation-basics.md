@@ -2,7 +2,7 @@
 slug: assay-validation-basics
 title: "Validating a genomic assay: sensitivity and specificity"
 description: "Before a genomic assay is used for reporting, its analytical performance has to be demonstrated on the laboratory's own data. This post explains sensitivity, specificity and related performance characteristics in a sequencing context, and how a validation study is usually structured."
-tags: [clinical-genomics, assay-validation, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/assay-validation-basics-cover.jpg
 ---

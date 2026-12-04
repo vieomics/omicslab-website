@@ -2,7 +2,7 @@
 slug: python-for-biologists
 title: "Python cho nhà sinh học: những phần thực sự cần"
 description: "Phần lớn công việc tin sinh học bằng Python chỉ dùng một tập con nhỏ của ngôn ngữ — đọc tệp, giữ mẫu trong dictionary, các thư viện khoa học và môi trường được ghim phiên bản. Bài viết mô tả tập con đó và chỗ các script thường gặp sự cố."
-tags: [bioinformatics, python, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/python-for-biologists-cover.jpg
 ---

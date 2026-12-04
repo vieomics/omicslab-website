@@ -2,7 +2,7 @@
 slug: sample-contamination-screening
 title: "Screening samples for contamination before sequencing"
 description: "Reagent DNA, cross-transfer between wells and the environment all leave traces in sequencing data, and their impact grows as sample biomass falls. This post describes batch design and extract checks that make contamination interpretable."
-tags: [sample-quality, contamination, article]
+tags: [sequencing, article]
 authors: [vieomics]
 image: ./imgs/sample-contamination-screening-cover.jpg
 ---

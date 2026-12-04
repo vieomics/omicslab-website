@@ -2,7 +2,7 @@
 slug: pangenome-analysis
 title: "Core and accessory genes in bacterial pangenomes"
 description: "A pangenome separates genes shared by all members of a group from those found in only some. This post covers the definitions, the tools that build the gene sets, and the comparisons we avoid."
-tags: [bacterial-genomics, comparative-genomics, pangenome, article]
+tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/pangenome-analysis-cover.jpg
 ---

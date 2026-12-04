@@ -2,7 +2,7 @@
 slug: nf-test-pipelines
 title: "Testing Nextflow pipelines with nf-test"
 description: "nf-test runs a process, workflow or function with defined inputs and compares the result with an assertion or a stored snapshot. This post covers what the tests show, how we keep snapshots meaningful and where testing stops."
-tags: [nextflow, testing, article]
+tags: [nextflow, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/nf-test-pipelines-cover.jpg
 ---

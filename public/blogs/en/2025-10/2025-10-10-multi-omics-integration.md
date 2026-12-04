@@ -3,7 +3,7 @@ slug: multi-omics-integration
 title: "Integrating multi-omics layers: strategies and pitfalls"
 description: "Integrating transcriptomics, proteomics, metabolomics and other layers adds signal but also adds ways to go wrong. A short guide to the main integration strategies and the pitfalls that recur across projects."
 authors: [vieomics]
-tags: [multi-omics, integration, article]
+tags: [genomics, article]
 image: ./imgs/multi-omics-integration-cover.jpg
 ---
 

@@ -3,7 +3,7 @@ slug: tumor-only-calling
 title: "Tumour-only variant calling: what it can and cannot tell you"
 description: "Tumour-only calling works without a matched normal, but germline variants, purity and copy number all become harder to separate. Here is what the substitutes buy and what they cost."
 authors: [vieomics]
-tags: [tumor-only-calling, cancer-genomics, article]
+tags: [variant-calling, cancer-genomics, article]
 image: ./imgs/tumor-only-calling-cover.jpg
 ---
 

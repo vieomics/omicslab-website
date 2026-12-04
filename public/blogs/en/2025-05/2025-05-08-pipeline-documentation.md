@@ -2,7 +2,7 @@
 slug: pipeline-documentation
 title: "Documenting a pipeline so someone can rerun it"
 description: "Pipeline documentation often describes how to run the software but not how to reproduce a specific result. This post separates the documents a pipeline needs — user guide, run record, decision log — and what each one has to contain."
-tags: [bioinformatics, documentation, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/pipeline-documentation-cover.jpg
 ---

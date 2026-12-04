@@ -2,7 +2,7 @@
 slug: code-review-bioinformatics
 title: "Code review trong tin sinh học"
 description: "Trong tin sinh học, những lỗi quan trọng nhất thường không hiện ra trong kiểm thử: samplesheet tráo nhầm, cấu trúc cặp ghép không khớp, một hiệp biến bị bỏ khỏi mô hình. Bài viết mô tả code review bổ sung gì cho kiểm thử trong mã phân tích, và thay đổi nhỏ cùng danh sách kiểm tra giúp ích thế nào."
-tags: [bioinformatics, code-review, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/code-review-bioinformatics-cover.jpg
 ---

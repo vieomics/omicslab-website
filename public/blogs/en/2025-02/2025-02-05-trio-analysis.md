@@ -2,7 +2,7 @@
 slug: trio-analysis
 title: "Trio analysis: inheritance filters that narrow the search"
 description: "Sequencing a child together with both parents turns a list of variants into a list of transmission patterns. This post describes the inheritance models a trio makes testable, which filters carry the most weight, and where they can mislead."
-tags: [clinical-genomics, trio-sequencing, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/trio-analysis-cover.jpg
 ---

@@ -2,7 +2,7 @@
 slug: python-for-biologists
 title: "Python for biologists: the parts that matter"
 description: "Most bioinformatics work in Python uses a small subset of the language well — files, dictionaries, the scientific stack and pinned environments. This post describes that subset and where new scripts tend to go wrong."
-tags: [bioinformatics, python, article]
+tags: [genomics, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/python-for-biologists-cover.jpg
 ---

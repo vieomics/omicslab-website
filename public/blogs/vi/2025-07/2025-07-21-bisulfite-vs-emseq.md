@@ -3,7 +3,7 @@ slug: bisulfite-vs-emseq
 title: "Bisulfite sequencing và EM-seq: dữ liệu thay đổi ở đâu"
 description: "Bisulfite toàn bộ genome và enzymatic methyl sequencing chuyển methylation thành khác biệt trình tự như thế nào, và hai cách chuẩn bị thư viện khác nhau ở độ bao phủ, mức phân hủy DNA và thiên lệch nào."
 authors: [vieomics]
-tags: [epigenetics, dna-methylation, article]
+tags: [genomics, article]
 image: ./imgs/bisulfite-vs-emseq-cover.jpg
 ---
 

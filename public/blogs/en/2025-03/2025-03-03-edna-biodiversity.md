@@ -2,7 +2,7 @@
 slug: edna-biodiversity
 title: "Environmental DNA for biodiversity monitoring"
 description: "Water, soil and air carry DNA from the organisms that live in them. This post describes how eDNA surveys are built, which assumptions they rest on, and what an eDNA detection can and cannot be taken to mean."
-tags: [environmental-genomics, edna, article]
+tags: [genomics, metagenomics, article]
 authors: [vieomics]
 image: ./imgs/edna-biodiversity-cover.jpg
 ---

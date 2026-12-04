@@ -2,7 +2,7 @@
 slug: tissue-handling-sequencing
 title: "Tissue handling that changes sequencing results"
 description: "Cold ischemia, fixation and preservation choices leave molecular traces that sequencing can detect. This post summarises what the biobanking literature reports and which handling decisions matter most for transcriptomics."
-tags: [sample-quality, pre-analytical, article]
+tags: [sequencing, genomics, article]
 authors: [vieomics]
 image: ./imgs/tissue-handling-sequencing-cover.jpg
 ---

@@ -2,7 +2,7 @@
 slug: shotgun-vs-amplicon
 title: "Metagenomics shotgun hay giải trình tự amplicon: chọn theo câu hỏi"
 description: "Hai phương pháp trả lời các câu hỏi khác nhau, cần độ sâu khác nhau và sai theo cách khác nhau. Bài viết mô tả cách chúng tôi chọn giữa hai hướng, và vì sao quyết định nên theo câu hỏi nghiên cứu chứ không theo thiết bị."
-tags: [metagenomics, study-design, article]
+tags: [metagenomics, statistics, article]
 authors: [vieomics]
 image: ./imgs/shotgun-vs-amplicon-cover.jpg
 ---

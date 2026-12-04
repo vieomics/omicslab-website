@@ -3,7 +3,7 @@ slug: protein-language-models
 title: "Mô hình ngôn ngữ protein cho phân tích trình tự: embedding, ESM-2 và giới hạn của chuyển giao"
 description: "Mô hình ngôn ngữ protein học gì từ cơ sở dữ liệu trình tự, embedding của ESM-2 và dự đoán của ESMFold được dùng ra sao trong thực tế, và ở đâu phương pháp vẫn phụ thuộc vào tương đồng."
 authors: [vieomics]
-tags: [protein-language-models, machine-learning, protein-structure, article]
+tags: [genomics, article, AI]
 image: ./imgs/protein-language-models-cover.jpg
 ---
 

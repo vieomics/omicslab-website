@@ -3,7 +3,7 @@ slug: ngs-platforms-comparison
 title: "Comparing sequencing platforms: Illumina, Nanopore and MGI by study design"
 description: "Read length, error mode, throughput and cost structure separate the three main platform families. A comparison framed around the questions each design has to answer."
 authors: [vieomics]
-tags: [sequencing-platforms, article]
+tags: [sequencing, article]
 image: ./imgs/ngs-platforms-comparison-cover.jpg
 ---
 

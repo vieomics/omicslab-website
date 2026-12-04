@@ -2,7 +2,7 @@
 slug: variant-effect-prediction
 title: "Computational variant-effect prediction: scores are not evidence"
 description: "Missense predictors such as REVEL, CADD and AlphaMissense produce scores, not conclusions. This post covers what they estimate, how thresholds are calibrated, and why a score supports a classification rather than making one."
-tags: [variant-interpretation, variant-effect-prediction, clinical-genomics, article]
+tags: [variant-calling, clinical-genomics, article, AI]
 authors: [vieomics]
 image: ./imgs/variant-effect-prediction-cover.jpg
 ---

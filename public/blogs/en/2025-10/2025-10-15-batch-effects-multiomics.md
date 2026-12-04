@@ -3,7 +3,7 @@ slug: batch-effects-multiomics
 title: "Batch effects across omics layers"
 description: "In a multi-omics study every layer carries its own batches: instrument runs, reagent lots, sequencing lanes. A short guide to what a batch is in each layer, why integration can amplify them, and which corrections hold up."
 authors: [vieomics]
-tags: [multi-omics, batch-effects, article]
+tags: [genomics, statistics, article]
 image: ./imgs/batch-effects-multiomics-cover.jpg
 ---
 

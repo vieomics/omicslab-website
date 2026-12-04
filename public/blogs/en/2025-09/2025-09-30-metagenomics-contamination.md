@@ -2,7 +2,7 @@
 slug: metagenomics-contamination
 title: "Contamination and negative controls in low-biomass metagenomics"
 description: "When the sample carries little DNA, reagents and the laboratory can contribute more sequence than the community. This post describes where contamination enters, which controls we run, and how we report a profile after removal."
-tags: [metagenomics, contamination, article]
+tags: [metagenomics, sequencing, article]
 authors: [vieomics]
 image: ./imgs/metagenomics-contamination-cover.jpg
 ---

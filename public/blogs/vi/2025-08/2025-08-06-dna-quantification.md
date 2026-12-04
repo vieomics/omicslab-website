@@ -2,7 +2,7 @@
 slug: dna-quantification
 title: "Định lượng DNA: fluorometry và spectrophotometry"
 description: "Ước lượng nồng độ DNA dựa trên độ hấp thụ và dựa trên chất nhuộm huỳnh quang hiếm khi trùng khớp hoàn toàn. Bài viết mô tả mỗi phương pháp đo gì, hai kết quả lệch nhau ở đâu và cách lựa chọn ảnh hưởng đến chuẩn bị thư viện."
-tags: [sample-quality, nucleic-acid-quantification, article]
+tags: [sequencing, article]
 authors: [vieomics]
 image: ./imgs/dna-quantification-cover.jpg
 ---

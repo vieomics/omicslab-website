@@ -3,7 +3,7 @@ slug: variant-annotation-vep-snpeff
 title: "Chú giải biến thể với VEP và SnpEff: hệ quả, mặc định và giới hạn của dự đoán"
 description: "Chú giải biến thể chuyển một VCF thành hệ quả và mã định danh gene như thế nào, VEP và SnpEff khác nhau ở đâu theo mặc định, và vì sao hệ quả dự đoán không phải là đo lường."
 authors: [vieomics]
-tags: [variant-calling, annotation, vep, snpeff, article]
+tags: [variant-calling, genome-assembly, article]
 image: ./imgs/variant-annotation-vep-snpeff-cover.jpg
 ---
 

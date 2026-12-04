@@ -3,7 +3,7 @@ slug: multiple-testing-correction
 title: "Kiểm định đa giả thuyết trong genomics: FDR và những giả định"
 description: "Một nghiên cứu genomics kiểm định hàng nghìn đặc trưng cùng lúc. Kiểm soát tỷ lệ phát hiện sai không phải một thủ tục duy nhất mà là một tập giả định về phụ thuộc, và các giả định đó quyết định ý nghĩa của một q-value."
 authors: [vieomics]
-tags: [statistics, multiple-testing, article]
+tags: [statistics, article]
 image: ./imgs/multiple-testing-correction-cover.jpg
 ---
 

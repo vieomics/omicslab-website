@@ -3,7 +3,7 @@ slug: duplication-rate
 title: "Duplicate reads: what the duplication rate measures and when to act"
 description: "Where duplicate reads come from, what the duplication rate can and cannot tell you about a library, and when marking or removing duplicates changes results."
 authors: [vieomics]
-tags: [duplicates, sequencing-qc, read-qc, article]
+tags: [sequencing, article]
 image: ./imgs/duplication-rate-cover.jpg
 ---
 

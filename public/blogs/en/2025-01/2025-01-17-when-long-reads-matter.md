@@ -3,7 +3,7 @@ slug: when-long-reads-matter
 title: "When long reads are worth the cost"
 description: "Long reads resolve repeats, structural variants and full-length transcripts that short reads leave ambiguous. Whether the gain justifies the cost depends on the genome, the question and the analysis budget."
 authors: [vieomics]
-tags: [long-read-sequencing, article]
+tags: [sequencing, article]
 image: ./imgs/when-long-reads-matter-cover.jpg
 ---
 

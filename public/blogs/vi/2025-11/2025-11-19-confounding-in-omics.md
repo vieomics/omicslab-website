@@ -3,7 +3,7 @@ slug: confounding-in-omics
 title: "Nhiễu trong nghiên cứu omics: phát hiện và thiết kế"
 description: "Biến gây nhiễu đi theo cả nhóm đang so sánh lẫn kết quả. Trong dữ liệu omics, đó có thể là lô, địa điểm, trục tổ tiên hoặc dịch chuyển thành phần tế bào, và hiệu chỉnh chỉ tốt trong chừng mực thiết kế đã ghi lại được biến đó."
 authors: [vieomics]
-tags: [statistics, confounding-in-omics, article]
+tags: [statistics, article]
 image: ./imgs/confounding-in-omics-cover.jpg
 ---
 

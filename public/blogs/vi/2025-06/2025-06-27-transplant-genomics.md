@@ -2,7 +2,7 @@
 slug: transplant-genomics
 title: "Genomics ghép tạng: cell-free DNA có nguồn gốc từ người hiến trong máu"
 description: "Chết tế bào ở cơ quan được ghép giải phóng các đoạn DNA của người hiến vào máu người nhận, và tỷ phần của chúng có thể đo được từ giải trình tự huyết tương. Bài viết giải thích phép đo, những gì các nghiên cứu đầu tiên báo cáo, và vì sao việc diễn giải được thực hiện một cách thận trọng."
-tags: [immunogenomics, transplant, article]
+tags: [clinical-genomics, article]
 authors: [vieomics]
 image: ./imgs/transplant-genomics-cover.jpg
 ---

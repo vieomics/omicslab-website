@@ -3,7 +3,7 @@ slug: chip-seq-basics
 title: "ChIP-seq: peaks, controls and artefacts"
 description: "How a ChIP-seq experiment turns antibody-pulled DNA into peaks, what the control samples are for, and which artefacts produce peaks that are not binding."
 authors: [vieomics]
-tags: [epigenetics, chip-seq, article]
+tags: [genomics, article]
 image: ./imgs/chip-seq-basics-cover.jpg
 ---
 

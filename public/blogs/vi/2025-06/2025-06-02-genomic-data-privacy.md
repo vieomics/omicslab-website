@@ -2,7 +2,7 @@
 slug: genomic-data-privacy
 title: "Quyền riêng tư của dữ liệu genome: điều gì định danh một người"
 description: "Dữ liệu genome là dữ liệu cá nhân ngay cả trước khi gắn tên vào đó. Bài viết điểm lại những thành phần của bộ dữ liệu có thể liên kết trình tự về về một cá nhân, các nghiên cứu tái định danh đã chứng minh điều gì, và định danh nào đáng chú ý nhất khi dữ liệu giải trình tự được chia sẻ."
-tags: [data-governance, genomic-privacy, article]
+tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/genomic-data-privacy-cover.jpg
 ---

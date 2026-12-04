@@ -3,7 +3,7 @@ slug: multi-omics-study-design
 title: "Designing a multi-omics study"
 description: "A multi-omics study is decided mostly at the design stage: which layers, on which samples, with what metadata and analysis plan. A short guide to the decisions that carry through everything downstream."
 authors: [vieomics]
-tags: [multi-omics, study-design, article]
+tags: [genomics, statistics, article]
 image: ./imgs/multi-omics-study-design-cover.jpg
 ---
 

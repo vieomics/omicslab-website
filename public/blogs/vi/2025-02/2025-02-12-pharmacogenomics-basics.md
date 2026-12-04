@@ -2,7 +2,7 @@
 slug: pharmacogenomics-basics
 title: "Dược di truyền: allele sao, diplotype và những gì báo cáo có thể nói"
 description: "Xét nghiệm dược di truyền đặt tên cho các haplotype của gene chuyển hóa thuốc, ghép chúng thành diplotype và suy ra kiểu hình dự kiến. Bài viết giải thích cách đặt tên, điểm hoạt tính phía sau và những giới hạn kỹ thuật mà báo cáo cần nêu."
-tags: [pharmacogenomics, clinical-genomics, variant-interpretation, article]
+tags: [clinical-genomics, variant-calling, article]
 authors: [vieomics]
 image: ./imgs/pharmacogenomics-basics-cover.jpg
 ---

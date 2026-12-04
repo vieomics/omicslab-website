@@ -2,7 +2,7 @@
 slug: variant-curation-workflow
 title: "A variant curation workflow with review gates"
 description: "Turning raw variant calls into a reportable classification involves annotation, evidence review and sign-off steps. This post describes a curation workflow with explicit review gates, and where that workflow tends to slow down."
-tags: [clinical-genomics, variant-interpretation, article]
+tags: [clinical-genomics, variant-calling, article]
 authors: [vieomics]
 image: ./imgs/variant-curation-workflow-cover.jpg
 ---

@@ -3,7 +3,7 @@ slug: multiqc-reporting
 title: "Đọc báo cáo MultiQC"
 description: "Một báo cáo MultiQC gom hàng chục biểu đồ QC từ nhiều công cụ vào một trang HTML. Biết biểu đồ nào cần xem trước — và biểu đồ nào chỉ có nghĩa khi so sánh — biến nó từ một đống biểu đồ thành bản tóm tắt dùng được."
 authors: [vieomics]
-tags: [sequencing, quality-control, article]
+tags: [sequencing, article]
 image: ./imgs/multiqc-reporting-cover.jpg
 ---
 
