@@ -208,7 +208,8 @@ const BlogList = ({ posts, allTags, dict, locale }: BlogListProps) => {
                   : "bg-[#e4e4e4] text-ink/75 hover:bg-[#d8d8d8] hover:text-ink"
               }`}
             >
-              {tag}
+              {tag}{" "}
+              <span className="text-ink/40">{tagCounts.get(tag) ?? 0}</span>
             </button>
           ))}
         </div>
