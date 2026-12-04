@@ -23,11 +23,19 @@ Coverage is the simplest signal: contigs whose depth differs consistently from t
 
 Database methods are more specific. MOB-suite's reconstruction step compares contigs with a curated set of complete plasmids and assigns each contig to a plasmid reconstruction or to the chromosome, reporting the closest match. PlasmidFinder searches for replicon sequences and assigns Inc groups where the database supports them. Both depend on the database version, and both report the best match rather than a certainty.
 
+![Four assemblies of the same Klebsiella pneumoniae isolate: the hybrid assembly keeps a circular chromosome and shows four plasmids as separate circles with their lengths, while SPAdes, HGAP and Canu output linear contigs, each row with a plasmid read-depth plot](./imgs/plasmid-replicons-and-depth.png)
+
+*Figure 1 — The same isolate assembled four ways. The hybrid assembly (top) keeps the chromosome circular and shows plasmids 1–4 as separate replicons with their lengths, while plasmids 5 and 6 stay incomplete because they share sequence; the SPAdes, HGAP and Canu assemblies below output linear contigs, and plasmid 3 is fragmented or missing. The plot at the right of each row is the coverage signal described above: plasmid depth sits at a different level from the chromosome instead of being averaged away. Figure 8 from [Unicycler: resolving bacterial genome assemblies from short and long sequencing reads](https://doi.org/10.1371/journal.pcbi.1005595), Wick et al., PLOS Computational Biology, CC BY 4.0; resized to 1600 px wide, otherwise unchanged.*
+
 ## Typing
 
 Plasmid typing has moved from replicon-only to a combination of markers. MOB-typer reports the replicon type, the relaxase type, the mating-pair formation system and, where found, the origin of transfer; together these place a plasmid in a MOB cluster and support a prediction of whether it is conjugative, mobilisable or non-mobilisable.
 
 That prediction is about machinery, not behaviour. A plasmid carrying a complete conjugation system can still be non-transferable in a given host, and a mobilisable plasmid needs a helper plasmid to move. Inc typing adds a labelling convention that is useful for surveillance and unreliable as a species-level statement, because the same replicon type occurs across hosts.
+
+![Circular map of plasmid R1: a large transfer (tra) region of green genes, the origin of transfer, and cargo genes such as blaTEM-1 and the mer operon elsewhere on the circle](./imgs/r1-plasmid-map.jpg)
+
+*Figure 2 — A map of the conjugative plasmid R1. The green `tra` genes of the transfer region cover most of the circle, `oriT` marks where transfer starts, and cargo such as `blaTEM-1` and the `mer` operon sits in other sectors — the replicon, transfer machinery and cargo a typing call is assembled from. It is a property of the plasmid, not of the host it was found in. Map by Katherine E L Cox and Joel F Schildbach, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Figure_1._Map_of_the_R1_Plasmid_isolated_by_Katherine_E_L_Cox_and_Joel_F_Schildbach.jpg), CC BY-SA 4.0.*
 
 ## What a plasmid call does not establish
 

@@ -33,6 +33,10 @@ Các tế bào từ một donor chia sẻ kiểu gen, cách xử lý và điều
 
 Cách sửa thực tế là gộp số đếm theo donor và loại tế bào thành profile pseudobulk, rồi kiểm định giữa các donor bằng phương pháp cho dữ liệu bulk hoặc mô hình hỗn hợp có donor là hiệu ứng ngẫu nhiên. Squair và cộng sự (2021) so sánh các chiến lược này và ghi nhận cách tiếp cận pseudobulk kiểm soát được phát hiện sai trong khi kiểm định ở mức tế bào thì không; số donor, chứ không phải số tế bào, quyết định năng lực thống kê.
 
+![Sơ đồ dựng pseudobulk: ma trận đếm của các tế bào trong từng donor được gộp thành một cột cho mỗi donor](./imgs/pseudobulk-schematic.png)
+
+*Hình 1 — Cách một profile pseudobulk được dựng: bên trái là hai điều kiện, mỗi điều kiện có vài replicate, với ma trận đếm thưa cho từng replicate; bên phải là số đếm được gộp theo replicate, nên số cột — chứ không phải số tế bào — trở thành cỡ mẫu. Ma trận thưa bên trái cũng cho thấy vì sao phần lớn ô là số 0. Panel a của Hình 2 từ [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2), Squair và cộng sự, Nature Communications, CC BY 4.0; cắt lấy panel a, các phần còn lại không đổi.*
+
 Một lỗi liên quan là so sánh tỉ lệ loại tế bào mà không tính đến thành phần. Nếu một điều trị làm giảm một quần thể, mọi tỉ lệ khác đều tăng, và một dịch chuyển thành phần có thể bị báo cáo như sự mở rộng của loại ổn định nhất.
 
 | Vấn đề | Biểu hiện | Cách kiểm tra | Còn lại sau hiệu chỉnh |

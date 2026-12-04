@@ -21,7 +21,15 @@ Read dài từ Oxford Nanopore hoặc PacBio dài từ vài nghìn đến vài c
 
 Chiến lược read ngắn trước dựng đồ thị từ các read chính xác, dùng read dài để gỡ vùng lặp và nối qua chúng, rồi hiệu chỉnh bằng read ngắn. Unicycler thực hiện thứ tự này cho bộ genome vi khuẩn và là cách chịu được độ phủ read dài thấp tốt nhất, vì đồ thị read ngắn đảm nhận phần cấu trúc.
 
+![Sơ đồ pipeline Unicycler: đồ thị lắp ráp read ngắn, gán số bản sao, bắc cầu bằng read ngắn và read dài, áp dụng cầu, gộp contig và hiệu chỉnh bằng read ngắn](./imgs/unicycler-pipeline.png)
+
+*Hình 1 — Thứ tự "ngắn trước" trong một bức tranh: SPAdes dựng đồ thị ban đầu (A), số bản sao được gán cho từng contig (B), các cầu từ read ngắn và read dài sau đó gỡ vùng lặp giữa các contig một bản (C–D), cầu được áp dụng theo thứ tự chất lượng giảm dần (E), các contig được gộp (F) và bản lắp ráp cuối được hiệu chỉnh bằng read ngắn (G). Read dài chỉ đảm nhận phần cấu trúc sau khi đồ thị read ngắn đã tồn tại. Hình 1 từ [Unicycler: resolving bacterial genome assemblies from short and long sequencing reads](https://doi.org/10.1371/journal.pcbi.1005595), Wick và cộng sự, PLOS Computational Biology, CC BY 4.0; thu nhỏ còn 1600 px chiều rộng, các phần còn lại không đổi.*
+
 Chiến lược read dài trước lắp ráp chỉ từ read dài — Flye là lựa chọn phổ biến — rồi hiệu chỉnh bằng read ngắn, ví dụ với Pilon hoặc Polypolish. Cách này đơn giản hơn, giữ được cấu trúc tầm xa mà đồ thị read ngắn có thể đã làm mất, và phụ thuộc vào độ phủ read dài đủ dày; với độ phủ mỏng, bản lắp ráp sẽ vỡ.
+
+![Biểu đồ đường thể hiện độ liên tục của bản lắp ráp theo độ phủ read dài: NGA50 tăng nhanh khi độ phủ read dài vượt khoảng 4×, với một panel gộp và mười hai bộ genome tham chiếu riêng](./imgs/hybrid-nga50-vs-long-read-depth.png)
+
+*Hình 2 — Độ liên tục (NGA50) của các bản lắp ráp lai đặt theo độ phủ read dài, lấy trung bình qua các độ dài read và độ chính xác read; panel trên gộp cả mười hai bộ genome tham chiếu, các panel bên dưới hiển thị từng bộ riêng. Dưới khoảng 4×, bản lắp ráp gần như đứng yên ở mức liên tục ban đầu, và các đường leo lên khi đủ độ phủ read dài — ý nghĩa của việc bản lắp ráp "dài trước" phụ thuộc vào độ phủ và vỡ ra khi độ phủ mỏng. Hình 5 từ [Unicycler: resolving bacterial genome assemblies from short and long sequencing reads](https://doi.org/10.1371/journal.pcbi.1005595), Wick và cộng sự, PLOS Computational Biology, CC BY 4.0; thu nhỏ còn 1600 px chiều rộng, các phần còn lại không đổi.*
 
 | Chiến lược | Thứ tự các bước | Phù hợp khi | Rủi ro chính |
 |---|---|---|---|

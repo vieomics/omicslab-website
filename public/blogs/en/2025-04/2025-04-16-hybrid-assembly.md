@@ -21,7 +21,15 @@ Long reads from Oxford Nanopore or PacBio are thousands to tens of thousands of 
 
 The short-read-first strategy builds a graph from the accurate reads, then uses long reads to resolve repeats and scaffold across them, and finally polishes with short reads. Unicycler implements this order for bacterial genomes and is the strategy that tolerates low long-read coverage best, because the short-read graph does the structural work.
 
+![Unicycler pipeline diagram: short-read assembly graph, copy-number assignment, short-read and long-read bridging, bridge application, contig merging and short-read polishing](./imgs/unicycler-pipeline.png)
+
+*Figure 1 — The short-read-first order in one picture: SPAdes builds the initial graph (A), copy numbers are assigned to contigs (B), short-read and long-read bridges then resolve the repeats between single-copy contigs (C–D), the bridges are applied in decreasing order of quality (E), the contigs are merged (F) and the finished assembly is polished with short reads (G). The long reads do the structural work only after the short-read graph exists. Figure 1 from [Unicycler: resolving bacterial genome assemblies from short and long sequencing reads](https://doi.org/10.1371/journal.pcbi.1005595), Wick et al., PLOS Computational Biology, CC BY 4.0; resized to 1600 px wide, otherwise unchanged.*
+
 The long-read-first strategy assembles from long reads alone — Flye is a common choice — and then polishes the result with short reads, for example with Pilon or Polypolish. It is simpler, keeps long-range structure that a short-read graph may have lost, and depends on having enough long-read depth; with thin coverage, the assembly fragments.
+
+![Line chart of assembly contiguity against long-read depth: NGA50 rises steeply once long-read depth passes about 4×, for a pooled panel and for twelve reference genomes separately](./imgs/hybrid-nga50-vs-long-read-depth.png)
+
+*Figure 2 — Contiguity (NGA50) of hybrid assemblies plotted against long-read depth, averaged across read lengths and read accuracies; the top panel pools all twelve reference genomes and the panels below show them individually. Below roughly 4× the assemblies stay close to the starting contiguity, and the curves climb once enough long-read depth is available — the sense in which a long-read-first assembly depends on depth and fragments when coverage is thin. Figure 5 from [Unicycler: resolving bacterial genome assemblies from short and long sequencing reads](https://doi.org/10.1371/journal.pcbi.1005595), Wick et al., PLOS Computational Biology, CC BY 4.0; resized to 1600 px wide, otherwise unchanged.*
 
 | Strategy | Order of steps | Works well when | Main risk |
 |---|---|---|---|

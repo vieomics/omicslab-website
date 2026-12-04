@@ -15,11 +15,19 @@ Nhãn loại tế bào là một khẳng định ngắn về danh tính của t�
 
 Phân cụm trả về các cộng đồng trên đồ thị, không trả về danh tính. Nhãn gắn cho một cụm khẳng định rằng các tế bào này chia sẻ một chương trình với một quần thể đã được đặt tên, thường được định nghĩa ở mô khác, loài khác hoặc phòng thí nghiệm khác. Khẳng định đó có một độ chi tiết: tế bào T, tế bào T CD4 và tế bào T CD4 memory là ba khẳng định khác nhau, và dữ liệu thường chỉ hỗ trợ khẳng định đầu.
 
+![UMAP của dữ liệu single-cell: tám cộng đồng tế bào nhiều màu, nhóm theo độ gần nhau trong embedding, không có tên hiển thị](./imgs/umap-clusters-nih-bioart.png)
+
+*Hình 1 — Một UMAP mà mỗi màu gộp các tế bào nằm gần nhau trong embedding. Màu tách các cộng đồng ra, nhưng chính bức tranh không mang tên nào — một nhãn như `tế bào T` được thêm vào sau đó, trên một góc nhìn như thế này. Sơ đồ: [Single Cell RNA Seq (NIH BioArt 767)](https://commons.wikimedia.org/wiki/File:Single_Cell_RNA_Seq_(NIH_BioArt_767).png), Ryan Kissinger / NIAID, Wikimedia Commons, public domain; thu nhỏ còn 1200 px chiều rộng, các phần còn lại không đổi.*
+
 Bộ phiên mã cũng biến thiên liên tục trong nhiều dòng tế bào. Một ranh giới cụm đặt ngang qua một dải trạng thái liên tục sẽ tạo ra hai nhãn trong khi sinh học bên dưới chỉ có một, và các marker tách chúng có thể là gene chu kỳ tế bào hay gene stress chứ không phải gene dòng tế bào.
 
 ## Chú giải dựa trên marker
 
 Chú giải dựa trên marker dựa vào những gene có biểu hiện tương đối đặc hiệu cho một quần thể. Dot plot của vài marker chuẩn tắc trên các cụm là góc nhìn đầu tiên thường dùng, và nó hữu ích hơn danh sách gene biểu hiện khác biệt hàng đầu vì cho thấy cả tỉ lệ tế bào biểu hiện lẫn mức trung bình.
+
+![Dot plot các gene marker trên ba cụm: kích thước chấm cho thấy tỉ lệ tế bào biểu hiện gene, màu cho thấy mức biểu hiện trung bình](./imgs/marker-dot-plot.png)
+
+*Hình 2 — Một dot plot marker: hàng là cụm, cột là gene marker, kích thước chấm là tỉ lệ tế bào trong cụm biểu hiện gene và màu là mức biểu hiện trung bình, nên cả hai nửa của khẳng định đều nhìn thấy cùng lúc. Ví dụ lấy từ một bộ dữ liệu phát triển (progenitor neuromesodermal ở gà và chuột), không phải một atlas miễn dịch. Panel D và N của Hình 3 từ [Dynamics of primitive streak regression controls the fate of neuromesodermal progenitors in the chicken embryo](https://elifesciences.org/articles/64819), Guillot, Djeffal, Michaut, Rabe và Pourquié, eLife, CC BY 4.0; cắt lấy hai panel dot plot cùng chú giải, thu nhỏ còn 1600 px chiều rộng.*
 
 Marker đơn lẻ là bằng chứng yếu. *PTPRC* đánh dấu bạch cầu nhưng không đánh dấu phân nhóm, *EPCAM* đánh dấu tế bào biểu mô nhưng mất ở một số khối u, và *COL1A1* đánh dấu nguyên bào sợi nhưng cũng xuất hiện ở tế bào đệm hoạt hóa có nguồn gốc khác. Chúng tôi yêu cầu một tổ hợp marker dương tính, sự vắng mặt của marker cho quần thể cạnh tranh, và tính nhất quán giữa các donor trước khi chấp nhận một nhãn. Cụm dương tính với hai chương trình dòng tế bào nhiều khả năng là doublet hoặc vùng lân cận hỗn hợp hơn là một thể lai mới.
 

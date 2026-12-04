@@ -15,11 +15,19 @@ A cell-type label is a short claim about a cell's identity, inferred from a tran
 
 Clustering returns communities in a graph; it does not return identities. The label attached to a cluster asserts that these cells share a programme with a named population, usually one defined in another tissue, another species or another laboratory. That assertion has a granularity: T cell, CD4 T cell and CD4 memory T cell are three different claims, and the data often support only the first.
 
+![UMAP of single-cell data: eight coloured communities of cells, grouped by proximity in the embedding, with no names shown](./imgs/umap-clusters-nih-bioart.png)
+
+*Figure 1 — A UMAP in which each colour groups cells that land close together in the embedding. The colours separate the communities, but the picture itself carries no names — a label such as `T cell` is added afterwards, on top of a view like this one. Diagram: [Single Cell RNA Seq (NIH BioArt 767)](https://commons.wikimedia.org/wiki/File:Single_Cell_RNA_Seq_(NIH_BioArt_767).png), Ryan Kissinger / NIAID, Wikimedia Commons, public domain; resized to 1200 px wide, otherwise unchanged.*
+
 The transcriptome also varies continuously within many lineages. A cluster boundary placed through a continuum of states will produce two labels where the underlying biology has one, and the markers that separate them may be cell-cycle or stress genes rather than lineage genes.
 
 ## Marker-based annotation
 
 Marker-based annotation rests on genes whose expression is reasonably specific to a population. A dot plot of a few canonical markers across clusters is the usual first view, and it is more informative than a list of top differentially expressed genes because it shows both the fraction of cells expressing and the mean level.
+
+![Dot plot of marker genes across three clusters: dot size shows the fraction of cells expressing the gene, colour shows the mean expression level](./imgs/marker-dot-plot.png)
+
+*Figure 2 — A marker dot plot: rows are clusters, columns are marker genes, dot size is the fraction of cells in the cluster that express the gene and colour is the mean expression level, so both halves of the claim are visible at once. The example is a developmental dataset (neuromesodermal progenitors in chicken and mouse), not an immune atlas. Panels D and N of Figure 3 from [Dynamics of primitive streak regression controls the fate of neuromesodermal progenitors in the chicken embryo](https://elifesciences.org/articles/64819), Guillot, Djeffal, Michaut, Rabe and Pourquié, eLife, CC BY 4.0; cropped to the two dot-plot panels and their legend, resized to 1600 px wide.*
 
 Single markers are weak evidence. *PTPRC* marks leukocytes but not their subsets, *EPCAM* marks epithelial cells but is lost in some tumours, and *COL1A1* marks fibroblasts but also appears in activated stromal cells of other origins. We require a combination of positive markers, the absence of markers for competing populations, and consistency across donors before accepting a label. A cluster positive for two lineage programmes is more likely a doublet or a mixed neighbourhood than a novel hybrid.
 

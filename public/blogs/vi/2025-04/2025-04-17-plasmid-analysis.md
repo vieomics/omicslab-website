@@ -23,11 +23,19 @@ Khó khăn thứ hai là trình tự lặp. Yếu tố chèn có mặt ở cả 
 
 Các phương pháp dựa trên cơ sở dữ liệu đặc hiệu hơn. Bước tái dựng của MOB-suite so contig với một tập plasmid hoàn chỉnh đã kiểm duyệt, gán mỗi contig vào một plasmid tái dựng hoặc vào nhiễm sắc thể, và báo kết quả gần nhất. PlasmidFinder tìm trình tự replicon và gán nhóm Inc khi cơ sở dữ liệu hỗ trợ. Cả hai đều phụ thuộc phiên bản cơ sở dữ liệu và đều báo kết quả khớp tốt nhất, không phải một điều chắc chắn.
 
+![Bốn bản lắp ráp của cùng một chủng Klebsiella pneumoniae: bản lai giữ nhiễm sắc thể tròn và cho thấy bốn plasmid là vòng riêng kèm độ dài, còn SPAdes, HGAP và Canu xuất contig thẳng, mỗi hàng có một biểu đồ độ phủ của plasmid](./imgs/plasmid-replicons-and-depth.png)
+
+*Hình 1 — Cùng một chủng phân lập được lắp ráp bốn cách. Bản lai (Unicycler, phía trên) giữ nhiễm sắc thể tròn và cho thấy plasmid 1–4 là các replicon riêng với độ dài của chúng, trong khi plasmid 5 và 6 chưa hoàn chỉnh vì có trình tự dùng chung; các bản SPAdes, HGAP và Canu phía dưới xuất contig thẳng, và plasmid 3 bị vỡ hoặc thiếu. Biểu đồ ở bên phải mỗi hàng chính là tín hiệu độ phủ nói ở trên: độ phủ của plasmid nằm ở mức khác nhiễm sắc thể thay vì bị lấy trung bình. Hình 8 từ [Unicycler: resolving bacterial genome assemblies from short and long sequencing reads](https://doi.org/10.1371/journal.pcbi.1005595), Wick và cộng sự, PLOS Computational Biology, CC BY 4.0; thu nhỏ còn 1600 px chiều rộng, các phần còn lại không đổi.*
+
 ## Định kiểu
 
 Định kiểu plasmid đã chuyển từ chỉ dựa vào replicon sang tổ hợp nhiều dấu hiệu. MOB-typer báo kiểu replicon, kiểu relaxase, hệ hình thành cặp giao phối và, khi tìm thấy, điểm khởi đầu chuyển; các dấu hiệu này đặt plasmid vào một cụm MOB và hỗ trợ dự đoán liệu nó có khả năng tiếp hợp, chỉ có thể được huy động, hay không thể huy động.
 
 Dự đoán đó nói về bộ máy, không nói về hành vi. Một plasmid mang hệ tiếp hợp đầy đủ vẫn có thể không truyền được trong một vật chủ nhất định, và plasmid chỉ được huy động cần plasmid trợ giúp để di chuyển. Định kiểu Inc thêm một quy ước đặt tên hữu ích cho giám sát và không đáng tin như một phát biểu ở mức loài, vì cùng một kiểu replicon có thể gặp ở nhiều vật chủ.
+
+![Bản đồ tròn plasmid R1: một vùng giao phối (tra) lớn gồm các gene màu xanh, điểm khởi đầu chuyển, và các gene hàng hóa như blaTEM-1 cùng operon mer ở những sector khác trên vòng tròn](./imgs/r1-plasmid-map.jpg)
+
+*Hình 2 — Bản đồ của plasmid tiếp hợp R1. Các gene `tra` màu xanh của vùng giao phối phủ phần lớn vòng tròn, `oriT` đánh dấu chỗ bắt đầu chuyển, và hàng hóa như `blaTEM-1` cùng operon `mer` nằm ở những sector khác — đúng replicon, bộ máy chuyển và hàng hóa mà một kết luận định kiểu được ghép lại. Đó là tính chất của plasmid, không phải của vật chủ mà nó được tìm thấy. Bản đồ của Katherine E L Cox và Joel F Schildbach, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Figure_1._Map_of_the_R1_Plasmid_isolated_by_Katherine_E_L_Cox_and_Joel_F_Schildbach.jpg), CC BY-SA 4.0.*
 
 ## Một kết luận plasmid không xác lập được gì
 

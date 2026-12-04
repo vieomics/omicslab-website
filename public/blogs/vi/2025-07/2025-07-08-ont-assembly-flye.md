@@ -28,6 +28,10 @@ Flye dựng graph từ overlap, đơn giản hóa rồi xuất contig [1]. Với
 - **Độ dài read.** Một lượt chạy nhiều mảnh ngắn sẽ hành xử gần với thư viện short-read hơn là độ dài danh nghĩa gợi ý.
 - **Kiểm định.** Độ hoàn chỉnh, N50 ([N50 mô tả điều gì](/blogs/n50-and-assembly-metrics)) và số contig phải được báo cáo cùng phiên bản công cụ.
 
+![Short-read được ánh xạ phía trên một bản lắp ráp từ read dài, lỗi nằm trong một trong hai bản sao vùng lặp bị bỏ không phủ khi mỗi read chỉ được đặt ở một vị trí tốt nhất](./imgs/polishing-read-alignments.png)
+
+*Hình 1 — Short-read được ánh xạ vào một bản lắp ráp từ read dài: dòng trình tự chạy dọc phía dưới với ba lỗi được tô sáng, và hai ngoặc vuông đánh dấu hai bản sao của cùng một vùng lặp. Với mỗi read một ánh xạ (A), lỗi nằm trong vùng lặp không có độ phủ vì read dồn về bản không lỗi; với mọi ánh xạ của mỗi read (B), mọi lỗi đều được phủ. Vì vậy việc polish bản lắp ráp Nanopore cần cách ánh xạ biết đến vùng lặp, còn việc tự gỡ vùng lặp đó cần một read đủ dài để băng qua. Hình 1 từ [Polypolish: short-read polishing of long-read bacterial genome assemblies](https://doi.org/10.1371/journal.pcbi.1009802), Wick & Holt, PLOS Computational Biology, CC BY 4.0; thu nhỏ còn 1600 px chiều rộng, các phần còn lại không đổi.*
+
 ## Khi nào nên dùng
 
 Lắp ráp long-read phù hợp khi câu hỏi phụ thuộc vào cấu trúc: hệ gen vi khuẩn đóng, plasmid, vùng lặp mở rộng, hoặc những đoạn short-read làm sập. Nó không phù hợp cho một phép kiểm tra loài nhanh, nơi marker hoặc bộ phân loại read-based rẻ hơn.

@@ -17,6 +17,10 @@ Công cụ dự đoán ab initio hỏi liệu một đoạn trình tự có gi�
 
 Tính lặp còn làm hỏng bản lắp ráp trước khi chú giải bắt đầu. Các bản gần giống nhau bị gộp thành một, nên một gene nằm trong vùng lặp có thể chỉ còn một bản thay vì nhiều bản, hoặc bị cắt ngắn tại mối nối. Che lấp không sửa được điều đó; nó chỉ ngăn công cụ dự đoán xây tiếp trên nền sai.
 
+![Sơ đồ một transposon mang LTR: gene cho transposition nằm giữa hai đầu cuối dài lặp lại](./imgs/retrotransposon-schematic.jpg)
+
+*Hình 1 — Một transposon mang LTR: phần trình tự mã hóa cho việc transposition nằm giữa hai đầu cuối dài lặp lại (LTR). Chính phần mã hóa đó — transposase, reverse transcriptase và những enzym tương tự — mà công cụ dự đoán ab initio đọc thành gene, và những bản sao ở nhiều mức thoái hóa là thứ việc che lấp lấy ra khỏi tập gene. Sơ đồ retrotransposon của Sogeking, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Retrotransposon.jpg), public domain.*
+
 ## Che lấp cứng và che lấp mềm
 
 Che lấp cứng thay vị trí lặp bằng `N`. Trình tự biến mất khỏi tầm nhìn của mọi công cụ phía sau, rõ ràng và không thể hoàn tác.
@@ -28,6 +32,10 @@ Che lấp mềm giữ nguyên base và viết chúng bằng chữ thường. Cô
 RepeatMasker so bộ genome với một thư viện trình tự lặp đồng thuận. Dfam cung cấp mô hình đã kiểm duyệt và là nguồn mặc định của nhiều quy trình; Repbase từng là bộ sưu tập tham chiếu trong thời gian dài nhưng không còn được phân phối tự do, điều này ảnh hưởng đến khả năng tái lập. RepeatModeler2 xây thư viện de novo từ chính bộ genome và thường được dùng kèm một tập đã kiểm duyệt.
 
 Với thực vật và các bộ genome giàu trình tự lặp, EDTA kết hợp nhiều bộ phát hiện cấu trúc rồi lọc kết quả. Với vi khuẩn, bài toán hẹp hơn: yếu tố chèn, operon rRNA và vùng phức tạp thấp. ISfinder là bộ sưu tập tham chiếu cho yếu tố chèn, còn rRNA và tRNA nên do công cụ dự đoán chuyên dụng xử lý thay vì một thư viện lặp.
+
+![Sơ đồ một yếu tố chèn của vi khuẩn: vùng gene cho transposition ở giữa bị hai đầu ngược chiều bao](./imgs/insertion-sequence-schematic.jpg)
+
+*Hình 2 — Một insertion sequence của vi khuẩn: gene cho việc transposition nằm giữa hai đoạn lặp ngược chiều. Cấu trúc đó khiến thư viện như ISfinder nhận ra được phần tử, và cũng là lý do một bản sao không được che có thể di chuyển giữa plasmid và nhiễm sắc thể rồi để lại mảnh trong phần chú giải. Sơ đồ insertion sequence của Sogeking, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Insertion_sequence.jpg), public domain.*
 
 ## Cái giá của che lấp quá nhiều
 

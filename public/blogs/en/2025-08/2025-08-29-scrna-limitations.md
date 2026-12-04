@@ -33,6 +33,10 @@ Cells from one donor share that donor's genotype, treatment and handling. Treati
 
 The practical fix is to aggregate counts per donor and cell type into pseudobulk profiles, then test across donors with a bulk method or a mixed model that includes donor as a random effect. Squair et al. (2021) compared these strategies and found that pseudobulk approaches controlled false discoveries where cell-level tests did not; the number of donors, not the number of cells, sets the power.
 
+![Schematic of pseudobulk construction: sparse count matrices for the cells of each replicate are aggregated into one column per replicate](./imgs/pseudobulk-schematic.png)
+
+*Figure 1 — How a pseudobulk profile is built: on the left, two conditions with several replicates each and a sparse count matrix per replicate; on the right, counts aggregated per replicate, so the number of columns — not the number of cells — becomes the sample size. The sparse matrices on the left also show why most entries in the matrix are zeros. Panel a of Figure 2 from [Confronting false discoveries in single-cell differential expression](https://doi.org/10.1038/s41467-021-25960-2), Squair et al., Nature Communications, CC BY 4.0; cropped to panel a, otherwise unchanged.*
+
 A related error is comparing cell-type proportions without accounting for composition. If a treatment reduces one population, every other proportion rises, and a compositional shift can be reported as an expansion of whichever type was most stable.
 
 | Problem | How it appears | Detection | What remains after correction |

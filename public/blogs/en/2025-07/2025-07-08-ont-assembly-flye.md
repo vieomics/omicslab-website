@@ -28,6 +28,10 @@ Flye builds an assembly graph from overlaps, simplifies it, and outputs contigs 
 - **Read length.** A run with many short fragments behaves closer to a short-read library than the read length suggests.
 - **QC.** Completeness, contiguity (N50, [what it describes](/en/blogs/n50-and-assembly-metrics)) and the number of contigs should be reported with the assembly, together with the tool versions.
 
+![Short reads aligned above a long-read assembly, with the error inside one of two repeat copies left uncovered when each read is placed at a single best location](./imgs/polishing-read-alignments.png)
+
+*Figure 1 — Short reads aligned to a long-read assembly: the assembly sequence runs along the bottom with its three errors highlighted, and the brackets mark two copies of the same repeat. With one alignment per read (A) the error inside the repeat has no coverage, because reads pile up on the error-free copy; with all alignments per read (B) every error is covered. Polishing a Nanopore assembly therefore needs repeat-aware alignments, and resolving that repeat in the first place needs a read long enough to span it. Figure 1 from [Polypolish: short-read polishing of long-read bacterial genome assemblies](https://doi.org/10.1371/journal.pcbi.1009802), Wick & Holt, PLOS Computational Biology, CC BY 4.0; resized to 1600 px wide, otherwise unchanged.*
+
 ## Where it fits
 
 Long-read assembly is the right tool when the question depends on structure: closed bacterial genomes, plasmids, repeat expansions, or regions that short reads collapse. It is a poor fit for a quick species check, where a marker or a read-based classifier is cheaper.

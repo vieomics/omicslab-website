@@ -17,6 +17,10 @@ An ab initio predictor asks whether a stretch of sequence looks like a protein-c
 
 Repetition also damages the assembly before annotation begins. Copies that are nearly identical collapse into one, so a gene inside a repeat may be present once instead of many times, or truncated at the join. Masking does not repair that; it only stops the predictor from building on it.
 
+![Schematic of an LTR transposon: genes for transposition between two long terminal repeats](./imgs/retrotransposon-schematic.jpg)
+
+*Figure 1 — An LTR transposon: the coding region for transposition sits between two long terminal repeats. That coding region — transposase, reverse transcriptase and their relatives — is what an ab initio predictor reads as a gene, and copies in various states of decay are what masking takes out of the gene set. Schematic of a retrotransposon by Sogeking, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Retrotransposon.jpg), public domain.*
+
 ## Hard masking and soft masking
 
 Hard masking replaces repeat positions with `N`. The sequence is gone from the view of every downstream tool, which is unambiguous and irreversible.
@@ -28,6 +32,10 @@ Soft masking leaves the bases in place and writes them in lowercase. Predictors 
 RepeatMasker screens a genome against a library of consensus repeats. Dfam provides curated models and is the default source for many workflows; Repbase was long the reference collection but is no longer freely redistributed, which matters for reproducibility. RepeatModeler2 builds a library de novo from the genome itself and is usually combined with a curated set.
 
 For plants and other repeat-rich genomes, EDTA combines several structural detectors and filters the output. For bacteria the problem is narrower: insertion sequences, rRNA operons and low-complexity regions. ISfinder is the reference collection for insertion sequences, and rRNA and tRNA are better handled by dedicated predictors than by a repeat library.
+
+![Schematic of a bacterial insertion sequence: a central region of genes for transposition flanked by two inverted repeats](./imgs/insertion-sequence-schematic.jpg)
+
+*Figure 2 — A bacterial insertion sequence: the genes for transposition sit between two inverted repeats. That layout is what lets a library such as ISfinder recognise the element, and it is also why an unmasked copy can move between plasmid and chromosome and leave fragments behind in the annotation. Schematic of an insertion sequence by Sogeking, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Insertion_sequence.jpg), public domain.*
 
 ## The cost of masking too much
 
