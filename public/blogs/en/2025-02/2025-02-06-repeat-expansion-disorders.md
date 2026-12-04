@@ -17,6 +17,10 @@ A repeat expansion disorder arises when a tandem repeat — often a three-base m
 
 Short reads are typically 100–150 base pairs, comparable to the repeat lengths that matter clinically. When a repeat is longer than a read, no read spans the whole allele; when it is longer than a read pair, the reads that do align pile up inside the repeat or fail to align at all. Polymerase stutter during sequencing adds errors that make exact repeat counting unreliable, and in GC-rich repeats such as the fragile X CGG tract, reads often do not cover the region adequately to begin with.
 
+![Repeat-primed PCR and Southern blot for repeat expansions](./imgs/repeat-expansion-diagnostics.jpg)
+
+*Figure 1 — How repeat expansions are sized without short reads: repeat-primed PCR produces a characteristic ladder of fragments whose length increases with the expansion, while Southern blot resolves very large alleles. From [Chintalaphani et al. (2021)](https://doi.org/10.1186/s40478-021-01201-x), *Acta Neuropathologica Communications*, CC BY 4.0 (Fig. 3).*
+
 ## What sequence-graph pipelines recover
 
 Current short-read methods model the problem rather than fight it. ExpansionHunter, published in 2019, represents each repeat locus as a graph in which reads align against the possible paths — flanking, in-repeat and spanning — and infers allele sizes from the distribution of these read types (Dolzhenko et al., 2019). In validation work, this approach recovered normal alleles and moderate expansions reliably, and flagged very large expansions as out-of-range rather than mis-sizing them.
@@ -26,6 +30,10 @@ The size limit follows from the strategy: an allele is precisely counted only wh
 ## Where short reads still fall short
 
 Three blind spots recur in the literature. First, GC-rich and methylation-sensitive loci — fragile X syndrome being the standard example — are poorly covered by standard short-read pipelines, and methylation status, which is part of the clinical classification there, is not captured at all. Second, somatic mosaicism is the rule rather than the exception in many expansion disorders: repeat lengths differ between tissues and across a person's lifetime, so a blood-derived genome may not represent the tissue a clinician cares about. Third, very large expansions can sit out of range of both short reads and some long-read protocols, in which case targeted PCR-based methods remain the standard.
+
+![Short-read, Oxford Nanopore and PacBio sequencing of a repeat tract](./imgs/repeat-expansion-short-vs-long-reads.jpg)
+
+*Figure 2 — The same repeat locus seen three ways: short reads stop at the repeat or pile up inside it, while Oxford Nanopore and PacBio reads cross the entire tract and carry the repeat length in one molecule. From [Chintalaphani et al. (2021)](https://doi.org/10.1186/s40478-021-01201-x), *Acta Neuropathologica Communications*, CC BY 4.0 (Fig. 4).*
 
 | Disorder | Repeat motif | Typical pathogenic range | Short-read WGS performance |
 |---|---|---|---|
@@ -50,3 +58,4 @@ The practical rule reported across methods papers is that short-read whole-genom
 - Mirkin (2007), *Nature* — [doi:10.1038/nature05987](https://doi.org/10.1038/nature05987)
 - Majounie et al. (2012), *The Lancet Neurology* — [doi:10.1016/S1474-4422(12)70043-1](https://doi.org/10.1016/S1474-4422(12)70043-1)
 - Dolzhenko et al. (2019), *Bioinformatics* — [doi:10.1093/bioinformatics/btz431](https://doi.org/10.1093/bioinformatics/btz431)
+- Chintalaphani, S. R., Pineda, S. S., Houlden, H. et al. (2021). An update on the neurological short tandem repeat expansion disorders and the emergence of long-read sequencing diagnostics. *Acta Neuropathologica Communications*, 9, 98. [doi:10.1186/s40478-021-01201-x](https://doi.org/10.1186/s40478-021-01201-x)

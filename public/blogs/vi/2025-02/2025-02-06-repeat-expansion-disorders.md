@@ -17,6 +17,10 @@ Một rối loạn giãn nở lặp lại xuất hiện khi một trình tự l�
 
 Reads ngắn thường dài 100–150 cặp base, tương đương các độ dài lặp lại có ý nghĩa lâm sàng. Khi đoạn lặp dài hơn một read, không read nào phủ trọn allele; khi dài hơn một cặp read, các read căn chỉnh được dồn vào trong đoạn lặp hoặc không căn chỉnh. Lỗi stutter của polymerase trong giải trình tự làm đếm chính xác số lặp trở nên kém tin cậy, và với các đoạn lặp giàu GC như trình tự CGG ở X mong manh, reads thường không phủ đủ vùng này ngay từ đầu.
 
+![Repeat-primed PCR và Southern blot cho giãn nở lặp lại](./imgs/repeat-expansion-diagnostics.jpg)
+
+*Hình 1 — Cách đo giãn nở lặp lại mà không cần reads ngắn: repeat-primed PCR tạo thang fragment có chiều dài tăng theo mức giãn nở, còn Southern blot phân giải các allele rất lớn. Từ [Chintalaphani và cộng sự (2021)](https://doi.org/10.1186/s40478-021-01201-x), *Acta Neuropathologica Communications*, CC BY 4.0 (Hình 3).*
+
 ## Pipeline đồ thị trình tự thu hồi được gì
 
 Các phương pháp short-read hiện đại mô hình hóa vấn đề thay vì đối đầu. ExpansionHunter, công bố năm 2019, biểu diễn mỗi vị trí lặp lại như một đồ thị mà reads căn chỉnh vào các đường đi khả dĩ — flanking, in-repeat và spanning — và suy ra size allele từ phân bố các kiểu read này (Dolzhenko và cộng sự, 2019). Trong các nghiên cứu xác nhận, cách tiếp cận này thu hồi ổn định allele bình thường và giãn nở vừa phải, và gắn cờ các giãn nở rất lớn là vượt ngưỡng thay vì đo sai.
@@ -26,6 +30,10 @@ Giới hạn kích thước theo từ chiến lược: một allele chỉ đư�
 ## Nơi reads ngắn vẫn chưa đủ
 
 Ba điểm mù lặp lại trong nghiên cứu. Thứ nhất, các vị trí giàu GC và nhạy với methyl hóa — hội chứng X mong manh là ví dụ chuẩn — được phủ kém bởi pipeline short-read tiêu chuẩn, và trạng thái methyl hóa, một phần của phân loại lâm sàng ở đó, hoàn toàn không được thu. Thứ hai, thể khảm somatic là quy tắc chứ không phải ngoại lệ trong nhiều rối loạn giãn nở: độ dài lặp khác nhau giữa các mô và theo thời gian, nên một hệ gen từ máu có thể không đại diện cho mô mà bác sĩ quan tâm. Thứ ba, các giãn nở rất lớn có thể vượt cả reads ngắn lẫn một số giao thức long-read, khi đó phương pháp PCR có đích vẫn là chuẩn.
+
+![Giải trình tự reads ngắn, Oxford Nanopore và PacBio trên một đoạn lặp](./imgs/repeat-expansion-short-vs-long-reads.jpg)
+
+*Hình 2 — Cùng một vị trí lặp nhìn theo ba cách: reads ngắn dừng ở đoạn lặp hoặc dồn vào trong, còn reads Oxford Nanopore và PacBio băng qua toàn bộ đoạn lặp và mang chiều dài trong một phân tử. Từ [Chintalaphani và cộng sự (2021)](https://doi.org/10.1186/s40478-021-01201-x), *Acta Neuropathologica Communications*, CC BY 4.0 (Hình 4).*
 
 | Bệnh | Motif lặp | Khoảng gây bệnh thường gặp | Hiệu năng WGS short-read |
 |---|---|---|---|
@@ -50,3 +58,4 @@ Quy tắc thực tế được nêu trong các bài phương pháp là giải tr
 - Mirkin (2007), *Nature* — [doi:10.1038/nature05987](https://doi.org/10.1038/nature05987)
 - Majounie và cộng sự (2012), *The Lancet Neurology* — [doi:10.1016/S1474-4422(12)70043-1](https://doi.org/10.1016/S1474-4422(12)70043-1)
 - Dolzhenko và cộng sự (2019), *Bioinformatics* — [doi:10.1093/bioinformatics/btz431](https://doi.org/10.1093/bioinformatics/btz431)
+- Chintalaphani, S. R., Pineda, S. S., Houlden, H. và cộng sự (2021). An update on the neurological short tandem repeat expansion disorders and the emergence of long-read sequencing diagnostics. *Acta Neuropathologica Communications*, 9, 98. [doi:10.1186/s40478-021-01201-x](https://doi.org/10.1186/s40478-021-01201-x)
