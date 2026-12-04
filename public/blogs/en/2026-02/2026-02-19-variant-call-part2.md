@@ -1339,6 +1339,10 @@ The output is shown below. The same comparison can be repeated for the remaining
 Working with a workflow orchestrator is more tractable once the mechanisms behind it are understood: `template`, `container` and `configuration`.
 :::
 
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 1. **Nextflow documentation** — processes, channels, configuration and profiles: https://www.nextflow.io/docs/latest/

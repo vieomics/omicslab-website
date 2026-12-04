@@ -55,6 +55,10 @@ Where a variant matters clinically, the evidence that resolves it is usually fre
 **Have your own data?** Omicslab runs annotation and model-based analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline that combines calling with ACMG/AMP annotation and classification, across normal, tumour, tumour-only and FFPE samples. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 - Kircher M, Witten DM, Jain P, et al. (2014). A general framework for estimating the relative pathogenicity of human genetic variants. *Nature Genetics*, 46, 310–315. [doi:10.1038/ng.2892](https://doi.org/10.1038/ng.2892)

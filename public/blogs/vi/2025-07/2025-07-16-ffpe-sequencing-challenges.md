@@ -55,6 +55,8 @@ Khi có thể, dùng mẫu normal từ cùng khối hoặc lát cắt liền k�
 **Bạn có dữ liệu riêng?** Omicslab chạy các phân tích này trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
+`nf-variants` đóng gói phân tích này cho production trên mẫu normal/tumour ghép cặp, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP tích hợp. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 - Do & Dobrovic (2015), *Clinical Chemistry* — [doi:10.1373/clinchem.2014.223040](https://doi.org/10.1373/clinchem.2014.223040)

@@ -51,6 +51,8 @@ Annotation against these databases is routinely run through `nf-core/sarek` with
 **Building an interpretation workflow?** Omicslab runs annotation and review-ready reporting on private cohorts. [Contact us](/contact) to discuss the process.
 :::
 
+`nf-variants` is the Omicslab production pipeline that combines calling with ACMG/AMP annotation and classification, across normal, tumour, tumour-only and FFPE samples. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 1. Landrum MJ, Lee JM, Benson M, et al. (2018). ClinVar: improving access to variant interpretations and supporting evidence. *Nucleic Acids Research* 46:D1062–D1067. [doi:10.1093/nar/gkx1153](https://doi.org/10.1093/nar/gkx1153)

@@ -63,6 +63,8 @@ For clinical interpretation, a somatic call that informs a decision is normally 
 **Have your own data?** Omicslab runs these analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
+`nf-variants` packages this analysis for production across matched normal/tumour, tumour-only and FFPE samples, on Illumina, ONT and MGI, with ACMG/AMP annotation built in. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 - Cibulskis et al. (2013), *Nature Biotechnology* — [doi:10.1038/nbt.2514](https://doi.org/10.1038/nbt.2514)

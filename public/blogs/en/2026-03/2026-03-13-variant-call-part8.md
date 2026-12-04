@@ -239,6 +239,10 @@ The low recall (7.88%) reflects the limitations of short-read SV detection:
 - For clinical-grade SV detection, **long-read sequencing (PacBio HiFi, Oxford Nanopore)** is often required, or combining short-read callers with optical mapping technologies.
 :::
 
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 1. **Manta SV caller**

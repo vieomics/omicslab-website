@@ -541,6 +541,10 @@ CRAM is a pragmatic option for genomic data storage challenges:
 
 By implementing dual BAM/CRAM output, the pipeline keeps fast variant calling during active analysis and economical long-term archival. The savings figures depend on the tools, the data, and the storage service used, so they should be measured for each project.
 
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 - [CRAM Format Specification](https://samtools.github.io/hts-specs/CRAMv3.pdf) - GA4GH standard

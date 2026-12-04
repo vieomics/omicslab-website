@@ -54,6 +54,8 @@ For circulating tumour DNA the problem is sharper. Low-fraction variants overlap
 **Have your own data?** Omicslab runs these analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
+`nf-variants` packages this analysis for production across matched normal/tumour, tumour-only and FFPE samples, on Illumina, ONT and MGI, with ACMG/AMP annotation built in. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 - Sun et al. (2018), *PLOS Computational Biology* — [doi:10.1371/journal.pcbi.1005965](https://doi.org/10.1371/journal.pcbi.1005965)

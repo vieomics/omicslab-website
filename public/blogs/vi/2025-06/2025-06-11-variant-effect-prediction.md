@@ -55,6 +55,10 @@ Khi một biến thể có ý nghĩa lâm sàng, bằng chứng giải quyết n
 **Bạn có dữ liệu riêng?** Omicslab chạy chú giải và các phân tích dựa trên mô hình trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab kết hợp gọi biến thể với chú giải và phân loại ACMG/AMP, trên mẫu normal, tumour, tumour-only và FFPE. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 - Kircher M, Witten DM, Jain P, và cộng sự (2014). A general framework for estimating the relative pathogenicity of human genetic variants. *Nature Genetics*, 46, 310–315. [doi:10.1038/ng.2892](https://doi.org/10.1038/ng.2892)

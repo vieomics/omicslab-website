@@ -594,6 +594,10 @@ Thay đổi nhỏ về hiệu năng của workflow tối giản với FreeBayes:
 :::
 
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 1. **hap.py — công cụ benchmark biến thể germline từ short read**  

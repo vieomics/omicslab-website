@@ -476,6 +476,10 @@ The annotation workflow can be expanded to integrate additional clinical databas
 This foundation can be extended toward more comprehensive clinical genomics workflows while maintaining reproducibility and version control through containerization and infrastructure-as-code practices.
 :::
 
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 1. SnpEff — https://pcingola.github.io/SnpEff/
 2. Ensembl VEP — https://www.ensembl.org/info/docs/tools/vep/index.html

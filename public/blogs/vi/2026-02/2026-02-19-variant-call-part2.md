@@ -1339,6 +1339,10 @@ Kết quả được hiển thị dưới đây. Cách so sánh tương tự có
 Làm việc với một workflow orchestrator sẽ dễ nắm bắt hơn khi hiểu rõ các cơ chế bên dưới: `template`, `container` và `configuration`.
 :::
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 1. **Tài liệu Nextflow** — process, channel, cấu hình và profile: https://www.nextflow.io/docs/latest/

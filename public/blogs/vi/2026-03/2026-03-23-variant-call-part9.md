@@ -541,6 +541,10 @@ CRAM là một lựa chọn thực tế cho bài toán lưu trữ dữ liệu h�
 
 Bằng cách triển khai đầu ra kép BAM/CRAM, pipeline vừa giữ được tốc độ gọi biến thể trong giai đoạn phân tích vừa tiết kiệm cho lưu trữ dài hạn. Mức tiết kiệm phụ thuộc vào công cụ, dữ liệu và dịch vụ lưu trữ được dùng, nên cần đo đạc cho từng dự án.
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 - [CRAM Format Specification](https://samtools.github.io/hts-specs/CRAMv3.pdf) - tiêu chuẩn GA4GH

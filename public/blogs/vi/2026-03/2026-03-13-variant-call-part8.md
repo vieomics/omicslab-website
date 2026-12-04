@@ -239,6 +239,10 @@ Recall thấp (7,88%) phản ánh các hạn chế cố hữu của phát hiện
 - Để phát hiện SV đạt mức lâm sàng, thường cần **giải trình tự long read (PacBio HiFi, Oxford Nanopore)**, hoặc kết hợp công cụ gọi SV từ short read với công nghệ optical mapping.
 :::
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 1. **Công cụ gọi SV Manta**

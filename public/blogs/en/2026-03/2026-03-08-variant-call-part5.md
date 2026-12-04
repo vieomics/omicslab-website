@@ -547,6 +547,10 @@ The aggregated results in `merged_HG002_benchmark.csv` are shown below.
 + Adding steps does not necessarily improve results, and may increase computing cost; that is the subject of a future post.
 :::
 
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 1. **hap.py** — the tool used here for benchmarking germline short-read variants: https://github.com/Illumina/hap.py

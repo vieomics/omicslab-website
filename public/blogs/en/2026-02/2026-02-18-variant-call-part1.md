@@ -730,6 +730,10 @@ A real germline call adds read groups ([what @RG records](/en/blogs/read-groups)
 
 Full example: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools).
 
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 1. **NGS101 GATK tutorial** — a walkthrough of a GATK variant calling workflow: https://ngs101.com/how-to-analyze-whole-genome-sequencing-data-for-absolute-beginners-part-1-from-raw-reads-to-high-quality-variants-using-gatk/

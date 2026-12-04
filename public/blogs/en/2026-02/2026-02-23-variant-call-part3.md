@@ -791,6 +791,10 @@ Modular design is important for maintainability and reuse. Practices from projec
 
 All code and examples from this series: [variant-calling-gatk-pipeline-best-practice-from-scratch](https://github.com/nttg8100/variant-calling-gatk-pipeline-best-practice-from-scratch).
 
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 1. **Nextflow documentation** — executors, configuration and reporting: https://www.nextflow.io/docs/latest/

@@ -43,6 +43,8 @@ Phân loại driver nằm ở hạ lưu của gọi biến thể và chú giải
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích cancer genomics trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
+`nf-variants` là pipeline production của Omicslab kết hợp gọi biến thể với chú giải và phân loại ACMG/AMP, trên mẫu normal, tumour, tumour-only và FFPE. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 - Vogelstein và cộng sự (2013), *Cell* — [doi:10.1016/j.cell.2013.09.011](https://doi.org/10.1016/j.cell.2013.09.011)

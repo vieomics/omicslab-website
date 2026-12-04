@@ -43,6 +43,10 @@ Theo kinh nghiệm của chúng tôi, các điểm nghẽn là đoán được: 
 **Đang thiết lập quy trình lâm sàng?** Omicslab hỗ trợ validation và báo cáo trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab kết hợp gọi biến thể với chú giải và phân loại ACMG/AMP, trên mẫu normal, tumour, tumour-only và FFPE. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 - Richards S và cộng sự (2015), *Genetics in Medicine* 17(5):405–424 — [doi:10.1038/gim.2015.30](https://doi.org/10.1038/gim.2015.30)

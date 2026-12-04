@@ -55,6 +55,8 @@ Where possible, use a matched normal from the same block or an adjacent section,
 **Have your own data?** Omicslab runs these analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
+`nf-variants` packages this analysis for production across matched normal/tumour, tumour-only and FFPE samples, on Illumina, ONT and MGI, with ACMG/AMP annotation built in. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 - Do & Dobrovic (2015), *Clinical Chemistry* — [doi:10.1373/clinchem.2014.223040](https://doi.org/10.1373/clinchem.2014.223040)

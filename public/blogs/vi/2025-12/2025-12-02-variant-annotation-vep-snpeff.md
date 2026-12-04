@@ -52,6 +52,8 @@ Chú giải cũng phụ thuộc vào phiên bản assembly tham chiếu và mô 
 **Bạn có dữ liệu riêng?** Omicslab chạy các phân tích này trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
+`nf-variants` là pipeline production của Omicslab kết hợp gọi biến thể với chú giải và phân loại ACMG/AMP, trên mẫu normal, tumour, tumour-only và FFPE. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 - McLaren và cộng sự (2016), *Genome Biology* — [doi:10.1186/s13059-016-0974-4](https://doi.org/10.1186/s13059-016-0974-4)

@@ -567,6 +567,10 @@ This post explored the challenges of structural variant calling with short-read 
 **The Bottom Line:**
 Short-read structural variant calling remains a challenging problem in genomics. While tools such as Manta provide clinically useful results, the field is increasingly moving toward long-read sequencing for comprehensive SV detection. For now, users should understand the limitations, apply appropriate quality filters, and validate important findings.
 
+## On the platform
+
+`nf-variants` is the Omicslab production pipeline for this workflow: germline and somatic calling across normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in the same run. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 - [SV types](https://github.com/eldariont/svim-asm): Type of variants, figure illustrated by svim-asm

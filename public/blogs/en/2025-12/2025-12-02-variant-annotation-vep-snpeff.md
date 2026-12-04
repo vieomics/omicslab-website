@@ -52,6 +52,8 @@ Annotation also depends on the reference assembly and gene model version. Annota
 **Have your own data?** Omicslab runs these analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
+`nf-variants` is the Omicslab production pipeline that combines calling with ACMG/AMP annotation and classification, across normal, tumour, tumour-only and FFPE samples. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 - McLaren et al. (2016), *Genome Biology* — [doi:10.1186/s13059-016-0974-4](https://doi.org/10.1186/s13059-016-0974-4)

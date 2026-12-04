@@ -51,6 +51,8 @@ Chú giải với các cơ sở dữ liệu này thường chạy qua `nf-core/s
 **Đang xây quy trình luận giải?** Omicslab chạy chú giải và báo cáo sẵn sàng review trên cohort riêng. [Liên hệ](/contact) để trao đổi.
 :::
 
+`nf-variants` là pipeline production của Omicslab kết hợp gọi biến thể với chú giải và phân loại ACMG/AMP, trên mẫu normal, tumour, tumour-only và FFPE. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 1. Landrum MJ, Lee JM, Benson M, et al. (2018). ClinVar: improving access to variant interpretations and supporting evidence. *Nucleic Acids Research* 46:D1062–D1067. [doi:10.1093/nar/gkx1153](https://doi.org/10.1093/nar/gkx1153)

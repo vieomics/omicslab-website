@@ -668,6 +668,10 @@ GLnexus hoạt động tốt cho joint genotyping, nhưng một hạn chế là 
 
 Nhìn chung, với khoảng hai kỹ sư toàn thời gian, hạ tầng tính toán phù hợp và dữ liệu giải trình tự thô chất lượng cao, một pipeline gọi biến thể WGS quy mô quần thể cho ít hơn 10.000 mẫu có thể được triển khai trong vòng chưa đầy một tháng.
 
+## Trên nền tảng
+
+`nf-variants` là bản production cho đầu vào exome và genome: mẫu normal, tumour, tumour-only và FFPE trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong một quy trình. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 1. Caetano-Anolles, D. (2022). "Calling variants on cohorts of samples using the HaplotypeCaller in GVCF mode." GATK Documentation. https://gatk.broadinstitute.org/hc/en-us/articles/360035531812-GVCF-Genomic-Variant-Call-Format

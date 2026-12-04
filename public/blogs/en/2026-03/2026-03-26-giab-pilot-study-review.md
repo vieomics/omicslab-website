@@ -235,6 +235,10 @@ _Figure: an example IGV report showing multi-platform alignment tracks for syste
 **Have your own data?** Omicslab builds and customises these analyses for private datasets. [Contact us](/contact) to discuss your case.
 :::
 
+## On the platform
+
+`nf-variants` is the production counterpart for exome and genome inputs: normal, tumour, tumour-only and FFPE samples on Illumina, ONT and MGI, with ACMG/AMP annotation in one workflow. It is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+
 ## References
 
 **Primary publication:**

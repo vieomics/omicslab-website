@@ -567,6 +567,10 @@ Bài này tìm hiểu những thách thức khi gọi biến thể cấu trúc b
 **Điểm mấu chốt:**
 Gọi biến thể cấu trúc từ short read vẫn là một bài toán khó trong genomics. Trong khi các công cụ như Manta cho kết quả hữu ích cho lâm sàng, ngành đang dần chuyển sang giải trình tự long read để phát hiện SV toàn diện. Hiện tại, người dùng nên hiểu rõ các hạn chế, áp dụng bộ lọc chất lượng phù hợp và kiểm chứng những phát hiện quan trọng.
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 - [SV types](https://github.com/eldariont/svim-asm): các loại biến thể, hình minh họa bởi svim-asm

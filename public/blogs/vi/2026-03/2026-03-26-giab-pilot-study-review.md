@@ -235,6 +235,10 @@ _Hình: một báo cáo IGV ví dụ thể hiện các track alignment đa nền
 **Bạn có dữ liệu riêng?** Omicslab xây dựng và tuỳ chỉnh các phân tích này cho dữ liệu riêng. [Liên hệ](/contact) để trao đổi về trường hợp của bạn.
 :::
 
+## Trên nền tảng
+
+`nf-variants` là bản production cho đầu vào exome và genome: mẫu normal, tumour, tumour-only và FFPE trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong một quy trình. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 **Công bố chính:**

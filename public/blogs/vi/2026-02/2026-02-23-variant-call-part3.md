@@ -791,6 +791,10 @@ Thiết kế module hóa rất quan trọng cho khả năng bảo trì và tái 
 
 Toàn bộ mã nguồn và ví dụ của chuỗi bài: [variant-calling-gatk-pipeline-best-practice-from-scratch](https://github.com/nttg8100/variant-calling-gatk-pipeline-best-practice-from-scratch).
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 1. **Tài liệu Nextflow** — executor, cấu hình và báo cáo: https://www.nextflow.io/docs/latest/

@@ -547,6 +547,10 @@ Kết quả tổng hợp trong `merged_HG002_benchmark.csv` được hiển th�
 + Việc thêm bước không nhất thiết cải thiện kết quả, và có thể làm tăng chi phí tính toán; đây là chủ đề của một bài sau.
 :::
 
+## Trên nền tảng
+
+`nf-variants` là pipeline production của Omicslab cho quy trình này: gọi germline và somatic trên mẫu normal, tumour, tumour-only và FFPE, trên Illumina, ONT và MGI, với chú giải ACMG/AMP trong cùng lần chạy. Pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+
 ## Tài liệu tham khảo
 
 1. **hap.py** — công cụ được dùng ở đây để benchmark biến thể đọc ngắn germline: https://github.com/Illumina/hap.py
