@@ -21,15 +21,27 @@ Mechanical shearing, usually by sonication, breaks DNA at near-random positions 
 
 Size selection then decides which fragments enter the run. Bead-based selection with tuned ratios removes very short fragments and adapters; narrower distributions improve clustering and assembly, while broader ones retain more of the original complexity. Amplicon libraries skip fragmentation entirely, and their coverage reflects primer placement rather than the genome.
 
+![Agarose gel with DNA ladders](./imgs/library-size-selection.jpg)
+
+*Figure 1 — A gel with DNA ladders: size selection keeps a narrow fragment range and removes short fragments and adapter dimers. Photo: [Joseph Elsbernd](https://commons.wikimedia.org/wiki/File:Agarose_gel_with_DNA_ladders.jpg), Wikimedia Commons, CC BY 2.0.*
+
 ## Adapters, indexes and pooling
 
 Adapters serve two purposes: they let the fragment bind to the flow cell and provide the priming sites for sequencing. Indexes are added during or after adapter ligation so that several libraries can be sequenced together. On patterned flow cells, index hopping can assign a small fraction of reads to the wrong sample; unique dual indexes reduce that risk, and the effect is worth checking in any highly multiplexed run (Kircher et al., 2012).
+
+![Structure of an Illumina library molecule](./imgs/library-adapters.jpg)
+
+*Figure 2 — An Illumina library molecule: insert DNA flanked by adapters, primer-binding sites, indexes and terminal sequences. Diagram: [DMLapato](https://commons.wikimedia.org/wiki/File:DNA_prep_for_illumina_sequencing.jpg), Wikimedia Commons, CC BY-SA 4.0.*
 
 Pooling is part of library quality. Libraries are usually quantified by qPCR, not absorbance, because only a fraction of molecules form clusters. An imbalanced pool produces uneven read numbers, and rebalancing costs more than measuring beforehand.
 
 ## Amplification and its signatures
 
 PCR recovers libraries from small inputs, but each cycle adds duplication and GC bias, since GC-rich fragments amplify less efficiently ([GC content and PCR bias](/en/blogs/gc-content-pcr-bias)). Duplicate rates rise with cycle number, and duplicates appear in the data as reads sharing start and end coordinates (Aird et al., 2011). Not every duplicate is a PCR artefact: optical duplicates arise when one cluster is called twice.
+
+![Polymerase chain reaction cycles](./imgs/library-pcr-cycles.jpg)
+
+*Figure 3 — PCR cycles: denaturation, primer annealing and extension double the target each cycle; the same exponential amplification also amplifies library bias. Diagram: [Tpirojsi](https://commons.wikimedia.org/wiki/File:Polymerase_chain_reaction_diagram.jpg), Wikimedia Commons, public domain.*
 
 PCR-free protocols avoid this, at the cost of a higher input requirement — often several hundred nanograms — and remain unsuitable when material is limiting. For low-input work, unique molecular identifiers can tag each original molecule before amplification, so that duplicates can be collapsed by molecule rather than by coordinate. Whole-genome amplification extends the input range further, but it adds chimeras and uneven coverage that downstream correction does not fully remove. Protocols for picogram inputs exist, but they need additional handling (Parkinson et al., 2012).
 

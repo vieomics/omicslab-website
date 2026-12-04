@@ -21,15 +21,27 @@ Cắt cơ học, thường bằng siêu âm, bẻ DNA ở các vị trí gần n
 
 Bước chọn kích thước sau đó quyết định đoạn nào được đưa vào lần chạy. Chọn bằng hạt từ với tỉ lệ điều chỉnh loại bỏ đoạn quá ngắn và adapter; phân bố hẹp giúp tạo cụm và lắp ráp tốt hơn, còn phân bố rộng giữ được nhiều độ phức tạp hơn của mẫu gốc. Thư viện amplicon bỏ hẳn bước cắt đoạn, và độ phủ của chúng phản ánh vị trí primer chứ không phản ánh hệ gene.
 
+![Gel agarose với thang DNA](./imgs/library-size-selection.jpg)
+
+*Hình 1 — Gel với thang DNA: chọn kích thước giữ một dải đoạn hẹp và loại đoạn ngắn cùng adapter dimer. Ảnh: [Joseph Elsbernd](https://commons.wikimedia.org/wiki/File:Agarose_gel_with_DNA_ladders.jpg), Wikimedia Commons, CC BY 2.0.*
+
 ## Adapter, index và gộp mẫu
 
 Adapter có hai vai trò: cho đoạn bám lên flow cell và tạo vị trí mồi để giải trình tự. Index được thêm trong hoặc sau khi gắn adapter để nhiều thư viện có thể chạy chung. Trên flow cell có mẫu (patterned), hiện tượng nhảy index có thể gán một tỉ lệ nhỏ đọc sang nhầm mẫu; index đôi duy nhất giảm rủi ro này, và hiệu ứng đáng được kiểm tra ở mọi lần chạy gộp nhiều mẫu (Kircher và cộng sự, 2012).
+
+![Cấu trúc phân tử thư viện Illumina](./imgs/library-adapters.jpg)
+
+*Hình 2 — Phân tử thư viện Illumina: đoạn DNA được kẹp giữa adapter, vị trí gắn mồi, index và trình tự đầu cuối. Sơ đồ: [DMLapato](https://commons.wikimedia.org/wiki/File:DNA_prep_for_illumina_sequencing.jpg), Wikimedia Commons, CC BY-SA 4.0.*
 
 Gộp mẫu cũng là một phần của chất lượng thư viện. Thư viện thường được định lượng bằng qPCR thay vì đo hấp thụ, vì chỉ một phần phân tử tạo được cụm. Một pool mất cân bằng cho số đọc không đều, và việc cân lại sau đó tốn hơn đo trước.
 
 ## Khuếch đại và dấu vết để lại
 
 PCR giúp thu hồi thư viện từ lượng mẫu nhỏ, nhưng mỗi chu kỳ thêm cơ hội tạo trùng lặp và thiên lệch GC, do đoạn giàu GC khuếch đại kém hiệu quả hơn ([hàm lượng GC và thiên lệch PCR](/blogs/gc-content-pcr-bias)). Tỉ lệ trùng lặp tăng theo số chu kỳ, và trùng lặp hiện ra trong dữ liệu thành những đọc có cùng tọa độ đầu và cuối (Aird và cộng sự, 2011). Không phải mọi trùng lặp đều do PCR: trùng lặp quang học xuất hiện khi thiết bị gọi cùng một cụm hai lần.
+
+![Các chu kỳ polymerase chain reaction](./imgs/library-pcr-cycles.jpg)
+
+*Hình 3 — Chu kỳ PCR: biến tính, gắn mồi và kéo dài nhân đôi đoạn đích sau mỗi chu kỳ; cùng phép khuếch đại hàm mũ đó cũng khuếch đại thiên lệch của thư viện. Sơ đồ: [Tpirojsi](https://commons.wikimedia.org/wiki/File:Polymerase_chain_reaction_diagram.jpg), Wikimedia Commons, phạm vi công cộng.*
 
 Quy trình không PCR tránh được điều này nhưng đòi lượng mẫu đầu vào cao hơn — thường vài trăm nanogram — và vẫn không phù hợp khi vật liệu khan hiếm. Với lượng mẫu thấp, mã định danh phân tử duy nhất (UMI) gắn nhãn từng phân tử gốc trước khuếch đại, để có thể gộp trùng lặp theo phân tử thay vì theo tọa độ. Khuếch đại toàn hệ gene mở rộng thêm khoảng đầu vào, nhưng đưa vào các phân tử ghép và độ phủ không đều mà hiệu chỉnh phía sau không xóa bỏ hoàn toàn. Quy trình cho lượng mẫu picogram có tồn tại, nhưng cần xử lý thêm (Parkinson và cộng sự, 2012).
 
