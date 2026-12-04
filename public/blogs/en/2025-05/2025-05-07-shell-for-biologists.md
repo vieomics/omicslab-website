@@ -40,6 +40,10 @@ The shell is good at files and streams and poor at data structures, statistics a
 *Table 1 — Shell habits for bioinformatics work, and the failure mode each one prevents.*
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [shell-basics](https://github.com/vieomics/solutions/tree/main/shell-basics). It summarises a TSV with a `while read` loop and one `awk` call — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Building a team workflow?** Omicslab runs and documents pipelines for private projects. [Contact us](/contact) to discuss scope.
 :::
 

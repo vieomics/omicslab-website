@@ -42,6 +42,10 @@ Shell giỏi ở tệp và stream, và kém ở cấu trúc dữ liệu, thống
 *Bảng 1 — Những thói quen shell cho công việc tin sinh học, và lỗi mà mỗi thói quen ngăn được.*
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [shell-basics](https://github.com/vieomics/solutions/tree/main/shell-basics). Repo tổng hợp TSV bằng vòng `while read` và một lệnh `awk` — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Đang xây quy trình cho nhóm?** Omicslab vận hành và tài liệu hóa pipeline cho dự án riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

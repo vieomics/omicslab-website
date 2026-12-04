@@ -45,6 +45,10 @@ Các vấn đề lặp lại gồm process ghi vào đường dẫn mà `publish
 [Danh mục module nf-core](https://nf-co.re/modules) là tài liệu tham chiếu hữu ích cho giao diện process, còn [bộ sưu tập pipeline nf-core](https://nf-co.re/pipelines) cho thấy cách các module được lắp thành workflow hoàn chỉnh. Omicslab chạy pipeline nf-core và DSL2 tùy chỉnh dưới dạng tác vụ CPU hoặc GPU, với image container được ghim cho từng lượt chạy.
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [nextflow-dsl2-example](https://github.com/vieomics/solutions/tree/main/nextflow-dsl2-example). Pipeline hai process chạy trong một phút — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Chạy pipeline ở quy mô lớn?** Omicslab vận hành lượt chạy CPU và GPU với phiên bản và manifest được ghim. [Liên hệ](/contact) để trao đổi.
 :::
 

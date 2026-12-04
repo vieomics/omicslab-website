@@ -45,6 +45,10 @@ Recurring problems include a process writing to a path that `publishDir` also ma
 The [nf-core modules catalogue](https://nf-co.re/modules) is a useful reference for process interfaces, and the [nf-core pipeline collection](https://nf-co.re/pipelines) shows how modules are assembled into complete workflows. Omicslab runs nf-core and custom DSL2 pipelines as CPU or GPU jobs, with container images pinned for each run.
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [nextflow-dsl2-example](https://github.com/vieomics/solutions/tree/main/nextflow-dsl2-example). A two-process pipeline you can run in a minute — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Running pipelines at scale?** Omicslab hosts CPU and GPU runs with pinned versions and manifests. [Contact us](/contact) to discuss scope.
 :::
 
