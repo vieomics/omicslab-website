@@ -120,7 +120,7 @@ export default function BlogPostView({
               <span className="text-ink line-clamp-1">{title}</span>
             </nav>
 
-            <h1 className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:col-span-8 lg:text-5xl">
+            <h1 className="text-3xl leading-tight font-bold tracking-tight text-ink sm:text-4xl lg:col-span-9 lg:text-5xl">
               {title}
             </h1>
 
