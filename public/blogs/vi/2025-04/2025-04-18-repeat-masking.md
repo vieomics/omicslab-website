@@ -54,11 +54,11 @@ Kiểu thất bại ngược lại kín đáo hơn. Một yếu tố chèn khôn
 
 ## Báo cáo
 
-Chúng tôi ghi tên và phiên bản thư viện, che lấp cứng hay mềm, tỉ lệ bản lắp ráp bị che, và số gene trước và sau. Phiên bản công cụ đi kèm phần chú giải. Khi bỏ qua che lấp — thường gặp ở vi khuẩn — chúng tôi nêu đó là một quyết định thay vì để ngầm hiểu, vì người đọc so sánh hai số gene cần biết hai bên có áp dụng cùng bước tiền xử lý hay không.
+Tên và phiên bản thư viện, che lấp cứng hay mềm, tỉ lệ bản lắp ráp bị che, và số gene trước và sau được ghi. Phiên bản công cụ đi kèm phần chú giải. Khi bỏ qua che lấp — thường gặp ở vi khuẩn — điều đó được nêu là một quyết định thay vì để ngầm hiểu, vì người đọc so sánh hai số gene cần biết hai bên có áp dụng cùng bước tiền xử lý hay không.
 
 ## Trên nền tảng
 
-[nf-core/bacass](https://nf-co.re/bacass) chú giải bản lắp ráp bằng Prokka theo mặc định, hoặc bằng Bakta, DFAST hay LIFTOFF khi được yêu cầu, và các công cụ này tự dự đoán rRNA và tRNA. Che lấp trình tự lặp không phải một bước bên trong quy trình: khi bộ genome cần, chúng tôi áp dụng trước khi chú giải và ghi thư viện cùng lần chạy. Trên Omicslab, bước chú giải chạy như một tác vụ phân tích (Analysis job), và phiên bản cùng tham số đi theo kết quả.
+[nf-core/bacass](https://nf-co.re/bacass) chú giải bản lắp ráp bằng Prokka theo mặc định, hoặc bằng Bakta, DFAST hay LIFTOFF khi được yêu cầu, và các công cụ này tự dự đoán rRNA và tRNA. Che lấp trình tự lặp không phải một bước bên trong quy trình: khi bộ genome cần, che lấp được áp dụng trước khi chú giải và thư viện được ghi cùng lần chạy. Trên Omicslab, bước chú giải chạy như một tác vụ phân tích (Analysis job), và phiên bản cùng tham số đi theo kết quả.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy lắp ráp và chú giải trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

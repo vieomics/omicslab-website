@@ -1,14 +1,14 @@
 ---
 slug: mag-quality-check
 title: "Judging a MAG: completeness, contamination and strain resolution"
-description: "Completeness and contamination are estimates from marker genes, and they do not capture strain mixtures. This post describes how we read those numbers, which thresholds we apply, and when a MAG needs a closer look."
+description: "Completeness and contamination are estimates from marker genes, and they do not capture strain mixtures. This post describes how those numbers are read, which thresholds are applied, and when a MAG needs a closer look."
 tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/mag-quality-check-cover.jpg
 ---
 
 :::info
-A metagenome-assembled genome is a draft, and its two headline numbers, completeness and contamination, are estimates from conserved marker genes rather than direct measurements. The estimates are useful for triage and for comparing bins, but they say little about strain resolution. This post describes how we read the numbers, where they mislead, and what else we check before a MAG is used.
+A metagenome-assembled genome is a draft, and its two headline numbers, completeness and contamination, are estimates from conserved marker genes rather than direct measurements. The estimates are useful for triage and for comparing bins, but they say little about strain resolution. This post describes how the numbers are read, where they mislead, and what else is checked before a MAG is used.
 :::
 
 ## Two numbers from marker genes
@@ -21,13 +21,13 @@ Neither value is a measurement of the genome. A completeness of 95 percent means
 
 Several situations produce numbers that look better or worse than the underlying bin. A novel phylum with no close reference may lack markers that the marker set does not represent, and completeness is underestimated. A composite bin made of two related strains can carry duplicate markers and be called contaminated, when the real problem is that two populations were merged. Very small bins and bins from low-abundance populations are unstable, because a few spurious mappings can move both values.
 
-CheckM2 was trained on finished genomes and can be less reliable on deeply divergent or eukaryote-rich data. For these reasons we treat the two numbers as a first filter and look at genome size, G+C content, rRNA and tRNA genes, and the number of contigs before deciding.
+CheckM2 was trained on finished genomes and can be less reliable on deeply divergent or eukaryote-rich data. For these reasons the two numbers are treated as a first filter, with genome size, G+C content, rRNA and tRNA genes, and the number of contigs examined before deciding.
 
 ## Strain resolution and what contamination means
 
 Contamination in the CheckM sense is duplicate marker genes. It can reflect DNA from another organism, but it can also reflect strain variation within one population. The two are not the same problem: foreign DNA changes the genome's content, while strain variation means the bin is a consensus of several closely related genomes.
 
-Strain-level tools make the distinction. inStrain maps reads to a MAG and reports within-population nucleotide diversity and linkage, and StrainPhlAn compares marker genes across samples to follow strains over time. Where a bin shows high heterogeneity, we check coverage and single-nucleotide variants before labelling it contaminated. In many cases the appropriate description is a population genome with microdiversity, not a failed bin.
+Strain-level tools make the distinction. inStrain maps reads to a MAG and reports within-population nucleotide diversity and linkage, and StrainPhlAn compares marker genes across samples to follow strains over time. Where a bin shows high heterogeneity, coverage and single-nucleotide variants are checked before it is labelled contaminated. In many cases the appropriate description is a population genome with microdiversity, not a failed bin.
 
 ## Thresholds and reporting
 
@@ -45,7 +45,7 @@ The MIMAG standard defines high-quality drafts as at least 90 percent completene
 | rRNA and tRNA | Ribosomal operon recovery | Often absent from short-read bins |
 | Strain heterogeneity | Within-population variation | Collapsed by consensus assembly |
 
-*Table 1 — The checks we report for a MAG, and what each one can miss.*
+*Table 1 — The checks reported for a MAG, and what each one can miss.*
 
 ## Practice
 

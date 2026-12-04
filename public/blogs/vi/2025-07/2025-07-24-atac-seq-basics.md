@@ -13,7 +13,11 @@ ATAC-seq đọc độ tiếp cận chromatin bằng một bước enzyme duy nh�
 
 ## Assay trong một bước
 
-Nhân tế bào được tách ra và ủ với transposome đã nạp. Tn5 chèn adapter cùng lúc với cắt, nên một phản ứng thực hiện đồng thời cắt nhỏ, gắn tag và nối adapter, và PCR dựng thư viện. Kích thước fragment mang cấu trúc: chèn giữa các nucleosome cho fragment dưới cấp nucleosome, chèn giữa hai nucleosome cho đỉnh cỡ một và nhiều nucleosome, và histogram kích thước insert thường là điều đầu tiên cần xem ở một lượt chạy.
+Nhân tế bào được tách ra và ủ với transposome đã nạp. Tn5 chèn adapter cùng lúc với cắt, nên một phản ứng thực hiện đồng thời cắt nhỏ, gắn tag và nối adapter, và PCR dựng thư viện. Kích thước fragment mang cấu trúc: chèn giữa các nucleosome cho fragment dưới cấp nucleosome, chèn giữa hai nucleosome cho đỉnh cỡ một và nhiều nucleosome, và histogram kích thước insert thường là điều đầu tiên cần xem ở một lượt chạy. Hình 1 đối chiếu chromatin đóng và mở, đồng thời cho thấy vị trí transposome cắt (Sun và cộng sự, 2019).
+
+![Chromatin đóng và mở, transposase Tn5 cắt phần DNA lộ ra và gắn adapter](./imgs/atac-seq-tn5-schematic.png)
+
+*Hình 1 — Transposome cắt ở đâu. Chromatin đóng (a) cuộn DNA quanh những nucleosome xếp sát nhau; chromatin mở để lộ những đoạn DNA trần. Tn5 cắt đoạn DNA lộ ra và gắn adapter ngay tại vết cắt (b), nên chèn tích tụ ở nơi DNA tiếp cận được và thưa ở nơi nucleosome xếp chặt, và sản phẩm mang adapter dùng cho giải trình tự. Hình vẽ trình bày nguyên lý của assay chứ không phải một biểu đồ từ dữ liệu đo, và không thể hiện sở thích trình tự của Tn5 hay các read ti thể được bàn ở dưới. Từ Hình 1 của [Sun, Miao & Sun (2019), *Hereditas* 156:29](https://doi.org/10.1186/s41065-019-0105-9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); không thay đổi.*
 
 Vì chỉ cần số tế bào ít hơn nhiều so với các assay chromatin khác, phương pháp được áp dụng cho quần thể tế bào đã sắp và cho tế bào đơn, nơi nó tách biệt được khác biệt về độ tiếp cận giữa các trạng thái tế bào.
 
@@ -56,4 +60,5 @@ Hai thói quen đọc giảm sai sót. Thứ nhất, so sánh độ tiếp cận
 - Buenrostro và cộng sự (2013), *Nature Methods* — [doi:10.1038/nmeth.2688](https://doi.org/10.1038/nmeth.2688)
 - Buenrostro và cộng sự (2015), *Current Protocols in Molecular Biology* — [doi:10.1002/0471142727.mb2129s109](https://doi.org/10.1002/0471142727.mb2129s109)
 - Schep và cộng sự (2015), *Genome Research* — [doi:10.1101/gr.192294.115](https://doi.org/10.1101/gr.192294.115)
+- Sun, Miao & Sun (2019), *Hereditas* — [doi:10.1186/s41065-019-0105-9](https://doi.org/10.1186/s41065-019-0105-9)
 - Wang & Zhang (2021), *bioRxiv* — [doi:10.1101/2021.07.09.451758](https://doi.org/10.1101/2021.07.09.451758)

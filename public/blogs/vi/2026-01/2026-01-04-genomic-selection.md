@@ -31,6 +31,12 @@ Chọn giống bằng hệ gen (genomic selection) dự đoán giá trị di tru
 
 Các giá trị accuracy đã công bố không so sánh trực tiếp được với nhau. Có loại đo trên cá thể có kiểu hình đã nằm trong tập huấn luyện; có loại đo trên họ hàng được giữ ngoài; có loại đo trên quần thể không liên quan. Kiểm định trên họ hàng phản ánh một phần thông tin phả hệ và làm giá trị cao hơn so với những gì nhà chọn giống thấy trên vật liệu không liên quan. Quần thể tham chiếu, tính trạng và thiết kế kiểm định cùng quyết định một con số nghĩa là gì, và đó là những thứ cần kiểm tra đầu tiên khi so sánh phương pháp.
 
+Cái mà mô hình tính đến cũng là một phần của thiết kế kiểm định. Trong một đánh giá hệ gen về khối lượng gắn thẻ ở một chương trình chọn giống cá tra tại Việt Nam, độ chính xác cross-validation năm phần cho cùng tính trạng, cùng bộ marker và cùng quần thể giảm từ khoảng 0,63 xuống khoảng 0,3 khi hiệu ứng chung của cùng họ — phần lớn là môi trường nuôi riêng từng họ — được đưa vào mô hình thay vì bỏ qua (Vu và cộng sự, 2023). Đàn cá và dữ liệu marker là như nhau trong cả hai trường hợp; thứ thay đổi là cái mà con số độ chính xác được công bố đo đạc.
+
+![Độ chính xác dự đoán hệ gen cho khối lượng gắn thẻ, có và không có hiệu ứng cùng họ, quần thể chọn giống cá tra, Việt Nam](./imgs/genomic-prediction-accuracy-catfish.jpg)
+
+*Hình 1 — Cùng một quần thể tham chiếu có thể cho các con số độ chính xác khác nhau tùy vào cái mô hình tính đến. Độ chính xác cross-validation cho khối lượng gắn thẻ trong một quần thể chọn giống cá tra (*Pangasianodon hypophthalmus*) tại Việt Nam (11.918 cá có kiểu hình, 560 cá genotyped bằng 14.154 SNP), hiển thị cho ba phương pháp dự đoán, trước và sau khi hiệu ứng cùng họ được đưa vào: độ chính xác trung bình của ssGBLUP giảm từ khoảng 0,63 xuống khoảng 0,3. Theo [Vu, Phuc, Nguyen & Van Sang (2023), *Frontiers in Genetics* 13:1081246](https://doi.org/10.3389/fgene.2022.1081246), CC BY 4.0; tệp hình từ [PMC9845282](https://pmc.ncbi.nlm.nih.gov/articles/PMC9845282/), dùng nguyên bản.*
+
 ## Trong một vụ chọn giống
 
 Câu hỏi thực tế của một chương trình chọn giống là một lần dự đoán thay được bao nhiêu năm đánh giá kiểu hình, với chu kỳ và cấu trúc quần thể cụ thể. Trong tổng quan thực vật của Crossa và cộng sự, các ứng dụng cho kết quả ổn định nhất là dự đoán trong nội bộ một họ, sàng lọc thế hệ sớm với tính trạng hệ số di truyền thấp, và chọn ở nơi đánh giá kiểu hình đắt nhất — phản ứng hạn, điểm bệnh qua nhiều môi trường. Khi panel rộng và không liên quan, kích thước tập huấn luyện trở thành giới hạn quyết định, và việc gộp dữ liệu giữa các chương trình là một trong số ít giải pháp có sẵn.
@@ -45,3 +51,5 @@ Câu hỏi thực tế của một chương trình chọn giống là một lầ
 - VanRaden (2008), *Journal of Dairy Science* — [doi:10.3168/jds.2007-0980](https://doi.org/10.3168/jds.2007-0980)
 - de los Campos và cộng sự (2013), *Genetics* — [doi:10.1534/genetics.112.143313](https://doi.org/10.1534/genetics.112.143313)
 - Crossa và cộng sự (2017), *Trends in Plant Science* — [doi:10.1016/j.tplants.2017.05.011](https://doi.org/10.1016/j.tplants.2017.05.011)
+- Daetwyler, Pong-Wong, Villanueva & Woolliams (2010), *Genetics* — [doi:10.1534/genetics.110.116855](https://doi.org/10.1534/genetics.110.116855)
+- Vu, Phuc, Nguyen & Van Sang (2023), *Frontiers in Genetics* — [doi:10.3389/fgene.2022.1081246](https://doi.org/10.3389/fgene.2022.1081246)

@@ -9,7 +9,7 @@ tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-bash-to-nextflow-validation-part2-cover.png
 ---
 
-Ở [Phần 1](/blogs/gatk-variant-calling-bash-workflow-pixi-part1), chúng tôi đã xây dựng một pipeline gọi biến thể GATK gồm mười bước bằng bash. Cách làm đó phù hợp với số mẫu ít, nhưng trở nên khó quản lý khi số mẫu tăng lên. Bài này viết lại các bước tương tự thành các process của Nextflow, chạy chúng trong container, rồi kiểm tra — bằng checksum — rằng hai cách hiện thực cho ra kết quả tương đương.
+Ở [Phần 1](/blogs/gatk-variant-calling-bash-workflow-pixi-part1), một pipeline gọi biến thể GATK gồm mười bước đã được xây dựng bằng bash. Cách làm đó phù hợp với số mẫu ít, nhưng trở nên khó quản lý khi số mẫu tăng lên. Bài này viết lại các bước tương tự thành các process của Nextflow, chạy chúng trong container, rồi kiểm tra — bằng checksum — rằng hai cách hiện thực cho ra kết quả tương đương.
 
 > **Repository**: mã nguồn của bài hướng dẫn này nằm trong repository [nf-germline-short-read-variant-calling](https://github.com/nttg8100/nf-germline-short-read-variant-calling/tree/0.1.0/), với hai thư mục riêng cho bản bash (`bash-gatk`) và bản Nextflow (`nextflow-gatk`).
 

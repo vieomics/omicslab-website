@@ -9,7 +9,7 @@ tags: [variant-calling, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part8-cover.png
 ---
 
-Biến thể cấu trúc (structural variant, SV) — mất đoạn, thêm đoạn, nhân đoạn, đảo đoạn và chuyển đoạn — là những biến đổi hệ gen quy mô lớn (thường ≥50 bp), đóng vai trò quan trọng trong bệnh học nhưng khó phát hiện hơn SNP hay indel nhỏ. Trong bài này, chúng tôi benchmark **Manta**, công cụ gọi SV tích hợp trong nf-core/sarek, trên bộ truth set GIAB HG002 với **Truvari**, và xem xét lý do gọi SV từ short read vẫn là một bài toán khó.
+Biến thể cấu trúc (structural variant, SV) — mất đoạn, thêm đoạn, nhân đoạn, đảo đoạn và chuyển đoạn — là những biến đổi hệ gen quy mô lớn (thường ≥50 bp), đóng vai trò quan trọng trong bệnh học nhưng khó phát hiện hơn SNP hay indel nhỏ. Trong bài này, **Manta**, công cụ gọi SV tích hợp trong nf-core/sarek, được benchmark trên bộ truth set GIAB HG002 với **Truvari**, và các lý do khiến gọi SV từ short read vẫn là một bài toán khó được xem xét.
 
 <!--truncate-->
 

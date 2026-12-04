@@ -1,14 +1,14 @@
 ---
 slug: cost-control-cloud-jobs
 title: "Controlling cloud cost for analysis jobs: where the budget actually goes"
-description: "Compute is rarely the whole bill. A look at the cost drivers in cloud genomics — idle orchestration, storage class, egress and retries — and the controls that changed them in our runs."
+description: "Compute is rarely the whole bill. A look at the cost drivers in cloud genomics — idle orchestration, storage class, egress and retries — and the controls that changed them in these runs."
 authors: [vieomics]
 tags: [platform, HPC, article]
 image: ./imgs/cost-control-cloud-jobs-cover.jpg
 ---
 
 :::info
-Cloud bills for analysis jobs are dominated by a few line items that are easy to overlook when the focus is on instance types. In the projects we have run, compute was usually the largest single item, but storage class, data transfer and idle orchestration together accounted for a share large enough to change decisions. This note describes what we measure and which controls moved the number.
+Cloud bills for analysis jobs are dominated by a few line items that are easy to overlook when the focus is on instance types. In the projects analysed here, compute was usually the largest single item, but storage class, data transfer and idle orchestration together accounted for a share large enough to change decisions. This note describes what is measured and which controls moved the number.
 :::
 
 ## Cost follows the shape of the job
@@ -19,7 +19,7 @@ Task length matters more than most people expect. Thousands of short tasks carry
 
 ## The quiet line items
 
-| Cost driver | How it behaves | Control we use |
+| Cost driver | How it behaves | Control used |
 |---|---|---|
 | Compute | Billed per second or minute while running | Right-size after measuring peak memory |
 | Orchestration | Head node or coordinator runs continuously | Stop the environment between projects |
@@ -29,7 +29,7 @@ Task length matters more than most people expect. Thousands of short tasks carry
 
 *Table 1 — Five cost drivers in cloud analysis, their behaviour, and the control applied to each.*
 
-Storage is the item that grows without a decision. Alignment intermediates are large, and a pipeline that keeps every BAM "just in case" pays for them monthly. We set a rule per pipeline: which outputs are deliverables, which are cached for resume, and which are deleted when a run succeeds. Deliverables move to a cheaper class once the project closes.
+Storage is the item that grows without a decision. Alignment intermediates are large, and a pipeline that keeps every BAM "just in case" pays for them monthly. A rule is set per pipeline: which outputs are deliverables, which are cached for resume, and which are deleted when a run succeeds. Deliverables move to a cheaper class once the project closes.
 
 Egress is the item that surprises people. Reading a public dataset into a region is often free or cheap; pulling results out, or moving between providers, is not. Placing compute in the same region as the input data removes most of this cost and much of the transfer time.
 
@@ -37,11 +37,11 @@ Egress is the item that surprises people. Reading a public dataset into a region
 
 Spot and preemptible capacity is substantially cheaper than on-demand, and for batch work that can restart it is the first lever most teams reach for. It works when the workflow can tolerate interruption: Nextflow can retry a failed task, and a pipeline with short tasks loses little when a node is reclaimed.
 
-The discount is smaller than it looks if instances are oversized. A task that needs 8 GB and 4 cores on a 64-core machine is not a bargain at any discount. We size from observed peaks, with the memory high-water mark recorded per task, and accept that a modest margin is cheaper than a retry.
+The discount is smaller than it looks if instances are oversized. A task that needs 8 GB and 4 cores on a 64-core machine is not a bargain at any discount. Sizing is done from observed peaks, with the memory high-water mark recorded per task, and a modest margin is accepted as cheaper than a retry.
 
 ## Watch the tail, not the average
 
-Cost per sample is the number we report, and it hides a distribution. A few samples with unusually large inputs, a reference that triggers re-download, or a step that fails twice can dominate the month. Instrumenting per-task cost, not only per-run cost, is what made these outliers visible.
+Cost per sample is the number reported, and it hides a distribution. A few samples with unusually large inputs, a reference that triggers re-download, or a step that fails twice can dominate the month. Instrumenting per-task cost, not only per-run cost, is what made these outliers visible.
 
 Idle environments are the other tail. An orchestration node left running over a weekend costs more than a small pipeline, and nobody notices because it is not attached to a job.
 

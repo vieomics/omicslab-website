@@ -12,7 +12,6 @@ citations:
   - "https://doi.org/10.1038/s41564-017-0012-7"
 ---
 
-![Metagenomics sequences a community, not a single isolate](./imgs/metagenomics-la-gi-cover.jpg)
 
 :::info
 Metagenomics is the sequencing and analysis of DNA taken directly from an environment — soil, stool, water, a swab — without isolating or culturing the organisms first. It answers "who is there" and, with more effort, "what could they do". It does not answer "what are they doing right now", and that distinction matters more than the definition.

@@ -8,7 +8,7 @@ image: ./imgs/cnv-from-wgs-cover.jpg
 ---
 
 :::info
-Giải trình tự toàn hệ gene đo số bản sao một cách gián tiếp, qua độ sâu đọc: một vùng có ba bản sao cho khoảng 1,5 lần số read của vùng lưỡng bội, và vùng có một bản sao cho khoảng một nửa. Phép đo là tương đối và nhiễu, chịu ảnh hưởng của hàm lượng GC ([thiên lệch GC](/blogs/gc-content-pcr-bias)), khả năng mapping, cách chuẩn bị thư viện và baseline được chọn để đại diện cho hai bản sao. Trong kinh nghiệm của chúng tôi, công cụ gọi hiếm khi là yếu tố giới hạn; baseline và kích thước bin thường là yếu tố đó.
+Giải trình tự toàn hệ gene đo số bản sao một cách gián tiếp, qua độ sâu đọc: một vùng có ba bản sao cho khoảng 1,5 lần số read của vùng lưỡng bội, và vùng có một bản sao cho khoảng một nửa. Phép đo là tương đối và nhiễu, chịu ảnh hưởng của hàm lượng GC ([thiên lệch GC](/blogs/gc-content-pcr-bias)), khả năng mapping, cách chuẩn bị thư viện và baseline được chọn để đại diện cho hai bản sao. Trên thực tế, công cụ gọi hiếm khi là yếu tố giới hạn; baseline và kích thước bin thường là yếu tố đó.
 :::
 
 ## Độ sâu là tín hiệu

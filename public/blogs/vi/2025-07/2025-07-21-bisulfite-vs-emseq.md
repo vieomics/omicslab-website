@@ -15,7 +15,11 @@ Bisulfite sequencing và enzymatic methyl sequencing (EM-seq) đều chuyển m�
 
 Xử lý bisulfite khử amin cytosine không biến đổi thành uracil ở nhiệt độ và nồng độ muối được kiểm soát, trong khi 5-methylcytosine và 5-hydroxymethylcytosine kháng lại phản ứng. Sau PCR, uracil được đọc thành T, nên trạng thái methylation gốc còn lại dưới dạng cặp so sánh C–T. Phản ứng là hóa học và tương đối khắc nghiệt: cần nhiệt và điều kiện acid, và DNA bị phân hủy đáng kể trong quá trình đó.
 
-EM-seq thay hóa học bằng enzyme. Trong quy trình của NEB, TET2 oxy hóa 5mC và 5hmC để chúng không còn được đọc thành C, sau đó APOBEC khử amin các cytosine chưa biến đổi còn lại. Bước chuyển hóa diễn ra ở nhiệt độ dịu, không có acid và nhiệt của xử lý bisulfite — lý do chính khiến thư viện ít mang tổn thương hơn.
+EM-seq thay hóa học bằng enzyme. Trong quy trình của NEB, TET2 oxy hóa 5mC và 5hmC để chúng không còn được đọc thành C, sau đó APOBEC khử amin các cytosine chưa biến đổi còn lại. Bước chuyển hóa diễn ra ở nhiệt độ dịu, không có acid và nhiệt của xử lý bisulfite — lý do chính khiến thư viện ít mang tổn thương hơn (Vaisvila và cộng sự, 2021).
+
+![Sơ đồ so sánh chuyển hóa bisulfite và EM-seq: cytosine không methyl hóa thành uracil và được đọc là T, còn cytosine methyl hóa và hydroxymethyl hóa giữ nguyên C](./imgs/bisulfite-emseq-conversion.png)
+
+*Hình — Hai cách chuyển hóa đặt cạnh nhau. Ở nhánh bisulfite (trái), cytosine không methyl hóa bị khử amin thành uracil trong bước chuyển hóa và xuất hiện dưới dạng T trong read, còn 5mC và 5hmC (m, hm) kháng phản ứng và giữ nguyên C. Ở nhánh EM-seq (phải), TET2 oxy hóa 5mC và 5hmC thành sản phẩm (ca/g) không còn được đọc là C, sau đó APOBEC khử amin các cytosine chưa biến đổi còn lại. Cả hai nhánh kết thúc ở cùng một cách đọc: vị trí đã methyl hóa giữ C và vị trí chưa methyl hóa thành T. Sơ đồ của Vivek Rai, qua [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:EM-seq.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), phỏng theo tài liệu do NEB công bố; giữ nguyên.*
 
 Một tính chất mà hai phương pháp cùng có đáng được nói rõ: không phương pháp nào phân biệt được 5mC với 5hmC khi dùng riêng lẻ. Cả hai đều báo cáo tổng số cytosine đã biến đổi. Muốn tách hai dạng này cần một bước bổ sung, chẳng hạn oxidative bisulfite hoặc chuyển hóa TET-assisted, trong cả hai quy trình.
 

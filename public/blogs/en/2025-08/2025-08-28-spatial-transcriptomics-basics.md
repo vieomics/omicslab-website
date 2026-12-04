@@ -55,7 +55,7 @@ The estimate is only as good as the reference. A cell type absent from the refer
 
 Four limits remain. The section is two-dimensional and usually a few micrometres thick, so a 3D structure is sampled at one plane. Array resolution is coarser than a cell, so cell-type calls at a spot are inferred rather than observed. Panels constrain imaging assays to genes selected before the experiment. And each section is one biological sample: two sections from the same block are technical replicates, not independent donors, so condition comparisons still need several individuals.
 
-There is also a cost that is easy to miss. Tissue handling, fixation and staining affect RNA quality, and a section that looks well preserved under the microscope can yield low counts in the array. We report per-spot counts and the fraction of spots below a usable threshold alongside the spatial map.
+There is also a cost that is easy to miss. Tissue handling, fixation and staining affect RNA quality, and a section that looks well preserved under the microscope can yield low counts in the array. Per-spot counts and the fraction of spots below a usable threshold are reported alongside the spatial map.
 
 ## Practice
 

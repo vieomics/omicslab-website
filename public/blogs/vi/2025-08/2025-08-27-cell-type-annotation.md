@@ -8,7 +8,7 @@ image: ./imgs/cell-type-annotation-cover.jpg
 ---
 
 :::info
-Nhãn loại tế bào là một khẳng định ngắn về danh tính của tế bào, suy ra từ một bộ phiên mã được đo không đầy đủ. Chú giải thường kết hợp gen marker với atlas tham chiếu, và hai nguồn có thể bất đồng mà không nguồn nào sai. Vì nhãn được dùng lại trong mọi hình và trong phần chữ của một bài báo, điều quan trọng là có bao nhiêu bằng chứng đứng sau chúng. Bài viết mô tả các hướng chú giải thông dụng, những tình huống chúng thất bại và cách chúng tôi báo cáo nhãn chưa chắc chắn.
+Nhãn loại tế bào là một khẳng định ngắn về danh tính của tế bào, suy ra từ một bộ phiên mã được đo không đầy đủ. Chú giải thường kết hợp gen marker với atlas tham chiếu, và hai nguồn có thể bất đồng mà không nguồn nào sai. Vì nhãn được dùng lại trong mọi hình và trong phần chữ của một bài báo, điều quan trọng là có bao nhiêu bằng chứng đứng sau chúng. Bài viết mô tả các hướng chú giải thông dụng, những tình huống chúng thất bại và cách báo cáo nhãn chưa chắc chắn.
 :::
 
 ## Một nhãn khẳng định điều gì
@@ -29,7 +29,7 @@ Chú giải dựa trên marker dựa vào những gene có biểu hiện tương
 
 *Hình 2 — Một dot plot marker: hàng là cụm, cột là gene marker, kích thước chấm là tỉ lệ tế bào trong cụm biểu hiện gene và màu là mức biểu hiện trung bình, nên cả hai nửa của khẳng định đều nhìn thấy cùng lúc. Ví dụ lấy từ một bộ dữ liệu phát triển (progenitor neuromesodermal ở gà và chuột), không phải một atlas miễn dịch. Panel D và N của Hình 3 từ [Dynamics of primitive streak regression controls the fate of neuromesodermal progenitors in the chicken embryo](https://elifesciences.org/articles/64819), Guillot, Djeffal, Michaut, Rabe và Pourquié, eLife, CC BY 4.0; cắt lấy hai panel dot plot cùng chú giải, thu nhỏ còn 1600 px chiều rộng.*
 
-Marker đơn lẻ là bằng chứng yếu. *PTPRC* đánh dấu bạch cầu nhưng không đánh dấu phân nhóm, *EPCAM* đánh dấu tế bào biểu mô nhưng mất ở một số khối u, và *COL1A1* đánh dấu nguyên bào sợi nhưng cũng xuất hiện ở tế bào đệm hoạt hóa có nguồn gốc khác. Chúng tôi yêu cầu một tổ hợp marker dương tính, sự vắng mặt của marker cho quần thể cạnh tranh, và tính nhất quán giữa các donor trước khi chấp nhận một nhãn. Cụm dương tính với hai chương trình dòng tế bào nhiều khả năng là doublet hoặc vùng lân cận hỗn hợp hơn là một thể lai mới.
+Marker đơn lẻ là bằng chứng yếu. *PTPRC* đánh dấu bạch cầu nhưng không đánh dấu phân nhóm, *EPCAM* đánh dấu tế bào biểu mô nhưng mất ở một số khối u, và *COL1A1* đánh dấu nguyên bào sợi nhưng cũng xuất hiện ở tế bào đệm hoạt hóa có nguồn gốc khác. Cần một tổ hợp marker dương tính, sự vắng mặt của marker cho quần thể cạnh tranh, và tính nhất quán giữa các donor trước khi chấp nhận một nhãn. Cụm dương tính với hai chương trình dòng tế bào nhiều khả năng là doublet hoặc vùng lân cận hỗn hợp hơn là một thể lai mới.
 
 ## Chuyển nhãn từ tham chiếu
 
@@ -56,9 +56,9 @@ Ba vấn đề kỹ thuật tạo ra nhãn sai một cách tự tin. RNA nền t
 
 ## Báo cáo nhãn chưa chắc chắn
 
-Chúng tôi ưu tiên nhãn phân cấp với mức độ rõ ràng: `tế bào T` khi chưa rõ phân nhóm, `tế bào T (CD8, hoạt hóa)` khi marker hỗ trợ. Cụm chưa gán được giữ nguyên là chưa gán và được mô tả bằng marker thay vì gán một cái tên mà người đọc sẽ hiểu quá mức. Khi dùng tham chiếu, chúng tôi ghi rõ atlas nào, phiên bản nào, tỉ lệ tế bào vượt ngưỡng tin cậy và những nhãn mà tham chiếu không cung cấp được.
+Ưu tiên nhãn phân cấp với mức độ rõ ràng: `tế bào T` khi chưa rõ phân nhóm, `tế bào T (CD8, hoạt hóa)` khi marker hỗ trợ. Cụm chưa gán được giữ nguyên là chưa gán và được mô tả bằng marker thay vì gán một cái tên mà người đọc sẽ hiểu quá mức. Khi dùng tham chiếu, cần ghi rõ atlas nào, phiên bản nào, tỉ lệ tế bào vượt ngưỡng tin cậy và những nhãn mà tham chiếu không cung cấp được.
 
-Với một hình, bảng marker kèm giá trị biểu hiện theo cụm hữu ích hơn một UMAP tô màu đơn thuần, vì người đọc có thể kiểm tra khẳng định. Khi nhãn phân nhóm ảnh hưởng đến kết luận, chúng tôi xác nhận bằng một phương thức độc lập — protein, vị trí không gian hoặc một thử nghiệm nhắm đích — thay vì chạy phân cụm lần hai trên cùng các tế bào.
+Với một hình, bảng marker kèm giá trị biểu hiện theo cụm hữu ích hơn một UMAP tô màu đơn thuần, vì người đọc có thể kiểm tra khẳng định. Khi nhãn phân nhóm ảnh hưởng đến kết luận, nhãn đó được xác nhận bằng một phương thức độc lập — protein, vị trí không gian hoặc một thử nghiệm nhắm đích — thay vì chạy phân cụm lần hai trên cùng các tế bào.
 
 ## Thực hành
 

@@ -51,7 +51,7 @@ The coordinate origin is a second trap. Position 1 in NC_003977.2 is not a biolo
 
 ## Putting a circular genome on a linear reference
 
-There are several ways to handle a circular genome. In this example we use a simple, checkable approach: append the first 500 bp of the reference to its 3′ end, producing a 3,682 bp reference. Reads that cross the origin then align in one piece across the junction. After mapping, every position is projected modulo 3,182 back to the original coordinate system.
+There are several ways to handle a circular genome. In this example, a simple, checkable approach is used: the first 500 bp of the reference are appended to its 3′ end, producing a 3,682 bp reference. Reads that cross the origin then align in one piece across the junction. After mapping, every position is projected modulo 3,182 back to the original coordinate system.
 
 ![Circular mapping: a read crossing the origin and projection modulo 3,182](./imgs/hbv-circular-mapping.png)
 
@@ -87,7 +87,7 @@ This matters for samples with low coverage. In the example, B575/2014 is 34.9% `
 
 ## Phylogeny: a hypothesis about relationships
 
-We aligned the five consensus genomes with ten public genomes using MAFFT and built a tree with IQ-TREE 2. The alignment has 3,221 columns, 845 variable sites and 535 parsimony-informative sites. Thirty-nine columns have more than 50% gaps, concentrated in two blocks; we kept them rather than trimming, so those regions should be treated as uncertain.
+The five consensus genomes were aligned with ten public genomes using MAFFT, and a tree was built with IQ-TREE 2. The alignment has 3,221 columns, 845 variable sites and 535 parsimony-informative sites. Thirty-nine columns have more than 50% gaps, concentrated in two blocks; they were kept rather than trimmed, so those regions should be treated as uncertain.
 
 IQ-TREE selected TVM+F+I+G4 and ran 1,000 UFBoot and 1,000 SH-aLRT replicates. In the displayed tree, the three genotype A samples form a clade with the A2 reference KJ854710.1 (100/100); the two genotype D samples fall in the D clade with NC_003977.2 and the Brazilian D references, but the D pair itself has only 28.5/61 support, consistent with the missing data in B364/2014. The B/C clade has 97.4/92 support; E and F provide outgroup context.
 

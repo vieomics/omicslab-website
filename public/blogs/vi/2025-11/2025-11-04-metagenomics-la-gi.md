@@ -12,7 +12,6 @@ citations:
   - "https://doi.org/10.1038/s41564-017-0012-7"
 ---
 
-![Metagenomics giải trình tự cả quần xã, không phải một chủng phân lập](./imgs/metagenomics-la-gi-cover.jpg)
 
 :::info
 Metagenomics là giải trình tự và phân tích DNA lấy trực tiếp từ môi trường — đất, phân, nước, tăm bông — mà không phân lập hay nuôi cấy sinh vật trước. Phương pháp trả lời "có những ai ở đó" và, nếu đầu tư thêm, "chúng có thể làm gì". Nó không trả lời "chúng đang làm gì", và khác biệt này quan trọng hơn định nghĩa.

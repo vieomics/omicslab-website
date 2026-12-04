@@ -11,7 +11,7 @@ A Nextflow training environment that works both on a laptop and on an HPC cluste
 
 This guide covers launching code-server as a Slurm job, reaching it from a local machine through an SSH tunnel, installing the relevant VS Code extensions, and verifying that Nextflow, Singularity, nf-core and nf-test are available.
 
-For an introduction to Pixi and package management, see our post on [Pixi, a conda-based package manager](/en/blogs/pixi-is-new-conda-based-era).
+For an introduction to Pixi and package management, see the post on [Pixi, a conda-based package manager](/en/blogs/pixi-is-new-conda-based-era).
 
 <!--truncate-->
 
@@ -29,7 +29,7 @@ Code-server runs VS Code in a browser, giving the familiar interface while worki
 
 ### 1.2. Understanding Pixi
 
-Pixi is a package manager that can install tools such as Nextflow and Singularity. For more detail on Pixi, see our post on [Pixi, a conda-based package manager](/en/blogs/pixi-is-new-conda-based-era).
+Pixi is a package manager that can install tools such as Nextflow and Singularity. For more detail on Pixi, see the post on [Pixi, a conda-based package manager](/en/blogs/pixi-is-new-conda-based-era).
 
 In this guide, Pixi manages code-server, Nextflow, Singularity and the nf-core tools inside a SLURM job.
 

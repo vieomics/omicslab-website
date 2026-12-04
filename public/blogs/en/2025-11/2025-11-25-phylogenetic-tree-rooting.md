@@ -17,6 +17,10 @@ Most inference programs return an unrooted topology for reversible substitution 
 
 If the question is whether two samples are closer to each other than to a reference, no root is needed. If it concerns the order of divergence or an ancestral state, the root is the answer, and the method used to obtain it belongs in the methods section.
 
+![A rooted tree on the left with a branch labelled Root separating A, B and C from D, E and F, and the same six taxa drawn unrooted on the right, with no branch marked as the start](./imgs/phylogenetic-tree-rooted-vs-unrooted.jpg)
+
+*Figure 1 — The same six taxa drawn twice, on dummy data. Left: rooted, with the root on the branch that separates A, B and C from D, E and F, which is what fixes the order of the divergences. Right: unrooted, the same tips and the same groupings (A with B, D with E), with no branch identified as where the tree starts. The difference between the two panels is direction, and direction is not carried by the topology — it has to be supplied by an outgroup, a midpoint or a clock, which is what the next two sections are about. Diagram: [OUStudent2023](https://commons.wikimedia.org/wiki/File:Rooted_vs_unrooted_phylogenetic_tree.jpg), Wikimedia Commons, CC BY-SA 4.0, used unchanged.*
+
 ## Outgroup rooting
 
 The usual approach places a taxon outside the group of interest, based on evidence independent of the alignment, and roots on the branch that separates it from the ingroup.
@@ -45,3 +49,4 @@ The method is fast and needs no external taxon, which explains its use in viral 
 - Huelsenbeck, Bollback & Levine (2002), *Systematic Biology* — [doi:10.1080/106351502753475862](https://doi.org/10.1080/106351502753475862)
 - Holland, Penny & Hendy (2003), *Systematic Biology* — [doi:10.1080/10635150390192771](https://doi.org/10.1080/10635150390192771)
 - Drummond & Rambaut (2007), *BMC Evolutionary Biology* — [doi:10.1186/1471-2148-7-214](https://doi.org/10.1186/1471-2148-7-214)
+- Figure source: OUStudent2023, *Rooted vs unrooted phylogenetic tree* — [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rooted_vs_unrooted_phylogenetic_tree.jpg), CC BY-SA 4.0

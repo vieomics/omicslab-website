@@ -32,6 +32,22 @@ Các dịch sau đó tinh chỉnh phương pháp. Trong dịch Ebola Tây Phi, g
 
 *Bảng 1 — Chứng cứ genomics đi vào điều tra như một trong nhiều mối hỗ trợ, mỗi mối có sự bất định được nêu rõ.*
 
+## Việt Nam, 2021: giải trình tự một đợt bùng phát toàn quốc
+
+Việt Nam giữ lây truyền SARS-CoV-2 ở mức gần như bằng không trong năm 2020, rồi đối mặt với một đợt bùng phát toàn quốc năm 2021. Một nghiên cứu của Oxford University Clinical Research Unit phối hợp với Bệnh viện Bệnh Nhiệt đới Trung ương tại Hà Nội và Bệnh viện Bệnh Nhiệt đới Thành phố Hồ Chí Minh đã giải trình tự 1.303 bộ gen hoàn chỉnh từ 1.365 mẫu thu trong năm đó: khoảng 94% là Delta, gần như toàn bộ thuộc dòng AY.57, và khoảng 6% là Alpha.
+
+![Cây maximum-likelihood của các bộ gen Alpha từ Việt Nam năm 2021: các trình tự Việt Nam màu đỏ nằm trong bốn cụm giữa các trình tự cùng thời trong khu vực, với NC_045512 làm ngoại nhóm](./imgs/biosecurity-genomics-vn-fig1-alpha-tree.jpg)
+
+*Hình 1 — Alpha đến nhiều lần: các bộ gen Alpha từ Việt Nam (màu đỏ) nằm trong bốn cụm bên cạnh các trình tự cùng thời trong khu vực, hình thái mà nhóm tác giả đọc là nhập khẩu và xuất khẩu lặp lại trong tháng 1–5/2021. Từ Tam NT, Anh NT, Tung TS và cộng sự, "Spatiotemporal evolution of SARS-CoV-2 Alpha and Delta variants during large nationwide outbreak of COVID-19, Vietnam, 2021", *Emerging Infectious Diseases* 29(5), 2023, Hình 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [PMC10124647](https://pmc.ncbi.nlm.nih.gov/articles/PMC10124647/figure/F1/); giữ nguyên.*
+
+Các bộ gen Alpha rơi vào bốn cụm khớp với các cụm lây truyền cộng đồng lẻ tẻ được ghi nhận ở miền Bắc, miền Trung và miền Nam đầu năm 2021 — hình thái dự kiến khi có nhiều lần nhập khẩu và xuất khẩu, chứ không phải một chuỗi dai dẳng. Với Delta, 748 bộ gen AY.57 không trùng đặt lần du nhập ở Đông Bắc đầu năm 2021, có lẽ chỉ một lần, với tổ tiên chung gần nhất vào ngày 14/3/2021 (KTC 95% 22/2–8/4). Đông Bắc và đồng bằng sông Hồng sau đó gieo virus sang các tỉnh khác; từ tháng 7, Đông Nam Bộ trở thành nguồn chính.
+
+![Cây phylogeography theo thời gian của dòng AY.57 (Delta) tại Việt Nam, nhánh tô màu theo vùng, bên cạnh bản đồ Việt Nam trên trục thời gian từ tháng 3 đến tháng 11/2021](./imgs/biosecurity-genomics-vn-fig2-ay57-phylogeography.jpg)
+
+*Hình 2 — Đợt sóng Delta đi đâu: cây theo thời gian của 748 bộ gen AY.57 không trùng, tô màu theo vùng, bên cạnh bản đồ Việt Nam được tô cùng hệ màu vùng, từ lần du nhập ở Đông Bắc đầu năm 2021 đến vai trò nguồn của Đông Nam Bộ trong nửa cuối năm. Từ Tam NT, Anh NT, Tung TS và cộng sự, "Spatiotemporal evolution of SARS-CoV-2 Alpha and Delta variants during large nationwide outbreak of COVID-19, Vietnam, 2021", *Emerging Infectious Diseases* 29(5), 2023, Hình 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [PMC10124647](https://pmc.ncbi.nlm.nih.gov/articles/PMC10124647/figure/F2/); giữ nguyên.*
+
+Điều các cây này thu hẹp lại là đường đi, không phải một nguồn gốc duy nhất. Nhóm tác giả đọc mức lan truyền hạn chế giữa các tỉnh là tương thích với các hạn chế đi lại của giai đoạn đó, và nêu hai giới hạn: lấy mẫu qua hai bệnh viện tuyến cuối, và quá ít trình tự AY.57 từ các nước láng giềng để neo bức tranh khu vực. Bài báo không nêu khoảng thời gian từ lấy mẫu đến khi có trình tự, cũng không nêu một quyết định chính sách nào gắn với các trình tự này. Các phát biểu giữ ở mức "có lẽ" và "tương thích với", đúng mức cho một tái dựng dựa trên những trình tự tình cờ được thu.
+
 ## Suy luận mang tính xác suất
 
 Mọi phát biểu phả hệ trong dịch bùng phát đều mang những phụ thuộc giống nhau. Cây được dựng từ các chuỗi đã lấy mẫu, và đa dạng chưa lấy mẫu tạo ra kết nối sai giữa các nhánh: các nghiên cứu trong dịch SARS-CoV-2 cho thấy vùng giải trình tự ít thường xuyên xuất hiện như nguồn của các dòng thật ra chỉ đi ngang qua chúng từ nơi khác. Homoplasy — cùng đột biến phát sinh độc lập — tạo ra artefact cần được lọc. Và giám sát nền phải chạy trước sự kiện: gán nguồn bằng so sánh đòi hỏi vật liệu tham chiếu từ nguồn ứng viên, điều thường thiếu đúng vào những ngày đầu.
@@ -40,7 +56,7 @@ Vì những lý do này, các báo cáo dịch tễ genomics đã công bố đ�
 
 ## Bối cảnh hai công dụng
 
-Giải trình tự bộ gen là công nghệ công, và cùng dữ liệu hỗ trợ giám sát cũng có thể hỗ trợ lạm dụng; căng thẳng đó là chủ đề thường trực trong chính sách an sinh sinh học. Ứng phó trong thực tế nằm ở cấp chính sách — khung sàng lọc đơn đặt hàng chuỗi, rà soát thể chế các công việc làm tăng chức năng, chuẩn mực chia sẻ dữ liệu có trách nhiệm — chứ không nằm ở phân tích của một lần bùng phát riêng lẻ. Giải trình tự như công cụ điều tra và giám sát được ghi lại trong văn liệu y tế công cộng; chi tiết kỹ thuật được công bố ở đó không vượt quá những gì các bài báo về dịch bùng phát tương ứng mô tả, và chúng tôi có chủ đích giữ bài viết này ở mức đó.
+Giải trình tự bộ gen là công nghệ công, và cùng dữ liệu hỗ trợ giám sát cũng có thể hỗ trợ lạm dụng; căng thẳng đó là chủ đề thường trực trong chính sách an sinh sinh học. Ứng phó trong thực tế nằm ở cấp chính sách — khung sàng lọc đơn đặt hàng chuỗi, rà soát thể chế các công việc làm tăng chức năng, chuẩn mực chia sẻ dữ liệu có trách nhiệm — chứ không nằm ở phân tích của một lần bùng phát riêng lẻ. Giải trình tự như công cụ điều tra và giám sát được ghi lại trong văn liệu y tế công cộng; chi tiết kỹ thuật được công bố ở đó không vượt quá những gì các bài báo về dịch bùng phát tương ứng mô tả, và bài viết này được giữ có chủ đích ở mức đó.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy genomics môi trường trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
@@ -53,3 +69,4 @@ Giải trình tự bộ gen là công nghệ công, và cùng dữ liệu hỗ t
 - Faria NR, Quick J, Claro IM, Thézé J, de Oliveira JG, Lourenço J, et al. Establishment and cryptic transmission of Zika virus in Brazil and the Americas. *Nature.* 2017;546(7658):406–410. [doi:10.1038/nature22401](https://doi.org/10.1038/nature22401)
 - Davies NG, Abbott S, Barnard RC, Jarvis CI, Kucharski AJ, Munday JD, et al. Estimated transmissibility and impact of SARS-CoV-2 lineage B.1.1.7 in England. *Science.* 2021;372(6538):eabg3055. [doi:10.1126/science.abg3055](https://doi.org/10.1126/science.abg3055)
 - Grubaugh ND, Saraf S, Gangavarapu K, Watts A, Tan AL, Oidtman RJ, et al. Travel surveillance and genomics uncover a hidden Zika outbreak during the waning epidemic. *Cell.* 2019;178(5):1057–1071. [doi:10.1016/j.cell.2019.07.018](https://doi.org/10.1016/j.cell.2019.07.018)
+- Tam NT, Anh NT, Tung TS, Thach PN, Dung NT, Trang VD, et al. Spatiotemporal evolution of SARS-CoV-2 Alpha and Delta variants during large nationwide outbreak of COVID-19, Vietnam, 2021. *Emerging Infectious Diseases.* 2023;29(5):1002–1006. [doi:10.3201/eid2905.221787](https://doi.org/10.3201/eid2905.221787)

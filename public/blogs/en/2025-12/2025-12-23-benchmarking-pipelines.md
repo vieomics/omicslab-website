@@ -8,14 +8,14 @@ image: ./imgs/benchmarking-pipelines-cover.jpg
 ---
 
 :::info
-A benchmark is an experiment, and it inherits the obligations of one: a stated question, controls for the things that are not being compared, and enough replication to see the noise. Many pipeline comparisons we read are missing at least one of these, and the missing control is usually the one that would have changed the conclusion. This note describes the setup we use before publishing a number.
+A benchmark is an experiment, and it inherits the obligations of one: a stated question, controls for the things that are not being compared, and enough replication to see the noise. Many pipeline comparisons in the literature are missing at least one of these, and the missing control is usually the one that would have changed the conclusion. This note describes the setup used before publishing a number.
 :::
 
 ## Start from the question
 
 "Which pipeline is faster" is not answerable, because speed depends on data, hardware, reference and settings. "Which of these two variant callers produces more concordant calls at a fixed runtime on 30x human exomes, on this node type" is answerable, and the answer has a scope.
 
-The question also decides the metric. If the goal is throughput on a cluster, wall time per sample matters. If the goal is the bill, cost per sample including storage. If the goal is accuracy, resource numbers are context rather than the result. Reporting one metric while claiming another is the most common defect we see.
+The question also decides the metric. If the goal is throughput on a cluster, wall time per sample matters. If the goal is the bill, cost per sample including storage. If the goal is accuracy, resource numbers are context rather than the result. Reporting one metric while claiming another is the most common defect seen.
 
 ## Hold the inputs constant
 
@@ -28,7 +28,7 @@ The question also decides the metric. If the goal is throughput on a cluster, wa
 | Thread and memory limits | Truncation looks like speed | Fix limits, report them |
 | Tool version | Defaults move between releases | Pin image digests |
 
-*Table 1 — Six confounders in pipeline benchmarks, their effect, and the control we apply.*
+*Table 1 — Six confounders in pipeline benchmarks, their effect, and the control applied.*
 
 The hardware row deserves emphasis. Two runs on the same instance type can differ by a factor of two when one shares a node with another job. If exclusive nodes are not available, interleave the runs rather than running one pipeline after the other, so that contention affects both.
 
@@ -36,7 +36,7 @@ The hardware row deserves emphasis. Two runs on the same instance type can diffe
 
 Wall time is what users feel, and it is the least stable measure. CPU-hours capture parallel efficiency; peak resident memory decides which node the job can use at all; GPU memory does the same on accelerators; bytes read and written explain why a fast tool is slow on network storage.
 
-We report wall time as a median with the full range across replicates, alongside CPU-hours and peak memory. A single run is not a measurement. Three is a minimum, and where the variance is large, more replicates are cheaper than an argument about which run to trust.
+Wall time is reported as a median with the full range across replicates, alongside CPU-hours and peak memory. A single run is not a measurement. Three is a minimum, and where the variance is large, more replicates are cheaper than an argument about which run to trust.
 
 ## Accuracy needs a truth set and a stated scope
 

@@ -39,7 +39,7 @@ That prediction is about machinery, not behaviour. A plasmid carrying a complete
 
 ## What a plasmid call does not establish
 
-| Question | Evidence we use | What the evidence cannot show |
+| Question | Evidence used | What the evidence cannot show |
 |---|---|---|
 | Is this contig a plasmid? | coverage, MOB-suite reconstruction, circularity | whether it is a separate replicon in every cell |
 | What type is it? | replicon, relaxase, MPF, oriT | phenotype or transfer frequency |
@@ -52,7 +52,7 @@ Cargo deserves separate treatment. A resistance gene found on a plasmid contig i
 
 ## Reporting
 
-We report the assembly method first, because a short-read draft and a closed long-read assembly support different claims. For each plasmid we give the contig identifier, length, mean coverage, circularity if established, the typing markers found, and the closest database match with its version. Where a plasmid could not be separated from the chromosome, we say so instead of assigning it by resemblance.
+The assembly method is reported first, because a short-read draft and a closed long-read assembly support different claims. For each plasmid, the contig identifier, length, mean coverage, circularity if established, the typing markers found, and the closest database match with its version are given. Where a plasmid could not be separated from the chromosome, this is stated instead of assigning it by resemblance.
 
 ## On the platform
 

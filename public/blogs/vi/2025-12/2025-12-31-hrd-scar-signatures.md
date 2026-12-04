@@ -45,7 +45,7 @@ Một hướng song song đọc cùng trạng thái sửa chữa từ mẫu hìn
 
 ## Điểm sẹo không quyết định điều gì
 
-Điểm sẹo cao là một suy luận về con đường sửa chữa, không phải phát biểu về gene nào đã hỏng hay điều gì bất kỳ cách điều trị nào sẽ làm. Nhiều thuộc tính của dữ liệu vào định hình con số: ước lượng độ thuần và độ lưỡng bội, sự nhân đôi toàn genome, và thuật toán phân đoạn đều để lại vết. Các con số hiệu năng công bố được thu trên những cohort và xét nghiệm cụ thể, và việc chuyển sang loại khối u hay nền tảng khác cần được thiết lập lại trên dữ liệu địa phương. Theo kinh nghiệm của chúng tôi, điểm sẹo và điểm chữ ký đáng được coi là một tín hiệu trong nhiều tín hiệu — cạnh trạng thái BRCA1/2 và các gene sửa chữa khác — chứ không phải một phân loại đứng một mình.
+Điểm sẹo cao là một suy luận về con đường sửa chữa, không phải phát biểu về gene nào đã hỏng hay điều gì bất kỳ cách điều trị nào sẽ làm. Nhiều thuộc tính của dữ liệu vào định hình con số: ước lượng độ thuần và độ lưỡng bội, sự nhân đôi toàn genome, và thuật toán phân đoạn đều để lại vết. Các con số hiệu năng công bố được thu trên những cohort và xét nghiệm cụ thể, và việc chuyển sang loại khối u hay nền tảng khác cần được thiết lập lại trên dữ liệu địa phương. Trong thực tế, điểm sẹo và điểm chữ ký đáng được coi là một tín hiệu trong nhiều tín hiệu — cạnh trạng thái BRCA1/2 và các gene sửa chữa khác — chứ không phải một phân loại đứng một mình.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích cancer genomics trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

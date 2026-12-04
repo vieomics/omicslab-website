@@ -36,7 +36,11 @@ Số trạng thái là một lựa chọn, thường trong khoảng 10–20 cho 
 
 ## Mô hình tham chiếu và việc tái dùng
 
-Các mô hình trạng thái chromatin tham chiếu cố định từ vựng này. Mô hình 15 trạng thái của Ernst và Kellis, huấn luyện trên nhiều loại tế bào người và được kế thừa qua dự án Roadmap Epigenomics, định nghĩa các tên trạng thái được dùng phổ biến — promoter hoạt động, enhancer, đang phiên mã, Polycomb ức chế, dị nhiễm sắc, quiescent — cùng bộ màu xuất hiện trong hầu hết trình duyệt genome. Áp một mô hình tham chiếu cố định cho bộ dữ liệu mới nghĩa là các trạng thái có thể so sánh giữa các nghiên cứu; học mô hình riêng cho từng bộ dữ liệu đổi tính so sánh đó lấy mức khớp gần hơn với các mark cụ thể đã đo.
+Các mô hình trạng thái chromatin tham chiếu cố định từ vựng này. Mô hình 15 trạng thái của Ernst và Kellis, huấn luyện trên nhiều loại tế bào người và được kế thừa qua dự án Roadmap Epigenomics, định nghĩa các tên trạng thái được dùng phổ biến — promoter hoạt động, enhancer, đang phiên mã, Polycomb ức chế, dị nhiễm sắc, quiescent — cùng bộ màu xuất hiện trong hầu hết trình duyệt genome. Áp một mô hình tham chiếu cố định cho bộ dữ liệu mới nghĩa là các trạng thái có thể so sánh giữa các nghiên cứu; học mô hình riêng cho từng bộ dữ liệu đổi tính so sánh đó lấy mức khớp gần hơn với các mark cụ thể đã đo. Hình 1 cho thấy một bản chú giải 15 trạng thái trông như thế nào dọc một locus, với từ vựng trạng thái và bộ màu dùng trong các mô hình tham chiếu (Räisänen và cộng sự, 2025).
+
+![Mười lăm trạng thái chromatin được tô dọc locus SATB2 ở mô cơ tử cung và ba phân nhóm u cơ tử cung, kèm chú giải màu trạng thái](./imgs/chromatin-states-15-state-locus.png)
+
+*Hình 1 — Bản chú giải 15 trạng thái dọc một locus. Vùng SATB2 (chr2:199,2–199,4 Mb) được tô bằng trạng thái chromHMM gán cho từng bin ở mô cơ tử cung và ở ba phân nhóm u cơ tử cung (MED12, HMGA2, FH), và các màu bên phải là bộ từ vựng 15 trạng thái — TSS hoạt động (TssA), TSS lân cận, đang phiên mã, enhancer, dị nhiễm sắc, trạng thái bivalent và bị ức chế. Track GWAS phía trên đánh dấu tín hiệu liên kết tại locus. Các track là lời gọi trạng thái, không phải mark đo được: mỗi trạng thái tóm tắt năm track ChIP-seq histone được đưa vào mô hình, nên nhãn mô tả một kiểu mẫu mark chứ không phải một chức năng. Từ panel a của Hình 6 trong [Räisänen và cộng sự (2025), *Nature Communications* 16:4307](https://doi.org/10.1038/s41467-025-59646-w), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cắt lấy panel đó, các phần còn lại không đổi.*
 
 Việc chuyển một mô hình cũng có giới hạn: nó giả định các track đầu vào có chất lượng tương đương và loại tế bào không dùng những mô hình tham chiếu chưa từng thấy. Cả hai giả định đều nên được kiểm tra qua hồ sơ phát xạ khi phân tích một loại tế bào mới.
 
@@ -56,3 +60,4 @@ Một quy trình thực dụng kết hợp phân đoạn với các assay trực
 - Ernst & Kellis (2012), *Nature Methods* — [doi:10.1038/nmeth.1906](https://doi.org/10.1038/nmeth.1906)
 - Hoffman và cộng sự (2012), *Nature Methods* — [doi:10.1038/nmeth.1937](https://doi.org/10.1038/nmeth.1937)
 - Kundaje và cộng sự (2015), *Nature* — [doi:10.1038/nature14248](https://doi.org/10.1038/nature14248)
+- Räisänen và cộng sự (2025), *Nature Communications* — [doi:10.1038/s41467-025-59646-w](https://doi.org/10.1038/s41467-025-59646-w)

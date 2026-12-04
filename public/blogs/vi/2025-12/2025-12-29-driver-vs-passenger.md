@@ -37,7 +37,7 @@ Ba họ này trả lời những câu hỏi hơi khác nhau. COSMIC tổng hợp
 
 ## Nhãn driver không có nghĩa là gì
 
-Một gene nằm trong danh sách driver chưa phải là mục tiêu can thiệp. Nhãn đó tóm tắt hành vi thống kê của các đột biến gene đó trên một cohort; nó không chứng minh protein bị thay đổi làm gì, cũng không chứng minh biến đổi đó quan trọng ở bất kỳ khối u nào. Chiều ngược lại cũng đúng: vắng mặt trong danh sách không phải bằng chứng về sự không liên quan, vì cohort nhỏ thiếu mạnh thống kê và nhiều biến đổi quan trọng hiếm gặp. Theo kinh nghiệm của chúng tôi, danh sách driver hữu ích nhất khi dùng làm điểm khởi đầu cho việc diễn giải, kết hợp với bằng chứng chức năng và chú giải từ các tài nguyên như COSMIC.
+Một gene nằm trong danh sách driver chưa phải là mục tiêu can thiệp. Nhãn đó tóm tắt hành vi thống kê của các đột biến gene đó trên một cohort; nó không chứng minh protein bị thay đổi làm gì, cũng không chứng minh biến đổi đó quan trọng ở bất kỳ khối u nào. Chiều ngược lại cũng đúng: vắng mặt trong danh sách không phải bằng chứng về sự không liên quan, vì cohort nhỏ thiếu mạnh thống kê và nhiều biến đổi quan trọng hiếm gặp. Trong thực tế, danh sách driver hữu ích nhất khi dùng làm điểm khởi đầu cho việc diễn giải, kết hợp với bằng chứng chức năng và chú giải từ các tài nguyên như COSMIC.
 
 ## Trên nền tảng
 

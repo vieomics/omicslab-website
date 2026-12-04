@@ -21,6 +21,12 @@ The statistical problem is hard because the current depends on several bases at 
 
 In the current Oxford Nanopore stack, the basecaller emits bases together with a move table that records which bases were called at which signal samples, and a modification model scores candidate sites on top of that alignment. Third-party tools such as Megalodon and DeepSignal implemented the same pattern before it was folded into the official pipeline. The output is a per-read, per-site probability, and the pileup across reads at each genomic site is what most analyses ultimately consume.
 
+An open implementation of this signal-to-call approach is DeepMod, which scores each base from the signal of the reads covering it and then summarises the calls per genomic position (Liu et al., 2019).
+
+![Raw Nanopore current signals along several long reads aligned to a reference, and per-base modification predictions summarised for each genomic position](./imgs/ont-methylation-signal-calls.png)
+
+*Figure — From current to per-base calls. Each yellow track is the raw current recorded along one long read, aligned to the reference at the top; the signal of every read is passed to a modification model, and the predictions are then summarised per genomic position (green blocks, and the reference track at the bottom). The figure shows the workflow of one caller, DeepMod; the modification models built into the basecaller follow the same signal-to-call structure. Cropped to the left panel of Figure 1 from Liu et al. (2019), *Nature Communications* 10:2449, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [doi:10.1038/s41467-019-10168-2](https://doi.org/10.1038/s41467-019-10168-2), with the figure's legend row left out; otherwise unchanged.*
+
 The models are trained on templates with known methylation states. Synthetic training sets are typically produced by PCR, which copies methylated and unmethylated cytosines equally, giving reads that are fully methylated or fully unmethylated at every position — a convenient control, though a narrower spectrum of contexts than real genomic DNA provides.
 
 ## What per-read calls make possible
@@ -55,3 +61,4 @@ One practical consequence is that Nanopore methylation calls are best treated as
 - Simpson et al. (2017), *Nature Methods* — [doi:10.1038/nmeth.4184](https://doi.org/10.1038/nmeth.4184)
 - Rand et al. (2017), *Nature Methods* — [doi:10.1038/nmeth.4189](https://doi.org/10.1038/nmeth.4189)
 - Stoiber et al. (2016), *bioRxiv* — [doi:10.1101/094672](https://doi.org/10.1101/094672)
+- Liu et al. (2019), *Nature Communications* — [doi:10.1038/s41467-019-10168-2](https://doi.org/10.1038/s41467-019-10168-2)

@@ -51,7 +51,7 @@ Gốc tọa độ cũng là một cái bẫy. Trong NC_003977.2, vị trí 1 kh�
 
 ## Đưa hệ gen vòng tròn vào một tham chiếu tuyến tính
 
-Có nhiều cách xử lý hệ gen vòng. Trong ví dụ này, chúng tôi dùng cách đơn giản và dễ kiểm tra: nối thêm 500 bp đầu của tham chiếu vào cuối tham chiếu, tạo thành một tham chiếu dài 3.682 bp. Read nào vắt qua gốc sẽ map được liền mạch qua điểm nối. Sau khi map, mọi vị trí được chiếu modulo 3.182 để quay về hệ tọa độ gốc.
+Có nhiều cách xử lý hệ gen vòng. Trong ví dụ này, cách đơn giản và dễ kiểm tra được dùng: nối thêm 500 bp đầu của tham chiếu vào cuối tham chiếu, tạo thành một tham chiếu dài 3.682 bp. Read nào vắt qua gốc sẽ map được liền mạch qua điểm nối. Sau khi map, mọi vị trí được chiếu modulo 3.182 để quay về hệ tọa độ gốc.
 
 ![Sơ đồ circular mapping: read vắt qua gốc và phép chiếu modulo 3.182](./imgs/hbv-circular-mapping.png)
 
@@ -87,7 +87,7 @@ Consensus trong ví dụ này là **consensus dựa trên tham chiếu**, không
 
 ## Cây phát sinh: một giả thuyết về quan hệ
 
-Với 5 consensus và 10 hệ gen công khai, chúng tôi align 15 trình tự bằng MAFFT và dựng cây bằng IQ-TREE 2. Alignment có 3.221 cột, 845 vị trí biến đổi và 535 vị trí mang tính informative theo parsimony. Ba mươi chín cột có hơn 50% gap, tập trung ở hai vùng; chúng tôi giữ lại thay vì cắt bỏ, nên vùng đó cần được xem là bất định.
+Với 5 consensus và 10 hệ gen công khai, 15 trình tự được align bằng MAFFT và cây được dựng bằng IQ-TREE 2. Alignment có 3.221 cột, 845 vị trí biến đổi và 535 vị trí mang tính informative theo parsimony. Ba mươi chín cột có hơn 50% gap, tập trung ở hai vùng; các cột này được giữ lại thay vì cắt bỏ, nên vùng đó cần được xem là bất định.
 
 IQ-TREE chọn model TVM+F+I+G4 và chạy 1.000 UFBoot cùng 1.000 SH-aLRT. Trong cây hiển thị, ba mẫu genotype A tạo thành một nhánh với tham chiếu A2 KJ854710.1 (100/100); hai mẫu genotype D nằm trong nhánh D với NC_003977.2 và các tham chiếu D Brazil, nhưng cặp D chỉ có support 28,5/61 — phù hợp với dữ liệu thiếu của B364/2014. Nhánh B/C có support 97,4/92; E và F làm outgroup.
 

@@ -9,7 +9,7 @@ tags: [variant-calling, HPC, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part3-cover.jpg
 ---
 
-Ở [Phần 1](/blogs/gatk-variant-calling-bash-workflow-pixi-part1), chúng tôi đã xây dựng một mốc so sánh bằng bash. Ở [Phần 2](/blogs/gatk-variant-calling-bash-to-nextflow-validation-part2), pipeline được chuyển sang Nextflow và kết quả được kiểm chứng bằng checksum. Bài này bàn đến việc chạy cùng pipeline đó trên cluster HPC: cấu hình executor cho các cluster với quy mô khác nhau, tinh chỉnh tài nguyên theo từng công cụ, thay các bước chậm nhất bằng lựa chọn nhanh hơn (fastp và các công cụ GATK dựa trên Spark), và mở rộng số lượng mẫu.
+Ở [Phần 1](/blogs/gatk-variant-calling-bash-workflow-pixi-part1), một mốc so sánh bằng bash đã được xây dựng. Ở [Phần 2](/blogs/gatk-variant-calling-bash-to-nextflow-validation-part2), pipeline được chuyển sang Nextflow và kết quả được kiểm chứng bằng checksum. Bài này bàn đến việc chạy cùng pipeline đó trên cluster HPC: cấu hình executor cho các cluster với quy mô khác nhau, tinh chỉnh tài nguyên theo từng công cụ, thay các bước chậm nhất bằng lựa chọn nhanh hơn (fastp và các công cụ GATK dựa trên Spark), và mở rộng số lượng mẫu.
 
 <!--truncate-->
 
@@ -31,7 +31,7 @@ Mã nguồn của bài hướng dẫn này có trong repository [variant-calling
 
 **Phần 1** cho ra một pipeline bash chạy được, phù hợp với số lượng mẫu ít, với thời gian chạy ở mức hàng chục phút mỗi mẫu.
 
-**Phần 2** viết lại mọi bước thành các process Nextflow chạy trong container Singularity, và kiểm chứng việc chuyển đổi bằng checksum MD5. Trong các lần chạy cục bộ của chúng tôi, một mẫu hoàn thành trong khoảng ba đến bốn phút.
+**Phần 2** viết lại mọi bước thành các process Nextflow chạy trong container Singularity, và kiểm chứng việc chuyển đổi bằng checksum MD5. Trong các lần chạy cục bộ đó, một mẫu hoàn thành trong khoảng ba đến bốn phút.
 
 **Phần 3 (bài này)** hướng đến triển khai: các profile SLURM cho cluster với quy mô khác nhau, phân bổ tài nguyên theo từng công cụ, thay công cụ chậm hơn bằng lựa chọn nhanh hơn, và mở rộng dần từ 1 lên 10 rồi 100 mẫu. Kết quả kỳ vọng là 100 mẫu hoàn thành trong vài giờ thay vì vài ngày; con số chính xác phụ thuộc vào cluster và hành vi của hàng đợi, nên nên xem đây là ước lượng chứ không phải bảo đảm.
 
@@ -351,7 +351,7 @@ profiles {
 
 ### 2.5 Chỉ thị SLURM theo từng process
 
-FastQC chủ yếu chạy đơn luồng và bị giới hạn bởi I/O. Trong các lần chạy của chúng tôi, cấp thêm tài nguyên cho nó — ví dụ 8 CPU và 16 GB RAM — không rút ngắn thời gian chạy. Thêm CPU hay bộ nhớ cho FastQC, hoặc các công cụ tương tự, không làm việc xử lý một mẫu nhanh hơn. Chạy hai mẫu với 8 CPU mỗi mẫu không hẳn nhanh hơn chạy chúng với 2 CPU mỗi mẫu; mức phân bổ hợp lý thường là 1–2 CPU và 2–4 GB RAM cho mỗi process FastQC.
+FastQC chủ yếu chạy đơn luồng và bị giới hạn bởi I/O. Trong các lần chạy được ghi nhận ở đây, cấp thêm tài nguyên cho nó — ví dụ 8 CPU và 16 GB RAM — không rút ngắn thời gian chạy. Thêm CPU hay bộ nhớ cho FastQC, hoặc các công cụ tương tự, không làm việc xử lý một mẫu nhanh hơn. Chạy hai mẫu với 8 CPU mỗi mẫu không hẳn nhanh hơn chạy chúng với 2 CPU mỗi mẫu; mức phân bổ hợp lý thường là 1–2 CPU và 2–4 GB RAM cho mỗi process FastQC.
 
 Để thảo luận đầy đủ hơn, xem [Tối ưu chi phí tính toán cho dữ liệu đầu vào bằng Nextflow (Phần 2)](/blogs/bioinformatics-computing-resource-optimization-part2).
 
@@ -554,7 +554,7 @@ process BWA_MEM {
 
 #### Tiền xử lý read đã align: GATK Spark
 
-`MarkDuplicates`, `BaseRecalibrator` và `ApplyBQSR` là những công cụ đơn luồng và trong các lần chạy của chúng tôi chiếm một phần đáng kể tổng thời gian. GATK cung cấp các phiên bản dựa trên Spark để chia nhỏ công việc thành nhiều task trên một node, thường hiệu quả hơn. Module dưới đây cho thấy những gì thay đổi.
+`MarkDuplicates`, `BaseRecalibrator` và `ApplyBQSR` là những công cụ đơn luồng và trong các lần chạy được ghi nhận ở đây chiếm một phần đáng kể tổng thời gian. GATK cung cấp các phiên bản dựa trên Spark để chia nhỏ công việc thành nhiều task trên một node, thường hiệu quả hơn. Module dưới đây cho thấy những gì thay đổi.
 
 :::info
 + Container: đổi từ `broadinstitute/gatk:4.6.1.0` sang `quay.io/biocontainers/gatk4-spark:4.6.1.0--hdfd78af_0`.

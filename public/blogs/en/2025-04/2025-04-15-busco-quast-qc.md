@@ -44,7 +44,7 @@ A high completeness with hundreds of contigs means the gene space is there but t
 
 ## Reporting a QC result
 
-We report the tools and versions, the BUSCO lineage and mode (genome or protein), the reference accession when one was used, and a read-mapping summary against the assembly. The MIMAG thresholds of ≥90% completeness and ≤5% contamination are a reasonable floor for a draft bacterial genome; they were written for metagenome-assembled genomes and do not certify a finished chromosome.
+The tools and versions, the BUSCO lineage and mode (genome or protein), the reference accession when one was used, and a read-mapping summary against the assembly are reported. The MIMAG thresholds of ≥90% completeness and ≤5% contamination are a reasonable floor for a draft bacterial genome; they were written for metagenome-assembled genomes and do not certify a finished chromosome.
 
 Metrics belong next to the assembly, not in a separate message. A number without its lineage dataset and tool version cannot be compared with anyone else's.
 

@@ -39,7 +39,7 @@ Trình tự phủ trọn gen giải quyết phần lớn các trường hợp n�
 
 ## Mức đồng thuận giữa các phương pháp
 
-Các so sánh giữa các công cụ định kiểu báo cáo mức đồng thuận cao ở độ phân giải hai chữ số và thấp hơn ở độ phân giải bốn chữ số, với mức độ phụ thuộc vào loại dữ liệu đầu vào, độ sâu đọc và phiên bản cơ sở dữ liệu. Trong các phân tích của chúng tôi, chúng tôi ghi lại phiên bản công cụ và phiên bản cơ sở dữ liệu cùng mọi lời gọi HLA.
+Các so sánh giữa các công cụ định kiểu báo cáo mức đồng thuận cao ở độ phân giải hai chữ số và thấp hơn ở độ phân giải bốn chữ số, với mức độ phụ thuộc vào loại dữ liệu đầu vào, độ sâu đọc và phiên bản cơ sở dữ liệu. Trong các phân tích mô tả ở đây, phiên bản công cụ và phiên bản cơ sở dữ liệu được ghi lại cùng mọi lời gọi HLA.
 
 | Loại dữ liệu đầu vào | Độ phân giải đạt được thường thấy | Công cụ ví dụ | Hạn chế chính |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Các so sánh giữa các công cụ định kiểu báo cáo mức đồng thu�
 
 ## Trên nền tảng
 
-nf-core/hlatyping chạy định kiểu dựa trên OptiType trên dữ liệu RNA-seq và whole-exome, và chúng tôi dùng nó làm điểm khởi đầu chuẩn cho định kiểu class I cùng các pipeline gọi biến thể và biểu hiện. Phiên bản cơ sở dữ liệu và trạng thái mơ hồ là một phần của kết quả chúng tôi trả về, không phải phần thêm.
+nf-core/hlatyping chạy định kiểu dựa trên OptiType trên dữ liệu RNA-seq và whole-exome, và nó được dùng làm điểm khởi đầu chuẩn cho định kiểu class I cùng các pipeline gọi biến thể và biểu hiện. Phiên bản cơ sở dữ liệu và trạng thái mơ hồ là một phần của kết quả được trả về, không phải phần thêm.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích immunogenomics trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

@@ -15,6 +15,10 @@ A polygenic score combines many common variants, each with a small estimated eff
 
 The starting point is a genome-wide association study that reports an effect size for each variant, usually a beta per allele for a quantitative trait or a log odds ratio for a binary one. The target sample is genotyped or sequenced, variants are imputed to a reference panel, and the score is the sum of the allele dosages weighted by the published effects.
 
+![Polygenic score construction: risk variants from a GWAS weighted by effect size and summed, then read as a distribution in another cohort](./imgs/polygenic-score-construction.png)
+
+*Figure — Discovery and scoring as one flow: in one cohort, variants below a p-value threshold are taken from a GWAS, weighted by their effect sizes and summed into a score; in another cohort the same score is read as a distribution, with the upper tail labelled high risk. The panel shows construction only — imputation, the choice of LD reference and validation are not drawn, which is why performance still has to be measured in the target sample. Cropped to panel b of Figure 1 from Konuma T, Okada Y (2021), "Statistical genetics and polygenic risk score for precision medicine", *Inflammation and Regeneration* 41:18, [doi:10.1186/s41232-021-00172-9](https://doi.org/10.1186/s41232-021-00172-9); [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cropped to panel b, otherwise unchanged.*
+
 Between the GWAS and the sum there are choices. Clumping and thresholding keeps variants below a p-value cutoff and prunes those in linkage disequilibrium, so the result depends on the cutoff and the pruning window. Bayesian methods such as LDpred2 and PRS-CS shrink effect sizes using an external LD reference, which usually improves prediction but adds another dependency. The variant set, the method and the LD reference all belong in the report.
 
 ## What the number means
@@ -25,7 +29,7 @@ To move from a score to an absolute risk requires a baseline incidence, an age r
 
 ## Where scores travel badly
 
-Prediction is weakest when the target sample differs from the discovery sample. Allele frequencies, linkage disequilibrium patterns and effect sizes all vary between ancestral populations, and a score trained in one group typically loses accuracy in another. This is not a calibration detail: it affects the equity of any clinical use, and it has been argued that current scores could widen existing health disparities if deployed without adjustment.
+Prediction is weakest when the target sample differs from the discovery sample. Allele frequencies, linkage disequilibrium patterns and effect sizes all vary between ancestral populations, and a score trained in one group typically loses accuracy in another. This is not a calibration detail: it affects the equity of any clinical use, and it has been argued that current scores could widen existing health disparities if deployed without adjustment. Work on Vietnamese samples illustrates both the gap and the partial remedies: a benchmark of 13 PRS methods for Vietnamese target data found that the best-performing method depended on the target population and that populations were complementary rather than interchangeable, so combining populations helped but did not remove the dependence on the target sample (Pham et al., 2022); a pilot GWAS of type 2 diabetes in 997 Kinh Vietnamese individuals reached its best area under the curve of 0.70 (95% CI 0.62–0.77) with a mix of ancestral summary statistics (Mai et al., 2024).
 
 Other losses are statistical. A GWAS with a modest sample size overestimates the effects of the variants that reached significance, a problem known as the winner's curse. Tuning the score's parameters on the target cohort and then reporting performance on the same cohort inflates the result. Case-control ascertainment and phenotype definitions also differ between studies, so two scores for the same named trait may not be measuring the same thing.
 
@@ -64,3 +68,5 @@ On Omicslab, genotypes for a score are produced by the upstream calling workflow
 - Choi, Mak & O'Reilly (2020), *Nature Protocols* — [doi:10.1038/s41596-020-0353-1](https://doi.org/10.1038/s41596-020-0353-1)
 - Martin et al. (2019), *Nature Genetics* — [doi:10.1038/s41588-019-0379-x](https://doi.org/10.1038/s41588-019-0379-x)
 - Wand et al. (2021), *Nature* — [doi:10.1038/s41586-021-03243-6](https://doi.org/10.1038/s41586-021-03243-6)
+- Pham et al. (2022), *Briefings in Bioinformatics* — [doi:10.1093/bib/bbac459](https://doi.org/10.1093/bib/bbac459)
+- Mai et al. (2024), *Journal of Cellular and Molecular Medicine* — [doi:10.1111/jcmm.18526](https://doi.org/10.1111/jcmm.18526)

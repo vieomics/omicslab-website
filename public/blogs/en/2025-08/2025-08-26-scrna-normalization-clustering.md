@@ -23,13 +23,17 @@ The default in most tutorials is counts per 10,000 followed by a log transform. 
 
 Two alternatives make different assumptions. `sctransform` fits a regularised negative binomial model per gene and returns Pearson residuals, which stabilises variance across the expression range and reduces the influence of highly expressed genes (Hafemeister & Satija, 2019). Analytic Pearson residuals with a fixed overdispersion parameter reach a similar result at lower cost, and a benchmark across transformations found that these residual-based approaches performed well on clustering and marker detection while the simple log-normalisation remained competitive for some tasks (Ahlmann-Eltze & Huber, 2023).
 
+![Four ways of transforming single-cell counts compared: a PCA of droplets from one RNA solution coloured by size factor, mean–variance plots for 2,597 genes, and histograms of one bimodal gene](./imgs/scrna-transformation-pca.png)
+
+*Figure 1 — What a transformation does to technical variation. Each column applies one transform to the same data: raw counts, the shifted logarithm log(y/s + 1), clipped Pearson residuals and a latent-expression model (Sanity MAP). (a) In droplets carrying aliquots of the same RNA solution the only variation is technical; coloured by size factor, the raw counts order droplets along the first components by sequencing depth, and the study reports that the size factor remains a strong variance component after the shifted logarithm, while the residual-based transforms mix droplets with different size factors more evenly. (b) Mean–variance relation for 2,597 genes of a 10x haematopoietic dataset: for raw counts and the shifted logarithm the variance still tracks the mean, whereas the residual-based transforms flatten it. (c) Histogram of Sftpc in mouse lung epithelium, a gene with a bimodal pattern (type II pneumocytes versus other cells): the two populations separate on the transformed scales. Figure 1 from [Ahlmann-Eltze & Huber (2023), *Nature Methods* 20:665–672](https://doi.org/10.1038/s41592-023-01814-1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); image via [PMC10172138](https://pmc.ncbi.nlm.nih.gov/articles/PMC10172138/), resized to 1600 px wide, otherwise unchanged.*
+
 The practical consequence is that marker statistics depend on the transform. A gene can rank differently under log-normalisation and under residuals, so the transform should be fixed before markers are compared across datasets.
 
 ## Feature selection
 
 Highly variable gene selection reduces 20,000 genes to a few thousand, and the selection is a modelling step rather than a filter. Genes with low mean expression are dropped because their variance estimate is unreliable, and genes with very high mean expression often fall out of the ranking despite carrying biological signal. Batch-specific genes can enter the list and drive the first components.
 
-We check the variable-gene list per sample rather than only on the merged object. A list dominated by one donor or by mitochondrial and ribosomal genes usually indicates a technical difference that clustering will later reproduce.
+The variable-gene list is checked per sample rather than only on the merged object. A list dominated by one donor or by mitochondrial and ribosomal genes usually indicates a technical difference that clustering will later reproduce.
 
 ## Dimensionality reduction and clustering
 
@@ -50,7 +54,7 @@ On the graph, Louvain and Leiden optimise a modularity-like objective, and the r
 
 When samples are generated on different days or instruments, the first components often separate donors rather than cell types. Harmony, canonical correlation analysis and similar methods align shared populations in a low-dimensional space (Korsunsky et al., 2019). Alignment is only meaningful where populations are shared: a cell type present in one condition and absent in the other can be removed by an aggressive correction.
 
-We compare integration results with and without correction at the marker level, and we keep the uncorrected embedding for checks. If a known population separates by donor after correction, the correction is too strong for that dataset.
+Integration results are compared with and without correction at the marker level, and the uncorrected embedding is kept for checks. If a known population separates by donor after correction, the correction is too strong for that dataset.
 
 ## Practice
 

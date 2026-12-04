@@ -42,7 +42,7 @@ The clearest signal that depth is no longer buying information is a duplication 
 
 ## Deciding for a given project
 
-We usually work backwards from the smallest signal the project must detect: a variant frequency, a fold change, or a minimum coverage for assembly continuity. That determines the design more than a depth number does — for instance, a fixed sample budget spent on more replicates rather than deeper sequencing is often the better call for differential expression, and the reverse holds for rare-variant detection. When depth has already been decided by an existing dataset, the checks we run are the duplication rate, the breadth-versus-mean coverage curve, and per-gene or per-region count distributions, which together show whether the measured depth matches the depth the design assumed.
+The usual approach is to work backwards from the smallest signal the project must detect: a variant frequency, a fold change, or a minimum coverage for assembly continuity. That determines the design more than a depth number does — for instance, a fixed sample budget spent on more replicates rather than deeper sequencing is often the better call for differential expression, and the reverse holds for rare-variant detection. When depth has already been decided by an existing dataset, the checks are the duplication rate, the breadth-versus-mean coverage curve, and per-gene or per-region count distributions, which together show whether the measured depth matches the depth the design assumed.
 
 ## Practice
 

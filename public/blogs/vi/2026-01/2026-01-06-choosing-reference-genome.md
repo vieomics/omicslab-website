@@ -8,7 +8,7 @@ image: ./imgs/choosing-reference-genome-cover.jpg
 ---
 
 :::info
-Genome tham chiếu là hệ tọa độ mà mọi kết quả phía sau kế thừa, và nó thường được chọn một lần, ngay đầu dự án, với ít thảo luận. Lựa chọn không phải lúc nào cũng rõ ràng: với nhiều sinh vật, vài assembly tồn tại song song, khác nhau về độ đầy đủ, chất lượng chú giải và mức độ so sánh được của kết quả với cơ sở dữ liệu công khai. Bài viết này nêu những cân nhắc chúng tôi đặt ra khi chọn tham chiếu, và những gì cần ghi lại để lựa chọn luôn truy được nguồn gốc.
+Genome tham chiếu là hệ tọa độ mà mọi kết quả phía sau kế thừa, và nó thường được chọn một lần, ngay đầu dự án, với ít thảo luận. Lựa chọn không phải lúc nào cũng rõ ràng: với nhiều sinh vật, vài assembly tồn tại song song, khác nhau về độ đầy đủ, chất lượng chú giải và mức độ so sánh được của kết quả với cơ sở dữ liệu công khai. Bài viết này nêu những cân nhắc đặt ra khi chọn tham chiếu, và những gì cần ghi lại để lựa chọn luôn truy được nguồn gốc.
 :::
 
 <!--truncate-->
@@ -21,7 +21,7 @@ Với sinh vật phi mô hình còn có thêm một lớp: các assembly khác n
 
 ## Tham chiếu đến từ đâu
 
-Phần lớn dự án bắt đầu từ các kho dữ liệu được quản lý. NCBI RefSeq duy trì assembly tham chiếu và chú giải với mã truy cập tường minh cho nhiều nhóm sinh vật, và cơ sở dữ liệu NCBI Assembly đánh chỉ mục các assembly bằng mã truy cập có phiên bản. Ensembl và Ensembl Genomes cung cấp các bộ song song với quy trình chú giải riêng, và nhiều nhóm phân loại có cơ sở dữ liệu cộng đồng riêng mang tham chiếu khớp chủng. Khi không kho nào phù hợp, một assembly de novo trở thành tham chiếu, và điều đó đặt lại các câu hỏi về tính liền mạch và nhiễm bẩn mà chúng tôi đã bàn ở bài trước về QC assembly vi khuẩn.
+Phần lớn dự án bắt đầu từ các kho dữ liệu được quản lý. NCBI RefSeq duy trì assembly tham chiếu và chú giải với mã truy cập tường minh cho nhiều nhóm sinh vật, và cơ sở dữ liệu NCBI Assembly đánh chỉ mục các assembly bằng mã truy cập có phiên bản. Ensembl và Ensembl Genomes cung cấp các bộ song song với quy trình chú giải riêng, và nhiều nhóm phân loại có cơ sở dữ liệu cộng đồng riêng mang tham chiếu khớp chủng. Khi không kho nào phù hợp, một assembly de novo trở thành tham chiếu, và điều đó đặt lại các câu hỏi về tính liền mạch và nhiễm bẩn mà đã được bàn ở bài trước về QC assembly vi khuẩn.
 
 | Nguồn | Điểm mạnh | Cần lưu ý |
 |---|---|---|
@@ -34,7 +34,7 @@ Phần lớn dự án bắt đầu từ các kho dữ liệu được quản lý
 
 ## Khớp tham chiếu với câu hỏi
 
-Assembly đầy đủ nhất không tự động là lựa chọn phù hợp nhất. Với phân tích so sánh với bộ dữ liệu lịch sử, giữ trên build mà các bộ dữ liệu đó dùng có thể quan trọng hơn lợi ích của một assembly mới hơn. Với chủng vi sinh vật, một genome hoàn chỉnh, chú giải tốt của chủng gần quan hệ thường cho nhiều thông tin hơn bản draft mới nhất của loài. Với công việc trên người, các assembly telomere-to-telomere hoàn chỉnh như T2T-CHM13 đã giải quyết những vùng còn thiếu trong GRCh38, và draft pangenome của Liao và cộng sự biểu diễn đa dạng cấu trúc mà một tham chiếu đơn không thể; cả hai có giá trị cho những câu hỏi mà tham chiếu chuẩn trả lời kém, trong khi phần lớn pipeline thường quy vẫn chạy trên GRCh38 để tương thích cơ sở dữ liệu. Theo trải nghiệm của chúng tôi, câu hỏi quyết định là bộ so sánh dùng tham chiếu nào, chứ không phải tham chiếu nào mới nhất.
+Assembly đầy đủ nhất không tự động là lựa chọn phù hợp nhất. Với phân tích so sánh với bộ dữ liệu lịch sử, giữ trên build mà các bộ dữ liệu đó dùng có thể quan trọng hơn lợi ích của một assembly mới hơn. Với chủng vi sinh vật, một genome hoàn chỉnh, chú giải tốt của chủng gần quan hệ thường cho nhiều thông tin hơn bản draft mới nhất của loài. Với công việc trên người, các assembly telomere-to-telomere hoàn chỉnh như T2T-CHM13 đã giải quyết những vùng còn thiếu trong GRCh38, và draft pangenome của Liao và cộng sự biểu diễn đa dạng cấu trúc mà một tham chiếu đơn không thể; cả hai có giá trị cho những câu hỏi mà tham chiếu chuẩn trả lời kém, trong khi phần lớn pipeline thường quy vẫn chạy trên GRCh38 để tương thích cơ sở dữ liệu. Trong thực tế, câu hỏi quyết định là bộ so sánh dùng tham chiếu nào, chứ không phải tham chiếu nào mới nhất.
 
 ## Ghi lại lựa chọn
 

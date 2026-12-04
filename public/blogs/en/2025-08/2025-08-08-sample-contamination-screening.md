@@ -38,7 +38,7 @@ The statistical signatures of contamination are now well described: features who
 
 ## On the platform
 
-When shotgun metagenomic data are analysed on Omicslab, taxonomic profiling runs within the standard pipeline (Kraken2-based steps in nf-core workflows), and our reports keep control samples separate so reagent signatures can be compared against samples. The screening itself, however, is designed upstream — at collection and extraction — which is where most of its value is decided.
+When shotgun metagenomic data are analysed on Omicslab, taxonomic profiling runs within the standard pipeline (Kraken2-based steps in nf-core workflows), and the reports keep control samples separate so reagent signatures can be compared against samples. The screening itself, however, is designed upstream — at collection and extraction — which is where most of its value is decided.
 
 :::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.

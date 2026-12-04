@@ -8,7 +8,7 @@ image: ./imgs/pipeline-versioning-cover.jpg
 ---
 
 :::info
-A pipeline is not one artefact. It is workflow code, a set of container images, reference data, resource settings and parameters, and any of them can change between two runs that look identical from the outside. Most reproducibility failures we have seen come from this gap rather than from a missing script. This note describes what we pin, where we accept drift, and how a run from last year can still be reproduced today.
+A pipeline is not one artefact. It is workflow code, a set of container images, reference data, resource settings and parameters, and any of them can change between two runs that look identical from the outside. Most reproducibility failures observed come from this gap rather than from a missing script. This note describes what is pinned, where drift is accepted, and how a run from last year can still be reproduced today.
 :::
 
 ## Three things change under a pipeline
@@ -35,17 +35,17 @@ Digests are the important habit. `nf-core/sarek:3.4.0` is a label; `nf-core/sare
 
 Genome builds and annotation sets are revised. Gene models gain transcripts, contamination screens are updated, and a variant that was reported as intergenic can move into a transcript after an annotation release. None of this is visible in a workflow diff.
 
-We treat the reference bundle as a versioned input with a checksum, stored alongside the run record. Where a pipeline supports a named genome from a bundle such as iGenomes, the bundle name is only the starting point; the checksum of the files actually used is what we archive.
+The reference bundle is treated as a versioned input with a checksum, stored alongside the run record. Where a pipeline supports a named genome from a bundle such as iGenomes, the bundle name is only the starting point; the checksum of the files actually used is what is archived.
 
 ## Change control without freezing progress
 
-Pinning everything permanently is the other failure mode: the team stops upgrading and inherits a container built three years ago. The pattern that has worked for us is a small number of promoted versions. Upstream releases are tested on a reference dataset, a passing version is promoted and recorded as the current default, and the previous one stays available so that in-flight projects can finish on the version they started with.
+Pinning everything permanently is the other failure mode: the team stops upgrading and inherits a container built three years ago. The pattern that has worked is a small number of promoted versions. Upstream releases are tested on a reference dataset, a passing version is promoted and recorded as the current default, and the previous one stays available so that in-flight projects can finish on the version they started with.
 
 Nextflow's revision flag and resume cache make this practical. `-r 3.4.0` selects a workflow release, `-resume` reuses completed tasks from the same inputs, and the cache key includes the container and parameters, so a change of image correctly invalidates the affected steps rather than the entire run.
 
 ## Rollback has to be exercised
 
-A versioning scheme is only real if a rollback has been performed at least once. We keep one archived sample per pipeline and re-run it on the previous version as part of an upgrade, which shows whether the old reference data and images are still retrievable. Registries prune; storage policies expire. A version number that points at a deleted image is a claim, not a capability.
+A versioning scheme is only real if a rollback has been performed at least once. One archived sample per pipeline is kept and re-run on the previous version as part of an upgrade, which shows whether the old reference data and images are still retrievable. Registries prune; storage policies expire. A version number that points at a deleted image is a claim, not a capability.
 
 ## On the platform
 

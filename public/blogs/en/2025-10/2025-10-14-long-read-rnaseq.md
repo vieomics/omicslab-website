@@ -13,7 +13,11 @@ Short-read RNA-seq counts genes reliably but rarely resolves which isoform produ
 
 ## What short reads leave unresolved
 
-A 100–150 bp read from a 3′ library identifies a gene and, with care, an annotated transcript. It does not span the junctions that separate isoforms sharing most of their exons. Quantification therefore distributes ambiguous fragments across known models, which works when the annotation is complete and less well for a novel combination of exons (Stark et al., 2019).
+A 100–150 bp read from a 3′ library identifies a gene and, with care, an annotated transcript. It does not span the junctions that separate isoforms sharing most of their exons. Quantification therefore distributes ambiguous fragments across known models, which works when the annotation is complete and less well for a novel combination of exons (Stark et al., 2019). Figure 1 shows where a long read changes that: reads that cross several junctions are grouped by the junctions they share and collapsed into isoform models, with annotated and short-read introns used to correct the splice sites (Tang et al., 2020).
+
+![Long nanopore reads aligned across several junctions grouped and collapsed into full-length isoform models](./imgs/long-read-full-length-isoforms.png)
+
+*Figure 1 — From long reads to isoform models. Reads aligned to the genome are corrected at splice junctions, grouped by the junctions they share, and collapsed into isoform structures; the first-pass set is then filtered by coverage to give the high-confidence transcript reference used for the downstream comparisons (b). Each grey bar is one long read, and the gaps within a bar are introns the read crosses, so the junctions that separate isoforms are observed within single reads rather than inferred from pairs of short fragments. The annotated and short-read introns on the right are the references used to correct the junctions. From panel b of Fig. 1 in [Tang et al. (2020), *Nature Communications* 11:1438](https://doi.org/10.1038/s41467-020-15171-6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cropped to that panel. Panel a includes an instrument image that the article states is not covered by its CC BY licence, so it is excluded; no other changes.*
 
 ## How Nanopore RNA sequencing works
 

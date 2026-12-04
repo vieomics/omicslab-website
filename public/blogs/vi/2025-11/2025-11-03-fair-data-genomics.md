@@ -38,7 +38,7 @@ Một số khung biến các nguyên tắc thành câu hỏi và điểm số (W
 | Tương thích | Công cụ khác có phân tích được không? | CRAM với bản dựng tham chiếu khai báo và thuật ngữ MIxS |
 | Tái sử dụng được | Nhóm khác có lặp lại được không? | Mã, container, tham số, QC và giấy phép |
 
-*Bảng 1 — Bốn câu hỏi chúng tôi dùng để kiểm tra một bộ dữ liệu trước khi gọi nó là FAIR.*
+*Bảng 1 — Bốn câu hỏi dùng để kiểm tra một bộ dữ liệu trước khi gọi nó là FAIR.*
 
 ## Trên nền tảng
 

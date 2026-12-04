@@ -23,13 +23,17 @@ Mặc định trong phần lớn hướng dẫn là số đếm trên 10.000 r�
 
 Hai lựa chọn khác đặt giả định khác. `sctransform` khớp mô hình nhị thức âm chính quy cho từng gene và trả về phần dư Pearson, ổn định phương sai trên toàn dải biểu hiện và giảm ảnh hưởng của gene biểu hiện rất mạnh (Hafemeister & Satija, 2019). Phần dư Pearson giải tích với tham số phân tán quá mức cố định cho kết quả tương tự với chi phí thấp hơn, và một benchmark so sánh các phép biến đổi ghi nhận cách tiếp cận dựa trên phần dư hoạt động tốt cho phân cụm và phát hiện marker, trong khi chuẩn hóa log đơn giản vẫn cạnh tranh ở một số tác vụ (Ahlmann-Eltze & Huber, 2023).
 
+![Bốn cách biến đổi số đếm single-cell được so sánh: PCA của các giọt từ cùng một dung dịch RNA tô màu theo size factor, đồ thị trung bình–phương sai cho 2.597 gene, và histogram của một gene hai đỉnh](./imgs/scrna-transformation-pca.png)
+
+*Hình 1 — Một phép biến đổi làm gì với biến động kỹ thuật. Mỗi cột áp một phép biến đổi lên cùng bộ dữ liệu: số đếm thô, log dịch chuyển log(y/s + 1), phần dư Pearson bị cắt và một mô hình biểu hiện tiềm ẩn (Sanity MAP). (a) Với các giọt chứa cùng một dung dịch RNA, biến động duy nhất là kỹ thuật; khi tô màu theo size factor, số đếm thô xếp các giọt dọc các thành phần đầu theo độ sâu giải trình tự, và nghiên cứu ghi nhận size factor vẫn là một thành phần phương sai mạnh sau phép log dịch chuyển, trong khi các phép dựa trên phần dư trộn đều hơn các giọt có size factor khác nhau. (b) Quan hệ trung bình–phương sai cho 2.597 gene của một bộ dữ liệu tế bào tạo máu 10x: với số đếm thô và log dịch chuyển, phương sai vẫn đi theo trung bình, còn các phép dựa trên phần dư làm phẳng quan hệ này. (c) Histogram của Sftpc ở biểu mô phổi chuột, gene có kiểu biểu hiện hai đỉnh (tế bào phế nang type II so với các tế bào khác): hai quần thể tách ra trên các thang đã biến đổi. Hình 1 từ [Ahlmann-Eltze & Huber (2023), *Nature Methods* 20:665–672](https://doi.org/10.1038/s41592-023-01814-1), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); ảnh qua [PMC10172138](https://pmc.ncbi.nlm.nih.gov/articles/PMC10172138/), thu nhỏ còn 1600 px chiều rộng, các phần còn lại không đổi.*
+
 Hệ quả thực tế là thống kê marker phụ thuộc phép biến đổi. Một gene có thể xếp hạng khác nhau giữa chuẩn hóa log và phần dư, nên cần cố định phép biến đổi trước khi so sánh marker giữa các bộ dữ liệu.
 
 ## Chọn gen biến thiên
 
 Chọn gen biến thiên cao thu gọn 20.000 gene còn vài nghìn, và đây là bước mô hình hóa chứ không phải bộ lọc. Gene có biểu hiện trung bình thấp bị loại vì ước lượng phương sai không đáng tin, còn gene biểu hiện rất cao thường rơi khỏi bảng xếp hạng dù mang tín hiệu sinh học. Gene đặc trưng cho batch có thể lọt vào danh sách và chi phối các thành phần đầu.
 
-Chúng tôi kiểm tra danh sách gen biến thiên theo từng mẫu, không chỉ trên đối tượng đã gộp. Danh sách bị một donor chi phối, hoặc bị gene ty thể và ribosome chi phối, thường cho thấy khác biệt kỹ thuật mà bước phân cụm sẽ tái hiện về sau.
+Danh sách gen biến thiên được kiểm tra theo từng mẫu, không chỉ trên đối tượng đã gộp. Danh sách bị một donor chi phối, hoặc bị gene ty thể và ribosome chi phối, thường cho thấy khác biệt kỹ thuật mà bước phân cụm sẽ tái hiện về sau.
 
 ## Giảm chiều và phân cụm
 
@@ -50,7 +54,7 @@ Trên đồ thị, Louvain và Leiden tối ưu một mục tiêu kiểu modular
 
 Khi mẫu được tạo ở ngày hoặc thiết bị khác nhau, các thành phần đầu thường tách donor thay vì tách loại tế bào. Harmony, phân tích tương quan chính tắc và các phương pháp tương tự căn chỉnh những quần thể dùng chung trong không gian ít chiều (Korsunsky và cộng sự, 2019). Căn chỉnh chỉ có nghĩa ở nơi quần thể được chia sẻ: một loại tế bào có ở điều kiện này mà không có ở điều kiện kia có thể bị hiệu chỉnh mạnh loại bỏ.
 
-Chúng tôi so sánh kết quả tích hợp có và không hiệu chỉnh ở mức marker, và giữ embedding không hiệu chỉnh để đối chiếu. Nếu một quần thể đã biết vẫn tách theo donor sau hiệu chỉnh, mức hiệu chỉnh là quá mạnh cho bộ dữ liệu đó.
+Kết quả tích hợp được so sánh có và không hiệu chỉnh ở mức marker, và embedding không hiệu chỉnh được giữ để đối chiếu. Nếu một quần thể đã biết vẫn tách theo donor sau hiệu chỉnh, mức hiệu chỉnh là quá mạnh cho bộ dữ liệu đó.
 
 ## Thực hành
 

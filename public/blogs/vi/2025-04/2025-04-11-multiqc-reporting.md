@@ -8,7 +8,7 @@ image: ./imgs/multiqc-reporting-cover.jpg
 ---
 
 :::info
-Một phân tích giải trình tự tạo ra kết quả QC từ nhiều công cụ: thống kê read, nhật ký cắt adapter, tóm tắt ánh xạ, đếm feature. MultiQC gom những kết quả đó vào một báo cáo HTML duy nhất, mỗi chỉ số một biểu đồ, mỗi mẫu một đường (Ewels và cộng sự 2016). Báo cáo không phải là phần diễn giải — nó là bằng chứng mà việc diễn giải bắt đầu từ đó. Bài viết mô tả cách chúng tôi đọc một báo cáo, theo thứ tự thường giúp phát hiện vấn đề nhanh nhất.
+Một phân tích giải trình tự tạo ra kết quả QC từ nhiều công cụ: thống kê read, nhật ký cắt adapter, tóm tắt ánh xạ, đếm feature. MultiQC gom những kết quả đó vào một báo cáo HTML duy nhất, mỗi chỉ số một biểu đồ, mỗi mẫu một đường (Ewels và cộng sự 2016). Báo cáo không phải là phần diễn giải — nó là bằng chứng mà việc diễn giải bắt đầu từ đó. Bài viết mô tả cách đọc một báo cáo, theo thứ tự thường giúp phát hiện vấn đề nhanh nhất.
 :::
 
 ## Báo cáo gom những gì
@@ -34,7 +34,7 @@ Hầu hết biểu đồ có nhiều thông tin hơn khi được so sánh thay 
 
 ## Báo cáo không cho biết điều gì
 
-MultiQC gom những con số mà các công cụ lựa chọn báo cáo, và một số điều đáng biết thì vắng mặt. Danh tính mẫu không được kiểm tra: một index bị gán sai hay nhãn bị hoán đổi cho ra một báo cáo trông hoàn toàn khỏe mạnh. Kết quả phía sau — mức khớp của biến thể, tính tái lập của biểu hiện khác biệt — không nằm trong đó. Và một chỉ số cao không có nghĩa là phân tích đã đúng; độ phủ có thể sâu và phân bố đều mà vẫn dồn nhầm vào tham chiếu sai. Vì vậy chúng tôi coi báo cáo là điểm khởi đầu của một bước kiểm tra, chứ không phải là bước kiểm tra, và ghi lại những phần nào đã được xem và đã quyết định điều gì từ chúng.
+MultiQC gom những con số mà các công cụ lựa chọn báo cáo, và một số điều đáng biết thì vắng mặt. Danh tính mẫu không được kiểm tra: một index bị gán sai hay nhãn bị hoán đổi cho ra một báo cáo trông hoàn toàn khỏe mạnh. Kết quả phía sau — mức khớp của biến thể, tính tái lập của biểu hiện khác biệt — không nằm trong đó. Và một chỉ số cao không có nghĩa là phân tích đã đúng; độ phủ có thể sâu và phân bố đều mà vẫn dồn nhầm vào tham chiếu sai. Vì vậy báo cáo được coi là điểm khởi đầu của một bước kiểm tra, chứ không phải là bước kiểm tra, và những phần nào đã được xem cùng điều gì đã được quyết định từ chúng được ghi lại.
 
 ## Thực hành
 

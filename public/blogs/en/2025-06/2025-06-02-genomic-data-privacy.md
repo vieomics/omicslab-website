@@ -1,7 +1,7 @@
 ---
 slug: genomic-data-privacy
 title: "Genomic data privacy: what identifies a person"
-description: "A genome is personal data even before a name is attached to it. This post reviews which parts of a dataset can link sequence data back to an individual, what re-identification studies have demonstrated, and which identifiers matter when sequencing data is shared."
+description: "A genome is personal data even before a name is attached to it. This post reviews which parts of a dataset can link sequence data back to an individual, what re-identification studies have demonstrated, and which identifiers matter when sequencing data is shared, and which deployment fits which data."
 tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/genomic-data-privacy-cover.jpg
@@ -41,8 +41,18 @@ The table suggests a practical division of labour: direct identifiers are a dele
 
 The GDPR's definition of genetic data — personal data relating to the inherited or acquired genetic characteristics of a natural person — places all of the elements above inside the protected category, whether or not a name is present [4]. For teams working with human sequencing data, the operational consequences are consistent across frameworks: minimise what is attached to the sequence, keep sample codes separated from identity wherever the study design allows, restrict who can join auxiliary tables back onto sample codes, and record those decisions in the data-management plan. None of these steps makes the data anonymous in a formal sense; the realistic goal is to keep the re-identification pathways — those demonstrated in the literature and the ones specific to a given cohort — difficult and auditable.
 
+## Where the analysis runs
+
+The identifiers above decide not only which fields to strip, but which deployment is appropriate for the data.
+
+**The public platform is for research and non-human data.** Microorganisms, plants, animals and environmental samples, simulated or benchmark data, and lawfully published or properly de-identified public datasets can be analysed there. Sensitive personal data — in particular human genomic or health data of individuals in Vietnam — is out of scope and should not be uploaded. That boundary is a condition of use, not a setting that can be switched off.
+
+**Sensitive data is handled in a self-hosted deployment.** An organisation that needs to analyse human genomic or health data registers first as an organisation; the Omicslab team then assists, within the agreed scope, with the organisation's deployment on its own infrastructure. The platform is the management layer, the organisation performs the deployment, operates it and holds the data, and no data are transmitted from that deployment to Omicslab automatically. The organisation may choose to provide specific logs or diagnostics, or authorise access for support, and the contract sets out what that covers. Where Omicslab staff access servers or view data to operate or troubleshoot the platform, they may act as a processor for that data; a label in a contract does not decide the legal role.
+
+**OMX-1 is the air-gapped local option.** It is an in-house product: a local platform with HPC and workstation hardware, deployed on site and isolated from public networks. Its interface is visual — samples are added and runs started by drag and drop — so a laboratory technician can operate it much as they operate the wet-lab instruments they already know, without writing code. Isolation removes the network path; it does not remove the need for access control, backups and audit logs inside the laboratory, which remain with the organisation.
+
 :::info
-**Handling sensitive genomic data?** Omicslab supports private and self-hosted deployments. [Contact us](/contact) to discuss scope.
+**Handling sensitive genomic data?** Organisations register first; the Omicslab team then assists, within the agreed scope, with a self-hosted deployment of the platform on the organisation's own infrastructure. [Contact us](/contact) to discuss scope.
 :::
 
 ## References

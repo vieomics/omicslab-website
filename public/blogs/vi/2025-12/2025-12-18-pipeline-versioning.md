@@ -8,7 +8,7 @@ image: ./imgs/pipeline-versioning-cover.jpg
 ---
 
 :::info
-Một pipeline không phải là một artefact duy nhất. Nó gồm mã workflow, một tập ảnh container, dữ liệu tham chiếu, thiết lập tài nguyên và tham số, và bất kỳ thứ nào trong số đó đều có thể thay đổi giữa hai lần chạy trông giống hệt nhau từ bên ngoài. Phần lớn lỗi tái lập chúng tôi gặp đến từ khoảng trống này chứ không phải từ một script bị thiếu. Ghi chú này mô tả những gì chúng tôi ghim, ở đâu chấp nhận trôi, và làm sao một lần chạy từ năm ngoái vẫn tái lập được hôm nay.
+Một pipeline không phải là một artefact duy nhất. Nó gồm mã workflow, một tập ảnh container, dữ liệu tham chiếu, thiết lập tài nguyên và tham số, và bất kỳ thứ nào trong số đó đều có thể thay đổi giữa hai lần chạy trông giống hệt nhau từ bên ngoài. Phần lớn lỗi tái lập gặp phải đến từ khoảng trống này chứ không phải từ một script bị thiếu. Ghi chú này mô tả những gì được ghim, ở đâu chấp nhận trôi, và làm sao một lần chạy từ năm ngoái vẫn tái lập được hôm nay.
 :::
 
 ## Ba thứ thay đổi bên dưới một pipeline
@@ -35,17 +35,17 @@ Digest là thói quen quan trọng. `nf-core/sarek:3.4.0` là một nhãn; `nf-c
 
 Các bản build genome và bộ chú giải được sửa đổi. Mô hình gen có thêm transcript, bộ lọc nhiễm được cập nhật, và một biến thể từng được báo là liên gen có thể nằm trong một transcript sau khi phát hành chú giải mới. Không điều nào trong số này hiện ra trong diff của workflow.
 
-Chúng tôi coi bộ tham chiếu là đầu vào có phiên bản kèm checksum, lưu cùng bản ghi của lần chạy. Khi pipeline hỗ trợ một genome có tên từ một bộ như iGenomes, tên bộ chỉ là điểm bắt đầu; checksum của các file thực sự được dùng mới là thứ chúng tôi lưu trữ.
+Bộ tham chiếu được coi là đầu vào có phiên bản kèm checksum, lưu cùng bản ghi của lần chạy. Khi pipeline hỗ trợ một genome có tên từ một bộ như iGenomes, tên bộ chỉ là điểm bắt đầu; checksum của các file thực sự được dùng mới là thứ được lưu trữ.
 
 ## Kiểm soát thay đổi mà không đóng băng tiến độ
 
-Ghim mọi thứ vĩnh viễn là kiểu thất bại ngược lại: nhóm ngừng nâng cấp và thừa hưởng một container build từ ba năm trước. Cách đã hiệu quả với chúng tôi là một số nhỏ phiên bản được thăng cấp. Bản phát hành thượng nguồn được kiểm thử trên bộ dữ liệu tham chiếu, bản đạt được thăng làm mặc định hiện hành và được ghi lại, còn bản trước vẫn sẵn có để các dự án đang chạy kết thúc trên phiên bản chúng đã bắt đầu.
+Ghim mọi thứ vĩnh viễn là kiểu thất bại ngược lại: nhóm ngừng nâng cấp và thừa hưởng một container build từ ba năm trước. Cách đã hiệu quả là một số nhỏ phiên bản được thăng cấp. Bản phát hành thượng nguồn được kiểm thử trên bộ dữ liệu tham chiếu, bản đạt được thăng làm mặc định hiện hành và được ghi lại, còn bản trước vẫn sẵn có để các dự án đang chạy kết thúc trên phiên bản chúng đã bắt đầu.
 
 Cờ revision và cache resume của Nextflow làm việc này khả thi. `-r 3.4.0` chọn một bản phát hành workflow, `-resume` dùng lại các tác vụ đã xong từ cùng đầu vào, và khóa cache gồm cả container lẫn tham số, nên khi ảnh đổi thì đúng các bước bị ảnh hưởng bị vô hiệu hóa thay vì toàn bộ lần chạy.
 
 ## Rollback phải được thực hành
 
-Một cơ chế phiên bản chỉ có thật nếu đã có ít nhất một lần rollback được thực hiện. Chúng tôi giữ một mẫu lưu trữ cho mỗi pipeline và chạy lại nó trên phiên bản trước như một phần của mỗi lần nâng cấp, qua đó biết được dữ liệu tham chiếu và ảnh cũ còn lấy được hay không. Registry dọn bớt; chính sách lưu trữ hết hạn. Một số phiên bản trỏ tới ảnh đã bị xóa chỉ là một tuyên bố, không phải một năng lực.
+Một cơ chế phiên bản chỉ có thật nếu đã có ít nhất một lần rollback được thực hiện. Một mẫu lưu trữ được giữ cho mỗi pipeline và chạy lại trên phiên bản trước như một phần của mỗi lần nâng cấp, qua đó biết được dữ liệu tham chiếu và ảnh cũ còn lấy được hay không. Registry dọn bớt; chính sách lưu trữ hết hạn. Một số phiên bản trỏ tới ảnh đã bị xóa chỉ là một tuyên bố, không phải một năng lực.
 
 ## Trên nền tảng
 

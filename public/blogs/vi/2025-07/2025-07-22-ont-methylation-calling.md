@@ -21,6 +21,12 @@ Bài toán thống kê khó vì dòng điện phụ thuộc vào nhiều base c�
 
 Trong ngăn xếp Oxford Nanopore hiện nay, basecaller trả về các base cùng bảng move table ghi lại base nào được gọi ở mẫu tín hiệu nào, và một mô hình biến đổi chấm điểm các vị trí ứng viên trên nền alignment đó. Các công cụ bên thứ ba như Megalodon và DeepSignal đã hiện thực cùng mô hình này trước khi nó được gộp vào quy trình chính thức. Đầu ra là xác suất theo từng read, từng vị trí, và phần lớn phân tích cuối cùng tiêu thụ phân bổ (pileup) nhiều read trên mỗi vị trí genome.
 
+Một hiện thực mở của cách tiếp cận tín hiệu–call này là DeepMod, công cụ chấm điểm từng base từ tín hiệu của các read phủ lên nó rồi tổng hợp call theo từng vị trí genome (Liu và cộng sự, 2019).
+
+![Tín hiệu dòng điện thô của Nanopore dọc nhiều read dài được align với trình tự tham chiếu, và dự đoán biến đổi theo từng base được tổng hợp cho mỗi vị trí genome](./imgs/ont-methylation-signal-calls.png)
+
+*Hình — Từ dòng điện đến call theo từng base. Mỗi vệt vàng là tín hiệu thô ghi dọc một read dài, được align với trình tự tham chiếu ở phía trên; tín hiệu của từng read được đưa vào mô hình biến đổi, và các dự đoán sau đó được tổng hợp theo từng vị trí genome (các khối xanh lá, và track tham chiếu ở dưới). Hình minh họa quy trình của một công cụ gọi biến đổi, DeepMod; các mô hình biến đổi tích hợp trong basecaller đi theo cùng cấu trúc tín hiệu–call đó. Cắt lấy panel trái của Hình 1 trong Liu và cộng sự (2019), *Nature Communications* 10:2449, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [doi:10.1038/s41467-019-10168-2](https://doi.org/10.1038/s41467-019-10168-2), không kèm hàng chú giải của hình; phần còn lại giữ nguyên.*
+
 Các mô hình được huấn luyện trên template có trạng thái methylation đã biết. Tập huấn luyện tổng hợp thường được tạo bằng PCR, vốn sao chép cytosine methyl hóa và chưa methyl hóa như nhau, cho ra read hoàn toàn methyl hóa hoặc hoàn toàn chưa methyl hóa tại mọi vị trí — một đối chứng thuận tiện, dù phổ ngữ cảnh hẹp hơn so với DNA genome thật.
 
 ## Gọi ở cấp từng read mở ra gì
@@ -55,3 +61,4 @@ Một hệ quả thực dụng là call methylation Nanopore nên được coi l
 - Simpson và cộng sự (2017), *Nature Methods* — [doi:10.1038/nmeth.4184](https://doi.org/10.1038/nmeth.4184)
 - Rand và cộng sự (2017), *Nature Methods* — [doi:10.1038/nmeth.4189](https://doi.org/10.1038/nmeth.4189)
 - Stoiber và cộng sự (2016), *bioRxiv* — [doi:10.1101/094672](https://doi.org/10.1101/094672)
+- Liu và cộng sự (2019), *Nature Communications* — [doi:10.1038/s41467-019-10168-2](https://doi.org/10.1038/s41467-019-10168-2)

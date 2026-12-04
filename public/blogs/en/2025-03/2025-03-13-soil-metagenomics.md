@@ -1,7 +1,7 @@
 ---
 slug: soil-metagenomics
 title: "Metagenomics of soil: sampling, depth and interpretation"
-description: "Soil is one of the most heterogeneous environments we sequence. This post covers how sampling design, depth and relic DNA shape a soil metagenome, and what the resulting profiles can and cannot support."
+description: "Soil is one of the most heterogeneous environments in sequencing. This post covers how sampling design, depth and relic DNA shape a soil metagenome, and what the resulting profiles can and cannot support."
 tags: [metagenomics, article]
 authors: [vieomics]
 image: ./imgs/soil-metagenomics-cover.jpg
@@ -17,13 +17,21 @@ A soil sample is not a well-mixed solution. Pores, aggregates and root surfaces 
 
 ## Sampling is the first source of variance
 
-The dominant source of variation in most soil studies is sampling, not sequencing. Depth interval, distance from a plant stem, slope position and the time since the last rain all shift the community, and they shift it more than the treatment in many field experiments. We record horizon or depth, GPS position, land use, vegetation and sampling date for every sample, and we composite several cores per plot when the question is about the plot rather than the pore.
+The dominant source of variation in most soil studies is sampling, not sequencing. Depth interval, distance from a plant stem, slope position and the time since the last rain all shift the community, and they shift it more than the treatment in many field experiments. Horizon or depth, GPS position, land use, vegetation and sampling date are recorded for every sample, and several cores are composited per plot when the question is about the plot rather than the pore. A nested layout — several subplots within each plot — makes the within-plot component of variation visible; Carini and colleagues used nine 3 × 3 m subplots per plot to quantify that component (Carini et al., 2020).
 
 Replication is the other half of this. Prosser's argument that replication is a precondition for inference rather than an optional extra applies with particular force to soil, where within-plot variation is large. A design with three replicates per group can detect only very large effects, and a design without a paired baseline cannot separate treatment from position.
 
+![Diagram of a nested soil sampling design: two plots on opposing slopes, each a 9 m by 9 m plot divided into nine 3 m by 3 m subplots](./imgs/soil-plot-design-carini2020.jpg)
+
+*Figure 1 — A nested sampling design for a soil plot. The study compared a north-facing slope (NFS) and a south-facing slope (SFS), and within each plot sampled nine 3 × 3 m subplots that together covered a 9 × 9 m plot (inset), so that variation between subplots could be separated from variation between plots. Panels b and c of the source figure, which report soil water content and temperature at the two plots, are not shown. From Carini P, Delgado-Baquerizo M, Hinckley ES, Holland-Moritz H, Brewer TE, Rue G, Vanderburgh C, McKnight D and Fierer N, "Effects of Spatial Variability and Relic DNA Removal on the Detection of Temporal Dynamics in Soil Microbial Communities", *mBio* 11(1) (2020), Figure 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [doi:10.1128/mBio.02776-19](https://doi.org/10.1128/mBio.02776-19); cropped to panel a, otherwise unchanged.*
+
 ## Depth changes the community and the DNA
 
-Depth is not a nuisance variable in soil; it is one of the strongest gradients in the profile. Organic carbon declines sharply below the topsoil, oxygen falls and anoxic microsites become more common, and the community shifts toward taxa adapted to low substrate supply. Reviews of soil profiles describe substantial changes in bacterial and archaeal communities between the surface and deeper horizons of the same profile, so a sample labelled "soil" without a depth is hard to compare with anything.
+Depth is not a nuisance variable in soil; it is one of the strongest gradients in the profile. Organic carbon declines sharply below the topsoil, oxygen falls and anoxic microsites become more common, and the community shifts toward taxa adapted to low substrate supply. Reviews of soil profiles describe substantial changes in bacterial and archaeal communities between the surface and deeper horizons of the same profile, so a sample labelled "soil" without a depth is hard to compare with anything. In agricultural soils in Iowa, the median number of observed ASVs fell from roughly 8,000 in the 0–15 cm layer to roughly 300 at 150–180 cm, and the Shannon and Simpson indices followed the same direction (Hao et al., 2021).
+
+![Box plots of observed ASVs, Shannon index, Simpson index and Faith's phylogenetic diversity at six depth intervals from 0–15 cm to 150–180 cm, all declining with depth](./imgs/soil-depth-diversity-hao2021.jpg)
+
+*Figure 2 — Alpha diversity against depth in agricultural soils from Iowa: observed ASVs (A), Shannon index (B), Simpson index (C) and Faith's phylogenetic diversity (D), by depth interval. The median number of observed ASVs falls from roughly 8,000 in the 0–15 cm layer to roughly 300 at 150–180 cm, and the spread within a depth interval is widest at 90–120 cm. Letters mark depth intervals that differ significantly. From Hao J, Chai YN, Lopes LD, Ordóñez RA, Wright EE, Archontoulis S and Schachtman DP, "The Effects of Soil Depth on the Structure of Microbial Communities in Agricultural Soils in Iowa, USA", *Applied and Environmental Microbiology* 87(4) (2021), Figure 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [doi:10.1128/AEM.02673-20](https://doi.org/10.1128/AEM.02673-20); unchanged.*
 
 Depth also changes the DNA itself. Deeper horizons contain less biomass and a larger proportion of extracellular, relic DNA adsorbed to mineral surfaces. Carini and colleagues estimated that a substantial fraction of the DNA in soil is relic, and that it inflates richness estimates when it is co-extracted. This is one reason why a deep sample can look diverse while supporting little activity.
 
@@ -38,7 +46,7 @@ Depth also changes the DNA itself. Deeper horizons contain less biomass and a la
 
 ## Extraction, inhibition and relic DNA
 
-Soil is chemically aggressive toward molecular methods. Humic substances co-purify with DNA and inhibit the polymerase, and inhibition varies between samples in a way that produces uneven depth of coverage rather than clean failure. We run inhibition tests on a subset, dilute or clean extracts where needed, and record extraction kit and input mass, because the kit affects the community recovered more than most readers expect.
+Soil is chemically aggressive toward molecular methods. Humic substances co-purify with DNA and inhibit the polymerase, and inhibition varies between samples in a way that produces uneven depth of coverage rather than clean failure. Inhibition tests are run on a subset, extracts are diluted or cleaned where needed, and extraction kit and input mass are recorded, because the kit affects the community recovered more than most readers expect.
 
 Relic DNA is a separate problem. It is not removed by better extraction, and it cannot be distinguished from active DNA in a standard metagenome. Where the question is about living communities, propidium monoazide treatment or an RNA-based approach can help, though both have their own biases. Where the question is about gene content in the environment, relic DNA is part of the signal and should be described as such.
 
@@ -63,3 +71,5 @@ Assembly, binning and annotation for soil metagenomes run through [nf-core/mag](
 - Delgado-Baquerizo M, Oliverio AM, Brewer TE, Benavent-González A, Eldridge DJ, Bardgett RD, Maestre FT, Singh BK, Fierer N. A global atlas of the dominant bacteria found in soil. *Science.* 2018;359(6373):320–325. [doi:10.1126/science.aap9516](https://doi.org/10.1126/science.aap9516)
 - Bahram M, Hildebrand F, Forslund SK, Anderson JL, Soudzilovskaia NA, Bodegom PM, Bengtsson-Palme J, Anslan S, Coelho LP, Harend H, Huerta-Cepas J, Medema MH, Maltz MR, Mundra S, Olsson PA, Pent M, Põlme S, Sunagawa S, Ryberg M, Tedersoo L, Bork P. Structure and function of the global topsoil microbiome. *Nature.* 2018;560:233–237. [doi:10.1038/s41586-018-0386-6](https://doi.org/10.1038/s41586-018-0386-6)
 - Prosser JI. Replicate or lie. *Environ Microbiol.* 2010;12(7):1806–1810. [doi:10.1111/j.1462-2920.2010.02201.x](https://doi.org/10.1111/j.1462-2920.2010.02201.x)
+- Carini P, Delgado-Baquerizo M, Hinckley ES, Holland-Moritz H, Brewer TE, Rue G, Vanderburgh C, McKnight D, Fierer N. Effects of spatial variability and relic DNA removal on the detection of temporal dynamics in soil microbial communities. *mBio.* 2020;11(1):e02776-19. [doi:10.1128/mBio.02776-19](https://doi.org/10.1128/mBio.02776-19)
+- Hao J, Chai YN, Lopes LD, Ordóñez RA, Wright EE, Archontoulis S, Schachtman DP. The effects of soil depth on the structure of microbial communities in agricultural soils in Iowa, USA. *Appl Environ Microbiol.* 2021;87(4):e02673-20. [doi:10.1128/AEM.02673-20](https://doi.org/10.1128/AEM.02673-20)

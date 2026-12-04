@@ -1,19 +1,19 @@
 ---
 slug: llm-in-bioinformatics
 title: "Large language models in bioinformatics: where they help and where they mislead"
-description: "General-purpose language models are useful for code, documentation and literature triage, and unreliable for sequence-level claims. A short account of the tasks where we use them, with the checks that keep errors out of the results."
+description: "General-purpose language models are useful for code, documentation and literature triage, and unreliable for sequence-level claims. A short account of the tasks where they are used, with the checks that keep errors out of the results."
 authors: [vieomics]
 tags: [platform, genomics, article, AI]
 image: ./imgs/llm-in-bioinformatics-cover.jpg
 ---
 
 :::info
-Two different things are called a large language model in bioinformatics. One is a general assistant trained on text and code, used to draft scripts, explain errors and summarise papers. The other is a domain model trained on sequences or biomedical text, such as BioGPT or DNABERT. They have different failure modes, and most of the disappointment we have seen comes from using the first for tasks that need the second.
+Two different things are called a large language model in bioinformatics. One is a general assistant trained on text and code, used to draft scripts, explain errors and summarise papers. The other is a domain model trained on sequences or biomedical text, such as BioGPT or DNABERT. They have different failure modes, and most of the disappointment observed comes from using the first for tasks that need the second.
 :::
 
 ## What text models do well
 
-The tasks where a general model consistently saved us time are the ones with a fast check. Drafting a Snakemake rule or a small parsing script is one: the code either runs or it does not, and the error message is immediate. Explaining a stack trace, converting a table between formats, and writing the first draft of documentation follow the same pattern, because verification is cheap.
+The tasks where a general model consistently saved time are the ones with a fast check. Drafting a Snakemake rule or a small parsing script is one: the code either runs or it does not, and the error message is immediate. Explaining a stack trace, converting a table between formats, and writing the first draft of documentation follow the same pattern, because verification is cheap.
 
 Literature triage also works, with a caveat. A model can group abstracts by topic, propose search terms, or summarise a methods section in plain language. It cannot be trusted to report what a paper found, because a plausible summary and a fabricated one read the same.
 
@@ -27,7 +27,7 @@ Sequence-level work belongs to domain models, and even there the evidence is mix
 
 ## A working division of labour
 
-| Task | Evidence available | How we use it |
+| Task | Evidence available | How it is used |
 |---|---|---|
 | Draft pipeline code | Runs or fails immediately | Generate, then test on a small dataset |
 | Explain an error message | Verifiable against the log | Use as a first hypothesis |
@@ -35,13 +35,13 @@ Sequence-level work belongs to domain models, and even there the evidence is mix
 | Extract fields from methods | Compared with a curated set | Assist, with human review |
 | Interpret a variant | Requires curated evidence | Not used; use annotation resources |
 
-*Table 1 — Five tasks, the evidence available to check them, and the role we give a language model in each.*
+*Table 1 — Five tasks, the evidence available to check them, and the role given to a language model in each.*
 
 The pattern is that the model accelerates the first draft and the human keeps the judgement. Where a task has no cheap check — a clinical interpretation, a claim about a pathway, a recommendation for a patient — assistance is not worth the review burden it creates.
 
 ## Evaluation before adoption
 
-For extraction tasks we build a small gold set: fifty methods sections or abstracts annotated by hand, with the fields we care about. A model is useful if it recovers those fields at a rate that reduces review time, measured against the same set each time a model or prompt changes. Without that set, impressions dominate, and a model that is fluent but wrong will look better than one that is terse and right.
+For extraction tasks, a small gold set is built: fifty methods sections or abstracts annotated by hand, with the fields of interest. A model is useful if it recovers those fields at a rate that reduces review time, measured against the same set each time a model or prompt changes. Without that set, impressions dominate, and a model that is fluent but wrong will look better than one that is terse and right.
 
 Two operational rules have held up. First, no unpublished or personal data goes into a third-party service; the privacy terms of a consumer chat interface are not a data processing agreement. Second, any generated text that reaches a report is treated as untrusted input until a person has checked it against a source.
 

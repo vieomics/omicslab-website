@@ -40,7 +40,7 @@ Deletion should be planned, documented and auditable. Remove derivatives before 
 | Metadata and consent | Yes | As long as the data | Controls reuse and deletion |
 | Code and containers | Yes | As long as the data | Needed to interpret the results |
 
-*Table 1 — A retention matrix we use as a starting point, not a legal rule.*
+*Table 1 — A retention matrix used as a starting point, not a legal rule.*
 
 ## On the platform
 

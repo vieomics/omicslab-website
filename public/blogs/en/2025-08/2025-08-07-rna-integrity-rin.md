@@ -34,7 +34,7 @@ A RIN describes the RNA in the tube, not the sample it came from: two samples ca
 
 ## On the platform
 
-When RNA-seq data are delivered as FASTQ, the per-sample QC summaries in our reports — per-base quality, overrepresented sequences and alignment bias along transcript bodies — often expose degradation that was never reported upstream. On Omicslab these summaries accompany every transcriptomics analysis, so mismatched RNA quality between groups becomes visible before interpretation rather than after.
+When RNA-seq data are delivered as FASTQ, the per-sample QC summaries in the reports — per-base quality, overrepresented sequences and alignment bias along transcript bodies — often expose degradation that was never reported upstream. On Omicslab these summaries accompany every transcriptomics analysis, so mismatched RNA quality between groups becomes visible before interpretation rather than after.
 
 :::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.

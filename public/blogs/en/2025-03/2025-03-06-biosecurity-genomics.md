@@ -32,6 +32,22 @@ Later outbreaks refined the methods. During the West African Ebola epidemic, gen
 
 *Table 1 — Genomic evidence enters investigations as one line of support among others, each with stated uncertainty.*
 
+## Vietnam, 2021: sequencing a nationwide outbreak
+
+Vietnam kept SARS-CoV-2 transmission close to zero through 2020 and then faced a nationwide outbreak in 2021. A study by the Oxford University Clinical Research Unit with the National Hospital for Tropical Diseases in Hanoi and the Hospital for Tropical Diseases in Ho Chi Minh City sequenced 1,303 complete genomes from 1,365 swabs collected that year: about 94% were Delta, almost all of them lineage AY.57, and about 6% Alpha.
+
+![Maximum-likelihood tree of Alpha variant genomes from Vietnam in 2021: Vietnamese sequences in red fall into four clusters among contemporaneous regional sequences, with NC_045512 as outgroup](./imgs/biosecurity-genomics-vn-fig1-alpha-tree.jpg)
+
+*Figure 1 — Alpha arrived more than once: Alpha genomes from Vietnam (red) fall into four clusters against contemporaneous regional sequences, which the authors read as repeated importation and exportation between January and May 2021. From Tam NT, Anh NT, Tung TS, et al., "Spatiotemporal evolution of SARS-CoV-2 Alpha and Delta variants during large nationwide outbreak of COVID-19, Vietnam, 2021", *Emerging Infectious Diseases* 29(5), 2023, Figure 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [PMC10124647](https://pmc.ncbi.nlm.nih.gov/articles/PMC10124647/figure/F1/); unchanged.*
+
+The Alpha genomes fell into four clusters that matched the sporadic community clusters recorded in the north, centre and south in early 2021 — the pattern expected from repeated importation and exportation rather than one persistent chain. For Delta, 748 non-identical AY.57 genomes placed the introduction in the northeast in early 2021, probably as a single event, with a most recent common ancestor dated to 14 March 2021 (95% CI 22 February–8 April). The northeast and the Red River delta then seeded other provinces; from July, the southeast became the main source.
+
+![Time-scaled phylogeographic tree of the AY.57 Delta lineage in Vietnam with branches coloured by region, beside a map of Vietnam on a time axis from March to November 2021](./imgs/biosecurity-genomics-vn-fig2-ay57-phylogeography.jpg)
+
+*Figure 2 — Where the Delta wave went: a time-scaled tree of 748 non-identical AY.57 genomes coloured by region, beside a map of Vietnam shaded in the same regional colours, from the northeastern introduction in early 2021 to the southeastern source in the second half of the year. From Tam NT, Anh NT, Tung TS, et al., "Spatiotemporal evolution of SARS-CoV-2 Alpha and Delta variants during large nationwide outbreak of COVID-19, Vietnam, 2021", *Emerging Infectious Diseases* 29(5), 2023, Figure 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [PMC10124647](https://pmc.ncbi.nlm.nih.gov/articles/PMC10124647/figure/F2/); unchanged.*
+
+What the trees narrow is the route, not a single origin. The authors read the limited dispersal between provinces as consistent with the travel restrictions of the period, and state two limits: sampling ran through two referral hospitals, and AY.57 sequences from neighbouring countries were too few to anchor the regional picture. The paper reports neither the interval from sampling to sequence nor a policy decision attributed to the sequences. Its claims stay at "probably" and "consistent with", which is the right level for a reconstruction built from the sequences that happened to be collected.
+
 ## The inference is probabilistic
 
 Every phylogenetic claim in an outbreak carries the same dependencies. The tree is built from the sequences that were sampled, and unsampled diversity draws false connections between branches: studies during SARS-CoV-2 showed that regions sequencing less frequently appear as sources of lineages that actually pass through them from elsewhere. Homoplasy — the same mutation arising independently — creates artefacts that must be filtered. And background surveillance must be running before the event: attribution by comparison requires reference material from the candidate source, which is exactly what is often missing in the earliest days.
@@ -40,7 +56,7 @@ For these reasons, published genomic epidemiology reports include uncertainty in
 
 ## The dual-use context
 
-Genome sequencing is a public technology, and the same data that support surveillance can inform misuse; that tension is a standing subject in biosecurity policy. The response in practice has been at the policy level — screening frameworks for sequence orders, institutional review of gain-of-function work, responsible data-sharing norms — rather than in the analytics of an individual outbreak. Sequencing as an investigative and surveillance tool is documented in the public health literature; the technical detail published there does not exceed what the corresponding outbreak papers describe, and we have deliberately kept this post at that level.
+Genome sequencing is a public technology, and the same data that support surveillance can inform misuse; that tension is a standing subject in biosecurity policy. The response in practice has been at the policy level — screening frameworks for sequence orders, institutional review of gain-of-function work, responsible data-sharing norms — rather than in the analytics of an individual outbreak. Sequencing as an investigative and surveillance tool is documented in the public health literature; the technical detail published there does not exceed what the corresponding outbreak papers describe, and this post has deliberately been kept at that level.
 
 :::info
 **Have your own data?** Omicslab runs environmental genomics on private datasets. [Contact us](/contact) to discuss scope.
@@ -53,3 +69,4 @@ Genome sequencing is a public technology, and the same data that support surveil
 - Faria NR, Quick J, Claro IM, Thézé J, de Oliveira JG, Lourenço J, et al. Establishment and cryptic transmission of Zika virus in Brazil and the Americas. *Nature.* 2017;546(7658):406–410. [doi:10.1038/nature22401](https://doi.org/10.1038/nature22401)
 - Davies NG, Abbott S, Barnard RC, Jarvis CI, Kucharski AJ, Munday JD, et al. Estimated transmissibility and impact of SARS-CoV-2 lineage B.1.1.7 in England. *Science.* 2021;372(6538):eabg3055. [doi:10.1126/science.abg3055](https://doi.org/10.1126/science.abg3055)
 - Grubaugh ND, Saraf S, Gangavarapu K, Watts A, Tan AL, Oidtman RJ, et al. Travel surveillance and genomics uncover a hidden Zika outbreak during the waning epidemic. *Cell.* 2019;178(5):1057–1071. [doi:10.1016/j.cell.2019.07.018](https://doi.org/10.1016/j.cell.2019.07.018)
+- Tam NT, Anh NT, Tung TS, Thach PN, Dung NT, Trang VD, et al. Spatiotemporal evolution of SARS-CoV-2 Alpha and Delta variants during large nationwide outbreak of COVID-19, Vietnam, 2021. *Emerging Infectious Diseases.* 2023;29(5):1002–1006. [doi:10.3201/eid2905.221787](https://doi.org/10.3201/eid2905.221787)

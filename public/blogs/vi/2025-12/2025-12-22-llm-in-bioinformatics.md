@@ -1,19 +1,19 @@
 ---
 slug: llm-in-bioinformatics
 title: "Mô hình ngôn ngữ lớn trong bioinformatics: chỗ nào hữu ích, chỗ nào dễ gây nhầm"
-description: "Mô hình ngôn ngữ đa dụng hữu ích cho mã, tài liệu và sàng lọc tài liệu, và không đáng tin cho các khẳng định ở mức trình tự. Ghi chép ngắn về những tác vụ chúng tôi dùng chúng, kèm các bước kiểm tra giữ lỗi ra khỏi kết quả."
+description: "Mô hình ngôn ngữ đa dụng hữu ích cho mã, tài liệu và sàng lọc tài liệu, và không đáng tin cho các khẳng định ở mức trình tự. Ghi chép ngắn về những tác vụ dùng đến chúng, kèm các bước kiểm tra giữ lỗi ra khỏi kết quả."
 authors: [vieomics]
 tags: [platform, genomics, article, AI]
 image: ./imgs/llm-in-bioinformatics-cover.jpg
 ---
 
 :::info
-Hai thứ khác nhau đều được gọi là mô hình ngôn ngữ lớn trong bioinformatics. Một là trợ lý đa dụng huấn luyện trên văn bản và mã, dùng để soạn script, giải thích lỗi và tóm tắt bài báo. Hai là mô hình chuyên ngành huấn luyện trên trình tự hoặc văn bản y sinh, như BioGPT hay DNABERT. Chúng có kiểu thất bại khác nhau, và phần lớn sự thất vọng chúng tôi thấy đến từ việc dùng loại thứ nhất cho tác vụ cần loại thứ hai.
+Hai thứ khác nhau đều được gọi là mô hình ngôn ngữ lớn trong bioinformatics. Một là trợ lý đa dụng huấn luyện trên văn bản và mã, dùng để soạn script, giải thích lỗi và tóm tắt bài báo. Hai là mô hình chuyên ngành huấn luyện trên trình tự hoặc văn bản y sinh, như BioGPT hay DNABERT. Chúng có kiểu thất bại khác nhau, và phần lớn sự thất vọng quan sát được đến từ việc dùng loại thứ nhất cho tác vụ cần loại thứ hai.
 :::
 
 ## Mô hình văn bản làm tốt việc gì
 
-Những tác vụ mà một mô hình đa dụng liên tục tiết kiệm thời gian cho chúng tôi là những tác vụ có cách kiểm tra nhanh. Soạn một rule Snakemake hoặc một script phân tích nhỏ là một ví dụ: mã hoặc chạy được, hoặc không, và thông báo lỗi đến ngay. Giải thích một stack trace, chuyển bảng giữa các định dạng, và viết bản nháp đầu tiên của tài liệu theo cùng một mẫu, vì việc kiểm chứng rẻ.
+Những tác vụ mà một mô hình đa dụng liên tục tiết kiệm thời gian là những tác vụ có cách kiểm tra nhanh. Soạn một rule Snakemake hoặc một script phân tích nhỏ là một ví dụ: mã hoặc chạy được, hoặc không, và thông báo lỗi đến ngay. Giải thích một stack trace, chuyển bảng giữa các định dạng, và viết bản nháp đầu tiên của tài liệu theo cùng một mẫu, vì việc kiểm chứng rẻ.
 
 Sàng lọc tài liệu cũng hiệu quả, kèm một lưu ý. Mô hình có thể nhóm abstract theo chủ đề, gợi ý thuật ngữ tìm kiếm, hoặc tóm tắt một mục methods bằng ngôn ngữ dễ hiểu. Không nên tin nó thuật lại một bài báo đã tìm ra gì, vì một bản tóm tắt hợp lý và một bản bịa đặt đọc giống nhau.
 
@@ -27,7 +27,7 @@ Công việc ở mức trình tự thuộc về mô hình chuyên ngành, và ng
 
 ## Cách phân chia công việc đang dùng
 
-| Tác vụ | Bằng chứng sẵn có | Cách chúng tôi dùng |
+| Tác vụ | Bằng chứng sẵn có | Cách dùng |
 |---|---|---|
 | Soạn mã pipeline | Chạy được hoặc lỗi ngay | Tạo rồi kiểm thử trên bộ dữ liệu nhỏ |
 | Giải thích thông báo lỗi | Đối chiếu được với log | Dùng như giả thuyết đầu tiên |
@@ -35,13 +35,13 @@ Công việc ở mức trình tự thuộc về mô hình chuyên ngành, và ng
 | Trích xuất trường từ methods | So với bộ đã chú giải | Hỗ trợ, có người rà lại |
 | Diễn giải biến thể | Cần bằng chứng đã tuyển chọn | Không dùng; dùng tài nguyên chú giải |
 
-*Bảng 1 — Năm tác vụ, bằng chứng sẵn có để kiểm tra, và vai trò chúng tôi giao cho mô hình ngôn ngữ ở mỗi tác vụ.*
+*Bảng 1 — Năm tác vụ, bằng chứng sẵn có để kiểm tra, và vai trò giao cho mô hình ngôn ngữ ở mỗi tác vụ.*
 
 Mẫu chung là mô hình tăng tốc bản nháp đầu tiên và con người giữ phán đoán. Ở nơi một tác vụ không có cách kiểm tra rẻ — một diễn giải lâm sàng, một khẳng định về con đường chuyển hóa, một khuyến nghị cho bệnh nhân — phần hỗ trợ không đáng với gánh nặng rà soát mà nó tạo ra.
 
 ## Đánh giá trước khi áp dụng
 
-Với tác vụ trích xuất, chúng tôi dựng một bộ gold nhỏ: năm mươi mục methods hoặc abstract được chú giải thủ công, với các trường cần quan tâm. Một mô hình hữu ích nếu nó lấy lại được các trường đó ở mức làm giảm thời gian rà soát, đo trên cùng bộ đó mỗi khi mô hình hoặc prompt thay đổi. Không có bộ này thì ấn tượng chi phối, và một mô hình trôi chảy nhưng sai sẽ trông tốt hơn một mô hình ngắn gọn nhưng đúng.
+Với tác vụ trích xuất, một bộ gold nhỏ được dựng: năm mươi mục methods hoặc abstract được chú giải thủ công, với các trường cần quan tâm. Một mô hình hữu ích nếu nó lấy lại được các trường đó ở mức làm giảm thời gian rà soát, đo trên cùng bộ đó mỗi khi mô hình hoặc prompt thay đổi. Không có bộ này thì ấn tượng chi phối, và một mô hình trôi chảy nhưng sai sẽ trông tốt hơn một mô hình ngắn gọn nhưng đúng.
 
 Hai quy tắc vận hành đã đứng vững. Thứ nhất, không đưa dữ liệu chưa công bố hoặc dữ liệu cá nhân vào một dịch vụ bên thứ ba; điều khoản riêng tư của một giao diện chat tiêu dùng không phải là thỏa thuận xử lý dữ liệu. Thứ hai, mọi văn bản được tạo và đi vào báo cáo đều được coi là đầu vào chưa tin cậy cho tới khi một người đối chiếu với nguồn.
 

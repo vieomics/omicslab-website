@@ -39,7 +39,7 @@ Normal-tissue presentation matters as well: a peptide identical to a normal prot
 
 ## Uncertainty in practice
 
-In practice the useful outputs are not single lists but annotated ones: each candidate with its binding score, expression support, clonality and HLA context, so that the reasons for ranking are visible. Where candidate peptides are taken to the laboratory, reactivity testing remains the decisive filter. We therefore present prediction results as ranked hypotheses to be validated, and avoid framing them as confirmed targets.
+In practice the useful outputs are not single lists but annotated ones: each candidate with its binding score, expression support, clonality and HLA context, so that the reasons for ranking are visible. Where candidate peptides are taken to the laboratory, reactivity testing remains the decisive filter. Prediction results are therefore presented as ranked hypotheses to be validated, and not framed as confirmed targets.
 
 | Pipeline step | Purpose | Main uncertainty |
 |---|---|---|

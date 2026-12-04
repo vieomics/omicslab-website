@@ -41,7 +41,7 @@ Với biến thể nằm trong gen không có trong phân bố huấn luyện, h
 
 ## Báo cáo điểm số trong thực tế
 
-Chúng tôi báo cáo công cụ, phiên bản, transcript, bản dựng hệ gen và ngưỡng, vì một điểm số thiếu những thông tin đó không thể tái lập. Chúng tôi coi PP3 và BP4 là bằng chứng hỗ trợ, theo khung ACMG/AMP và khuyến nghị hiệu chuẩn của ClinGen, và không dùng một điểm số để đưa biến thể ra khỏi trạng thái ý nghĩa chưa rõ chỉ dựa vào nó.
+Công cụ, phiên bản, transcript, bản dựng hệ gen và ngưỡng được báo cáo, vì một điểm số thiếu những thông tin đó không thể tái lập. PP3 và BP4 được coi là bằng chứng hỗ trợ, theo khung ACMG/AMP và khuyến nghị hiệu chuẩn của ClinGen, và một điểm số không được dùng để đưa biến thể ra khỏi trạng thái ý nghĩa chưa rõ chỉ dựa vào nó.
 
 Khi một biến thể có ý nghĩa lâm sàng, bằng chứng giải quyết nó thường là tần suất trong quần thể phù hợp, phân ly trong gia đình, thử nghiệm RNA hoặc protein, hoặc một nghiên cứu chức năng đã được mô tả đầy đủ. Công cụ dự đoán có thể giúp ưu tiên biến thể nào cần kiểm tra; nó không thay thế được phép kiểm tra.
 

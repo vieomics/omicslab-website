@@ -1,7 +1,7 @@
 ---
 slug: shotgun-vs-amplicon
 title: "Metagenomics shotgun hay giải trình tự amplicon: chọn theo câu hỏi"
-description: "Hai phương pháp trả lời các câu hỏi khác nhau, cần độ sâu khác nhau và sai theo cách khác nhau. Bài viết mô tả cách chúng tôi chọn giữa hai hướng, và vì sao quyết định nên theo câu hỏi nghiên cứu chứ không theo thiết bị."
+description: "Hai phương pháp trả lời các câu hỏi khác nhau, cần độ sâu khác nhau và sai theo cách khác nhau. Bài viết mô tả cách chọn giữa hai hướng, và vì sao quyết định nên theo câu hỏi nghiên cứu chứ không theo thiết bị."
 tags: [metagenomics, statistics, article]
 authors: [vieomics]
 image: ./imgs/shotgun-vs-amplicon-cover.jpg
@@ -43,9 +43,9 @@ Cái giá là độ sâu. Để phát hiện một taxon ở mức dưới một
 
 *Bảng 1 — Mỗi hướng hỗ trợ điều gì, và yếu ở đâu.*
 
-## Một lựa chọn chúng tôi thường dùng
+## Một lựa chọn thường được dùng
 
-Với một nhóm vài trăm mẫu tăm bông và câu hỏi về thành phần quần xã, chúng tôi thường chạy amplicon cho toàn bộ mẫu và dành shotgun cho một tập con đại diện. Với vài mẫu đất hoặc bể phản ứng sinh học cần biết hàm lượng gene hoặc thu hồi quần thể, shotgun là điểm khởi đầu. Khi cả hai câu hỏi đều quan trọng, hai bộ dữ liệu có thể được phân tích cùng nhau, miễn là kết quả amplicon và shotgun được trình bày như hai nguồn bằng chứng riêng thay vì gộp vào một bảng độ phong phú.
+Với một nhóm vài trăm mẫu tăm bông và câu hỏi về thành phần quần xã, amplicon thường được chạy cho toàn bộ mẫu và shotgun được dành cho một tập con đại diện. Với vài mẫu đất hoặc bể phản ứng sinh học cần biết hàm lượng gene hoặc thu hồi quần thể, shotgun là điểm khởi đầu. Khi cả hai câu hỏi đều quan trọng, hai bộ dữ liệu có thể được phân tích cùng nhau, miễn là kết quả amplicon và shotgun được trình bày như hai nguồn bằng chứng riêng thay vì gộp vào một bảng độ phong phú.
 
 ## Thực hành
 

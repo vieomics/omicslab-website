@@ -35,6 +35,10 @@ Including batch as a term in the model, for example `~ batch + condition`, estim
 
 *Table 1 — Three patterns and what they suggest before any correction is applied.*
 
+![Four PCA panels of the same RNA-seq samples before and after batch adjustment, coloured by batch and shaped by treatment group, with boxplots of explained variation alongside](./imgs/batch-pca-combatseq.jpg)
+
+*Figure 1 — Before and after correction. The same pathway-activation RNA-seq samples, from three processing batches, projected on the first two principal components: points are coloured by batch and shaped by treatment group. In the unadjusted data (top) the three batches occupy separate regions of the plot, and PC1 alone carries 85.4% of the variance; the two middle panels show the same data after RUV-Seq and the original ComBat. After ComBat-seq (bottom) the batch separation is reduced — PC1 falls from 85.4% to 49.3% — but the batches are not fully mixed. The design is not balanced — each treated condition appears in only one batch — so the authors use the control samples as the check that the correction behaved, rather than claiming the treated groups are fully separated. The right column shows the share of variance explained by condition and batch before and after adjustment, where the batch component is greatly reduced. Figure 4 from [Zhang, Parmigiani & Johnson (2020), *NAR Genomics and Bioinformatics* 2:lqaa078](https://doi.org/10.1093/nargab/lqaa078), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); image via [PMC7518324](https://pmc.ncbi.nlm.nih.gov/articles/PMC7518324/), resized to 1400 px wide, otherwise unchanged.*
+
 ## Practice
 
 The simulation builds a 6-gene × 8-sample table: a +1.5 shift in batch B on every gene, a treatment effect on 3 of the 6 genes, and treatment balanced across batches. PC1 is computed by power iteration on the sample covariance, and the gaps are differences in mean PC1 score.

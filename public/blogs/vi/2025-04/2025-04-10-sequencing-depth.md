@@ -42,7 +42,7 @@ Tín hiệu rõ nhất cho thấy độ sâu không còn mua thêm thông tin l�
 
 ## Quyết định cho một dự án cụ thể
 
-Chúng tôi thường làm ngược từ tín hiệu nhỏ nhất mà dự án phải phát hiện được: một tần suất biến thể, một độ gấp lần thay đổi, hoặc một độ phủ tối thiểu để duy trì tính liên tục của bản lắp ráp. Yếu tố này quyết định thiết kế nhiều hơn con số độ sâu — chẳng hạn, một ngân sách mẫu cố định chi cho nhiều replicate thay vì giải trình tự sâu hơn thường là lựa chọn tốt hơn cho biểu hiện khác biệt, và điều ngược lại đúng với phát hiện biến hiếm. Khi độ sâu đã bị bộ dữ liệu sẵn có quyết định, các bước kiểm tra chúng tôi chạy là tỉ lệ trùng lặp, đường cong độ rộng so với trung bình của độ phủ, và phân bố đếm theo gene hoặc theo vùng, nhằm cho biết độ sâu đo được có khớp với độ sâu mà thiết kế đã giả định hay không.
+Cách làm thường là làm ngược từ tín hiệu nhỏ nhất mà dự án phải phát hiện được: một tần suất biến thể, một độ gấp lần thay đổi, hoặc một độ phủ tối thiểu để duy trì tính liên tục của bản lắp ráp. Yếu tố này quyết định thiết kế nhiều hơn con số độ sâu — chẳng hạn, một ngân sách mẫu cố định chi cho nhiều replicate thay vì giải trình tự sâu hơn thường là lựa chọn tốt hơn cho biểu hiện khác biệt, và điều ngược lại đúng với phát hiện biến hiếm. Khi độ sâu đã bị bộ dữ liệu sẵn có quyết định, các bước kiểm tra là tỉ lệ trùng lặp, đường cong độ rộng so với trung bình của độ phủ, và phân bố đếm theo gene hoặc theo vùng, nhằm cho biết độ sâu đo được có khớp với độ sâu mà thiết kế đã giả định hay không.
 
 ## Thực hành
 

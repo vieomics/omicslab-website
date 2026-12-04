@@ -101,9 +101,9 @@ Những việc này không cần agent cầm token dài hạn. Chúng cần agen
 Với Git hoặc Platform API, agent dùng broker thay vì token trong môi trường. Nếu một thao tác bị từ chối, kiểm tra scope của token trước khi mở rộng quyền.
 
 :::info
-**Sắp tới: provider LLM tại Việt Nam và full sandbox.** Vieomics đang làm việc với một nhà cung cấp LLM tại Việt Nam. Khi hoàn tất, Studio sẽ tiến tới một full sandbox với các tính năng mới, hướng tới việc giữ prompt và dữ liệu trong phạm vi pháp lý Việt Nam. Chúng tôi sẽ thông báo khi tính năng sẵn sàng.
+**Sắp tới: provider LLM tại Việt Nam và full sandbox.** Vieomics đang làm việc với một nhà cung cấp LLM tại Việt Nam. Khi hoàn tất, Studio sẽ tiến tới một full sandbox với các tính năng mới, hướng tới việc giữ prompt và dữ liệu trong phạm vi pháp lý Việt Nam. Sẽ có thông báo khi tính năng sẵn sàng.
 
-Cho đến lúc đó, model miễn phí là cách phù hợp để làm quen. Không nên đưa dữ liệu nhạy cảm hoặc dữ liệu cá nhân vào provider bên ngoài khi chưa có cấu hình và thỏa thuận phù hợp. Phạm vi tuân thủ phụ thuộc vào provider, loại dữ liệu và cách cấu hình; chúng tôi sẽ công bố rõ khi dịch vụ ra mắt.
+Cho đến lúc đó, model miễn phí là cách phù hợp để làm quen. Không nên đưa dữ liệu nhạy cảm hoặc dữ liệu cá nhân vào provider bên ngoài khi chưa có cấu hình và thỏa thuận phù hợp. Phạm vi tuân thủ phụ thuộc vào provider, loại dữ liệu và cách cấu hình; phạm vi này sẽ được công bố rõ khi dịch vụ ra mắt.
 :::
 
 ## Câu hỏi thường gặp

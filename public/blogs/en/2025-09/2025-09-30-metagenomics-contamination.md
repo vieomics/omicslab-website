@@ -1,7 +1,7 @@
 ---
 slug: metagenomics-contamination
 title: "Contamination and negative controls in low-biomass metagenomics"
-description: "When the sample carries little DNA, reagents and the laboratory can contribute more sequence than the community. This post describes where contamination enters, which controls we run, and how we report a profile after removal."
+description: "When the sample carries little DNA, reagents and the laboratory can contribute more sequence than the community. This post describes where contamination enters, which controls are run, and how a profile is reported after removal."
 tags: [metagenomics, sequencing, article]
 authors: [vieomics]
 image: ./imgs/metagenomics-contamination-cover.jpg
@@ -39,7 +39,7 @@ Batch structure matters as much as the control profile. If samples extracted in 
 
 ## What to report
 
-We report the control profiles alongside the sample results, including the number of reads, the dominant taxa and the batch. We state which features were removed and by which rule. Where a sample yields fewer reads than its extraction blank, we treat the profile as uninterpretable rather than reporting it with a caveat. Claims of absence are avoided: a taxon below the detection limit is not shown to be absent.
+The control profiles are reported alongside the sample results, including the number of reads, the dominant taxa and the batch. The report states which features were removed and by which rule. Where a sample yields fewer reads than its extraction blank, the profile is treated as uninterpretable rather than reported with a caveat. Claims of absence are avoided: a taxon below the detection limit is not shown to be absent.
 
 | Control | What it captures | Limitation |
 |---|---|---|
@@ -49,7 +49,7 @@ We report the control profiles alongside the sample results, including the numbe
 | Mock community | Recovery and bias of the workflow | Defined composition may not resemble the sample |
 | Technical replicate | Within-sample variability | Costly; does not identify the source |
 
-*Table 1 — The controls we use, what each one captures, and what it cannot show.*
+*Table 1 — The controls used, what each one captures, and what it cannot show.*
 
 ## On the platform
 

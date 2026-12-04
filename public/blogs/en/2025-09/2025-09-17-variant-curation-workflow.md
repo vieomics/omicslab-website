@@ -41,7 +41,7 @@ Classifications are time-stamped judgements, not permanent facts. Population dat
 
 ## Where the workflow slows down
 
-In our experience the bottlenecks are predictable: variants whose evidence is spread across several small studies, family information that is incomplete, and database entries that conflict with each other. None of these is a tooling problem alone, and the review gates exist precisely so that slow cases are handled the same way each time rather than according to whoever is reviewing that week. The workflow described here is a common pattern rather than a requirement, and laboratories adapt it to their scope and staffing.
+In practice the bottlenecks are predictable: variants whose evidence is spread across several small studies, family information that is incomplete, and database entries that conflict with each other. None of these is a tooling problem alone, and the review gates exist precisely so that slow cases are handled the same way each time rather than according to whoever is reviewing that week. The workflow described here is a common pattern rather than a requirement, and laboratories adapt it to their scope and staffing.
 
 :::info
 **Setting up a clinical pipeline?** Omicslab supports validation and reporting on private data. [Contact us](/contact) to discuss scope.

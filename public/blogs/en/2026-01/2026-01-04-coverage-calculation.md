@@ -33,7 +33,7 @@ Per-base depth is counted directly from the alignments, for example with `samtoo
 
 ## What to report
 
-A report is more useful when it separates the two questions. In our experience these are the numbers that answer the questions people actually have about a run:
+A report is more useful when it separates the two questions. In practice these are the numbers that answer the questions people actually have about a run:
 
 | Metric | What it answers | Typical source |
 |---|---|---|

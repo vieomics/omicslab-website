@@ -54,11 +54,11 @@ The opposite failure is quieter. An unmasked IS element contributes fragments th
 
 ## Reporting
 
-We report the library name and version, whether masking was hard or soft, the fraction of the assembly masked, and the gene count before and after. Tool versions go with the annotation. Where masking was skipped — as it often is for bacteria — that is stated as a decision rather than left implicit, because a reader comparing two gene counts needs to know whether the same preprocessing was applied.
+The library name and version, whether masking was hard or soft, the fraction of the assembly masked, and the gene count before and after are reported. Tool versions go with the annotation. Where masking was skipped — as it often is for bacteria — that is stated as a decision rather than left implicit, because a reader comparing two gene counts needs to know whether the same preprocessing was applied.
 
 ## On the platform
 
-[nf-core/bacass](https://nf-co.re/bacass) annotates the assembly with Prokka by default, or with Bakta, DFAST or LIFTOFF on request, and those tools predict rRNA and tRNA themselves. Repeat masking is not a step inside the pipeline: where a genome needs it, we apply it before annotation and record the library alongside the run. On Omicslab the annotation runs as an Analysis job, and the version and parameters travel with the result.
+[nf-core/bacass](https://nf-co.re/bacass) annotates the assembly with Prokka by default, or with Bakta, DFAST or LIFTOFF on request, and those tools predict rRNA and tRNA themselves. Repeat masking is not a step inside the pipeline: where a genome needs it, it is applied before annotation and the library is recorded alongside the run. On Omicslab the annotation runs as an Analysis job, and the version and parameters travel with the result.
 
 :::info
 **Have your own data?** Omicslab runs assembly and annotation on private datasets. [Contact us](/contact) to discuss scope.

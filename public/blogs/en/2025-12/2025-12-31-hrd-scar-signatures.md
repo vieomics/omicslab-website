@@ -45,7 +45,7 @@ A parallel approach reads the same repair state from mutation patterns rather th
 
 ## What a scar score does not settle
 
-A high scar score is an inference about a pathway, not a statement about which gene failed or what any treatment will do. Several properties of the input shape the number: purity and ploidy estimates, whole-genome doubling, and the segmentation algorithm all leave marks. Published performance figures were obtained on specific cohorts and assays, and transfers between tumour types and platforms have to be re-established locally. In our experience, scar and signature scores are best treated as one signal among several — alongside BRCA1/2 and other repair-gene status — rather than a classification that stands on its own.
+A high scar score is an inference about a pathway, not a statement about which gene failed or what any treatment will do. Several properties of the input shape the number: purity and ploidy estimates, whole-genome doubling, and the segmentation algorithm all leave marks. Published performance figures were obtained on specific cohorts and assays, and transfers between tumour types and platforms have to be re-established locally. In practice, scar and signature scores are best treated as one signal among several — alongside BRCA1/2 and other repair-gene status — rather than a classification that stands on its own.
 
 :::info
 **Have your own data?** Omicslab runs cancer-genomics analyses on private datasets. [Contact us](/contact) to discuss scope.

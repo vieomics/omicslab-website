@@ -8,7 +8,7 @@ image: ./imgs/functional-prediction-16s-cover.jpg
 ---
 
 :::info
-A 16S study describes who is present, not what those organisms are doing. PICRUSt2 and Tax4Fun2 bridge that gap by inferring gene content from taxonomy, and the resulting tables of pathways are often read as if they were measurements. This post describes the assumptions the two tools rest on, the conditions under which the inference is more or less defensible, and how we report predicted function when a shotgun profile is not available.
+A 16S study describes who is present, not what those organisms are doing. PICRUSt2 and Tax4Fun2 bridge that gap by inferring gene content from taxonomy, and the resulting tables of pathways are often read as if they were measurements. This post describes the assumptions the two tools rest on, the conditions under which the inference is more or less defensible, and how predicted function is reported when a shotgun profile is not available.
 :::
 
 ## Why predict function at all
@@ -45,7 +45,7 @@ Sun and colleagues compared predicted and measured profiles across sample types 
 
 ## Reporting a prediction
 
-We describe these outputs as predicted functional potential, never as activity or flux. The methods paragraph names the tool and version, the reference database or training set, the input feature type, and any weighted nearest-neighbour score that the tool reports. Where a shotgun dataset from the same samples exists, we compare the two and report the agreement rather than choosing the more convenient result. Statements about what a community is doing require expression or metabolite data, and even then the step from potential to activity is an inference.
+These outputs are described as predicted functional potential, never as activity or flux. The methods paragraph names the tool and version, the reference database or training set, the input feature type, and any weighted nearest-neighbour score that the tool reports. Where a shotgun dataset from the same samples exists, the two are compared and the agreement is reported rather than choosing the more convenient result. Statements about what a community is doing require expression or metabolite data, and even then the step from potential to activity is an inference.
 
 ## Practice
 
@@ -85,7 +85,7 @@ Full example: [metagenomics-16s-mag](https://github.com/vieomics/solutions/tree/
 
 ## On the platform
 
-Amplicon processing for PICRUSt2 input runs through [nf-core/ampliseq](https://nf-co.re/ampliseq), which produces the ASV table and representative sequences the tool expects. When the project can support shotgun sequencing, [nf-core/taxprofiler](https://nf-co.re/taxprofiler) provides measured taxonomic and functional profiles, and we use the predicted table only as a comparison.
+Amplicon processing for PICRUSt2 input runs through [nf-core/ampliseq](https://nf-co.re/ampliseq), which produces the ASV table and representative sequences the tool expects. When the project can support shotgun sequencing, [nf-core/taxprofiler](https://nf-co.re/taxprofiler) provides measured taxonomic and functional profiles, and the predicted table is used only as a comparison.
 
 :::info
 **Have your own data?** Omicslab runs microbiome analyses on private datasets. [Contact us](/contact) to discuss scope.

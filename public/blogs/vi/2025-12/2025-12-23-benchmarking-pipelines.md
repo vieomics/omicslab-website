@@ -8,14 +8,14 @@ image: ./imgs/benchmarking-pipelines-cover.jpg
 ---
 
 :::info
-Benchmark là một thí nghiệm và mang theo nghĩa vụ của một thí nghiệm: câu hỏi được nêu rõ, đối chứng cho những thứ không nằm trong phép so sánh, và đủ lần lặp để thấy nhiễu. Nhiều so sánh pipeline chúng tôi đọc thiếu ít nhất một trong các yếu tố đó, và đối chứng bị thiếu thường là yếu tố sẽ làm thay đổi kết luận. Ghi chú này mô tả cách thiết lập chúng tôi dùng trước khi công bố một con số.
+Benchmark là một thí nghiệm và mang theo nghĩa vụ của một thí nghiệm: câu hỏi được nêu rõ, đối chứng cho những thứ không nằm trong phép so sánh, và đủ lần lặp để thấy nhiễu. Nhiều so sánh pipeline trong tài liệu thiếu ít nhất một trong các yếu tố đó, và đối chứng bị thiếu thường là yếu tố sẽ làm thay đổi kết luận. Ghi chú này mô tả cách thiết lập dùng trước khi công bố một con số.
 :::
 
 ## Bắt đầu từ câu hỏi
 
 "Pipeline nào nhanh hơn" không trả lời được, vì tốc độ phụ thuộc vào dữ liệu, phần cứng, hệ tham chiếu và thiết lập. "Trong hai bộ gọi biến thể này, bộ nào cho nhiều lệnh gọi đồng thuận hơn ở cùng thời gian chạy trên 30x exome người, với loại node này" là câu trả lời được, và câu trả lời có phạm vi.
 
-Câu hỏi cũng quyết định thước đo. Nếu mục tiêu là thông lượng trên cluster, thời gian chạy trên mỗi mẫu là quan trọng. Nếu mục tiêu là hóa đơn, chi phí trên mỗi mẫu, gồm cả lưu trữ. Nếu mục tiêu là độ chính xác, các con số tài nguyên là ngữ cảnh chứ không phải kết quả. Báo cáo một thước đo trong khi khẳng định một thước đo khác là lỗi phổ biến nhất chúng tôi gặp.
+Câu hỏi cũng quyết định thước đo. Nếu mục tiêu là thông lượng trên cluster, thời gian chạy trên mỗi mẫu là quan trọng. Nếu mục tiêu là hóa đơn, chi phí trên mỗi mẫu, gồm cả lưu trữ. Nếu mục tiêu là độ chính xác, các con số tài nguyên là ngữ cảnh chứ không phải kết quả. Báo cáo một thước đo trong khi khẳng định một thước đo khác là lỗi phổ biến nhất thường gặp.
 
 ## Giữ đầu vào cố định
 
@@ -28,7 +28,7 @@ Câu hỏi cũng quyết định thước đo. Nếu mục tiêu là thông lư�
 | Giới hạn thread và bộ nhớ | Bị cắt bớt trông giống như nhanh | Cố định giới hạn, báo cáo chúng |
 | Phiên bản công cụ | Giá trị mặc định đổi giữa các bản phát hành | Ghim digest của ảnh |
 
-*Bảng 1 — Sáu yếu tố gây nhiễu trong benchmark pipeline, ảnh hưởng của chúng và cách đối chứng chúng tôi áp dụng.*
+*Bảng 1 — Sáu yếu tố gây nhiễu trong benchmark pipeline, ảnh hưởng của chúng và cách đối chứng áp dụng.*
 
 Dòng phần cứng cần nhấn mạnh. Hai lần chạy trên cùng loại instance có thể khác nhau gấp đôi khi một lần chia sẻ node với job khác. Nếu không có node riêng, hãy xen kẽ các lần chạy thay vì chạy hết pipeline này rồi tới pipeline kia, để tình trạng tranh chấp ảnh hưởng cả hai.
 
@@ -36,7 +36,7 @@ Dòng phần cứng cần nhấn mạnh. Hai lần chạy trên cùng loại ins
 
 Thời gian chạy là thứ người dùng cảm nhận và cũng là thước đo kém ổn định nhất. CPU-giờ phản ánh hiệu quả song song; bộ nhớ đỉnh quyết định job có dùng được node đó hay không; bộ nhớ GPU cũng vậy trên thiết bị tăng tốc; số byte đọc và ghi giải thích vì sao một công cụ nhanh lại chậm trên lưu trữ mạng.
 
-Chúng tôi báo cáo thời gian chạy dưới dạng trung vị kèm toàn bộ khoảng biến thiên qua các lần lặp, cùng CPU-giờ và bộ nhớ đỉnh. Một lần chạy không phải là một phép đo. Ba lần là mức tối thiểu, và khi phương sai lớn, thêm lần lặp rẻ hơn một cuộc tranh luận về việc tin lần chạy nào.
+Thời gian chạy được báo cáo dưới dạng trung vị kèm toàn bộ khoảng biến thiên qua các lần lặp, cùng CPU-giờ và bộ nhớ đỉnh. Một lần chạy không phải là một phép đo. Ba lần là mức tối thiểu, và khi phương sai lớn, thêm lần lặp rẻ hơn một cuộc tranh luận về việc tin lần chạy nào.
 
 ## Độ chính xác cần bộ truth và phạm vi rõ ràng
 

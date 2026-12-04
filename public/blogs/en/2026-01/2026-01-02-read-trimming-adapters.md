@@ -23,7 +23,7 @@ Adapter content is not a defect of the instrument; it is expected for a fraction
 
 Base quality falls towards the end of many reads ([why quality falls at the 3′ end](/en/blogs/three-prime-quality-drop)), and low-quality bases can cause mismatches, spurious soft-clipping, or wrong placement. Quality trimming cuts reads from the end until the remaining bases pass a threshold, and length filtering then removes reads that have become too short to map.
 
-The trade-off is that quality trimming shortens reads, and very short reads map less specifically — a shortened read can align to several similar locations, or nowhere. The effect on downstream results depends on the analysis: assemblies are sensitive to remaining artefacts, while deep whole-genome variant calling tolerates imperfect tails better. In our experience the difference between two reasonable settings is usually smaller than the difference between reporting and not reporting the settings at all.
+The trade-off is that quality trimming shortens reads, and very short reads map less specifically — a shortened read can align to several similar locations, or nowhere. The effect on downstream results depends on the analysis: assemblies are sensitive to remaining artefacts, while deep whole-genome variant calling tolerates imperfect tails better. In practice the difference between two reasonable settings is usually smaller than the difference between reporting and not reporting the settings at all.
 
 ## Common tools and their defaults
 

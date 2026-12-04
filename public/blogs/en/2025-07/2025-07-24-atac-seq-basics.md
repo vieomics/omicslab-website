@@ -13,7 +13,11 @@ ATAC-seq reads chromatin accessibility with a single enzymatic step: the Tn5 tra
 
 ## The assay in one step
 
-Nuclei are isolated and incubated with a loaded transposome. Tn5 inserts adapters simultaneously with cutting, so one reaction performs fragmentation, tagging and adapter addition, and PCR builds the library. The fragment sizes carry structure: insertions between nucleosomes give sub-nucleosomal fragments, insertions between two nucleosomes give mono- and multi-nucleosome-sized peaks, and the insert-size histogram is usually one of the first things to inspect in a run.
+Nuclei are isolated and incubated with a loaded transposome. Tn5 inserts adapters simultaneously with cutting, so one reaction performs fragmentation, tagging and adapter addition, and PCR builds the library. The fragment sizes carry structure: insertions between nucleosomes give sub-nucleosomal fragments, insertions between two nucleosomes give mono- and multi-nucleosome-sized peaks, and the insert-size histogram is usually one of the first things to inspect in a run. Figure 1 contrasts closed and open chromatin and shows where the transposome cuts (Sun et al., 2019).
+
+![Closed and open chromatin with Tn5 transposase cutting exposed DNA and inserting adapters](./imgs/atac-seq-tn5-schematic.png)
+
+*Figure 1 — Where the transposome cuts. Closed chromatin (a) wraps DNA around closely spaced nucleosomes; open chromatin leaves stretches of DNA exposed. Tn5 cuts the exposed DNA and ligates adapters at the cut (b), so insertions accumulate where the DNA is accessible and are sparse where nucleosomes are packed, and the products carry the adapters used for sequencing. The drawing states the principle of the assay, not a measured profile, and it does not show the sequence preference of Tn5 or the mitochondrial reads discussed below. From Fig. 1 of [Sun, Miao & Sun (2019), *Hereditas* 156:29](https://doi.org/10.1186/s41065-019-0105-9), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); unchanged.*
 
 Because only a small number of cells are needed compared with most chromatin assays, the method has been applied to sorted cell populations and to single cells, where it resolves accessibility differences between cell states.
 
@@ -56,4 +60,5 @@ Two reading habits reduce mistakes. First, compare accessibility between matched
 - Buenrostro et al. (2013), *Nature Methods* — [doi:10.1038/nmeth.2688](https://doi.org/10.1038/nmeth.2688)
 - Buenrostro et al. (2015), *Current Protocols in Molecular Biology* — [doi:10.1002/0471142727.mb2129s109](https://doi.org/10.1002/0471142727.mb2129s109)
 - Schep et al. (2015), *Genome Research* — [doi:10.1101/gr.192294.115](https://doi.org/10.1101/gr.192294.115)
+- Sun, Miao & Sun (2019), *Hereditas* — [doi:10.1186/s41065-019-0105-9](https://doi.org/10.1186/s41065-019-0105-9)
 - Wang & Zhang (2021), *bioRxiv* — [doi:10.1101/2021.07.09.451758](https://doi.org/10.1101/2021.07.09.451758)

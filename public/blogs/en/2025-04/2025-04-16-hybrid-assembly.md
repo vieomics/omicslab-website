@@ -8,7 +8,7 @@ image: ./imgs/hybrid-assembly-cover.jpg
 ---
 
 :::info
-A hybrid assembly combines two read sets that fail in different ways: short reads are accurate but cannot span a repeat, long reads span repeats but carry indel errors. The order in which the two are used decides which failure is corrected and which survives into the final sequence. This post describes the two common orders, what long reads actually repair, and the checks we run before accepting the result.
+A hybrid assembly combines two read sets that fail in different ways: short reads are accurate but cannot span a repeat, long reads span repeats but carry indel errors. The order in which the two are used decides which failure is corrected and which survives into the final sequence. This post describes the two common orders, what long reads actually repair, and the checks run before accepting the result.
 :::
 
 ## What each read type contributes
@@ -53,7 +53,7 @@ Near-identical repeats longer than the long reads remain ambiguous, and assemble
 
 ## Judging the result
 
-We compare the hybrid assembly with the short-read-only assembly on the same data: total length, contig count, N50 ([what it describes](/en/blogs/n50-and-assembly-metrics)) and NGA50 against a reference where one exists, BUSCO completeness, and the fraction of each read set that maps back. Coverage plots across contigs show whether a join is supported along its whole length.
+The hybrid assembly is compared with the short-read-only assembly on the same data: total length, contig count, N50 ([what it describes](/en/blogs/n50-and-assembly-metrics)) and NGA50 against a reference where one exists, BUSCO completeness, and the fraction of each read set that maps back. Coverage plots across contigs show whether a join is supported along its whole length.
 
 Inspecting the assembly graph, for example with Bandage, is often more informative than any single metric: unresolved repeats appear as tangles, and a circular plasmid appears as a closed loop. When several long-read assemblies are available, a consensus approach such as Trycycler can resolve disagreements between them before polishing.
 

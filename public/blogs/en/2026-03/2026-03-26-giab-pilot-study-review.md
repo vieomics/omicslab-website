@@ -190,7 +190,7 @@ The study showed that well-characterized, technology-agnostic reference material
 
 ## 7. A practical tool: multi-platform variant inspection
 
-Since the original publication is not open access, the review above can only go part of the way. To apply the same reasoning in practice, we built a small genomics toolkit around `igv-reports` for interactive browser-based visualization of variant calls across multiple datasets.
+Since the original publication is not open access, the review above can only go part of the way. To apply the same reasoning in practice, a small genomics toolkit was built around `igv-reports` for interactive browser-based visualization of variant calls across multiple datasets.
 
 The toolkit automates subsetting BAM/VCF files for regions of interest and generating integrated IGV reports, which makes rapid manual curation of discordant calls more practical. Manual review of this kind remains a routine step in benchmark development and variant validation.
 

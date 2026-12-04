@@ -19,7 +19,7 @@ Giới hạn nằm ở thực hành. Tìm hàng triệu protein trên một cơ 
 
 ## DIAMOND: đánh chỉ mục cả hai phía
 
-DIAMOND đánh chỉ mục cả truy vấn lẫn tham chiếu, nhờ đó tránh phải quét toàn bộ cơ sở dữ liệu cho mỗi truy vấn, và dùng bảng chữ cái acid amin rút gọn để seeding rẻ hơn. Báo cáo gốc mô tả tốc độ nhanh hơn BLASTX tới 20.000 lần trên read ngắn với độ nhạy tương đương, và các phiên bản sau thu hẹp thêm khoảng cách về độ nhạy.
+DIAMOND đánh chỉ mục cả truy vấn lẫn tham chiếu, nhờ đó tránh phải quét toàn bộ cơ sở dữ liệu cho mỗi truy vấn, và dùng bảng chữ cái acid amin rút gọn để seeding rẻ hơn. Báo cáo gốc mô tả tốc độ nhanh hơn BLASTX tới 20.000 lần trên read ngắn với độ nhạy tương đương, và các phiên bản sau thu hẹp thêm khoảng cách về độ nhạy. Cải thiện đó được định lượng trong một phiên bản sau, báo cáo alignment protein ở quy mô cây sự sống trong vài giờ trong khi đạt độ nhạy tương đương BLASTP (Buchfink và cộng sự, 2021).
 
 Công cụ giữ đầu ra và chế độ tương thích BLAST (`blastp` và `blastx`), nên có thể thay vào pipeline sẵn có với ít thay đổi. Đánh đổi là thiết lập mặc định được chỉnh cho tốc độ; `--sensitive` và `--very-sensitive` lấy lại độ nhạy với chi phí cao hơn, và lựa chọn này cần được nêu rõ.
 
@@ -33,7 +33,11 @@ Cùng bộ máy này được dùng để dựng multiple sequence alignment cho
 
 Profile hidden Markov model biểu diễn một họ như phân bố acid amin theo từng vị trí cùng xác suất gap, được dựng từ một alignment. `hmmsearch` chấm điểm trình tự với mô hình đó, `phmmer` dựng profile từ một truy vấn đơn, và `jackhmmer` lặp. HMMER3 tăng tốc tìm kiếm bằng một chuỗi bộ lọc, và đó là điều khiến tìm kiếm profile đủ nhanh cho sử dụng thường quy.
 
-Profile phát hiện tương đồng xa mà tìm kiếm từng cặp bỏ sót, vì mức bảo tồn được đánh trọng số theo vị trí. Cái giá là mô hình chỉ tốt bằng alignment đứng sau nó, và một họ được tuyển chọn kém sẽ cho ra những hit trông đáng tin nhưng ít ý nghĩa.
+Profile phát hiện tương đồng xa mà tìm kiếm từng cặp bỏ sót, vì mức bảo tồn được đánh trọng số theo vị trí. Cái giá là mô hình chỉ tốt bằng alignment đứng sau nó, và một họ được tuyển chọn kém sẽ cho ra những hit trông đáng tin nhưng ít ý nghĩa. Lợi thế lớn nhất ở nơi độ tương đồng trình tự thấp: trên khoảng 40% độ tương đồng, alignment trình tự thường đáng tin cậy; trong khoảng 20–35% thường được gọi là vùng chạng vạng (twilight zone), mô hình profile tìm lại được các tương đồng mà tìm kiếm từng cặp bỏ sót; và dưới mức đó, tỉ lệ phát hiện của các phương pháp trình tự tiến về 0 trong khi so sánh profile và cấu trúc vẫn trả về một số tương đồng, với độ chính xác thấp hơn (Sahakyan và cộng sự, 2026).
+
+![Đồ thị khái niệm về độ nhạy tìm kiếm theo độ tương đồng trình tự, với vùng chạng vạng và các khoảng của phương pháp trình tự, profile và cấu trúc](./imgs/protein-search-sensitivity-twilight.jpg)
+
+*Hình — Một đồ thị khái niệm, không phải phép đo, về tỉ lệ tương đồng thật được tìm lại khi độ tương đồng trình tự giảm. Trên khoảng 40% độ tương đồng ("daylight"), alignment trình tự — BLAST, DIAMOND hay MMseqs2 — nằm trong vùng đáng tin cậy; trong "vùng chạng vạng" khoảng 20–35%, các phương pháp trình tự mất độ nhạy và mô hình profile như HMMER, cùng so sánh cấu trúc, tìm lại được nhiều hơn; dưới mức đó, các phương pháp HMM–HMM và cấu trúc vươn xa nhất, với độ chính xác thấp hơn. Các đường cong mang tính minh họa chứ không phải kết quả của một benchmark cụ thể; trục x là độ tương đồng trình tự và trục y là tỉ lệ dương tính thật. Nguồn: Sahakyan H, Mutz P, Tobiasson V, Koonin EV (2026), "Exploring the protein universe with distant similarity detection methods", *Protein Science* 35(1), e70397, [Hình 2](https://doi.org/10.1002/pro.70397); [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); dùng nguyên bản.*
 
 ## Chọn giữa các công cụ
 
@@ -46,7 +50,7 @@ Profile phát hiện tương đồng xa mà tìm kiếm từng cặp bỏ sót, 
 
 *Bảng 1 — Bốn chiến lược tìm kiếm và điều kiện mà mỗi chiến lược phù hợp hơn.*
 
-Nguyên tắc thực hành chúng tôi theo là chọn phương pháp từ câu hỏi: kiểm tra nhanh vài protein với một proteome tham chiếu là việc của BLAST hoặc DIAMOND, gán hàng triệu read là việc của MMseqs2 hoặc DIAMOND, và hỏi một protein có thuộc một họ đã biết hay không là việc của HMMER. Dù dùng công cụ nào, chúng tôi báo cáo công cụ và phiên bản, phiên bản cơ sở dữ liệu, ma trận thay thế hoặc mô hình, ngưỡng E-value và độ phủ, và việc tìm kiếm có lặp hay không. Những chi tiết này thay đổi danh sách hit nhiều hơn việc chọn công cụ thường làm.
+Nguyên tắc thực hành là chọn phương pháp từ câu hỏi: kiểm tra nhanh vài protein với một proteome tham chiếu là việc của BLAST hoặc DIAMOND, gán hàng triệu read là việc của MMseqs2 hoặc DIAMOND, và hỏi một protein có thuộc một họ đã biết hay không là việc của HMMER. Dù dùng công cụ nào, báo cáo ghi công cụ và phiên bản, phiên bản cơ sở dữ liệu, ma trận thay thế hoặc mô hình, ngưỡng E-value và độ phủ, và việc tìm kiếm có lặp hay không. Những chi tiết này thay đổi danh sách hit nhiều hơn việc chọn công cụ thường làm.
 
 ## Trên nền tảng
 
@@ -63,5 +67,7 @@ Tìm kiếm profile bằng HMMER, cùng với chú giải và sàng lọc kháng
 - Buchfink B, Xie C, Huson DH (2015). Fast and sensitive protein alignment using DIAMOND. *Nature Methods*, 12, 59–60. [doi:10.1038/nmeth.3176](https://doi.org/10.1038/nmeth.3176)
 - Steinegger M, Söding J (2017). MMseqs2 enables sensitive protein sequence searching for the analysis of massive data sets. *Nature Biotechnology*, 35, 1026–1028. [doi:10.1038/nbt.3988](https://doi.org/10.1038/nbt.3988)
 - Eddy SR (2011). Accelerated profile HMM searches. *PLoS Computational Biology*, 7(10), e1002195. [doi:10.1371/journal.pcbi.1002195](https://doi.org/10.1371/journal.pcbi.1002195)
+- Buchfink B, Reuter K, Drost HG (2021). Sensitive protein alignments at tree-of-life scale using DIAMOND. *Nature Methods*, 18, 366–368. [doi:10.1038/s41592-021-01101-x](https://doi.org/10.1038/s41592-021-01101-x)
+- Sahakyan H, Mutz P, Tobiasson V, Koonin EV (2026). Exploring the protein universe with distant similarity detection methods. *Protein Science*, 35(1), e70397. [doi:10.1002/pro.70397](https://doi.org/10.1002/pro.70397)
 
 - Ảnh bìa: [Cable racks at a grid computing center, Fermilab](https://commons.wikimedia.org/wiki/File:Cable_racks_at_grid_computing_center,_Fermilab_with_blue_lights.jpg) — U.S. Department of Energy, Wikimedia Commons, Public domain

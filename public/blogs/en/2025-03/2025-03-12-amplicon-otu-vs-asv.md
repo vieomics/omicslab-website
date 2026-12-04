@@ -45,11 +45,17 @@ Edgar re-examined the 97% figure and estimated that the threshold corresponding 
 
 The choice changes absolute richness, and it changes the identity of low-abundance units. It changes conclusions much less when the question is about dominant taxa, community-level structure, or a treatment effect carried by a well-resolved genus. It changes conclusions more when the signal sits in closely related organisms, or when a study compares its own table with a published one produced under a different convention.
 
+One comparison on freshwater mussel gut, sediment and seston communities found that the choice of pipeline changed alpha and beta diversity and the ecological signal detected, most strongly for richness and other presence/absence indices, and that rarefaction narrowed the gap between the OTU and ASV outputs. In that dataset the OTU threshold (97% versus 99%) and rarefaction mattered less than the pipeline itself (Chiarello et al., 2022).
+
+![Richness (number of units per sample) and Shannon diversity for mussel gut, sediment and seston communities analysed as ASVs, 97%-OTUs and 99%-OTUs at 1,000, 2,000 and 3,000 sequences per sample and without rarefaction; richness rises with the clustering threshold, while Shannon diversity differs less between the three definitions](./imgs/otu-asv-chiarello2022-fig2.jpg)
+
+*Figure — The unit count moves more than the diversity pattern: boxplots of richness and Shannon diversity per sample for the same three community types processed as ASVs, 97%-OTUs and 99%-OTUs, at four rarefaction depths. In these data the 97%-OTU tables hold several times more units per sample than the ASV tables, and the gap narrows under rarefaction. From Chiarello M, McCauley M, Villéger S, Jackson CR, "Ranking the biases: the choice of OTUs vs. ASVs in 16S rRNA amplicon data analysis has stronger effects on diversity measures than rarefaction and OTU identity threshold", _PLoS ONE_ 17(2):e0264443, 2022, Figure 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [PMC8870492](https://pmc.ncbi.nlm.nih.gov/articles/PMC8870492/figure/pone.0264443.g002/); resized to 1,200 px wide, otherwise unchanged.*
+
 For a meta-analysis, ASVs are easier to combine, but combining them across studies still requires the same primers and the same region. An ASV table from V4 data cannot be merged with a V3–V4 table, whatever the unit definition.
 
 ## Choosing and reporting
 
-We use ASVs for new work, because the table is reproducible and comparable, and because the alternative requires a threshold we would have to defend. We report the denoising parameters, the region and primers, and the number of reads retained after filtering. When a result depends on the unit definition, we say so, and where a published OTU table is reused we keep its original units rather than converting them.
+ASVs are used for new work, because the table is reproducible and comparable, and because the alternative requires a threshold that would have to be defended. The denoising parameters, the region and primers, and the number of reads retained after filtering are reported. When a result depends on the unit definition, this is stated, and where a published OTU table is reused its original units are kept rather than converted.
 
 ## Practice
 
@@ -104,3 +110,4 @@ Platform documentation: [Analysis jobs](https://docs.omicslab.io/en/tools/analys
 - Edgar RC. Updating the 97% identity threshold for 16S ribosomal RNA OTUs. *Bioinformatics.* 2018;34(14):2371–2375. [doi:10.1093/bioinformatics/bty113](https://doi.org/10.1093/bioinformatics/bty113)
 - Schloss PD, et al. Amplicon sequence variants artificially split bacterial genomes into separate clusters. *mSphere.* 2021;6(4):e00191-21. [doi:10.1128/mSphere.00191-21](https://doi.org/10.1128/mSphere.00191-21)
 - Amir A, McDonald D, Navas-Molina JA, Kopylova E, Morton JT, Zech Xu Z, Kightley EP, Thompson LR, Hyde ER, Gonzalez A, Knight R. Deblur rapidly resolves single-nucleotide community sequence patterns. *mSystems.* 2017;2(2):e00191-16. [doi:10.1128/mSystems.00191-16](https://doi.org/10.1128/mSystems.00191-16)
+- Chiarello M, McCauley M, Villéger S, Jackson CR. Ranking the biases: the choice of OTUs vs. ASVs in 16S rRNA amplicon data analysis has stronger effects on diversity measures than rarefaction and OTU identity threshold. *PLoS ONE.* 2022;17(2):e0264443. [doi:10.1371/journal.pone.0264443](https://doi.org/10.1371/journal.pone.0264443)

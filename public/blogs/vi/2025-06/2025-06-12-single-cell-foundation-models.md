@@ -39,7 +39,7 @@ Kết quả sau tinh chỉnh cạnh tranh hơn, và các bài báo gốc báo c�
 
 ## Một quy trình thực hành
 
-Chúng tôi coi mô hình nền tảng là một ứng viên biểu diễn trong số nhiều ứng viên. Phép so sánh gồm PCA trên các gen biến thiên mạnh, một phương pháp chuyên biệt cho bài toán, và mô hình ở cả hai chế độ có và không tinh chỉnh. Tập kiểm tra được chia theo người hiến và theo lô. Chồng lấn với dữ liệu huấn luyện trước được kiểm tra dựa trên kho dữ liệu đã công bố của mô hình, và phiên bản mô hình cùng checkpoint được ghi lại.
+Mô hình nền tảng được coi là một ứng viên biểu diễn trong số nhiều ứng viên. Phép so sánh gồm PCA trên các gen biến thiên mạnh, một phương pháp chuyên biệt cho bài toán, và mô hình ở cả hai chế độ có và không tinh chỉnh. Tập kiểm tra được chia theo người hiến và theo lô. Chồng lấn với dữ liệu huấn luyện trước được kiểm tra dựa trên kho dữ liệu đã công bố của mô hình, và phiên bản mô hình cùng checkpoint được ghi lại.
 
 Khi một quyết định hạ nguồn phụ thuộc vào embedding — ví dụ nhãn loại tế bào dùng trong báo cáo lâm sàng hoặc thương mại — nhãn đó được xác nhận bằng biểu hiện marker thay vì chấp nhận từ mô hình.
 

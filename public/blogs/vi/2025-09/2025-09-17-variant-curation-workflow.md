@@ -41,7 +41,7 @@ Các phân loại là nhận xét có đóng dấu thời gian, không phải s�
 
 ## Nơi quy trình chậm lại
 
-Theo kinh nghiệm của chúng tôi, các điểm nghẽn là đoán được: variant có bằng chứng trải qua nhiều nghiên cứu nhỏ, thông tin gia đình không đầy đủ, và các mục cơ sở dữ liệu mâu thuẫn với nhau. Không điểm nào là bài toán công cụ một mình, và các cổng soát xét tồn tại đúng để các trường hợp chậm được xử lý theo cùng một cách mỗi lần thay vì tùy vào ai đang soát xét tuần đó. Quy trình mô tả ở đây là một mẫu phổ biến chứ không phải yêu cầu, và các phòng xét nghiệm điều chỉnh theo phạm vi và nhân sự của mình.
+Trên thực tế, các điểm nghẽn là đoán được: variant có bằng chứng trải qua nhiều nghiên cứu nhỏ, thông tin gia đình không đầy đủ, và các mục cơ sở dữ liệu mâu thuẫn với nhau. Không điểm nào là bài toán công cụ một mình, và các cổng soát xét tồn tại đúng để các trường hợp chậm được xử lý theo cùng một cách mỗi lần thay vì tùy vào ai đang soát xét tuần đó. Quy trình mô tả ở đây là một mẫu phổ biến chứ không phải yêu cầu, và các phòng xét nghiệm điều chỉnh theo phạm vi và nhân sự của mình.
 
 :::info
 **Đang thiết lập quy trình lâm sàng?** Omicslab hỗ trợ validation và báo cáo trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

@@ -44,7 +44,7 @@ Một BUSCO missing nghĩa là gene vắng trong bản lắp ráp, hoặc gene �
 
 ## Báo cáo kết quả kiểm tra
 
-Chúng tôi báo công cụ và phiên bản, bộ dòng BUSCO và chế độ chạy (genome hoặc protein), mã tham chiếu khi có dùng, cùng bản tóm tắt ánh xạ read lên bản lắp ráp. Ngưỡng MIMAG ≥90% độ đầy đủ và ≤5% nhiễm tạp là mức sàn hợp lý cho một bộ genome vi khuẩn dạng draft; ngưỡng này được viết cho genome lắp ráp từ metagenome và không chứng nhận một nhiễm sắc thể đã hoàn thiện.
+Công cụ và phiên bản, bộ dòng BUSCO và chế độ chạy (genome hoặc protein), mã tham chiếu khi có dùng, cùng bản tóm tắt ánh xạ read lên bản lắp ráp được báo. Ngưỡng MIMAG ≥90% độ đầy đủ và ≤5% nhiễm tạp là mức sàn hợp lý cho một bộ genome vi khuẩn dạng draft; ngưỡng này được viết cho genome lắp ráp từ metagenome và không chứng nhận một nhiễm sắc thể đã hoàn thiện.
 
 Các chỉ số nên nằm cạnh bản lắp ráp, không phải trong một tin nhắn riêng. Một con số thiếu bộ dòng và phiên bản công cụ thì không so sánh được với kết quả của nơi khác.
 

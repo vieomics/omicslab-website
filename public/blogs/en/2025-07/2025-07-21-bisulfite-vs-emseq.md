@@ -15,7 +15,11 @@ Bisulfite sequencing and enzymatic methyl sequencing (EM-seq) both convert a che
 
 Bisulfite treatment deaminates unmodified cytosine to uracil under controlled temperature and salt, while 5-methylcytosine and 5-hydroxymethylcytosine resist the reaction. After PCR, the uracil reads as T, so the original methylation state survives as a C-to-T contrast. The reaction is chemical and relatively harsh: it requires heat and acidic conditions, and it degrades DNA substantially in the process.
 
-EM-seq replaces the chemistry with enzymes. In the NEB workflow, TET2 oxidises 5mC and 5hmC so that they no longer read as C, and APOBEC then deaminates the remaining unmodified cytosines. The conversion is performed at mild temperatures without the acid and heat of bisulfite treatment, which is the main reason the libraries carry less damage.
+EM-seq replaces the chemistry with enzymes. In the NEB workflow, TET2 oxidises 5mC and 5hmC so that they no longer read as C, and APOBEC then deaminates the remaining unmodified cytosines. The conversion is performed at mild temperatures without the acid and heat of bisulfite treatment, which is the main reason the libraries carry less damage (Vaisvila et al., 2021).
+
+![Schematic comparing bisulfite and EM-seq conversion: unmethylated cytosines are converted to uracil and read as T, while methylated and hydroxymethylated cytosines remain C](./imgs/bisulfite-emseq-conversion.png)
+
+*Figure — The two conversions side by side. In the bisulfite route (left) an unmethylated cytosine is deaminated to uracil during conversion and appears as T in the reads, while 5mC and 5hmC (m, hm) resist the reaction and remain C. In the EM-seq route (right) TET2 first oxidises 5mC and 5hmC to products (ca/g) that are no longer read as C, and APOBEC deaminates the unmodified cytosines that remain. Both routes end in the same readout: the methylated positions stay C and the unmethylated ones become T. Diagram by Vivek Rai, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:EM-seq.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), adapted from material published by NEB; unchanged.*
 
 One property the two methods share is worth stating explicitly: neither distinguishes 5mC from 5hmC on its own. Both report the sum of modified cytosines. Resolving the two requires an additional step, such as oxidative bisulfite or TET-assisted conversion, in either workflow.
 

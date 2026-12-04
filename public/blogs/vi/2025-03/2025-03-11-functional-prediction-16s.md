@@ -8,7 +8,7 @@ image: ./imgs/functional-prediction-16s-cover.jpg
 ---
 
 :::info
-Nghiên cứu 16S cho biết sinh vật nào có mặt, không cho biết chúng đang làm gì. PICRUSt2 và Tax4Fun2 lấp khoảng trống đó bằng cách suy ra nội dung gene từ taxonomy, và các bảng pathway thu được thường được đọc như thể là kết quả đo. Bài viết mô tả những giả định mà hai công cụ dựa vào, điều kiện nào thì phép suy luận dễ bảo vệ hơn, và cách chúng tôi báo cáo chức năng dự đoán khi chưa có dữ liệu shotgun.
+Nghiên cứu 16S cho biết sinh vật nào có mặt, không cho biết chúng đang làm gì. PICRUSt2 và Tax4Fun2 lấp khoảng trống đó bằng cách suy ra nội dung gene từ taxonomy, và các bảng pathway thu được thường được đọc như thể là kết quả đo. Bài viết mô tả những giả định mà hai công cụ dựa vào, điều kiện nào thì phép suy luận dễ bảo vệ hơn, và cách báo cáo chức năng dự đoán khi chưa có dữ liệu shotgun.
 :::
 
 ## Vì sao phải dự đoán chức năng
@@ -45,7 +45,7 @@ Sun và cộng sự đã so hồ sơ dự đoán với hồ sơ đo được tr�
 
 ## Báo cáo một dự đoán
 
-Chúng tôi mô tả các đầu ra này là tiềm năng chức năng dự đoán, không bao giờ là hoạt động hay dòng chuyển hóa. Phần phương pháp nêu tên công cụ và phiên bản, cơ sở dữ liệu hoặc tập huấn luyện, loại feature đầu vào, và điểm lân cận gần nhất có trọng số nếu công cụ báo cáo. Khi có bộ dữ liệu shotgun từ cùng mẫu, chúng tôi so hai bên và báo mức đồng thuận thay vì chọn kết quả thuận tiện hơn. Phát biểu về việc quần xã đang làm gì cần dữ liệu biểu hiện hoặc chất chuyển hóa, và ngay cả khi có, bước từ tiềm năng sang hoạt động vẫn là suy luận.
+Các đầu ra này được mô tả là tiềm năng chức năng dự đoán, không bao giờ là hoạt động hay dòng chuyển hóa. Phần phương pháp nêu tên công cụ và phiên bản, cơ sở dữ liệu hoặc tập huấn luyện, loại feature đầu vào, và điểm lân cận gần nhất có trọng số nếu công cụ báo cáo. Khi có bộ dữ liệu shotgun từ cùng mẫu, hai bên được so và mức đồng thuận được báo thay vì chọn kết quả thuận tiện hơn. Phát biểu về việc quần xã đang làm gì cần dữ liệu biểu hiện hoặc chất chuyển hóa, và ngay cả khi có, bước từ tiềm năng sang hoạt động vẫn là suy luận.
 
 ## Thực hành
 
@@ -85,7 +85,7 @@ Ví dụ đầy đủ: [metagenomics-16s-mag](https://github.com/vieomics/soluti
 
 ## Trên nền tảng
 
-Bước xử lý amplicon để làm đầu vào cho PICRUSt2 chạy qua [nf-core/ampliseq](https://nf-co.re/ampliseq), quy trình tạo bảng ASV và trình tự đại diện mà công cụ cần. Khi dự án có thể giải trình tự shotgun, [nf-core/taxprofiler](https://nf-co.re/taxprofiler) cung cấp hồ sơ phân loại và chức năng đo được, và chúng tôi dùng bảng dự đoán chỉ để đối chiếu.
+Bước xử lý amplicon để làm đầu vào cho PICRUSt2 chạy qua [nf-core/ampliseq](https://nf-co.re/ampliseq), quy trình tạo bảng ASV và trình tự đại diện mà công cụ cần. Khi dự án có thể giải trình tự shotgun, [nf-core/taxprofiler](https://nf-co.re/taxprofiler) cung cấp hồ sơ phân loại và chức năng đo được, và bảng dự đoán chỉ được dùng để đối chiếu.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích microbiome trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

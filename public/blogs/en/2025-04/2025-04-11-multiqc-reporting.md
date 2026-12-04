@@ -8,7 +8,7 @@ image: ./imgs/multiqc-reporting-cover.jpg
 ---
 
 :::info
-A sequencing analysis produces QC output from many tools: read statistics, adapter trimming logs, alignment summaries, feature counts. MultiQC gathers those outputs into a single HTML report with one plot per metric, one line per sample (Ewels et al. 2016). The report is not an interpretation — it is the evidence that interpretation starts from. This post describes how we read one, in the order that usually identifies a problem fastest.
+A sequencing analysis produces QC output from many tools: read statistics, adapter trimming logs, alignment summaries, feature counts. MultiQC gathers those outputs into a single HTML report with one plot per metric, one line per sample (Ewels et al. 2016). The report is not an interpretation — it is the evidence that interpretation starts from. This post describes how one is read, in the order that usually identifies a problem fastest.
 :::
 
 ## What the report aggregates
@@ -34,7 +34,7 @@ Most plots are more informative as comparisons than as single numbers. A duplica
 
 ## What the report does not tell you
 
-MultiQC aggregates the numbers the tools chose to report, and several things worth knowing are absent. Sample identity is not checked: an index misassignment or a swapped label produces a perfectly healthy-looking report. Downstream results — variant concordance, differential expression reproducibility — are not in it. And a metric being high does not mean the analysis worked; coverage can be deep and evenly distributed while still concentrated on the wrong reference. We therefore treat the report as the entry point for a check, not as the check itself, and record which sections were reviewed and what was decided from them.
+MultiQC aggregates the numbers the tools chose to report, and several things worth knowing are absent. Sample identity is not checked: an index misassignment or a swapped label produces a perfectly healthy-looking report. Downstream results — variant concordance, differential expression reproducibility — are not in it. And a metric being high does not mean the analysis worked; coverage can be deep and evenly distributed while still concentrated on the wrong reference. The report is therefore treated as the entry point for a check, not as the check itself, and which sections were reviewed and what was decided from them are recorded.
 
 ## Practice
 

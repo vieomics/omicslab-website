@@ -55,7 +55,7 @@ Vì một điểm trên mảng chứa vài tế bào, biểu hiện tại điể
 
 Bốn giới hạn vẫn còn. Lát mô là hai chiều và thường dày vài micromet, nên một cấu trúc ba chiều chỉ được lấy mẫu ở một mặt phẳng. Độ phân giải của mảng thô hơn một tế bào, nên việc gọi loại tế bào tại một điểm là suy luận chứ không phải quan sát. Bộ gene giới hạn phương pháp hình ảnh ở những gene được chọn trước thí nghiệm. Và mỗi lát là một mẫu sinh học: hai lát từ cùng một khối là lặp kỹ thuật, không phải donor độc lập, nên so sánh điều kiện vẫn cần nhiều cá thể.
 
-Còn một cái giá dễ bỏ qua. Xử lý mô, cố định và nhuộm ảnh hưởng chất lượng RNA, và một lát trông đẹp dưới kính hiển vi vẫn có thể cho số đếm thấp trên mảng. Chúng tôi báo cáo số đếm theo điểm và tỉ lệ điểm dưới ngưỡng dùng được bên cạnh bản đồ không gian.
+Còn một cái giá dễ bỏ qua. Xử lý mô, cố định và nhuộm ảnh hưởng chất lượng RNA, và một lát trông đẹp dưới kính hiển vi vẫn có thể cho số đếm thấp trên mảng. Số đếm theo điểm và tỉ lệ điểm dưới ngưỡng dùng được được báo cáo bên cạnh bản đồ không gian.
 
 ## Thực hành
 

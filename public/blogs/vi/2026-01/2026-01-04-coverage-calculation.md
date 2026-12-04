@@ -33,7 +33,7 @@ image: ./imgs/coverage-calculation-cover.jpg
 
 ## Cần báo cáo gì
 
-Báo cáo hữu ích hơn khi tách hai câu hỏi trên. Theo trải nghiệm của chúng tôi, đây là những con số trả lời được các câu hỏi mọi người thực sự đặt ra về một lần chạy:
+Báo cáo hữu ích hơn khi tách hai câu hỏi trên. Trong thực tế, đây là những con số trả lời được các câu hỏi mọi người thực sự đặt ra về một lần chạy:
 
 | Chỉ số | Trả lời câu hỏi nào | Nguồn tính điển hình |
 |---|---|---|

@@ -41,8 +41,18 @@ Bảng trên gợi ý một phân chia công việc thực tế: định danh tr
 
 Định nghĩa của GDPR về dữ liệu di truyền — dữ liệu cá nhân liên quan đến đặc điểm di truyền bẩm sinh hoặc thu được của một người — đưa toàn bộ các thành phần trên vào nhóm được bảo vệ, dù tên có hiện diện hay không [4]. Với các nhóm làm việc với dữ liệu giải trình tự người, hệ quả vận hành khá nhất quán giữa các khung: giảm thiểu những gì gắn kèm trình tự, giữ mã mẫu tách khỏi danh tính ở mức thiết kế nghiên cứu cho phép, hạn chế ai có thể nối các bảng trợ giúp về mã mẫu, và ghi lại các quyết định đó trong kế hoạch quản trị dữ liệu. Không bước nào trong số này làm bộ dữ liệu trở thành danh tính ẩn theo nghĩa hình thức; mục tiêu thực tế là giữ cho các con đường tái định danh — cả những con đường đã được chứng minh trong tài liệu lẫn những con đường riêng của từng cohort — trở nên khó khăn và có thể kiểm tra lại được.
 
+## Phân tích chạy ở đâu
+
+Các định danh ở trên quyết định không chỉ việc bỏ trường nào, mà cả việc triển khai nào phù hợp với dữ liệu.
+
+**Nền tảng công khai dành cho dữ liệu nghiên cứu và dữ liệu không phải người.** Vi sinh vật, thực vật, động vật và mẫu môi trường, dữ liệu mô phỏng hoặc benchmark, và bộ dữ liệu công khai đã công bố hợp pháp hoặc đã khử định danh đúng cách có thể được phân tích ở đó. Dữ liệu cá nhân nhạy cảm — đặc biệt dữ liệu hệ gen hoặc sức khỏe của cá nhân tại Việt Nam — nằm ngoài phạm vi và không nên được tải lên. Ranh giới đó là một điều kiện sử dụng, không phải một thiết lập có thể tắt đi.
+
+**Dữ liệu nhạy cảm được xử lý trong một triển khai self-hosted.** Tổ chức cần phân tích dữ liệu hệ gen hoặc sức khỏe của người đăng ký trước với tư cách một tổ chức; sau đó nhóm Omicslab hỗ trợ, trong phạm vi đã thỏa thuận, cho việc triển khai trên hạ tầng của chính tổ chức. Nền tảng là lớp quản lý, tổ chức thực hiện triển khai, vận hành và giữ dữ liệu, và không có dữ liệu nào được truyền tự động từ triển khai đó về Omicslab. Tổ chức có thể chọn cung cấp log hoặc thông tin chẩn đoán cụ thể, hoặc cho phép truy cập để hỗ trợ, và hợp đồng quy định phạm vi đó. Khi nhân sự Omicslab truy cập máy chủ hoặc xem dữ liệu để vận hành hay xử lý sự cố nền tảng, họ có thể đóng vai trò bên xử lý dữ liệu; nhãn trong hợp đồng không quyết định vai trò pháp lý.
+
+**OMX-1 là lựa chọn cục bộ air-gapped.** Đây là sản phẩm nội bộ: một nền tảng cục bộ với phần cứng HPC và workstation, triển khai tại chỗ và tách khỏi các mạng công cộng. Giao diện là trực quan — mẫu được thêm và lượt chạy được khởi động bằng kéo thả — nên kỹ thuật viên phòng xét nghiệm có thể vận hành gần như các thiết bị ướt quen thuộc, không cần viết code. Việc tách mạng loại bỏ đường truyền, nhưng không loại bỏ nhu cầu kiểm soát truy cập, sao lưu và nhật ký kiểm toán trong phòng xét nghiệm; những việc đó vẫn thuộc về tổ chức.
+
 :::info
-**Đang xử lý dữ liệu genomics nhạy cảm?** Omicslab hỗ trợ triển khai riêng và self-hosted. [Liên hệ](/contact) để trao đổi.
+**Đang xử lý dữ liệu genomics nhạy cảm?** Tổ chức đăng ký trước; sau đó nhóm Omicslab hỗ trợ, trong phạm vi đã thỏa thuận, việc triển khai self-hosted của nền tảng trên hạ tầng của chính tổ chức. [Liên hệ](/contact) để trao đổi.
 :::
 
 ## Tài liệu tham khảo

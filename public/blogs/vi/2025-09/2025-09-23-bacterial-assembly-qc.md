@@ -17,7 +17,7 @@ Trước hết, so sánh với kích thước hệ gen dự kiến của loài, 
 
 ## Độ đầy đủ và nhiễm tạp
 
-BUSCO ước tính độ đầy đủ từ tập gene bảo tồn theo dòng tiến hóa, với vi khuẩn là một bộ `bacteria_odb`. CheckM2 dự đoán độ đầy đủ và nhiễm tạp bằng mô hình học máy trên genome. Ngưỡng MIMAG là ≥90% độ đầy đủ và ≤5% nhiễm tạp, viết cho metagenome-assembled genome và cũng là mức tối thiểu hợp lý cho chủng phân lập, nhưng không phải chứng nhận chất lượng. Chúng tôi kiểm tra thêm gene rRNA, tRNA và ANI với chủng chuẩn.
+BUSCO ước tính độ đầy đủ từ tập gene bảo tồn theo dòng tiến hóa, với vi khuẩn là một bộ `bacteria_odb`. CheckM2 dự đoán độ đầy đủ và nhiễm tạp bằng mô hình học máy trên genome. Ngưỡng MIMAG là ≥90% độ đầy đủ và ≤5% nhiễm tạp, viết cho metagenome-assembled genome và cũng là mức tối thiểu hợp lý cho chủng phân lập, nhưng không phải chứng nhận chất lượng. Gene rRNA, tRNA và ANI với chủng chuẩn cũng được kiểm tra.
 
 ## Độ chính xác base và cấu trúc
 

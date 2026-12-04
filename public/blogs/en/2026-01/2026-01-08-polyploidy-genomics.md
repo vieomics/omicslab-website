@@ -30,7 +30,7 @@ Polyploid genomes are rarely uniform. An allopolyploid carries distinct subgenom
 
 ## Dose-aware analysis
 
-Tools built for polyploids handle the problem at different layers. For SNP-array data, dosage calling methods such as fitPoly estimate copy number probabilistically before mapping; polymapR constructs linkage maps from dosage scores in outcrossing polyploids; and GWASpoly, described by Rosyara et al. on potato, models distinct modes of polyploid gene action — additive, simplex-dominant and others — rather than one effect per marker. For Illumina short-read data, the workflow documented by Solano-González et al. on *Coffea arabica* walks through read-based variant calling in a tetraploid genome end to end. Each layer exists because the diploid default breaks there, and results in our experience depend on matching the layer to the data at hand.
+Tools built for polyploids handle the problem at different layers. For SNP-array data, dosage calling methods such as fitPoly estimate copy number probabilistically before mapping; polymapR constructs linkage maps from dosage scores in outcrossing polyploids; and GWASpoly, described by Rosyara et al. on potato, models distinct modes of polyploid gene action — additive, simplex-dominant and others — rather than one effect per marker. For Illumina short-read data, the workflow documented by Solano-González et al. on *Coffea arabica* walks through read-based variant calling in a tetraploid genome end to end. Each layer exists because the diploid default breaks there, and results, in practice, depend on matching the layer to the data at hand.
 
 :::info
 **Have your own data?** Omicslab runs plant and agricultural genomics on private datasets. [Contact us](/contact) to discuss scope.

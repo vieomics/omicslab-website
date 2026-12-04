@@ -36,7 +36,11 @@ The number of states is a choice, typically between 10 and 20 for mammalian data
 
 ## Reference models and reuse
 
-Reference chromatin-state models fix this vocabulary. The 15-state model of Ernst and Kellis, trained across multiple human cell types and carried through the Roadmap Epigenomics project, defines the widely used state names — active promoter, enhancer, transcribed, Polycomb repressed, heterochromatin, quiescent — together with colour schemes used in most genome browsers. Applying a fixed reference model to a new dataset means the states are comparable across studies; learning a model per dataset trades that comparability for a fit closer to the specific marks measured.
+Reference chromatin-state models fix this vocabulary. The 15-state model of Ernst and Kellis, trained across multiple human cell types and carried through the Roadmap Epigenomics project, defines the widely used state names — active promoter, enhancer, transcribed, Polycomb repressed, heterochromatin, quiescent — together with colour schemes used in most genome browsers. Applying a fixed reference model to a new dataset means the states are comparable across studies; learning a model per dataset trades that comparability for a fit closer to the specific marks measured. Figure 1 shows what a 15-state annotation looks like along a single locus, with the state vocabulary and colours used in reference models (Räisänen et al., 2025).
+
+![Fifteen chromatin states painted along the SATB2 locus in myometrium and three leiomyoma subclasses, with the state colour legend](./imgs/chromatin-states-15-state-locus.png)
+
+*Figure 1 — A 15-state annotation along one locus. The SATB2 region (chr2:199.2–199.4 Mb) is painted with the chromHMM state assigned to each bin in myometrium and in three leiomyoma subclasses (MED12, HMGA2, FH), and the colours on the right give the 15-state vocabulary — active TSS (TssA), flanking TSS, transcribed, enhancer, heterochromatin, bivalent and repressed states. The GWAS track above marks the association signal at the locus. The tracks are state calls, not measured marks: each state summarises the five histone ChIP-seq tracks that entered the model, so the label describes a pattern rather than a function. From panel a of Fig. 6 in [Räisänen et al. (2025), *Nature Communications* 16:4307](https://doi.org/10.1038/s41467-025-59646-w), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cropped to that panel, otherwise unchanged.*
 
 Transferring a model also has limits: it presumes the input tracks are comparable in quality and that the cell type does not use patterns the reference model never saw. Both assumptions deserve a check against the emission profiles when a new cell type is analysed.
 
@@ -56,3 +60,4 @@ A practical workflow combines the segmentation with orthogonal assays: ATAC-seq 
 - Ernst & Kellis (2012), *Nature Methods* — [doi:10.1038/nmeth.1906](https://doi.org/10.1038/nmeth.1906)
 - Hoffman et al. (2012), *Nature Methods* — [doi:10.1038/nmeth.1937](https://doi.org/10.1038/nmeth.1937)
 - Kundaje et al. (2015), *Nature* — [doi:10.1038/nature14248](https://doi.org/10.1038/nature14248)
+- Räisänen et al. (2025), *Nature Communications* — [doi:10.1038/s41467-025-59646-w](https://doi.org/10.1038/s41467-025-59646-w)

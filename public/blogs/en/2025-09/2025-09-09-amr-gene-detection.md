@@ -1,14 +1,14 @@
 ---
 slug: amr-gene-detection
 title: "Detecting antimicrobial resistance genes from assembled genomes"
-description: "AMRFinderPlus and similar tools compare a genome with curated resistance databases. This post covers how a call is made, why a detected gene is not a phenotype, and when we validate at read level."
+description: "AMRFinderPlus and similar tools compare a genome with curated resistance databases. This post covers how a call is made, why a detected gene is not a phenotype, and when a call is validated at read level."
 tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/amr-gene-detection-cover.jpg
 ---
 
 :::info
-AMR gene detection tools compare predicted proteins or contigs with curated resistance databases. They are fast and useful for surveillance, but a detected gene is a statement about sequence similarity, not about the minimum inhibitory concentration of the isolate. This post describes how the search works and the situations in which we validate a call.
+AMR gene detection tools compare predicted proteins or contigs with curated resistance databases. They are fast and useful for surveillance, but a detected gene is a statement about sequence similarity, not about the minimum inhibitory concentration of the isolate. This post describes how the search works and the situations in which a call is validated.
 :::
 
 ## What these tools search
@@ -25,11 +25,11 @@ A full-length hit at high identity is reasonably interpreted as a gene with the 
 | Partial, at a contig boundary | Inconclusive; check the reads |
 | Intrinsic species gene | Expected, not evidence of acquisition |
 
-*Table 1 — How we read the common categories of AMR search result.*
+*Table 1 — How the common categories of AMR search result are read.*
 
 ## What a gene search does not show
 
-Gene presence does not capture expression, porin loss, efflux regulation or novel alleles below the reporting threshold. It also does not show whether a gene is on a plasmid or in the chromosome, which matters for the risk of transfer; that question needs a separate plasmid analysis. Where a susceptibility result is available, we compare it with the genotype, and a disagreement is reported as a finding rather than smoothed over.
+Gene presence does not capture expression, porin loss, efflux regulation or novel alleles below the reporting threshold. It also does not show whether a gene is on a plasmid or in the chromosome, which matters for the risk of transfer; that question needs a separate plasmid analysis. Where a susceptibility result is available, it is compared with the genotype, and a disagreement is reported as a finding rather than smoothed over.
 
 ## Practice
 

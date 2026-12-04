@@ -28,7 +28,7 @@ This workflow is intended for research use only. A clinical application would re
 - **[Part 3](/en/blogs/gatk-variant-calling-production-slurm-optimization-part3)**: From bash to Nextflow
 - **[Part 4](/en/blogs/gatk-variant-calling-production-slurm-optimization-part4)**: Containerized execution and reproducibility
 - **[Part 5](/en/blogs/gatk-variant-calling-production-slurm-optimization-part5)**: Benchmarking germline variant calling with nf-core/sarek
-- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Do we need a complex pipeline for high-quality variant calling?
+- **[Part 6](/en/blogs/gatk-variant-calling-production-slurm-optimization-part6)**: Is a complex pipeline needed for high-quality variant calling?
 - **Part 7 (This Post)**: Variant annotation with SnpEff and Ensembl VEP
 - **[Part 8](/en/blogs/gatk-variant-calling-production-slurm-optimization-part8)**: Structural variant calling — a short-read benchmark
 - **[Part 9](/en/blogs/storage-cost-optimization-cram-format)**: Storage cost optimization with CRAM

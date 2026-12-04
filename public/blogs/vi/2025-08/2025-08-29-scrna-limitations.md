@@ -8,7 +8,7 @@ image: ./imgs/scrna-limitations-cover.jpg
 ---
 
 :::info
-RNA-seq đơn tế bào thường được mô tả qua những gì nó phân giải, ít khi qua những gì nó bóp méo. Phần lớn ô trong ma trận đếm là số 0, một số giọt chứa hai tế bào, và hàng nghìn tế bào trong một mẫu không phải hàng nghìn quan sát độc lập. Mỗi sự thật này có một cách hiệu chỉnh, và mỗi cách hiệu chỉnh để lại phần dư. Bài viết mô tả những kiểm tra chúng tôi chạy ở mọi bộ dữ liệu, những gì phương pháp phát hiện tìm được và không tìm được, cùng cách báo cáo kết quả.
+RNA-seq đơn tế bào thường được mô tả qua những gì nó phân giải, ít khi qua những gì nó bóp méo. Phần lớn ô trong ma trận đếm là số 0, một số giọt chứa hai tế bào, và hàng nghìn tế bào trong một mẫu không phải hàng nghìn quan sát độc lập. Mỗi sự thật này có một cách hiệu chỉnh, và mỗi cách hiệu chỉnh để lại phần dư. Bài viết mô tả những kiểm tra được chạy ở mọi bộ dữ liệu, những gì phương pháp phát hiện tìm được và không tìm được, cùng cách báo cáo kết quả.
 :::
 
 ## Không phải mọi số 0 đều là dropout
@@ -17,7 +17,7 @@ Một số 0 trong ma trận có thể nghĩa là gene không được biểu hi
 
 Hệ quả quan trọng là khả năng phát hiện phụ thuộc độ sâu giải trình tự và tổng số đếm của tế bào. Quần thể được giải trình tự sâu hơn sẽ trông như biểu hiện nhiều gene hơn, và so sánh "số gene phát hiện" giữa các điều kiện có thể phản ánh chất lượng thư viện chứ không phải sinh học. Svensson và cộng sự (2017) đã chỉ ra năng lực phát hiện biểu hiện và biểu hiện khác biệt thay đổi theo độ sâu như thế nào, và vì sao tỉ lệ phát hiện theo tế bào là chỉ số tóm tắt tốt hơn số 0 thô.
 
-Điền giá trị thiếu thay số 0 bằng ước lượng từ mô hình có thể giúp hiển thị và cũng có thể tạo ra cấu trúc không có thật. Chúng tôi không điền giá trị trước khi kiểm định biểu hiện khác biệt, vì tương quan do mô hình điền tạo ra sau đó sẽ được kiểm định như thể là dữ liệu.
+Điền giá trị thiếu thay số 0 bằng ước lượng từ mô hình có thể giúp hiển thị và cũng có thể tạo ra cấu trúc không có thật. Việc điền giá trị thiếu không được áp dụng trước khi kiểm định biểu hiện khác biệt, vì tương quan do mô hình điền tạo ra sau đó sẽ được kiểm định như thể là dữ liệu.
 
 ## Doublet
 
@@ -25,7 +25,7 @@ Doublet là giọt nhận hai tế bào. Thư viện của nó trộn hai bộ p
 
 Doublet khác loại, hình thành từ hai loại tế bào khác nhau, là loại phát hiện được. Doublet cùng loại, từ hai tế bào cùng kiểu, trông như một tế bào bình thường có số đếm cao hơn và gần như vô hình với phương pháp phát hiện dựa trên biểu hiện. Scrublet mô phỏng doublet từ chính các profile quan sát và cho điểm từng tế bào theo mức giống với quần thể mô phỏng (Wolock và cộng sự, 2019); DoubletFinder dùng cách tiếp cận lân cận gần nhất tương tự và cần một ước lượng tỉ lệ doublet, mà bản thân ước lượng này cũng bất định.
 
-Hashing mẫu cho một phép kiểm độc lập: barcode mang hai thẻ hash là doublet bất kể biểu hiện của nó. Khi không có hashing, chúng tôi loại các tế bào trên ngưỡng của công cụ rồi kiểm tra xem có cụm nào biến mất không — một cụm chủ yếu gồm các tế bào bị loại thường là artefact doublet chứ không phải một quần thể.
+Hashing mẫu cho một phép kiểm độc lập: barcode mang hai thẻ hash là doublet bất kể biểu hiện của nó. Khi không có hashing, các tế bào trên ngưỡng của công cụ được loại rồi kiểm tra xem có cụm nào biến mất không — một cụm chủ yếu gồm các tế bào bị loại thường là artefact doublet chứ không phải một quần thể.
 
 ## Giả lặp
 
@@ -46,7 +46,7 @@ Một lỗi liên quan là so sánh tỉ lệ loại tế bào mà không tính 
 | Giả lặp | Giá trị p rất nhỏ, hiệu ứng nhỏ | Pseudobulk theo donor | Ít donor, năng lực thấp |
 | RNA nền | Marker từ tế bào lân cận | Ước lượng profile kiểu SoupX | Nhiễm còn dư |
 
-*Bảng 1 — Bốn artefact, cách kiểm tra chúng tôi dùng và phần dư mỗi hiệu chỉnh để lại.*
+*Bảng 1 — Bốn artefact, cách kiểm tra được dùng và phần dư mỗi hiệu chỉnh để lại.*
 
 ## Hiệu chỉnh không khôi phục được gì
 
@@ -56,7 +56,7 @@ Dữ liệu single-cell cũng không khôi phục những gì nó chưa từng �
 
 ## Báo cáo
 
-Chúng tôi báo cáo số donor mỗi nhóm trước số tế bào, vì yếu tố đầu quyết định năng lực suy luận. Ngưỡng lọc, tỉ lệ doublet và tỉ lệ tế bào bị loại được nêu trong phương pháp, cùng số tế bào giữ lại mỗi donor. Biểu hiện khác biệt được báo cáo kèm độ lớn hiệu ứng và bất định ở mức donor, và mọi khẳng định dựa trên ít donor được ghi rõ là sơ bộ.
+Số donor mỗi nhóm được báo cáo trước số tế bào, vì yếu tố đầu quyết định năng lực suy luận. Ngưỡng lọc, tỉ lệ doublet và tỉ lệ tế bào bị loại được nêu trong phương pháp, cùng số tế bào giữ lại mỗi donor. Biểu hiện khác biệt được báo cáo kèm độ lớn hiệu ứng và bất định ở mức donor, và mọi khẳng định dựa trên ít donor được ghi rõ là sơ bộ.
 
 ## Thực hành
 
@@ -104,7 +104,7 @@ Ví dụ đầy đủ, gồm các bảng dữ liệu và định nghĩa task ch�
 
 ## Trên nền tảng
 
-`nf-core/scrnaseq` giữ ma trận đếm và chỉ số kiểm soát chất lượng riêng theo từng mẫu, nhờ đó bảo toàn cấu trúc donor mà giả lặp phụ thuộc vào ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Chúng tôi giữ nhãn mẫu đó xuyên suốt chuẩn hóa và kiểm định, và báo cáo kết quả ở mức donor thay vì mức tế bào.
+`nf-core/scrnaseq` giữ ma trận đếm và chỉ số kiểm soát chất lượng riêng theo từng mẫu, nhờ đó bảo toàn cấu trúc donor mà giả lặp phụ thuộc vào ([nf-co.re/scrnaseq](https://nf-co.re/scrnaseq)). Nhãn mẫu đó được giữ xuyên suốt chuẩn hóa và kiểm định, và kết quả được báo cáo ở mức donor thay vì mức tế bào.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích single-cell trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

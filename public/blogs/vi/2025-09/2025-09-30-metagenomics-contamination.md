@@ -1,7 +1,7 @@
 ---
 slug: metagenomics-contamination
 title: "Nhiễm tạp và đối chứng âm trong metagenomics sinh khối thấp"
-description: "Khi mẫu chứa ít DNA, thuốc thử và phòng thí nghiệm có thể đóng góp nhiều trình tự hơn cả quần xã. Bài viết mô tả nơi nhiễm tạp xâm nhập, các đối chứng chúng tôi chạy và cách báo cáo hồ sơ sau khi loại bỏ."
+description: "Khi mẫu chứa ít DNA, thuốc thử và phòng thí nghiệm có thể đóng góp nhiều trình tự hơn cả quần xã. Bài viết mô tả nơi nhiễm tạp xâm nhập, các đối chứng được chạy và cách báo cáo hồ sơ sau khi loại bỏ."
 tags: [metagenomics, sequencing, article]
 authors: [vieomics]
 image: ./imgs/metagenomics-contamination-cover.jpg
@@ -39,7 +39,7 @@ Cấu trúc lô quan trọng không kém hồ sơ đối chứng. Nếu các m�
 
 ## Cần báo cáo những gì
 
-Chúng tôi báo cáo hồ sơ đối chứng cạnh kết quả mẫu, gồm số read, các taxon ưu thế và lô. Chúng tôi nêu những đặc điểm đã bị loại và theo quy tắc nào. Khi một mẫu cho ít read hơn mẫu trắng tách chiết của nó, chúng tôi xem hồ sơ là không thể diễn giải thay vì báo cáo kèm cảnh báo. Các khẳng định về sự vắng mặt được tránh: một taxon dưới giới hạn phát hiện không được chứng minh là không có mặt.
+Hồ sơ đối chứng được báo cáo cạnh kết quả mẫu, gồm số read, các taxon ưu thế và lô. Báo cáo nêu những đặc điểm đã bị loại và theo quy tắc nào. Khi một mẫu cho ít read hơn mẫu trắng tách chiết của nó, hồ sơ được xem là không thể diễn giải thay vì báo cáo kèm cảnh báo. Các khẳng định về sự vắng mặt được tránh: một taxon dưới giới hạn phát hiện không được chứng minh là không có mặt.
 
 | Đối chứng | Điều nó ghi nhận | Giới hạn |
 |---|---|---|
@@ -49,7 +49,7 @@ Chúng tôi báo cáo hồ sơ đối chứng cạnh kết quả mẫu, gồm s�
 | Quần xã mô phỏng | Mức thu hồi và thiên lệch của quy trình | Thành phần xác định có thể khác mẫu |
 | Lặp kỹ thuật | Biến thiên trong cùng mẫu | Tốn kém; không chỉ ra nguồn nhiễm |
 
-*Bảng 1 — Các đối chứng chúng tôi dùng, điều mỗi loại ghi nhận và điều nó không thể chỉ ra.*
+*Bảng 1 — Các đối chứng được dùng, điều mỗi loại ghi nhận và điều nó không thể chỉ ra.*
 
 ## Trên nền tảng
 

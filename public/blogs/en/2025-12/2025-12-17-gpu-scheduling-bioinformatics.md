@@ -8,7 +8,7 @@ image: ./imgs/gpu-scheduling-bioinformatics-cover.jpg
 ---
 
 :::info
-A GPU is a single, expensive unit of allocation, and most bioinformatics workloads use it in bursts: alignment, variant calling, basecalling, structure prediction. Scheduling is therefore less about fairness between users than about keeping the device from sitting idle between short tasks. This note sets out the decisions that mattered in queues we have run: what to request, how to size memory, and which numbers indicate that the accelerator is paying for itself.
+A GPU is a single, expensive unit of allocation, and most bioinformatics workloads use it in bursts: alignment, variant calling, basecalling, structure prediction. Scheduling is therefore less about fairness between users than about keeping the device from sitting idle between short tasks. This note sets out the decisions that mattered in queues run to date: what to request, how to size memory, and which numbers indicate that the accelerator is paying for itself.
 :::
 
 ## Why GPU jobs schedule differently
@@ -28,25 +28,25 @@ Most sites expose GPUs through Slurm's generic resource mechanism, with a partit
 | Basecalling | Sustained throughput | Keep the device busy; batch flowcells |
 | Structure prediction | Memory per model | Serialise long jobs; avoid oversubscription |
 
-*Table 1 — Four GPU workloads, the resource that limits them, and how we queue each one.*
+*Table 1 — Four GPU workloads, the resource that limits them, and how each one is queued.*
 
 Two requests are easy to get wrong. Asking for more GPUs than a tool can use produces no speed-up and removes capacity from others. Asking for too little memory produces an out-of-memory failure minutes into a run, which is worse than waiting, because the queue slot is consumed and the work is lost.
 
 ## Memory is the binding constraint
 
-Vendor documentation for GPU genomics tools lists memory requirements per tool, and those numbers depend on genome size, read length and the reference used. In our experience the failures cluster at the two extremes: whole-genome inputs on a card sized for exomes, and many small jobs scheduled together so that host memory, not device memory, becomes the limit.
+Vendor documentation for GPU genomics tools lists memory requirements per tool, and those numbers depend on genome size, read length and the reference used. In practice the failures cluster at the two extremes: whole-genome inputs on a card sized for exomes, and many small jobs scheduled together so that host memory, not device memory, becomes the limit.
 
 A short calibration run on a representative sample is cheaper than discovering the limit in production. Once the peak is known, request a margin of roughly twenty per cent rather than the next card size up, which otherwise strands capacity.
 
 ## Keeping the device busy
 
-Accelerators lose most of their advantage in the gaps. Three measures helped us: cap wall time on the GPU partition so a stuck job cannot hold a device for a day, enable backfill so short jobs fill reservation windows, and separate interactive work from batch work so a notebook session does not occupy a card that a pipeline needs.
+Accelerators lose most of their advantage in the gaps. Three measures helped: cap wall time on the GPU partition so a stuck job cannot hold a device for a day, enable backfill so short jobs fill reservation windows, and separate interactive work from batch work so a notebook session does not occupy a card that a pipeline needs.
 
 Version compatibility belongs in the same conversation. A GPU tool is tied to a CUDA version, a driver version and often a specific container image. Pinning the image is part of scheduling, not an afterthought, because a mid-week driver upgrade can invalidate a queue that worked on Monday.
 
-## What we measure
+## What is measured
 
-We track device utilisation during the job, queue wait, wall time and cost per sample. Utilisation is the honest metric: a job that runs for an hour at fifteen per cent utilisation would usually have been faster on CPU once queue time is included. Cost per sample is the one that survives budget review.
+The metrics tracked are device utilisation during the job, queue wait, wall time and cost per sample. Utilisation is the honest metric: a job that runs for an hour at fifteen per cent utilisation would usually have been faster on CPU once queue time is included. Cost per sample is the one that survives budget review.
 
 ## On the platform
 

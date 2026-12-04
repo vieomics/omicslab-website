@@ -38,7 +38,7 @@ Các chữ ký thống kê của nhiễm nay đã được mô tả khá đầy 
 
 ## Trên nền tảng
 
-Khi dữ liệu metagenomics shotgun được phân tích trên Omicslab, định danh phân loại chạy trong quy trình chuẩn (các bước dựa trên Kraken2 trong workflow nf-core), và báo cáo của chúng tôi giữ riêng mẫu đối chứng để chữ ký thuốc thử đối chiếu được với mẫu thật. Tuy vậy, khâu sàng lọc được thiết kế từ trước — ở khâu thu mẫu và chiết — là nơi quyết định phần lớn giá trị của nó.
+Khi dữ liệu metagenomics shotgun được phân tích trên Omicslab, định danh phân loại chạy trong quy trình chuẩn (các bước dựa trên Kraken2 trong workflow nf-core), và báo cáo giữ riêng mẫu đối chứng để chữ ký thuốc thử đối chiếu được với mẫu thật. Tuy vậy, khâu sàng lọc được thiết kế từ trước — ở khâu thu mẫu và chiết — là nơi quyết định phần lớn giá trị của nó.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

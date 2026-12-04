@@ -1,14 +1,14 @@
 ---
 slug: bacterial-assembly-qc
 title: "Quality control for bacterial genome assemblies"
-description: "Size, contiguity, completeness, contamination and base accuracy are separate questions. This post describes the assembly checks we run, the thresholds we use as a starting point, and what each metric can hide."
+description: "Size, contiguity, completeness, contamination and base accuracy are separate questions. This post describes the assembly checks that are run, the thresholds used as a starting point, and what each metric can hide."
 tags: [genomics, genome-assembly, sequencing, article]
 authors: [vieomics]
 image: ./imgs/bacterial-assembly-qc-cover.jpg
 ---
 
 :::info
-Assembly quality control decides whether downstream results can be trusted. For bacterial isolates the usual checks are size, contiguity, completeness, contamination and base-level accuracy. No single metric covers all of them, and a good N50 can hide a contaminated or incomplete assembly. This post describes the checks we run and the thresholds we treat as a starting point.
+Assembly quality control decides whether downstream results can be trusted. For bacterial isolates the usual checks are size, contiguity, completeness, contamination and base-level accuracy. No single metric covers all of them, and a good N50 can hide a contaminated or incomplete assembly. This post describes the checks that are run and the thresholds treated as a starting point.
 :::
 
 ## Size and contiguity
@@ -17,7 +17,7 @@ The first comparison is the expected genome size for the species, allowing for p
 
 ## Completeness and contamination
 
-BUSCO estimates completeness from a lineage-specific set of conserved genes, for bacteria a `bacteria_odb` lineage set. CheckM2 predicts completeness and contamination from a machine-learning model trained on genomes. The MIMAG thresholds of ≥90% completeness and ≤5% contamination were written for metagenome-assembled genomes and are a reasonable minimum for isolates as well, not a certificate of quality. We also check rRNA and tRNA genes and the average nucleotide identity to the type strain.
+BUSCO estimates completeness from a lineage-specific set of conserved genes, for bacteria a `bacteria_odb` lineage set. CheckM2 predicts completeness and contamination from a machine-learning model trained on genomes. The MIMAG thresholds of ≥90% completeness and ≤5% contamination were written for metagenome-assembled genomes and are a reasonable minimum for isolates as well, not a certificate of quality. rRNA and tRNA genes and the average nucleotide identity to the type strain are also checked.
 
 ## Base accuracy and structure
 
@@ -30,7 +30,7 @@ Mapping the reads back to the assembly shows whether coverage is even and whethe
 | BUSCO and CheckM2 | Completeness and contamination |
 | Read mapping and coverage | Misassemblies, unsupported regions |
 
-*Table 1 — The assembly checks we report, and the problem each one addresses.*
+*Table 1 — The assembly checks reported, and the problem each one addresses.*
 
 ## Practice
 

@@ -8,7 +8,7 @@ image: ./imgs/choosing-reference-genome-cover.jpg
 ---
 
 :::info
-The reference genome is the coordinate system every downstream result inherits, and it is usually chosen once, at the start of a project, with little ceremony. The choice is not always obvious: for many organisms several assemblies coexist, differing in completeness, in annotation quality and in how comparable their results are with public databases. This post outlines the considerations we weigh when selecting a reference, and what to record so the choice stays auditable.
+The reference genome is the coordinate system every downstream result inherits, and it is usually chosen once, at the start of a project, with little ceremony. The choice is not always obvious: for many organisms several assemblies coexist, differing in completeness, in annotation quality and in how comparable their results are with public databases. This post outlines the considerations weighed when selecting a reference, and what to record so the choice stays auditable.
 :::
 
 <!--truncate-->
@@ -21,7 +21,7 @@ For non-model organisms there is an additional layer: assemblies differ not only
 
 ## Where references come from
 
-Most projects start from curated repositories. NCBI RefSeq maintains reference assemblies and annotations with explicit accessions for a wide range of organisms, and the NCBI Assembly database indexes assemblies with versioned accessions. Ensembl and Ensembl Genomes provide parallel sets with their own annotation pipelines, and many taxa have dedicated community databases that carry strain-matched references. Where none of these fits, a de novo assembly becomes the reference, which raises its own questions about contiguity and contamination that we discussed in an earlier post on bacterial assembly QC.
+Most projects start from curated repositories. NCBI RefSeq maintains reference assemblies and annotations with explicit accessions for a wide range of organisms, and the NCBI Assembly database indexes assemblies with versioned accessions. Ensembl and Ensembl Genomes provide parallel sets with their own annotation pipelines, and many taxa have dedicated community databases that carry strain-matched references. Where none of these fits, a de novo assembly becomes the reference, which raises its own questions about contiguity and contamination that were discussed in an earlier post on bacterial assembly QC.
 
 | Source | Strengths | Watch out for |
 |---|---|---|
@@ -34,7 +34,7 @@ Most projects start from curated repositories. NCBI RefSeq maintains reference a
 
 ## Matching the reference to the question
 
-The most complete assembly is not automatically the best fit. For comparative analyses against historical datasets, staying on the build those datasets used can outweigh the gains of a newer assembly. For microbial isolates, a complete, well-annotated genome of a closely related strain is often more informative than the newest draft assembly of the species. For human work, complete telomere-to-telomere assemblies such as T2T-CHM13 resolved regions missing from GRCh38, and the draft pangenome of Liao et al. represents structural diversity that a single reference cannot; both are valuable for questions that the standard reference answers poorly, while most routine pipelines still run on GRCh38 for database compatibility. In our experience the deciding question is which reference the comparison set used, not which one is newest.
+The most complete assembly is not automatically the best fit. For comparative analyses against historical datasets, staying on the build those datasets used can outweigh the gains of a newer assembly. For microbial isolates, a complete, well-annotated genome of a closely related strain is often more informative than the newest draft assembly of the species. For human work, complete telomere-to-telomere assemblies such as T2T-CHM13 resolved regions missing from GRCh38, and the draft pangenome of Liao et al. represents structural diversity that a single reference cannot; both are valuable for questions that the standard reference answers poorly, while most routine pipelines still run on GRCh38 for database compatibility. In practice the deciding question is which reference the comparison set used, not which one is newest.
 
 ## Record the choice
 

@@ -9,7 +9,7 @@ tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part5-cover.jpg
 ---
 
-Throughout this series we have looked at how a variant calling workflow can be built, migrated and optimised. What matters at the end, however, is not how modern the tooling is but whether the calls hold up against a reference. In this post we benchmark several variant callers on the Genome in a Bottle (GIAB) HG002 sample using `nf-core/sarek`, and score the results with `hap.py` against the NIST truth set. The numbers we obtained for SNP and indel calling were consistent with those reported in the sarek publication, with recall and precision above 99% for most tools.
+Throughout this series the discussion has covered how a variant calling workflow can be built, migrated and optimised. What matters at the end, however, is not how modern the tooling is but whether the calls hold up against a reference. In this post several variant callers are benchmarked on the Genome in a Bottle (GIAB) HG002 sample using `nf-core/sarek`, and the results are scored with `hap.py` against the NIST truth set. The numbers obtained for SNP and indel calling were consistent with those reported in the sarek publication, with recall and precision above 99% for most tools.
 
 <!--truncate-->
 
@@ -61,7 +61,7 @@ The truth VCF and the confident-region BED file are used to compare predicted va
 
 ## 2. Running nf-core/sarek
 
-We allocated more computing resources so the run would finish sooner, using the configuration `customized_labels.config` below.
+More computing resources were allocated so the run would finish sooner, using the configuration `customized_labels.config` below.
 
 ```groovy
 // HPC internet is quite slow, so we increase the pull timeout for singularity containers
@@ -270,7 +270,7 @@ benchmark/
 
 ### 3.2 The benchmarking tool
 
-Here we use [hap.py](https://github.com/Illumina/hap.py) to benchmark germline SNP and indel calls. The original publication is available at https://www.nature.com/articles/s41587-019-0054-x.
+Here [hap.py](https://github.com/Illumina/hap.py) is used to benchmark germline SNP and indel calls. The original publication is available at https://www.nature.com/articles/s41587-019-0054-x.
 
 What it does:
 
@@ -500,7 +500,7 @@ Running the script produces output laid out as follows:
 
 #### 3.3.3 Reading the results
 
-We benchmarked several widely used variant callers — **DeepVariant, FreeBayes, HaplotypeCaller, Strelka and Manta** — on the **HG002** dataset, evaluating **SNPs and indels** separately with **recall, precision and F1 score**.
+Several widely used variant callers — **DeepVariant, FreeBayes, HaplotypeCaller, Strelka and Manta** — were benchmarked on the **HG002** dataset, with **SNPs and indels** evaluated separately using **recall, precision and F1 score**.
 
 In these runs, **DeepVariant showed the most balanced performance**, with the **highest combination of recall and precision** for both **SNPs (F1 ≈ 0.996)** and **indels (F1 ≈ 0.992)**. **HaplotypeCaller** and **Strelka** also performed well, with slightly lower recall or precision depending on the variant type. **FreeBayes** reached comparable recall but noticeably lower precision, indicating **more false positives**.
 

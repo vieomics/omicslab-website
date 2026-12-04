@@ -57,7 +57,7 @@ Tham khảo: https://gatk.broadinstitute.org/hc/en-us/community/posts/3600776478
 
 ### 1.2 Dữ liệu
 
-Có nhiều bộ dữ liệu công khai để phát triển workflow gọi biến thể. Trong bài này, chúng tôi dùng bộ dữ liệu test nhỏ do [nf-core/sarek](https://github.com/nf-core/sarek) cung cấp, vốn được thiết kế cho việc prototype pipeline nhanh.
+Có nhiều bộ dữ liệu công khai để phát triển workflow gọi biến thể. Trong bài này, bộ dữ liệu test nhỏ do [nf-core/sarek](https://github.com/nf-core/sarek) cung cấp được sử dụng; bộ dữ liệu này vốn được thiết kế cho việc prototype pipeline nhanh.
 
 Trong quá trình phát triển, việc dùng một tập con dữ liệu đại diện và dễ quản lý là hữu ích. Các bộ dữ liệu như của sarek thường được tạo bằng cách trích ra các read raw align vào một vùng hệ gen cụ thể. Một cách làm là align các file FASTQ gốc vào hệ gen tham chiếu bằng một script bash ngắn, rồi chỉ giữ các read được map vào một vùng như `chr22:100,000-200,000`. Tương tự, hệ gen tham chiếu có thể được rút gọn còn `chr22:1-250,000`. Cách này giảm đáng kể kích thước dữ liệu đầu vào và tăng tốc kiểm thử, lặp lại. Sau khi workflow đã được kiểm chứng trên dữ liệu nhỏ, có thể chạy trên toàn bộ dữ liệu.
 
@@ -129,7 +129,7 @@ wget https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomi
 head genome.fasta
 ```
 
-Mười dòng đầu tiên dưới đây chỉ cho thấy tham chiếu dưới dạng một trình tự A, T, C, G có thứ tự. So sánh bằng mắt một read với tham chiếu là không thực tế, nên chúng tôi dùng `bwa`, công cụ thực hiện việc so sánh nhanh hơn nhiều. Chuỗi bài giảng của Ben Langmead giải thích thuật toán đằng sau việc này: https://www.youtube.com/watch?v=6BJbEWyO_N0&list=PL2mpR0RYFQsADmYpW2YWBrXJZ_6EL_3nu&index=4
+Mười dòng đầu tiên dưới đây chỉ cho thấy tham chiếu dưới dạng một trình tự A, T, C, G có thứ tự. So sánh bằng mắt một read với tham chiếu là không thực tế, nên workflow dùng `bwa`, công cụ thực hiện việc so sánh nhanh hơn nhiều. Chuỗi bài giảng của Ben Langmead giải thích thuật toán đằng sau việc này: https://www.youtube.com/watch?v=6BJbEWyO_N0&list=PL2mpR0RYFQsADmYpW2YWBrXJZ_6EL_3nu&index=4
 
 ```bash
 >chr22
@@ -681,7 +681,7 @@ Workflow bash với Pixi cung cấp môi trường tái lập được, nhưng v
 - Phải quản lý trạng thái phân tích thủ công.
 - Khả năng mở rộng hạn chế cho triển khai tại chỗ, trên cloud hoặc HPC.
 
-Các framework quản lý workflow hiện đại như WDL, Snakemake, Galaxy và Nextflow giải quyết những hạn chế này. Trong bài tiếp theo, chúng tôi chuyển workflow bash này thành pipeline Nextflow để cải thiện tự động hóa và khả năng mở rộng.
+Các framework quản lý workflow hiện đại như WDL, Snakemake, Galaxy và Nextflow giải quyết những hạn chế này. Trong bài tiếp theo, workflow bash này được chuyển thành pipeline Nextflow để cải thiện tự động hóa và khả năng mở rộng.
 :::
 
 ## Thực hành

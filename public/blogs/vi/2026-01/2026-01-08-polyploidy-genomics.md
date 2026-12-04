@@ -30,7 +30,7 @@ Hệ gen đa bội hiếm khi thuần nhất. Một allopolyploid mang các subg
 
 ## Phân tích nhận biết liều
 
-Các công cụ dựng cho đa bội xử lý vấn đề ở những tầng khác nhau. Với dữ liệu SNP array, các phương pháp gọi liều như fitPoly ước lượng số bản sao theo xác suất trước khi dựng bản đồ; polymapR dựng bản đồ liên kết từ điểm liều ở đa bội thụ phấn chéo; và GWASpoly, do Rosyara và cộng sự mô tả trên khoai tây, mô hình các chế độ hành động gene đa bội khác nhau — cộng gộp, simplex trội và các chế độ khác — thay vì một hiệu ứng mỗi marker. Với dữ liệu short-read Illumina, quy trình do Solano-González và cộng sự ghi lại trên *Coffea arabica* đi qua từng bước gọi biến thể dựa trên reads trong một hệ gen tetraploid. Mỗi tầng tồn tại vì mặc định lưỡng bội gãy ở đó, và theo kinh nghiệm của chúng tôi, kết quả phụ thuộc vào việc gắn tầng với đúng loại dữ liệu.
+Các công cụ dựng cho đa bội xử lý vấn đề ở những tầng khác nhau. Với dữ liệu SNP array, các phương pháp gọi liều như fitPoly ước lượng số bản sao theo xác suất trước khi dựng bản đồ; polymapR dựng bản đồ liên kết từ điểm liều ở đa bội thụ phấn chéo; và GWASpoly, do Rosyara và cộng sự mô tả trên khoai tây, mô hình các chế độ hành động gene đa bội khác nhau — cộng gộp, simplex trội và các chế độ khác — thay vì một hiệu ứng mỗi marker. Với dữ liệu short-read Illumina, quy trình do Solano-González và cộng sự ghi lại trên *Coffea arabica* đi qua từng bước gọi biến thể dựa trên reads trong một hệ gen tetraploid. Mỗi tầng tồn tại vì mặc định lưỡng bội gãy ở đó, và trong thực tế, kết quả phụ thuộc vào việc gắn tầng với đúng loại dữ liệu.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy genomics thực vật và nông nghiệp trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

@@ -37,7 +37,7 @@ The three families answer slightly different questions. COSMIC compiles mutation
 
 ## What a driver label does not mean
 
-A gene on a driver list is not thereby an intervention target. The label summarises the statistical behaviour of its mutations across a cohort; it does not demonstrate what the altered protein does, nor that the alteration matters in any one tumour. The reverse also holds: an absence from the list is not evidence of irrelevance, because small cohorts lack power and many important alterations are rare. In our experience, driver lists are most useful as a starting point for interpretation, combined with functional evidence and annotation from resources such as COSMIC.
+A gene on a driver list is not thereby an intervention target. The label summarises the statistical behaviour of its mutations across a cohort; it does not demonstrate what the altered protein does, nor that the alteration matters in any one tumour. The reverse also holds: an absence from the list is not evidence of irrelevance, because small cohorts lack power and many important alterations are rare. In practice, driver lists are most useful as a starting point for interpretation, combined with functional evidence and annotation from resources such as COSMIC.
 
 ## On the platform
 

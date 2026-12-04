@@ -35,7 +35,7 @@ Eukaryotic prediction is less forgiving. Exons are short, introns long, and one 
 
 A predicted protein is searched against reference sets — NCBI's non-redundant proteins, Pfam and TIGRFAM domain models, Swiss-Prot, KEGG — and the best hit transfers its name, EC number and GO terms. The transfer assumes that sequence similarity implies function. That assumption is useful and frequently approximate.
 
-In bacterial genomes a sizeable fraction of genes carries no reliable assignment and is reported as hypothetical or uncharacterised, often a quarter to a third depending on the database and the stringency applied. We treat that as a result rather than a gap, and we do not promote the nearest named homologue into a function without inspecting the alignment.
+In bacterial genomes a sizeable fraction of genes carries no reliable assignment and is reported as hypothetical or uncharacterised, often a quarter to a third depending on the database and the stringency applied. That is treated as a result rather than a gap, and the nearest named homologue is not promoted into a function without inspecting the alignment.
 
 ## Where the inference is weakest
 
@@ -45,14 +45,14 @@ Overlapping genes and very short open reading frames sit at the edge of what the
 
 ## Files and checks
 
-| File | Content | Check we apply |
+| File | Content | Check applied |
 |---|---|---|
 | `.gff3` | feature coordinates and attributes | every CDS has a parent mRNA and a gene |
 | `.faa` | translated proteins | internal stops, unexpected length |
 | `.ffn` | nucleotide sequences of genes | coordinates match the assembly |
 | `.tsv` | one row per feature | locus tags are unique and stable |
 
-*Table 1 — Output of a bacterial annotation, and the check we apply to each file.*
+*Table 1 — Output of a bacterial annotation, and the check applied to each file.*
 
 Locus tags are worth a sentence of their own. They are the only stable handle between runs, and regenerating an annotation with a different tool or database version usually changes them, which breaks any table keyed on the old identifiers.
 

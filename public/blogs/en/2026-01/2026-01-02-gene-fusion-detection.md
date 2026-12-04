@@ -45,7 +45,7 @@ Most raw fusion candidates are artefacts. Read-through transcription between nei
 
 ## DNA evidence complements RNA
 
-The two data types answer different questions. DNA sequencing localises the breakpoint exactly and finds rearrangements whether or not they are expressed; RNA-seq shows which fusions are transcribed and, with their isoforms, what the resulting transcript looks like. Fusions detected in RNA-seq that correspond to a copy-number or rearrangement event seen in the tumour's DNA data are the easiest to interpret. We typically report RNA-seq calls together with any matching DNA evidence rather than choosing one source alone.
+The two data types answer different questions. DNA sequencing localises the breakpoint exactly and finds rearrangements whether or not they are expressed; RNA-seq shows which fusions are transcribed and, with their isoforms, what the resulting transcript looks like. Fusions detected in RNA-seq that correspond to a copy-number or rearrangement event seen in the tumour's DNA data are the easiest to interpret. The usual practice is to report RNA-seq calls together with any matching DNA evidence rather than choosing one source alone.
 
 :::info
 **Have your own data?** Omicslab runs cancer-genomics analyses on private datasets. [Contact us](/contact) to discuss scope.

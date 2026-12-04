@@ -41,7 +41,7 @@ For variants in genes absent from the training distribution, or in regions witho
 
 ## Reporting a score in practice
 
-We report the tool, version, transcript, genome build and threshold, because a score without them cannot be reproduced. We treat PP3 and BP4 as supporting evidence, in line with the ACMG/AMP framework and the ClinGen recommendations for calibration, and we do not use a score to move a variant out of uncertain significance on its own.
+The tool, version, transcript, genome build and threshold are reported, because a score without them cannot be reproduced. PP3 and BP4 are treated as supporting evidence, in line with the ACMG/AMP framework and the ClinGen recommendations for calibration, and a score is not used to move a variant out of uncertain significance on its own.
 
 Where a variant matters clinically, the evidence that resolves it is usually frequency in a matched population, segregation in a family, RNA or protein assay, or a well-characterised functional study. A predictor can prioritise which variants to test; it cannot replace the test.
 

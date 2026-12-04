@@ -51,7 +51,7 @@ Giới hạn chính là trình tự thụ thể, tự nó, không tiết lộ kh
 
 ## Trên nền tảng
 
-nf-core/airrflow triển khai workflow repertoire tế bào B và T với đầu ra theo chuẩn AIRR Community, và chúng tôi chạy nó như quy trình xử lý chuẩn cho dữ liệu repertoire, với chú giải dựa trên MiXCR và báo cáo chất lượng theo từng thư viện.
+nf-core/airrflow triển khai workflow repertoire tế bào B và T với đầu ra theo chuẩn AIRR Community, và nó được chạy như quy trình xử lý chuẩn cho dữ liệu repertoire, với chú giải dựa trên MiXCR và báo cáo chất lượng theo từng thư viện.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích immunogenomics trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

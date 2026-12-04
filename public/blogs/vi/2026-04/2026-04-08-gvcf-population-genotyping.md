@@ -9,11 +9,11 @@ tags: [variant-calling, genomics, how-to]
 image: ./imgs/gvcf-population-scale-genotyping-cover.png
 ---
 
-Gọi biến thể quy mô quần thể là một bước quan trọng trong xây dựng các dự án hệ gen quần thể. Gọi biến thể đơn mẫu đã được thiết lập vững chắc, nhưng mở rộng joint genotyping lên hàng nghìn mẫu WGS đặt ra thách thức về hiệu năng, lưu trữ và cập nhật tăng dần. Trong bài này, chúng tôi tìm hiểu các hướng tiếp cận joint variant calling dựa trên gVCF, đánh giá các lựa chọn có khả năng mở rộng bằng công cụ mã nguồn mở hiện đại, và thảo luận những cân nhắc kiến trúc thực tế cho các dự án genomics quy mô quần thể.
+Gọi biến thể quy mô quần thể là một bước quan trọng trong xây dựng các dự án hệ gen quần thể. Gọi biến thể đơn mẫu đã được thiết lập vững chắc, nhưng mở rộng joint genotyping lên hàng nghìn mẫu WGS đặt ra thách thức về hiệu năng, lưu trữ và cập nhật tăng dần. Bài viết này tìm hiểu các hướng tiếp cận joint variant calling dựa trên gVCF, đánh giá các lựa chọn có khả năng mở rộng bằng công cụ mã nguồn mở hiện đại, và thảo luận những cân nhắc kiến trúc thực tế cho các dự án genomics quy mô quần thể.
 
 <!--truncate-->
 
-Ở các [Phần 1-8](/blogs/gatk-variant-calling-production-slurm-optimization-part8) của chuỗi bài gọi biến thể, chúng tôi đã xây dựng một pipeline gọi biến thể germline short read hoàn chỉnh — từ reads thô đến chú giải biến thể bằng [**nf-germline-short-read-variant-calling**](https://github.com/gianglabs/nf-germline-short-read-variant-calling?tab=readme-ov-file). Ở [Phần 6](/blogs/gatk-variant-calling-production-slurm-optimization-part6), chúng tôi đã cho thấy các công cụ gọi biến thể hiện đại như **DeepVariant** có thể tạo file gVCF trực tiếp — file đầu ra nắm cả thông tin biến thể VÀ độ tin cậy tham chiếu.
+Ở các [Phần 1-8](/blogs/gatk-variant-calling-production-slurm-optimization-part8) của chuỗi bài gọi biến thể, một pipeline gọi biến thể germline short read hoàn chỉnh đã được xây dựng — từ reads thô đến chú giải biến thể bằng [**nf-germline-short-read-variant-calling**](https://github.com/gianglabs/nf-germline-short-read-variant-calling?tab=readme-ov-file). Ở [Phần 6](/blogs/gatk-variant-calling-production-slurm-optimization-part6), bài viết đã cho thấy các công cụ gọi biến thể hiện đại như **DeepVariant** có thể tạo file gVCF trực tiếp — file đầu ra nắm cả thông tin biến thể VÀ độ tin cậy tham chiếu.
 
 Nhưng còn một bước mà nhiều hướng dẫn bỏ qua: **làm thế nào để kết hợp hàng trăm hay hàng nghìn file gVCF này nhằm khám phá và so sánh biến thể giữa nhiều mẫu?** Và quan trọng hơn: **làm thế nào dùng thông tin cấp quần thể để cải thiện độ chính xác biến thể trong cohort?**
 
@@ -22,7 +22,7 @@ Bài viết này tìm hiểu hai khái niệm bổ trợ cho nhau:
 1. **Gộp gVCF (gVCF Combination)** → Tổng hợp các file gVCF để khám phá biến thể một cách có hệ thống giữa nhiều mẫu, hỗ trợ phân tích và phát hiện ở cấp quần thể
 2. **Joint Variant Calling** → Dùng thông tin quần thể toàn cohort để cải thiện độ chính xác kiểu gen, sửa lỗi của từng mẫu và tinh chỉnh điểm chất lượng biến thể
 
-Chúng tôi trình bày hành trình kỹ thuật từ file gVCF đơn mẫu (do DeepVariant hoặc GATK tạo) đến VCF nhiều mẫu quy mô quần thể bằng **DRAGEN gVCF Genotyper**, và cho thấy joint genotyping dùng tín hiệu quần thể để tinh chỉnh độ chính xác mà không cần gọi lại biến thể. Dữ liệu thực từ dự án 1000 Genomes được dùng cho các ví dụ.
+Bài viết trình bày hành trình kỹ thuật từ file gVCF đơn mẫu (do DeepVariant hoặc GATK tạo) đến VCF nhiều mẫu quy mô quần thể bằng **DRAGEN gVCF Genotyper**, và cho thấy joint genotyping dùng tín hiệu quần thể để tinh chỉnh độ chính xác mà không cần gọi lại biến thể. Dữ liệu thực từ dự án 1000 Genomes được dùng cho các ví dụ.
 
 :::info Bối cảnh chuỗi bài
 Đây là **Phần 11** của chuỗi bài Gọi biến thể:
@@ -70,7 +70,7 @@ Trước khi đi vào các workflow quy mô quần thể, cần làm rõ hai qu�
 
 ### 1.2. Điểm dừng trước đó: gVCF từ DeepVariant
 
-Ở Phần 6, pipeline **nf-germline-short-read-variant-calling** của chúng tôi tạo ra:
+Ở Phần 6, pipeline **nf-germline-short-read-variant-calling** tạo ra:
 
 **Đầu ra từng mẫu:**
 

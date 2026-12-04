@@ -57,7 +57,7 @@ Following these foundational steps provides a workable germline variant calling 
 
 ### 1.2 Data
 
-Many public datasets can be used to develop a variant calling workflow. For this tutorial we use the small test dataset provided by [nf-core/sarek](https://github.com/nf-core/sarek), which is intended for rapid pipeline prototyping.
+Many public datasets can be used to develop a variant calling workflow. For this tutorial, the small test dataset provided by [nf-core/sarek](https://github.com/nf-core/sarek) is used; it is intended for rapid pipeline prototyping.
 
 Working with a manageable, representative subset is helpful during development. Datasets such as sarek's are typically built by extracting raw reads that align to a specific genomic region. One approach is to align the original FASTQ files to the reference genome with a short bash script, then keep only the reads mapped to a region such as `chr22:100,000-200,000`. In the same spirit, the reference genome can be subset to `chr22:1-250,000`. This reduces the input size considerably and speeds up testing and iteration. Once the workflow is validated on the small dataset, it can be run against the full dataset.
 
@@ -129,7 +129,7 @@ wget https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomi
 head genome.fasta
 ```
 
-The first ten lines below simply show the reference as an ordered sequence of A, T, C and G. Comparing a read against the reference by eye is not practical, so we use `bwa`, which performs the comparison much faster. Ben Langmead's lecture series explains the algorithm behind this in more detail: https://www.youtube.com/watch?v=6BJbEWyO_N0&list=PL2mpR0RYFQsADmYpW2YWBrXJZ_6EL_3nu&index=4
+The first ten lines below simply show the reference as an ordered sequence of A, T, C and G. Comparing a read against the reference by eye is not practical, so the workflow uses `bwa`, which performs the comparison much faster. Ben Langmead's lecture series explains the algorithm behind this in more detail: https://www.youtube.com/watch?v=6BJbEWyO_N0&list=PL2mpR0RYFQsADmYpW2YWBrXJZ_6EL_3nu&index=4
 
 ```bash
 >chr22
@@ -681,7 +681,7 @@ Bash workflows with Pixi provide reproducible environments, but they have limita
 - Manual management of analysis state.
 - Limited scalability for local, cloud or HPC deployment.
 
-Modern workflow management frameworks such as WDL, Snakemake, Galaxy and Nextflow address these limitations. In the next post we convert this bash workflow into a Nextflow pipeline for improved automation and scalability.
+Modern workflow management frameworks such as WDL, Snakemake, Galaxy and Nextflow address these limitations. In the next post this bash workflow is converted into a Nextflow pipeline for improved automation and scalability.
 :::
 
 ## Practice

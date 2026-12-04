@@ -1,45 +1,54 @@
 ---
 slug: data-residency-genomics
-title: "Data residency for genomic data: where the bytes actually live"
-description: "Residency for genomic data depends on where storage and compute physically sit and on who controls them. This post explains why the question arises for sequence data, how different deployment models place that control, and what to record when the location of data is part of a compliance requirement."
+title: "Data residency for genomic data: public platform or private network"
+description: "Residency is not a property of the software; it is a property of the infrastructure that holds the data. This post sets out the two deployments — a shared public platform for research and non-human data, and a self-hosted private network for sensitive data — and what to record for each."
 tags: [data-governance, article]
 authors: [vieomics]
 image: ./imgs/data-residency-genomics-cover.jpg
 ---
 
 :::info
-Data residency is the question of where data is physically stored and processed, and it behaves differently for genomic data than for most file types: genome-scale datasets are large, often irreplaceable, and subject to personal-data rules that follow the data rather than the server room. This post reviews why residency questions arise for sequencing data, how the main deployment models place control over storage and compute, and what should be recorded when location is a compliance requirement. It is a technical overview and not legal advice.
+Data residency asks where the bytes are stored and processed, and who controls the infrastructure. For genomic data the answer follows the deployment, not the software. Two paths matter: the public platform, which Omicslab operates for research and non-human data, and a self-hosted deployment inside the customer's own network for sensitive data. A third, the air-gapped OMX-1, is the same platform on local hardware. This post explains the split, what each path means for residency, and why the commercial model follows it. It is a technical overview, not legal advice.
 :::
 
-## Why residency is asked about for genomes
+## The question behind the question
 
-Three properties of genomics data drive the question. First, size: a human genome at clinical depth is on the order of a hundred gigabytes, and cohorts multiply that, so moving data across borders is a real logistical act, not a click. Second, sensitivity: personal-data regimes such as the GDPR treat genetic data as a protected category, and cross-border transfer rules — GDPR Chapter V — attach to where the data ends up, not where the analysis was initiated [1]. Third, jurisdictional spread: similar obligations arise locally; Vietnam's personal-data protection decree, for example, includes provisions relevant to personal data processed in or moved out of the country [2]. The point is not the legal detail but that location and control questions are asked of genomic data because all three properties are present at once.
+"Where is the data?" has three parts: where primary data, backups and logs sit; who can move them; and who controls the infrastructure. A genome is large, sensitive and hard to replace, so all three matter at once. A residency statement that answers only the first part — a region name — is incomplete.
 
-## What residency does and does not mean
+## Two networks, two deployments
 
-Residency is often stated as a property of a product ("data stays in the region"). In practice the location of data is a consequence of the infrastructure that stores and processes it. Storage, compute, backups, logs and metadata can sit in different places, and replication or caching can move copies without an explicit export step. A residency commitment therefore means something only when it names the services that hold the data, the regions those services run in, and the party that controls each of them.
+![Diagram: users on the public internet reach the Omicslab public platform alongside Facebook and email, while a private local network holds OMX-1 with no WAN link, so public users cannot reach it](./imgs/data-residency-public-vs-private.png)
 
-This is also why residency claims should be scoped to the party that operates the infrastructure. Where a provider itself provides storage and compute, it can state where its regions are and what it does and does not move. Where the customer brings its own infrastructure or runs a self-hosted deployment, the residency of the data follows the customer's own infrastructure choices, which the provider neither selects nor controls.
+*Figure 1 — What each network can reach. Left: users connect over the public internet, where the Omicslab public platform sits alongside services such as Facebook and email; access needs an account, and the platform runs on shared, multi-tenant infrastructure. Right: a private network — the customer's cloud account, or, as drawn here, a local network with the air-gapped OMX-1. There is no wide-area link in the air-gapped case, so a user on the internet has no path to it. The gap between the panels is a design boundary, not a firewall rule. Diagram: Omicslab.*
 
-## How deployment models place the control
+**Public network: the shared platform.** The public platform is Omicslab-managed and multi-tenant, built for research and non-human data: microorganisms, plants, animals and environmental samples, simulated or benchmark data, and lawfully published or properly de-identified public datasets. Storage, compute and logs sit in the environment Omicslab operates, and the region is stated in the service description. Sensitive personal data — in particular human genomic or health data of individuals in Vietnam — is out of scope and should not be uploaded.
 
-| Model | Who provides storage and compute | Who determines residency | What to verify |
+**Private network: the customer's environment.** When the data is sensitive, the platform is deployed inside the customer's own network: a cloud account the customer holds, or on-premises hardware. The customer chooses the region, holds the data and administers the systems. Omicslab supplies the platform and support within an agreed scope; no data are transferred automatically from that deployment to Omicslab. If the customer provides logs or diagnostics, or authorises access for support, the contract defines what is covered. Where Omicslab staff access servers or view data to operate or troubleshoot the platform, they may act as a processor for that data; a label in a contract does not decide the legal role.
+
+**Air-gapped: OMX-1.** For laboratories that cannot connect to a public network, OMX-1 is an in-house appliance: a local platform with HPC and workstation hardware, deployed on site and isolated from public networks. Its interface is visual, so a laboratory technician can operate it much as they operate the wet-lab instruments they already know, without writing code.
+
+## What each path means for residency
+
+| Path | Who runs the infrastructure | Typical data | Residency determined by |
 |---|---|---|---|
-| Provider-managed cloud | The platform operator, in named regions | The operator, by region selection and policy | Region list, replication and backup regions, cross-border transfer terms |
-| Customer's own cloud account (BYOC) | The customer, in the customer's cloud | The customer, by the account and region it chooses | Which regions the account uses, who holds root access, backup location |
-| Self-hosted deployment | The customer, on its own infrastructure | The customer, entirely | Physical or cloud location, backups, logs, who administers the systems |
-| Public data repositories | Third parties (e.g. NCBI, EGA) | The repository, under its own rules | Deposit terms, access tiers, whether consent covers deposit |
+| Public platform | Omicslab | Research, non-human, published or de-identified | The environment and region Omicslab operates |
+| Self-hosted deployment | The customer, in its cloud account or on-premises | Sensitive human and health data | The customer's own infrastructure choices |
+| OMX-1 | The customer, on site | Sensitive data that cannot leave the site | The customer's physical location |
 
-*Table 1 — Deployment models for genomics workloads and how each places control over storage, compute and residency. In the customer-controlled models, residency follows the customer's infrastructure choices, and a platform vendor neither selects nor guarantees it.*
+*Table 1 — The three paths and who determines residency in each. In the customer-controlled models, the platform vendor neither selects nor guarantees the region.*
 
-The table rows are not ranked. For a given study, the appropriate model depends on who must be able to answer the residency question to a regulator, funder or ethics committee — and on whether the data should stay under the study team's direct control at all.
+Two cautions follow from the table. First, in a customer-controlled deployment, residency follows the customer's infrastructure: a self-hosted platform can be cross-border if the customer runs it in another region, and a cloud account's backups can sit in a different region from its compute. Second, compute and storage are separate answers; so are primary data, derived data, indexes and backups. Where Omicslab itself provides storage and compute, it can state the region and what it moves. Where the customer provides them, only the customer can.
+
+## Why the split exists
+
+A shared platform keeps the cost per project low because many users share capacity, but that same sharing is why it cannot carry sensitive human data. A private deployment costs more to run because each customer operates its own infrastructure, so the commercial model is a licensed platform and support rather than hosting of the data. OMX-1 covers the case where even a private network connection is not acceptable. The boundary is therefore not a marketing tier; it follows from what each environment can safely hold.
 
 ## What to record
 
-Whichever model is used, the data-management record should state where primary data, derived data, indexes and backups are stored, in which jurisdictions, and who can move them. Funding frameworks ask for roughly this: the NIH Genomic Data Sharing Policy requires controlled-access storage and explicit management of where human genomic data resides and how it is shared [3], and the GA4GH Framework treats responsibility as an attribute of the data controller rather than of the software used [4]. Two further points are worth writing down: residency of compute and residency of storage are separate answers, and a delete step is part of the residency story — the ability to remove copies, including backups, when a dataset is withdrawn.
+Whichever path is used, the data-management record should state where primary data, derived data, indexes and backups are stored, in which jurisdictions, and who can move them. Funding frameworks ask for roughly this: the NIH Genomic Data Sharing Policy requires controlled-access storage and explicit management of where human genomic data resides and how it is shared [3], and the GA4GH Framework treats responsibility as an attribute of the data controller rather than of the software used [4]. A delete step is part of the residency story too: the ability to remove copies, including backups, when a dataset is withdrawn.
 
 :::info
-**Handling sensitive genomic data?** Omicslab supports private and self-hosted deployments. [Contact us](/contact) to discuss scope.
+**Choosing a deployment?** The public platform is for research and non-human data. Organisations with sensitive data register first, and the Omicslab team then assists, within an agreed scope, with a self-hosted deployment on the organisation's own infrastructure. [Contact us](/contact) to discuss scope.
 :::
 
 ## References

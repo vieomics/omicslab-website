@@ -8,7 +8,7 @@ image: ./imgs/cell-type-annotation-cover.jpg
 ---
 
 :::info
-A cell-type label is a short claim about a cell's identity, inferred from a transcriptome that was measured incompletely. Annotation usually combines marker genes with a reference atlas, and the two sources can disagree without either being wrong. Because labels are reused in every downstream figure and in the text of a paper, it matters how much evidence stands behind them. This post describes the common annotation routes, the situations where they fail, and how we report labels that are uncertain.
+A cell-type label is a short claim about a cell's identity, inferred from a transcriptome that was measured incompletely. Annotation usually combines marker genes with a reference atlas, and the two sources can disagree without either being wrong. Because labels are reused in every downstream figure and in the text of a paper, it matters how much evidence stands behind them. This post describes the common annotation routes, the situations where they fail, and how labels that are uncertain are reported.
 :::
 
 ## What a label asserts
@@ -29,7 +29,7 @@ Marker-based annotation rests on genes whose expression is reasonably specific t
 
 *Figure 2 — A marker dot plot: rows are clusters, columns are marker genes, dot size is the fraction of cells in the cluster that express the gene and colour is the mean expression level, so both halves of the claim are visible at once. The example is a developmental dataset (neuromesodermal progenitors in chicken and mouse), not an immune atlas. Panels D and N of Figure 3 from [Dynamics of primitive streak regression controls the fate of neuromesodermal progenitors in the chicken embryo](https://elifesciences.org/articles/64819), Guillot, Djeffal, Michaut, Rabe and Pourquié, eLife, CC BY 4.0; cropped to the two dot-plot panels and their legend, resized to 1600 px wide.*
 
-Single markers are weak evidence. *PTPRC* marks leukocytes but not their subsets, *EPCAM* marks epithelial cells but is lost in some tumours, and *COL1A1* marks fibroblasts but also appears in activated stromal cells of other origins. We require a combination of positive markers, the absence of markers for competing populations, and consistency across donors before accepting a label. A cluster positive for two lineage programmes is more likely a doublet or a mixed neighbourhood than a novel hybrid.
+Single markers are weak evidence. *PTPRC* marks leukocytes but not their subsets, *EPCAM* marks epithelial cells but is lost in some tumours, and *COL1A1* marks fibroblasts but also appears in activated stromal cells of other origins. A combination of positive markers, the absence of markers for competing populations, and consistency across donors is required before accepting a label. A cluster positive for two lineage programmes is more likely a doublet or a mixed neighbourhood than a novel hybrid.
 
 ## Reference-based transfer
 
@@ -56,9 +56,9 @@ Resolution is the fourth. Splitting a cluster at higher resolution usually yield
 
 ## Reporting uncertain labels
 
-We prefer a hierarchical label with an explicit level: `T cell` when the subtype is unclear, `T cell (CD8, activated)` when the markers support it. Unassigned clusters stay unassigned and are described by their markers rather than given a name that a reader will over-interpret. Where a reference is used, we report which atlas and version, the fraction of cells above the confidence threshold, and the labels that the reference could not supply.
+A hierarchical label with an explicit level is preferred: `T cell` when the subtype is unclear, `T cell (CD8, activated)` when the markers support it. Unassigned clusters stay unassigned and are described by their markers rather than given a name that a reader will over-interpret. Where a reference is used, the atlas and version, the fraction of cells above the confidence threshold, and the labels that the reference could not supply are reported.
 
-For a figure, a marker table with expression values per cluster is more useful than a coloured UMAP alone, because the reader can check the claim. Where a subtype label matters for the conclusion, we confirm it with an independent modality — protein, spatial location or a targeted assay — rather than with a second clustering run on the same cells.
+For a figure, a marker table with expression values per cluster is more useful than a coloured UMAP alone, because the reader can check the claim. Where a subtype label matters for the conclusion, it is confirmed with an independent modality — protein, spatial location or a targeted assay — rather than with a second clustering run on the same cells.
 
 ## Practice
 

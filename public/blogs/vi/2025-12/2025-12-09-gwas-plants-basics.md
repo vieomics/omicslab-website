@@ -29,11 +29,17 @@ GWAS ở thực vật cũng phụ thuộc vào mất cân bằng liên kết (LD
 
 Mô hình hỗn hợp có ma trận kinship hiện là lựa chọn mặc định. Cách này giảm dương tính giả do quan hệ họ hàng, đồng thời hấp thụ một phần tín hiệu khi chính locus liên kết đóng góp vào kinship — một nguồn âm tính giả đã biết ở các panel có cấu trúc.
 
+Các panel được lập ở tầm quốc gia cho thấy cả hai mặt của điều này. Một panel gồm 180 giống lúa địa phương Việt Nam, genotyped bằng 21.623 marker SNP, đã được dùng cho GWAS các tính trạng rễ trong điều kiện tưới đủ (Phung và cộng sự, 2016) rồi sau đó cho các tính trạng phản ứng hạn cùng khả năng phục hồi (Hoang và cộng sự, 2019); trong cả hai nghiên cứu, mô hình hỗn hợp kiểm soát cấu trúc (PCA) và kinship được chạy riêng cho phân panel indica và japonica, và không có liên kết nào được chia sẻ giữa hai phân panel.
+
 ## Đọc biểu đồ Manhattan
 
 Ngưỡng từ hiệu chỉnh Bonferroni hoặc từ hoán vị được dùng để kiểm soát tỉ lệ lỗi toàn bộ phép thử. Một ngưỡng chọn sau khi nhìn biểu đồ thì không kiểm soát gì. Một đỉnh mạnh với nhiều marker tương quan là một tín hiệu, không phải nhiều tín hiệu, và số phép thử độc lập thường gần với số khối LD hơn là số marker.
 
 Một đỉnh xuất hiện ở môi trường này mà không có ở môi trường khác có thể phản ánh tương tác kiểu gene × môi trường, hoặc chỉ là nhiễu. Báo cáo cả hai kết quả cho nhiều thông tin hơn là chỉ báo cáo kết quả có ý nghĩa.
+
+![Biểu đồ Manhattan của một GWAS các tính trạng phản ứng hạn và khả năng phục hồi trên 180 giống lúa địa phương Việt Nam](./imgs/gwas-vietnamese-landraces-manhattan.jpg)
+
+*Hình 1 — Biểu đồ Manhattan từ một GWAS các tính trạng phản ứng hạn và khả năng phục hồi trên 180 giống lúa địa phương Việt Nam genotyped bằng 21.623 marker SNP, chạy bằng mô hình hỗn hợp kiểm soát cấu trúc (PCA) và kinship, ngưỡng P < 5 × 10⁻⁴. Mỗi khung là một tính trạng: độ chứa nước tương đối của lá qua bốn tuần hạn (RWC_T1–T4), độ dốc theo tuần (RWC_S1–S4), điểm nhạy hạn (Score1–4), khả năng phục hồi sau tưới lại, và tốc độ tăng trưởng tương đối của cây trồng. Các marker có ý nghĩa của một tính trạng tụ vào một số ít vùng tương quan — trên nhiễm sắc thể 11 với các tính trạng trạng thái nước, chẳng hạn — thay vì tạo thành nhiều tín hiệu độc lập. Theo [Hoang, Dinh, Nguyen và cộng sự (2019), *Rice* 12:4](https://doi.org/10.1186/s12284-018-0258-6), CC BY 4.0; tệp hình từ [PMC6357217](https://pmc.ncbi.nlm.nih.gov/articles/PMC6357217/), dùng nguyên bản.*
 
 ## Từ liên kết đến gene ứng viên
 
@@ -45,7 +51,9 @@ Một đỉnh thu hẹp khoảng tìm kiếm; nó không xác định gene. Gene
 
 ## Tài liệu tham khảo
 
+- Hoang và cộng sự (2019), *Rice* — [doi:10.1186/s12284-018-0258-6](https://doi.org/10.1186/s12284-018-0258-6)
 - Korte & Farlow (2013), *Plant Methods* — [doi:10.1186/1746-4811-9-29](https://doi.org/10.1186/1746-4811-9-29)
+- Phung và cộng sự (2016), *BMC Plant Biology* — [doi:10.1186/s12870-016-0747-y](https://doi.org/10.1186/s12870-016-0747-y)
 - Tibbs Cortes, Zhang & Yu (2021), *The Plant Genome* — [doi:10.1002/tpg2.20077](https://doi.org/10.1002/tpg2.20077)
 - Visscher và cộng sự (2017), *The American Journal of Human Genetics* — [doi:10.1016/j.ajhg.2017.06.005](https://doi.org/10.1016/j.ajhg.2017.06.005)
 - Zhou & Stephens (2012), *Nature Genetics* — [doi:10.1038/ng.2310](https://doi.org/10.1038/ng.2310)

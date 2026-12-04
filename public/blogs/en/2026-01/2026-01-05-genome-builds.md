@@ -25,6 +25,10 @@ GRCh38 added substantial sequence relative to GRCh37, including alternate loci f
 
 The failure mode is straightforward: a BED file or variant position written against one build is applied to another. Because chromosome names are identical (`chr1` in both builds), the mismatch is not obvious — the interval simply lands on different sequence. Cross-build conversion requires chain files (as maintained by the UCSC Genome Browser database) and tools such as CrossMap or UCSC liftOver, and even then some positions do not convert cleanly, for instance when a region moved or was reoriented between builds.
 
+![The same chr10 locus drawn in both builds: at chr10:47,000,004 in hg19 and at chr10:46,549,613 in hg38, on opposite transcript strands, plus one-to-many and many-to-one coordinate correspondence between the two assemblies](./imgs/genome-builds-liftover-hg19-hg38.png)
+
+*Figure 1 — The same locus under two coordinate systems, and the cases where there is no single counterpart. (A) A variant in the GPRIN2 region on chromosome 10: at chr10:47,000,004 in hg19 and at chr10:46,549,613 in hg38 (hg19 and hg38 are the UCSC names for GRCh37 and GRCh38), on opposite transcript strands, so the REF/ALT labelling runs the other way while the codon still reads V375. (B) Some loci are not one-to-one: one hg19 position corresponds to two hg38 positions (one-to-many) and one hg38 position to two hg19 positions (many-to-one), with arrows for the direction of each conversion — the case in which a cross-build conversion has more than one candidate target rather than a single one. Figure 5 from [Moon et al. (2026), *International Journal of Molecular Sciences* 27(22):10305](https://doi.org/10.3390/ijms272210305), CC BY 4.0; figure file via [PMC13803902](https://pmc.ncbi.nlm.nih.gov/articles/PMC13803902/), used unchanged.*
+
 | | GRCh37 | GRCh38 |
 |---|---|---|
 | Released | 2009 | 2013 |
@@ -36,7 +40,7 @@ The failure mode is straightforward: a BED file or variant position written agai
 
 ## Keeping builds consistent
 
-The practical measures are unglamorous. Record the build (and the annotation release) with every result file, in the file name or metadata rather than only in a notebook. Convert once, at the boundary of a project, and verify a sample of positions afterwards instead of trusting the conversion silently. And treat a mixed-build dataset as a data-quality problem: merging VCFs written against different builds produces callsets that look complete and are not. In our experience, most coordinate confusion in reviews traces back to a build that was recorded nowhere.
+The practical measures are unglamorous. Record the build (and the annotation release) with every result file, in the file name or metadata rather than only in a notebook. Convert once, at the boundary of a project, and verify a sample of positions afterwards instead of trusting the conversion silently. And treat a mixed-build dataset as a data-quality problem: merging VCFs written against different builds produces callsets that look complete and are not. In practice, most coordinate confusion in reviews traces back to a build that was recorded nowhere.
 
 ## On the platform
 
@@ -52,4 +56,5 @@ The practical measures are unglamorous. Record the build (and the annotation rel
 - Church et al. (2011), *PLoS Biology* — [doi:10.1371/journal.pbio.1001091](https://doi.org/10.1371/journal.pbio.1001091)
 - Zerbino et al. (2018), *Nucleic Acids Research* — [doi:10.1093/nar/gkx1098](https://doi.org/10.1093/nar/gkx1098)
 - Haeussler et al. (2019), *Nucleic Acids Research* — [doi:10.1093/nar/gky1084](https://doi.org/10.1093/nar/gky1084)
+- Moon et al. (2026), *International Journal of Molecular Sciences* — [doi:10.3390/ijms272210305](https://doi.org/10.3390/ijms272210305)
 - `nf-core/sarek` — [nf-co.re/sarek](https://nf-co.re/sarek)

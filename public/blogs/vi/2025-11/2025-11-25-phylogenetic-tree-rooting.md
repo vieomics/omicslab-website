@@ -17,6 +17,10 @@ Phần lớn chương trình suy luận trả về topology không gốc với c
 
 Nếu câu hỏi là hai mẫu có gần nhau hơn so với mẫu tham chiếu hay không, không cần gốc. Nếu câu hỏi là thứ tự phân kỳ hay trạng thái tổ tiên, gốc chính là câu trả lời, và cách xác định gốc cần được ghi lại.
 
+![Một cây có gốc bên trái với một nhánh gắn nhãn Root tách A, B, C khỏi D, E, F, và cùng sáu taxon vẽ không gốc bên phải, không nhánh nào được đánh dấu là điểm bắt đầu](./imgs/phylogenetic-tree-rooted-vs-unrooted.jpg)
+
+*Hình 1 — Cùng sáu taxon được vẽ hai lần, trên dữ liệu giả. Bên trái: có gốc, với gốc nằm trên nhánh tách A, B, C khỏi D, E, F — chính điều đó cố định thứ tự phân kỳ. Bên phải: không gốc, cùng các tip và cùng nhóm (A với B, D với E), không nhánh nào được chỉ là điểm cây bắt đầu. Khác biệt giữa hai panel là chiều hướng, và chiều hướng không nằm trong topology — nó phải được cung cấp bởi một outgroup, một midpoint hoặc một đồng hồ, tức chủ đề của hai phần sau. Sơ đồ: [OUStudent2023](https://commons.wikimedia.org/wiki/File:Rooted_vs_unrooted_phylogenetic_tree.jpg), Wikimedia Commons, CC BY-SA 4.0, giữ nguyên không thay đổi.*
+
 ## Chọn gốc bằng outgroup
 
 Cách thường dùng đặt một taxon ra ngoài nhóm quan tâm, dựa trên bằng chứng độc lập với alignment, rồi chọn gốc trên nhánh tách taxon đó khỏi ingroup.
@@ -45,3 +49,4 @@ Phương pháp nhanh và không cần taxon ngoài, nên hay được dùng tron
 - Huelsenbeck, Bollback & Levine (2002), *Systematic Biology* — [doi:10.1080/106351502753475862](https://doi.org/10.1080/106351502753475862)
 - Holland, Penny & Hendy (2003), *Systematic Biology* — [doi:10.1080/10635150390192771](https://doi.org/10.1080/10635150390192771)
 - Drummond & Rambaut (2007), *BMC Evolutionary Biology* — [doi:10.1186/1471-2148-7-214](https://doi.org/10.1186/1471-2148-7-214)
+- Nguồn hình: OUStudent2023, *Rooted vs unrooted phylogenetic tree* — [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rooted_vs_unrooted_phylogenetic_tree.jpg), CC BY-SA 4.0

@@ -39,7 +39,7 @@ Trình diện ở mô bình thường cũng đáng quan tâm: một peptide gi�
 
 ## Bất định trong thực hành
 
-Trong thực tế, đầu ra hữu ích không phải là một danh sách duy nhất mà là danh sách có chú thích: mỗi ứng viên kèm điểm gắn kết, bằng chứng biểu hiện, tính bản sao và ngữ cảnh HLA, để lý do xếp hạng nhìn thấy được. Khi peptide ứng viên được đưa vào phòng thí nghiệm, kiểm tra phản ứng tế bào T vẫn là bộ lọc quyết định. Vì vậy chúng tôi trình bày kết quả dự đoán như các giả thuyết xếp hạng cần được xác nhận, và tránh đóng khung chúng như mục tiêu đã xác nhận.
+Trong thực tế, đầu ra hữu ích không phải là một danh sách duy nhất mà là danh sách có chú thích: mỗi ứng viên kèm điểm gắn kết, bằng chứng biểu hiện, tính bản sao và ngữ cảnh HLA, để lý do xếp hạng nhìn thấy được. Khi peptide ứng viên được đưa vào phòng thí nghiệm, kiểm tra phản ứng tế bào T vẫn là bộ lọc quyết định. Vì vậy kết quả dự đoán được trình bày như các giả thuyết xếp hạng cần được xác nhận, và không bị đóng khung như mục tiêu đã xác nhận.
 
 | Bước pipeline | Mục đích | Bất định chính |
 |---|---|---|

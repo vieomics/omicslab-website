@@ -7,7 +7,7 @@ tags: [HPC, reproducibility, how-to]
 image: ./imgs/hpc-ansible-molecule-playbook-testing-cover.png
 ---
 
-Kiểm thử playbook Ansible cho cụm HPC không hề đơn giản. Cách làm thủ công với Vagrant vẫn dùng được, nhưng gỡ lỗi trên cả node controller lẫn worker tốn thời gian ở mỗi vòng lặp. Molecule cung cấp một khung kiểm thử tự động, có thể lặp lại, giúp xác thực cấu hình của playbook trước khi triển khai. Bài viết này trình bày cách chúng tôi chuyển từ kiểm thử Vagrant thủ công sang Molecule, rồi tích hợp vào GitHub Actions CI/CD, lấy ví dụ là việc dựng cụm Slurm.
+Kiểm thử playbook Ansible cho cụm HPC không hề đơn giản. Cách làm thủ công với Vagrant vẫn dùng được, nhưng gỡ lỗi trên cả node controller lẫn worker tốn thời gian ở mỗi vòng lặp. Molecule cung cấp một khung kiểm thử tự động, có thể lặp lại, giúp xác thực cấu hình của playbook trước khi triển khai. Bài viết này trình bày quá trình chuyển từ kiểm thử Vagrant thủ công sang Molecule, rồi tích hợp vào GitHub Actions CI/CD, lấy ví dụ là việc dựng cụm Slurm.
 
 <!--truncate-->
 
@@ -58,7 +58,7 @@ molecule test
 # 5. Cleans up containers
 ```
 
-**Lợi ích chúng tôi quan sát được:**
+**Lợi ích quan sát được:**
 - Phản hồi nhanh hơn: dưới 10 phút thay vì hơn 30 phút
 - Xác minh tự động các trạng thái hệ thống quan trọng
 - Hồi quy được phát hiện ngay trong pull request trước khi merge

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#111111"/>
+    </marker>
+    <marker id="arrowGrey" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#777777"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="800" fill="#ffffff"/>
+  <text x="50" y="50" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#111111">The same four FastQC jobs, two execution models</text>
+  <text x="50" y="80" font-family="Inter, Arial, sans-serif" font-size="19" fill="#555555">Same tools and the same 8 CPUs / 16 GB in total. What changes is who schedules them and where the files sit.</text>
+
+  <!-- LEFT PANEL -->
+  <rect x="50" y="108" width="620" height="520" fill="#f6f5f1" stroke="#cfcbc2" stroke-width="2"/>
+  <rect x="50" y="108" width="620" height="52" fill="#111111"/>
+  <text x="72" y="142" font-family="Inter, Arial, sans-serif" font-size="17" letter-spacing="2" fill="#ffffff">PERSONAL LAPTOP / WORKSTATION</text>
+
+  <rect x="150" y="190" width="420" height="54" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="360" y="212" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">FASTQ files</text>
+  <text x="360" y="234" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#555555">local disk</text>
+
+  <line x1="360" y1="244" x2="360" y2="286" stroke="#111111" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="120" y="292" width="480" height="86" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="360" y="316" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#111111">4 × FastQC</text>
+  <text x="360" y="340" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333333">2 CPU · 4 GB each, run concurrently</text>
+  <text x="360" y="362" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#555555">8 CPU · 16 GB total</text>
+
+  <line x1="360" y1="378" x2="360" y2="420" stroke="#111111" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="150" y="426" width="420" height="54" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="360" y="448" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">qc/ results</text>
+  <text x="360" y="470" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#555555">local disk</text>
+
+  <line x1="360" y1="480" x2="360" y2="514" stroke="#111111" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="150" y="520" width="420" height="54" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="360" y="542" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">MultiQC</text>
+  <text x="360" y="564" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#555555">1 CPU · 2 GB</text>
+
+  <text x="72" y="614" font-family="Inter, Arial, sans-serif" font-size="17" font-style="italic" fill="#555555">One machine, one user. The operator is the scheduler.</text>
+
+  <!-- RIGHT PANEL -->
+  <rect x="730" y="108" width="620" height="520" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <rect x="730" y="108" width="620" height="52" fill="#111111"/>
+  <text x="752" y="142" font-family="Inter, Arial, sans-serif" font-size="17" letter-spacing="2" fill="#ffffff">SLURM HPC</text>
+
+  <rect x="800" y="184" width="480" height="52" fill="#f6f5f1" stroke="#111111" stroke-width="1.5"/>
+  <text x="1040" y="205" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">Login node</text>
+  <text x="1040" y="226" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#555555">sbatch fastqc.sbatch — script only</text>
+
+  <line x1="1040" y1="236" x2="1040" y2="266" stroke="#111111" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="800" y="272" width="480" height="56" fill="#f6f5f1" stroke="#111111" stroke-width="1.5"/>
+  <text x="1040" y="294" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">Scheduler and queue</text>
+  <text x="1040" y="316" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#555555">partition · QoS · fair share · dependencies</text>
+
+  <line x1="1040" y1="328" x2="1040" y2="358" stroke="#111111" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="800" y="364" width="480" height="64" fill="#f6f5f1" stroke="#111111" stroke-width="1.5"/>
+  <text x="1040" y="386" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">Compute nodes</text>
+  <text x="1040" y="408" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333333">array tasks 1–4 · 2 CPU · 4 GB each</text>
+
+  <!-- shared filesystem -->
+  <rect x="800" y="474" width="480" height="70" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="1040" y="498" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">Shared filesystem</text>
+  <text x="1040" y="520" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333333">project/ · scratch/ — FASTQ in, qc/ out</text>
+  <text x="1040" y="538" font-family="Inter, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#666666">data stays here; compute nodes read and write it</text>
+
+  <line x1="980" y1="428" x2="980" y2="474" stroke="#111111" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="1100" y1="474" x2="1100" y2="428" stroke="#777777" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowGrey)"/>
+  <text x="1040" y="456" font-family="Inter, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#555555">read / write</text>
+
+  <line x1="940" y1="544" x2="940" y2="566" stroke="#111111" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="800" y="570" width="280" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+  <text x="940" y="598" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#111111">MultiQC · afterok</text>
+
+  <text x="752" y="672" font-family="Inter, Arial, sans-serif" font-size="17" font-style="italic" fill="#555555">Same 8 CPU · 16 GB, but queued, shared and accounted for.</text>
+</svg>

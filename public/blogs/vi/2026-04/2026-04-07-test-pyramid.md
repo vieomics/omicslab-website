@@ -7,7 +7,7 @@ tags: [reproducibility, how-to]
 image: ./imgs/test-type-in-bioinformatics-cover.png
 ---
 
-Trong [Phần 2 của chuỗi CI/CD](/blogs/how-to-version-control-git-bioinformatics-part-2), chúng tôi đã trình bày cách thiết lập kiểm thử tự động với `make test-e2e` — chạy workflow với dữ liệu kiểm thử và kiểm tra xem nó có tạo ra kết quả hay không. Nếu script chạy mà không sập, ta dễ kết luận rằng mọi thứ đều ổn. Điều đáng bận tâm là một pipeline chạy thành công chưa chắc đã tạo ra kết quả đúng.
+Trong [Phần 2 của chuỗi CI/CD](/blogs/how-to-version-control-git-bioinformatics-part-2), phần đó đã trình bày cách thiết lập kiểm thử tự động với `make test-e2e` — chạy workflow với dữ liệu kiểm thử và kiểm tra xem nó có tạo ra kết quả hay không. Nếu script chạy mà không sập, dễ kết luận rằng mọi thứ đều ổn. Điều đáng bận tâm là một pipeline chạy thành công chưa chắc đã tạo ra kết quả đúng.
 
 Bài viết này xem xét vì sao kiểm thử vượt xa việc "chạy mã và kiểm tra xem nó có sập không", và những loại kiểm thử giúp phát hiện các lỗi mà một bài kiểm thử đầu-cuối đơn giản sẽ bỏ sót.
 
@@ -205,7 +205,7 @@ fastqc --qual-threshold 5 input.fastq.gz
 
 **Kiểm thử Tầng 2 (contract):**
 
-- ✅ Sẽ bắt được nếu ta xác thực ngưỡng chất lượng trong output
+- ✅ Sẽ bắt được nếu ngưỡng chất lượng được xác thực trong output
 
 ```bash
 # Contract test for quality thresholds

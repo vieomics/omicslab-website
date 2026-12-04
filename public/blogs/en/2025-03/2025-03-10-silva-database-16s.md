@@ -19,13 +19,19 @@ A classifier does not read a species name off a sequence. It compares the amplic
 
 SILVA collects small- and large-subunit rRNA sequences from the public nucleotide archives, aligns them, and maintains a taxonomy over the alignment. The alignment is the durable part: it places a query in a common coordinate system, which is what makes a comparison between distant sequences possible at all. Releases are versioned, and each release changes both the sequences and the labels. For that reason the release number belongs in the methods section and in the figure legends.
 
-Reproducibility of the download matters as much as the choice of release. Tools such as RESCRIPt record how sequences were filtered, how the taxonomy was reformatted and how a classifier was trained, so that the same database can be rebuilt later. In our experience the most common source of irreproducibility in this step is not the database release but an undocumented custom formatting step applied after download.
+Reproducibility of the download matters as much as the choice of release. Tools such as RESCRIPt record how sequences were filtered, how the taxonomy was reformatted and how a classifier was trained, so that the same database can be rebuilt later. In practice, the most common source of irreproducibility in this step is not the database release but an undocumented custom formatting step applied after download.
+
+A published implementation shows the shape of that record: the SILVA release is downloaded, its taxonomy parsed into a QIIME 2 taxonomy type, then filtered, dereplicated and evaluated against a trained classifier before use (Robeson et al., 2021).
+
+![Schematic of reference-database curation in RESCRIPt: source data enters through get-silva-data or get-ncbi-data, is formatted with degap-seqs, reverse-transcribe and parse-silva-taxonomy, stored as QIIME 2 sequence and taxonomy types, then filtered, dereplicated and evaluated](./imgs/silva-rescript-robeson2021-fig1.jpg)
+
+*Figure — The database is a workflow before it is a file: RESCRIPt groups the acquisition, formatting, filtering and evaluation actions that turn a SILVA download into the sequence and taxonomy pair from which a classifier is trained. The SILVA-specific entry points are get-silva-data and parse-silva-taxonomy; evaluate-taxonomy, evaluate-seqs and evaluate-fit-classifier test the label set and the trained classifier, not the sequences alone. From Robeson MS, O'Rourke DR, Kaehler BD, Ziemski M, Dillon MR, Foster JT, Bokulich NA, "RESCRIPt: reproducible sequence taxonomy reference database management", _PLoS Computational Biology_ 17(11):e1009581, 2021, Figure 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [PMC8601625](https://pmc.ncbi.nlm.nih.gov/articles/PMC8601625/figure/pcbi.1009581.g001/); resized to 1,400 px wide, otherwise unchanged.*
 
 ## Taxonomy is a guide, not a tree
 
 SILVA maintains its taxonomy separately from GTDB and NCBI, so the names differ at most ranks. GTDB places the same organisms in Pseudomonadota where SILVA writes Proteobacteria; the rank boundaries also differ. Neither framework is simply wrong, but mixing names from two of them in one discussion tends to produce confusion. Some SILVA lineages are polyphyletic by construction, and the taxonomy is best read as a navigation aid rather than a phylogenetic hypothesis.
 
-For cross-study comparison we usually map names at family or genus level, after checking that the two frameworks agree there. Above genus, the frameworks are close enough for most ecological statements; below genus, the label often depends on which reference genomes happened to be included.
+For cross-study comparison, names are usually mapped at family or genus level, after checking that the two frameworks agree there. Above genus, the frameworks are close enough for most ecological statements; below genus, the label often depends on which reference genomes happened to be included.
 
 ## Choosing a region and a classifier
 
@@ -35,7 +41,7 @@ Copy number is a further limit. The 16S gene is present in one to fifteen copies
 
 ## Where assignments fail
 
-Assignment fails in predictable places: lineages with no close relative in the database, groups that are poorly amplified by the chosen primers, and reads that span a region where the reference alignment is sparse. A genus-level call from a family-level match is a common overreach. We treat an unassigned fraction as a result in its own right and report it per rank, because a study that leaves 40% of reads unassigned at genus level is describing a different community from one that leaves 5%.
+Assignment fails in predictable places: lineages with no close relative in the database, groups that are poorly amplified by the chosen primers, and reads that span a region where the reference alignment is sparse. A genus-level call from a family-level match is a common overreach. An unassigned fraction is treated as a result in its own right and reported per rank, because a study that leaves 40% of reads unassigned at genus level is describing a different community from one that leaves 5%.
 
 | Database | Scope | Taxonomic framework | Typical use |
 |---|---|---|---|

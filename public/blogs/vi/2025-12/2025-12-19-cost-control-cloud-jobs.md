@@ -1,14 +1,14 @@
 ---
 slug: cost-control-cloud-jobs
 title: "Kiểm soát chi phí cloud cho job phân tích: ngân sách thực sự đi đâu"
-description: "Compute hiếm khi là toàn bộ hóa đơn. Nhìn vào các yếu tố chi phí trong genomics trên cloud — orchestration nhàn rỗi, lớp lưu trữ, egress và retry — và những biện pháp đã thay đổi con số trong các lần chạy của chúng tôi."
+description: "Compute hiếm khi là toàn bộ hóa đơn. Nhìn vào các yếu tố chi phí trong genomics trên cloud — orchestration nhàn rỗi, lớp lưu trữ, egress và retry — và những biện pháp đã thay đổi con số trong các lần chạy ở đây."
 authors: [vieomics]
 tags: [platform, HPC, article]
 image: ./imgs/cost-control-cloud-jobs-cover.jpg
 ---
 
 :::info
-Hóa đơn cloud cho job phân tích bị chi phối bởi một vài mục dễ bị bỏ qua khi sự chú ý dồn vào loại instance. Trong các dự án chúng tôi đã chạy, compute thường là mục lớn nhất, nhưng lớp lưu trữ, truyền dữ liệu và orchestration nhàn rỗi cộng lại chiếm một phần đủ lớn để thay đổi quyết định. Ghi chú này mô tả những gì chúng tôi đo và biện pháp nào đã làm thay đổi con số.
+Hóa đơn cloud cho job phân tích bị chi phối bởi một vài mục dễ bị bỏ qua khi sự chú ý dồn vào loại instance. Trong các dự án được phân tích ở đây, compute thường là mục lớn nhất, nhưng lớp lưu trữ, truyền dữ liệu và orchestration nhàn rỗi cộng lại chiếm một phần đủ lớn để thay đổi quyết định. Ghi chú này mô tả những gì được đo và biện pháp nào đã làm thay đổi con số.
 :::
 
 ## Chi phí đi theo hình dạng của công việc
@@ -19,7 +19,7 @@ Một pipeline chạy sáu giờ trên một instance lớn và một pipeline c
 
 ## Những mục chi phí ít được để ý
 
-| Yếu tố chi phí | Cách hoạt động | Biện pháp chúng tôi dùng |
+| Yếu tố chi phí | Cách hoạt động | Biện pháp được dùng |
 |---|---|---|
 | Compute | Tính theo giây hoặc phút trong lúc chạy | Chọn cỡ sau khi đo bộ nhớ đỉnh |
 | Orchestration | Node điều phối chạy liên tục | Dừng môi trường giữa các dự án |
@@ -29,7 +29,7 @@ Một pipeline chạy sáu giờ trên một instance lớn và một pipeline c
 
 *Bảng 1 — Năm yếu tố chi phí trong phân tích trên cloud, cách chúng hoạt động và biện pháp áp dụng cho từng mục.*
 
-Lưu trữ là mục tăng lên mà không cần ai quyết định. Dữ liệu trung gian của alignment rất lớn, và một pipeline giữ mọi BAM "để phòng" sẽ trả tiền cho chúng hàng tháng. Chúng tôi đặt quy tắc cho từng pipeline: đầu ra nào là sản phẩm bàn giao, đầu ra nào được cache để resume, và đầu ra nào bị xóa khi lần chạy thành công. Sản phẩm bàn giao được chuyển sang lớp rẻ hơn khi dự án kết thúc.
+Lưu trữ là mục tăng lên mà không cần ai quyết định. Dữ liệu trung gian của alignment rất lớn, và một pipeline giữ mọi BAM "để phòng" sẽ trả tiền cho chúng hàng tháng. Một quy tắc được đặt cho từng pipeline: đầu ra nào là sản phẩm bàn giao, đầu ra nào được cache để resume, và đầu ra nào bị xóa khi lần chạy thành công. Sản phẩm bàn giao được chuyển sang lớp rẻ hơn khi dự án kết thúc.
 
 Egress là mục làm người ta bất ngờ. Đưa một bộ dữ liệu công khai vào một region thường miễn phí hoặc rẻ; kéo kết quả ra ngoài, hoặc chuyển giữa các nhà cung cấp, thì không. Đặt compute cùng region với dữ liệu đầu vào loại bỏ phần lớn chi phí này và phần lớn thời gian truyền.
 
@@ -37,11 +37,11 @@ Egress là mục làm người ta bất ngờ. Đưa một bộ dữ liệu côn
 
 Capacity spot và preemptible rẻ hơn đáng kể so với on-demand, và với công việc theo lô có thể khởi động lại, đây là đòn bẩy đầu tiên mà phần lớn nhóm dùng. Nó hiệu quả khi workflow chịu được gián đoạn: Nextflow có thể retry một tác vụ thất bại, và pipeline với tác vụ ngắn mất rất ít khi một node bị thu hồi.
 
-Mức giảm nhỏ hơn vẻ ngoài nếu instance bị chọn quá cỡ. Một tác vụ cần 8 GB và 4 core trên máy 64 core không phải món hời ở bất kỳ mức giảm giá nào. Chúng tôi chọn cỡ từ mức đỉnh quan sát được, với bộ nhớ đỉnh được ghi cho từng tác vụ, và chấp nhận dư một chút thay vì phải retry.
+Mức giảm nhỏ hơn vẻ ngoài nếu instance bị chọn quá cỡ. Một tác vụ cần 8 GB và 4 core trên máy 64 core không phải món hời ở bất kỳ mức giảm giá nào. Cỡ được chọn từ mức đỉnh quan sát được, với bộ nhớ đỉnh được ghi cho từng tác vụ, và dư một chút được chấp nhận thay vì phải retry.
 
 ## Nhìn phần đuôi, không nhìn trung bình
 
-Chi phí trên mỗi mẫu là con số chúng tôi báo cáo, và nó che đi một phân bố. Một vài mẫu có đầu vào lớn bất thường, một tham chiếu khiến phải tải lại, hay một bước thất bại hai lần có thể chi phối cả tháng. Ghi nhận chi phí theo từng tác vụ, chứ không chỉ theo lần chạy, là điều làm các ngoại lệ này hiện ra.
+Chi phí trên mỗi mẫu là con số được báo cáo, và nó che đi một phân bố. Một vài mẫu có đầu vào lớn bất thường, một tham chiếu khiến phải tải lại, hay một bước thất bại hai lần có thể chi phối cả tháng. Ghi nhận chi phí theo từng tác vụ, chứ không chỉ theo lần chạy, là điều làm các ngoại lệ này hiện ra.
 
 Môi trường nhàn rỗi là phần đuôi còn lại. Một node điều phối để chạy qua cuối tuần tốn hơn một pipeline nhỏ, và không ai để ý vì nó không gắn với job nào.
 

@@ -34,7 +34,7 @@ RIN mô tả RNA trong ống, không phải mẫu mà ống lấy ra từ đó: 
 
 ## Trên nền tảng
 
-Khi dữ liệu RNA-seq được giao dưới dạng FASTQ, các tóm tắt QC theo mẫu trong báo cáo của chúng tôi — chất lượng theo vị trí base, trình tự xuất hiện quá mức và độ nghiêng bắt trên thân transcript — thường lộ ra sự phân hủy chưa được báo cáo ở khâu trước. Trên Omicslab, các tóm tắt này đi kèm mọi phân tích transcriptomics, nên sự lệch chất lượng RNA giữa các nhóm hiện ra trước khi diễn giải chứ không phải sau đó.
+Khi dữ liệu RNA-seq được giao dưới dạng FASTQ, các tóm tắt QC theo mẫu trong báo cáo — chất lượng theo vị trí base, trình tự xuất hiện quá mức và độ nghiêng bắt trên thân transcript — thường lộ ra sự phân hủy chưa được báo cáo ở khâu trước. Trên Omicslab, các tóm tắt này đi kèm mọi phân tích transcriptomics, nên sự lệch chất lượng RNA giữa các nhóm hiện ra trước khi diễn giải chứ không phải sau đó.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

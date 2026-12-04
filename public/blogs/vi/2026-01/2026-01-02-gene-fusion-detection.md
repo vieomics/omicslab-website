@@ -45,7 +45,7 @@ Phần lớn ứng cử viên thô là artefact. Sao chép xuyên gen (read-thro
 
 ## Bằng chứng DNA bổ trợ RNA
 
-Hai loại dữ liệu trả lời những câu hỏi khác nhau. Giải trình tự DNA định vị điểm gãy chính xác và tìm thấy tái cấu trúc dù được biểu đạt hay không; RNA-seq cho biết fusion nào đang được phiên mã, cùng isoform, và transcript kết quả trông như thế nào. Fusion phát hiện trong RNA-seq mà tương ứng với một sự kiện số bản sao hoặc tái cấu trúc thấy trong dữ liệu DNA của khối u là dễ diễn giải nhất. Chúng tôi thường báo cáo kết quả RNA-seq cùng bất kỳ bằng chứng DNA nào khớp, thay vì chỉ chọn một nguồn.
+Hai loại dữ liệu trả lời những câu hỏi khác nhau. Giải trình tự DNA định vị điểm gãy chính xác và tìm thấy tái cấu trúc dù được biểu đạt hay không; RNA-seq cho biết fusion nào đang được phiên mã, cùng isoform, và transcript kết quả trông như thế nào. Fusion phát hiện trong RNA-seq mà tương ứng với một sự kiện số bản sao hoặc tái cấu trúc thấy trong dữ liệu DNA của khối u là dễ diễn giải nhất. Thói quen thường gặp là báo cáo kết quả RNA-seq cùng bất kỳ bằng chứng DNA nào khớp, thay vì chỉ chọn một nguồn.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích cancer genomics trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.

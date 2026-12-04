@@ -36,7 +36,7 @@ Every sheet needs the sample identifier and the file paths. RNA-seq needs strand
 | `batch` | Recommended | Records a known technical grouping, whether or not it is modelled |
 | `library_id` | Recommended | Distinguishes libraries made from the same sample |
 
-*Table 1 — A minimum set we use; the exact columns depend on the assay.*
+*Table 1 — A minimum set used here; the exact columns depend on the assay.*
 
 ## Making it machine-checkable
 

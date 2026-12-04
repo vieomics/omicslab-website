@@ -35,7 +35,7 @@ Dự đoán ở sinh vật nhân thực khó hơn. Exon ngắn, intron dài, và
 
 Protein dự đoán được tìm trong các tập tham chiếu — protein non-redundant của NCBI, mô hình domain Pfam và TIGRFAM, Swiss-Prot, KEGG — và kết quả khớp tốt nhất chuyển tên, số EC và thuật ngữ GO sang. Việc chuyển này giả định tương đồng trình tự kéo theo tương đồng chức năng. Giả định đó hữu ích và thường chỉ đúng ở mức gần đúng.
 
-Trong bộ genome vi khuẩn, một phần không nhỏ gene không có gán chức năng đáng tin và được báo là protein giả định hoặc chưa rõ chức năng, thường từ một phần tư đến một phần ba tùy cơ sở dữ liệu và ngưỡng áp dụng. Chúng tôi xem đó là kết quả chứ không phải khoảng trống cần lấp, và không nâng homolog gần nhất có tên thành chức năng mà chưa xem lại căn chỉnh.
+Trong bộ genome vi khuẩn, một phần không nhỏ gene không có gán chức năng đáng tin và được báo là protein giả định hoặc chưa rõ chức năng, thường từ một phần tư đến một phần ba tùy cơ sở dữ liệu và ngưỡng áp dụng. Điều đó được xem là kết quả chứ không phải khoảng trống cần lấp, và homolog gần nhất có tên không được nâng thành chức năng khi chưa xem lại căn chỉnh.
 
 ## Nơi suy luận yếu nhất
 

@@ -23,7 +23,7 @@ Adapter không phải lỗi của máy; đó là hiện tượng thường thấ
 
 Chất lượng base thường giảm về cuối đọc ([vì sao chất lượng giảm ở đầu 3′](/blogs/three-prime-quality-drop)), và base chất lượng thấp có thể gây mismatch, soft-clipping giả, hoặc ánh xạ sai vị trí. Lọc chất lượng cắt đọc từ hai đầu cho đến khi phần còn lại đạt ngưỡng, sau đó lọc theo độ dài loại bỏ những đọc ngắn quá khó ánh xạ.
 
-Đánh đổi là lọc chất lượng làm ngắn đọc, và đọc rất ngắn ánh xạ kém đặc hiệu — một đọc bị cắt ngắn có thể align vào nhiều vị trí giống nhau, hoặc không align vào đâu cả. Ảnh hưởng lên kết quả phía sau tùy phân tích: assembly nhạy với artifact còn sót, trong khi gọi biến thể trên dữ liệu genome sâu chấp nhận được đuôi đọc chưa hoàn hảo tốt hơn. Theo trải nghiệm của chúng tôi, khác biệt giữa hai bộ thông số hợp lý thường nhỏ hơn khác biệt giữa việc ghi rõ và không ghi rõ thông số trong báo cáo.
+Đánh đổi là lọc chất lượng làm ngắn đọc, và đọc rất ngắn ánh xạ kém đặc hiệu — một đọc bị cắt ngắn có thể align vào nhiều vị trí giống nhau, hoặc không align vào đâu cả. Ảnh hưởng lên kết quả phía sau tùy phân tích: assembly nhạy với artifact còn sót, trong khi gọi biến thể trên dữ liệu genome sâu chấp nhận được đuôi đọc chưa hoàn hảo tốt hơn. Trong thực tế, khác biệt giữa hai bộ thông số hợp lý thường nhỏ hơn khác biệt giữa việc ghi rõ và không ghi rõ thông số trong báo cáo.
 
 ## Các công cụ phổ biến và mặc định của chúng
 

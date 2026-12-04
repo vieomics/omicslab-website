@@ -17,11 +17,11 @@ Cơ sở dữ liệu nối thông tin hệ gen với các mức chức năng cao
 
 ## Gán ortholog
 
-KofamKOALA gán KO bằng profile HMM với ngưỡng thích ứng, bớt phụ thuộc vào ngưỡng cắt tùy ý của tìm kiếm từng cặp; eggNOG-mapper là lựa chọn thay thế. Cả hai phụ thuộc vào mô hình gene: gene phân mảnh, pseudogene và protein ngắn dễ bị bỏ sót; protein phân kỳ có thể nằm dưới ngưỡng. Chúng tôi báo tỉ lệ protein nhận được KO để đánh giá độ đầy đủ của chú giải.
+KofamKOALA gán KO bằng profile HMM với ngưỡng thích ứng, bớt phụ thuộc vào ngưỡng cắt tùy ý của tìm kiếm từng cặp; eggNOG-mapper là lựa chọn thay thế. Cả hai phụ thuộc vào mô hình gene: gene phân mảnh, pseudogene và protein ngắn dễ bị bỏ sót; protein phân kỳ có thể nằm dưới ngưỡng. Tỉ lệ protein nhận được KO được báo cáo để đánh giá độ đầy đủ của chú giải.
 
 ## Độ đầy đủ của pathway cho biết gì
 
-Điểm module là tỉ lệ KO được tìm thấy, hữu ích hơn bản đồ tô kín vì cho thấy chỗ thiếu. Theo kinh nghiệm của chúng tôi, module đạt 60–80% thường phản ánh một hai gene chưa phát hiện chứ không phải mất chức năng, nhất là khi contig đứt giữa gene. Một module đầy đủ vẫn không nói gì về biểu hiện, nguồn cơ chất hay dòng chuyển hóa.
+Điểm module là tỉ lệ KO được tìm thấy, hữu ích hơn bản đồ tô kín vì cho thấy chỗ thiếu. Trên thực tế, module đạt 60–80% thường phản ánh một hai gene chưa phát hiện chứ không phải mất chức năng, nhất là khi contig đứt giữa gene. Một module đầy đủ vẫn không nói gì về biểu hiện, nguồn cơ chất hay dòng chuyển hóa.
 
 | Đơn vị | Đại diện cho | Cách dùng thường gặp |
 |---|---|---|

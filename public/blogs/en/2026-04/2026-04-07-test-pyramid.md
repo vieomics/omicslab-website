@@ -7,7 +7,7 @@ tags: [reproducibility, how-to]
 image: ./imgs/test-type-in-bioinformatics-cover.png
 ---
 
-In [Part 2 of our CI/CD series](/en/blogs/how-to-version-control-git-bioinformatics-part-2), we showed how to set up automated testing with `make test-e2e`—running a workflow with test data and checking that it produces results. If the script runs without crashing, it is tempting to conclude that everything works. The uncomfortable part is that a pipeline which runs successfully does not necessarily produce correct results.
+In [Part 2 of the CI/CD series](/en/blogs/how-to-version-control-git-bioinformatics-part-2), that part showed how to set up automated testing with `make test-e2e`—running a workflow with test data and checking that it produces results. If the script runs without crashing, it is tempting to conclude that everything works. The uncomfortable part is that a pipeline which runs successfully does not necessarily produce correct results.
 
 This post looks at why testing goes beyond "run the code and check it does not crash," and at the kinds of tests that help catch bugs a simple end-to-end test would miss.
 
@@ -87,7 +87,7 @@ Instead of one monolithic end-to-end test, it helps to think of testing in layer
 └────────────────────────────────────────────────┘
 ```
 
-Let us look at each layer with concrete examples.
+Each layer is examined below with concrete examples.
 
 ### 1.2. Layer 1: unit tests (individual functions)
 

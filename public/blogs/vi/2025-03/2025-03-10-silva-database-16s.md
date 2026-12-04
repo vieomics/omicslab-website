@@ -19,13 +19,19 @@ Bộ phân loại không đọc tên loài từ trình tự. Nó so amplicon v�
 
 SILVA thu thập trình tự rRNA tiểu đơn vị nhỏ và lớn từ các kho trình tự công cộng, gióng hàng chúng và duy trì một taxonomy trên nền phép gióng hàng đó. Phép gióng hàng là phần bền vững: nó đặt truy vấn vào một hệ tọa độ chung, và chính điều này mới cho phép so sánh các trình tự cách xa nhau. Mỗi lần phát hành được đánh số và thay đổi cả trình tự lẫn nhãn, nên số phiên bản cần có trong phần phương pháp và trong chú thích hình.
 
-Tính tái lập của bước tải dữ liệu quan trọng ngang với việc chọn phiên bản. Các công cụ như RESCRIPt ghi lại cách lọc trình tự, cách định dạng lại taxonomy và cách huấn luyện bộ phân loại, để sau này có thể dựng lại đúng cơ sở dữ liệu đó. Theo kinh nghiệm của chúng tôi, nguồn gây khó tái lập thường gặp nhất ở bước này không phải phiên bản cơ sở dữ liệu mà là một bước định dạng tùy biến không được ghi lại sau khi tải.
+Tính tái lập của bước tải dữ liệu quan trọng ngang với việc chọn phiên bản. Các công cụ như RESCRIPt ghi lại cách lọc trình tự, cách định dạng lại taxonomy và cách huấn luyện bộ phân loại, để sau này có thể dựng lại đúng cơ sở dữ liệu đó. Trong thực tế, nguồn gây khó tái lập thường gặp nhất ở bước này không phải phiên bản cơ sở dữ liệu mà là một bước định dạng tùy biến không được ghi lại sau khi tải.
+
+Một cách hiện thực đã công bố cho thấy hình dạng của bản ghi đó: phiên bản SILVA được tải về, taxonomy của nó được phân tích thành kiểu taxonomy của QIIME 2, rồi được lọc, loại trùng lặp và đánh giá với một bộ phân loại đã huấn luyện trước khi dùng (Robeson và cộng sự, 2021).
+
+![Sơ đồ quy trình quản lý cơ sở dữ liệu tham chiếu trong RESCRIPt: dữ liệu nguồn vào qua get-silva-data hoặc get-ncbi-data, được định dạng bằng degap-seqs, reverse-transcribe và parse-silva-taxonomy, lưu dưới dạng kiểu trình tự và taxonomy của QIIME 2, rồi được lọc, loại trùng lặp và đánh giá](./imgs/silva-rescript-robeson2021-fig1.jpg)
+
+*Hình — Cơ sở dữ liệu là một quy trình trước khi là một tệp: RESCRIPt nhóm các thao tác tải, định dạng, lọc và đánh giá để biến một bản tải SILVA thành cặp trình tự và taxonomy mà bộ phân loại được huấn luyện từ đó. Hai điểm vào dành riêng cho SILVA là get-silva-data và parse-silva-taxonomy; evaluate-taxonomy, evaluate-seqs và evaluate-fit-classifier kiểm tra bộ nhãn và bộ phân loại đã huấn luyện, không chỉ riêng trình tự. Từ Robeson MS, O'Rourke DR, Kaehler BD, Ziemski M, Dillon MR, Foster JT, Bokulich NA, "RESCRIPt: reproducible sequence taxonomy reference database management", _PLoS Computational Biology_ 17(11):e1009581, 2021, Hình 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [PMC8601625](https://pmc.ncbi.nlm.nih.gov/articles/PMC8601625/figure/pcbi.1009581.g001/); thu nhỏ còn 1.400 px chiều rộng, ngoài ra không thay đổi.*
 
 ## Taxonomy là bản đồ dẫn đường, không phải cây phát sinh
 
 SILVA duy trì taxonomy tách khỏi GTDB và NCBI, nên tên khác nhau ở hầu hết các bậc. GTDB xếp cùng những sinh vật đó vào Pseudomonadota trong khi SILVA ghi Proteobacteria; ranh giới giữa các bậc cũng khác. Không khung nào đơn giản là sai, nhưng trộn tên từ hai khung trong cùng một thảo luận dễ gây nhầm lẫn. Một số nhóm trong SILVA không đơn ngành theo cách xây dựng, và nên đọc taxonomy như công cụ định hướng hơn là một giả thuyết phát sinh loài.
 
-Khi so sánh giữa các nghiên cứu, chúng tôi thường ánh xạ tên ở bậc họ hoặc chi, sau khi kiểm tra rằng hai khung đồng thuận ở bậc đó. Từ bậc chi trở lên, hai khung đủ gần nhau cho phần lớn các phát biểu sinh thái; dưới bậc chi, nhãn thường phụ thuộc vào việc bộ genome tham chiếu nào tình cờ có mặt.
+Khi so sánh giữa các nghiên cứu, tên thường được ánh xạ ở bậc họ hoặc chi, sau khi kiểm tra rằng hai khung đồng thuận ở bậc đó. Từ bậc chi trở lên, hai khung đủ gần nhau cho phần lớn các phát biểu sinh thái; dưới bậc chi, nhãn thường phụ thuộc vào việc bộ genome tham chiếu nào tình cờ có mặt.
 
 ## Chọn vùng khuếch đại và bộ phân loại
 
@@ -35,7 +41,7 @@ Số bản sao gene là một giới hạn nữa. Gene 16S có từ một đến
 
 ## Những chỗ định danh thất bại
 
-Định danh thất bại ở những chỗ có thể đoán trước: nhánh không có họ hàng gần trong cơ sở dữ liệu, nhóm khuếch đại kém với cặp mồi đã chọn, và đoạn đọc nằm ở vùng mà phép gióng hàng tham chiếu thưa. Gán tới chi từ một khớp ở bậc họ là kiểu suy diễn quá mức thường gặp. Chúng tôi coi phần không gán được là một kết quả theo nghĩa riêng và báo cáo theo từng bậc, vì một nghiên cứu để 40% đoạn đọc không gán được ở bậc chi đang mô tả một quần xã khác với nghiên cứu chỉ để 5%.
+Định danh thất bại ở những chỗ có thể đoán trước: nhánh không có họ hàng gần trong cơ sở dữ liệu, nhóm khuếch đại kém với cặp mồi đã chọn, và đoạn đọc nằm ở vùng mà phép gióng hàng tham chiếu thưa. Gán tới chi từ một khớp ở bậc họ là kiểu suy diễn quá mức thường gặp. Phần không gán được được coi là một kết quả theo nghĩa riêng và được báo cáo theo từng bậc, vì một nghiên cứu để 40% đoạn đọc không gán được ở bậc chi đang mô tả một quần xã khác với nghiên cứu chỉ để 5%.
 
 | Cơ sở dữ liệu | Phạm vi | Khung taxonomy | Cách dùng thường gặp |
 |---|---|---|---|

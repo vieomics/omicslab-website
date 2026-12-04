@@ -36,7 +36,7 @@ Mọi sheet đều cần mã mẫu và đường dẫn tệp. RNA-seq cần stra
 | `batch` | Nên có | Ghi nhóm kỹ thuật đã biết, dù có đưa vào mô hình hay không |
 | `library_id` | Nên có | Phân biệt các thư viện tạo từ cùng một mẫu |
 
-*Bảng 1 — Bộ tối thiểu chúng tôi dùng; cột cụ thể tuỳ assay.*
+*Bảng 1 — Bộ tối thiểu dùng ở đây; cột cụ thể tuỳ assay.*
 
 ## Làm cho sheet kiểm tra được bằng máy
 

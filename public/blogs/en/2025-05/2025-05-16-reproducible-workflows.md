@@ -1,7 +1,7 @@
 ---
 slug: reproducible-workflows
 title: "What makes a workflow reproducible in practice"
-description: "Reproducibility depends on code, parameters, containers, reference data and the machine, not on the workflow language alone. This post covers the layers we pin and the checks we run before calling a result reproducible."
+description: "Reproducibility depends on code, parameters, containers, reference data and the machine, not on the workflow language alone. This post covers the layers pinned and the checks run before calling a result reproducible."
 tags: [nextflow, reproducibility, article]
 authors: [vieomics]
 image: ./imgs/reproducible-workflows-cover.jpg
@@ -13,29 +13,29 @@ Reproducibility means that another person, or the same person months later, can 
 
 ## Pin software below the version string
 
-A tool version such as `1.21` is a label attached by a package or a container build. The image digest identifies the manifest whose layers actually ran. We pin the workflow revision, the Nextflow version, the plugin versions and the container digest for every process. When a pipeline uses a tool compiled against a specific library, the container also records that library. The point is not to freeze everything forever, but to make a change visible and deliberate rather than silent.
+A tool version such as `1.21` is a label attached by a package or a container build. The image digest identifies the manifest whose layers actually ran. The workflow revision, the Nextflow version, the plugin versions and the container digest are pinned for every process. When a pipeline uses a tool compiled against a specific library, the container also records that library. The point is not to freeze everything forever, but to make a change visible and deliberate rather than silent.
 
 ## Record inputs and parameters
 
-The samplesheet, the reference paths and the parameter file belong with the result. A command line is a poor record because it is easy to lose and hard to reproduce after a shell history is cleared. We store the resolved parameters, including defaults that were not typed, and a checksum for each input file. If an input is a public dataset, we record the accession and the date it was retrieved, because public datasets are updated.
+The samplesheet, the reference paths and the parameter file belong with the result. A command line is a poor record because it is easy to lose and hard to reproduce after a shell history is cleared. The resolved parameters, including defaults that were not typed, are stored with a checksum for each input file. If an input is a public dataset, the accession and the date it was retrieved are recorded, because public datasets are updated.
 
 ## Capture the environment
 
-Nextflow writes a trace, a report and a timeline that record each task, its resources and its exit status. Those files are useful, but they do not capture the operating system, the container runtime, the scheduler or the GPU model. We add a short environment note to the run directory: host, kernel, runtime, scheduler partition and the relevant hardware. Numerical results can differ across GPUs and library versions, so a run that cannot be repeated on the same hardware is not yet a reproduced run.
+Nextflow writes a trace, a report and a timeline that record each task, its resources and its exit status. Those files are useful, but they do not capture the operating system, the container runtime, the scheduler or the GPU model. A short environment note is added to the run directory: host, kernel, runtime, scheduler partition and the relevant hardware. Numerical results can differ across GPUs and library versions, so a run that cannot be repeated on the same hardware is not yet a reproduced run.
 
 ## Reference data drift
 
-Genome builds, annotation releases and databases change. A path such as `/refs/latest` is not a version. We record the accession, the release date and a checksum, and keep a copy of the reference used for the analysis. When a database is updated quarterly, the result should state which quarter. This is often the part that fails years later, after the workflow and the containers are still available but the reference has moved.
+Genome builds, annotation releases and databases change. A path such as `/refs/latest` is not a version. The accession, the release date and a checksum are recorded, and a copy of the reference used for the analysis is kept. When a database is updated quarterly, the result should state which quarter. This is often the part that fails years later, after the workflow and the containers are still available but the reference has moved.
 
 ## Test the rerun
 
-The practical test is a clean directory, a fresh checkout, the recorded parameters and the pinned containers, with no cache from the original run. We compare output checksums and a few biological summary numbers. Continuous integration and nf-test catch code changes before they reach a release; they do not prove that a result can be rebuilt, because CI usually runs on small fixtures. A release checklist that includes one full rerun is more convincing than a passing test suite alone.
+The practical test is a clean directory, a fresh checkout, the recorded parameters and the pinned containers, with no cache from the original run. Output checksums and a few biological summary numbers are compared. Continuous integration and nf-test catch code changes before they reach a release; they do not prove that a result can be rebuilt, because CI usually runs on small fixtures. A release checklist that includes one full rerun is more convincing than a passing test suite alone.
 
 ## What reproducibility does not guarantee
 
 A reproducible workflow can still be wrong. The same bias, the same mislabelled sample or the same inappropriate statistical test will reproduce faithfully. Reproducibility also does not guarantee portability: a workflow pinned to one scheduler or one GPU architecture may not run elsewhere without changes. Those are separate properties, and conflating them leads to claims that the record cannot support.
 
-| Layer | How we pin it | What fails without it |
+| Layer | How it is pinned | What fails without it |
 |---|---|---|
 | Code | Git revision and workflow release | A later commit changes the logic |
 | Software | Container digest and tool version | A tag resolves to a different build |
@@ -43,7 +43,7 @@ A reproducible workflow can still be wrong. The same bias, the same mislabelled 
 | Reference | Accession, release date and checksum | The database moves under the analysis |
 | Environment | Runtime, scheduler and hardware note | Results differ on another machine |
 
-*Table 1 — The layers we record for each run, and the failure each one prevents.*
+*Table 1 — The layers recorded for each run, and the failure each one prevents.*
 
 ## On the platform
 

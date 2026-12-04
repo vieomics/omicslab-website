@@ -19,6 +19,10 @@ Genome tác nhân gây bệnh đột biến trên thang thời gian đủ nhanh 
 
 Các bước thực hành quen thuộc: align trình tự với tham chiếu, bỏ các vị trí không đáng tin với nền tảng hoặc giao thức đang dùng, rồi suy ra cây hoặc mạng trên alignment. Các hệ thống phylogenetic thời gian thực như Nextstrain làm cho việc tái tạo cây khi trình tự mới đến trở thành thường quy, và gắn metadata — ngày lấy mẫu, địa điểm, clade — lên các lá [3]. Bias lấy mẫu cần được nêu rõ: chỉ các ca đã lấy mẫu xuất hiện trên cây, và lấy mẫu không đều giữa các nơi hoặc các thời điểm có thể khiến một vùng trông giống như nguồn chỉ vì nó được sequencing nhiều hơn.
 
+![Các subtree có thang thời gian cho ba lần đưa vào trong đợt dịch dại ở Romblon, mỗi cây trên một trục lịch, mỗi dải màu bên cạnh là lineage và tỉnh của ca đã giải trình tự, kèm bản đồ vị trí lấy mẫu và bản đồ các tỉnh được tô màu theo vị trí tổ tiên suy diễn](./imgs/outbreak-time-scaled-phylogeny.png)
+
+*Hình 1 — Đối tượng mà các bước nói trên tạo ra: các subtree có mốc thời gian cho ba lần đưa vào được suy diễn trong một đợt dịch dại ở Romblon Province, Philippines, mỗi panel cho một lần đưa vào trên một trục lịch, mỗi tip kèm dải màu cho lineage và tỉnh của ca đã giải trình tự, các node trong đánh dấu tMRCA của từng cụm cùng tỉnh tổ tiên được suy diễn, các bản đồ bên cạnh định vị chính các trình tự đó trên đảo Tablas, và panel D cho thấy các tỉnh Philippines được tô màu theo vị trí suy diễn đó. Đây là một cây có mốc thời gian kèm ngày và địa điểm lấy mẫu — mức liên quan giữa các ca đã lấy mẫu, thứ giới hạn các chuỗi nhất quán với dữ liệu mà không gọi tên ai lây cho ai. Hình 3 từ [Yuson và cộng sự (2024), *Nature Communications* 15:10753](https://doi.org/10.1038/s41467-024-54255-5), CC BY 4.0; tệp hình qua [PMC11685615](https://pmc.ncbi.nlm.nih.gov/articles/PMC11685615/), giữ nguyên không thay đổi.*
+
 ## Từ cây đến giả thuyết
 
 Topology giới hạn lây truyền nhưng không xác định nó. Nếu hai ca nằm trên cùng một clade nhỏ, lây truyền trực tiếp hoặc gián tiếp giữa chúng là nhất quán với dữ liệu; cùng topology đó thường được giải thích bởi vài chuỗi lây truyền khác nhau, và hướng đi hiếm khi khôi phục được chỉ từ cây. Khoảng cách trên cây cũng không phải thước đo xác suất lây truyền, vì thời điểm lấy mẫu, các trung gian chưa lấy mẫu và đa dạng trong ký chủ đều dịch chuyển độ dài nhánh. Kết quả có thể bảo vệ của phylogenetics trong điều tra dịch là một tập giả thuyết — cụm này nhất quán với một lần đưa vào duy nhất, lineage này đã lưu hành trước khi được phát hiện — mỗi giả thuyết sau đó nên được đối chiếu với hồ sơ dịch tễ.
@@ -33,7 +37,7 @@ Topology giới hạn lây truyền nhưng không xác định nó. Nếu hai ca
 
 ## Kết hợp phylogeny với dịch tễ học
 
-Các phân tích hữu ích nhất đưa ngày lấy mẫu và nỗ lực lấy mẫu vào mô hình thay vì bỏ chúng ra ngoài: tín hiệu thời gian, cây có mốc thời gian và, khi bối cảnh cần, mô hình phylodynamic có cấu trúc. Các tổng quan về giám sát dựa trên genomics nhấn mạnh cùng một cách ghép — dữ liệu trình tự được đọc cùng dịch tễ học, bởi những người biết cả hai [4]. Trong thực tế, chúng tôi báo cây, metadata gắn với cây và các giả thuyết topology cho phép, và để phần kết luận cuối cùng về lây truyền cho cuộc điều tra đang nắm phỏng vấn và tiền sử phơi nhiễm.
+Các phân tích hữu ích nhất đưa ngày lấy mẫu và nỗ lực lấy mẫu vào mô hình thay vì bỏ chúng ra ngoài: tín hiệu thời gian, cây có mốc thời gian và, khi bối cảnh cần, mô hình phylodynamic có cấu trúc. Các tổng quan về giám sát dựa trên genomics nhấn mạnh cùng một cách ghép — dữ liệu trình tự được đọc cùng dịch tễ học, bởi những người biết cả hai [4]. Trong thực tế, cây, metadata gắn với cây và các giả thuyết topology cho phép được báo cáo, và phần kết luận cuối cùng về lây truyền được để cho cuộc điều tra đang nắm phỏng vấn và tiền sử phơi nhiễm.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy genomics tác nhân gây bệnh trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
@@ -45,3 +49,4 @@ Các phân tích hữu ích nhất đưa ngày lấy mẫu và nỗ lực lấy 
 - Dudas G và cộng sự (2017), *Nature* 544(7650):309–315 — [doi:10.1038/nature22040](https://doi.org/10.1038/nature22040)
 - Hadfield J và cộng sự (2018), *Bioinformatics* 34(23):4121–4123 — [doi:10.1093/bioinformatics/bty407](https://doi.org/10.1093/bioinformatics/bty407)
 - Gardy JL, Loman NJ (2018), *Nature Reviews Genetics* 19(1):9–20 — [doi:10.1038/nrg.2017.88](https://doi.org/10.1038/nrg.2017.88)
+- Yuson M và cộng sự (2024), *Nature Communications* 15(1):10753 — [doi:10.1038/s41467-024-54255-5](https://doi.org/10.1038/s41467-024-54255-5)

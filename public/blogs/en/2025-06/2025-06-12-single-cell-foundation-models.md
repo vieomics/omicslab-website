@@ -39,7 +39,7 @@ Fine-tuned results are more competitive, and the original papers report gains on
 
 ## A practical protocol
 
-We treat a foundation model as one candidate representation among several. The comparison includes PCA on highly variable genes, a task-specific method, and the model with and without fine-tuning. Splits are by donor and batch. Pretraining overlap is checked against the model's published corpus, and the model version and checkpoint are recorded.
+A foundation model is treated as one candidate representation among several. The comparison includes PCA on highly variable genes, a task-specific method, and the model with and without fine-tuning. Splits are by donor and batch. Pretraining overlap is checked against the model's published corpus, and the model version and checkpoint are recorded.
 
 Where a downstream decision depends on the embedding — a cell-type label used in a clinical or commercial report, for example — the label is confirmed with marker expression rather than accepted from the model.
 

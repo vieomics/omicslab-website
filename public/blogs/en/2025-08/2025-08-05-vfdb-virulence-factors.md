@@ -1,7 +1,7 @@
 ---
 slug: vfdb-virulence-factors
 title: "Annotating virulence factors with VFDB"
-description: "VFDB is a curated reference database of bacterial virulence factors. This post describes what it contains, how homology searches assign a function, and which checks we run before reporting a hit."
+description: "VFDB is a curated reference database of bacterial virulence factors. This post describes what it contains, how homology searches assign a function, and which checks are run before reporting a hit."
 tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/vfdb-virulence-factors-cover.jpg
@@ -17,7 +17,7 @@ VFDB separates an experimentally verified core dataset from a larger set of pred
 
 ## How a match is assigned
 
-Most workflows predict proteins from contigs, then compare them with DIAMOND or BLASTP against the VFDB protein set. Some families are better detected with profile HMMs. The parameters are not neutral: a permissive identity threshold returns distant homologs, while a strict one misses divergent alleles. We record the database version, the search tool, the identity and the alignment coverage for every hit, because a result cannot be reproduced without them. `nf-core/funcscan` runs several of these screens, including VFDB-based annotation, in one workflow.
+Most workflows predict proteins from contigs, then compare them with DIAMOND or BLASTP against the VFDB protein set. Some families are better detected with profile HMMs. The parameters are not neutral: a permissive identity threshold returns distant homologs, while a strict one misses divergent alleles. The database version, the search tool, the identity and the alignment coverage are recorded for every hit, because a result cannot be reproduced without them. `nf-core/funcscan` runs several of these screens, including VFDB-based annotation, in one workflow.
 
 | Field | Why it is recorded |
 |---|---|
@@ -26,13 +26,13 @@ Most workflows predict proteins from contigs, then compare them with DIAMOND or 
 | Contig and coordinates | Shows whether the gene is complete or at a boundary |
 | Database version | Makes the result reproducible |
 
-*Table 1 — The fields we keep for each virulence-factor hit.*
+*Table 1 — The fields kept for each virulence-factor hit.*
 
 ## Reading the output with care
 
 A hit indicates that a gene is present and resembles a known factor. It does not show that the gene is expressed, that the protein is functional, or that the isolate causes disease. Several factors are also common in non-pathogenic genomes; flagellar and capsule genes are not evidence of virulence on their own. Partial matches at contig ends are frequent in short-read assemblies and should be reported as incomplete rather than counted as full genes. Finally, the database is richer for well-studied pathogens, so absence of a hit is weaker evidence than presence.
 
-Where a phenotype is available, we state disagreements with the genotype rather than resolving them by assumption.
+Where a phenotype is available, disagreements with the genotype are stated rather than resolved by assumption.
 
 ## Practice
 

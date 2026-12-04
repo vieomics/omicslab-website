@@ -9,7 +9,7 @@ tags: [variant-calling, nextflow, how-to]
 image: ./imgs/gatk-variant-calling-production-slurm-optimization-part4-cover.png
 ---
 
-In [Part 3](/en/blogs/gatk-variant-calling-production-slurm-optimization-part3), we had a pipeline that runs on a cluster. What was still missing was a way to check, automatically, that the pipeline keeps producing the same results. This post covers linting and testing: why they matter and how to set them up.
+In [Part 3](/en/blogs/gatk-variant-calling-production-slurm-optimization-part3), the result was a pipeline that runs on a cluster. What was still missing was a way to check, automatically, that the pipeline keeps producing the same results. This post covers linting and testing: why they matter and how to set them up.
 
 <!--truncate-->
 
@@ -98,7 +98,7 @@ To set up nf-test, create the files described below.
 
 #### 2.2.1 Prepare the workflow
 
-Any Nextflow workflow can be used. Here we continue with the [nf-germline-short-read-variant-calling](https://github.com/nttg8100/nf-germline-short-read-variant-calling.git) repository:
+Any Nextflow workflow can be used. The example below continues with the [nf-germline-short-read-variant-calling](https://github.com/nttg8100/nf-germline-short-read-variant-calling.git) repository:
 
 ```bash
 git clone https://github.com/nttg8100/nf-germline-short-read-variant-calling.git -b 0.2.0
@@ -399,7 +399,7 @@ python validate_germline_variant_calling.py --expect-variant truth.vcf --pipelin
 
 ### 3.1 Makefile
 
-We introduced the Makefile in an earlier post. It sets up a consistent environment for both local development and GitHub Actions. In our experience, debugging GitHub Actions' predefined actions can be harder than running the same steps locally, so the Makefile is used to run tests quickly on a development machine, and the workflow files call the same targets rather than duplicating the logic in YAML.
+The Makefile was introduced in an earlier post. It sets up a consistent environment for both local development and GitHub Actions. In practice, debugging GitHub Actions' predefined actions can be harder than running the same steps locally, so the Makefile is used to run tests quickly on a development machine, and the workflow files call the same targets rather than duplicating the logic in YAML.
 
 :::tip
 An introduction to CI/CD in bioinformatics: [Version control for reproducible bioinformatics (Part 2)](/en/blogs/how-to-version-control-git-bioinformatics-part-2).

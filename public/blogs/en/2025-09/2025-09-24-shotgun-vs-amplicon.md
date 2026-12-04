@@ -1,7 +1,7 @@
 ---
 slug: shotgun-vs-amplicon
 title: "Shotgun metagenomics or amplicon sequencing: choosing by question"
-description: "Amplicon and shotgun sequencing answer different questions, need different depth, and fail in different ways. This post describes how we choose between them, and why the decision follows the study question rather than the instrument."
+description: "Amplicon and shotgun sequencing answer different questions, need different depth, and fail in different ways. This post describes how the choice is made between them, and why the decision follows the study question rather than the instrument."
 tags: [metagenomics, statistics, article]
 authors: [vieomics]
 image: ./imgs/shotgun-vs-amplicon-cover.jpg
@@ -43,9 +43,9 @@ The cost is depth. To detect a taxon at a fraction of a percent, shotgun librari
 
 *Table 1 — What each approach supports, and where it is weaker.*
 
-## A choice we often make
+## A choice often made
 
-For a cohort of several hundred swabs with a composition question, we would normally run amplicon sequencing on all samples and reserve shotgun for a representative subset. For a handful of soil or bioreactor samples where the interest is in gene content or in recovering populations, shotgun is the starting point. When both questions matter, the two datasets can be analysed together, provided the amplicon and shotgun results are reported as separate lines of evidence rather than merged into one abundance table.
+For a cohort of several hundred swabs with a composition question, amplicon sequencing would normally be run on all samples and shotgun reserved for a representative subset. For a handful of soil or bioreactor samples where the interest is in gene content or in recovering populations, shotgun is the starting point. When both questions matter, the two datasets can be analysed together, provided the amplicon and shotgun results are reported as separate lines of evidence rather than merged into one abundance table.
 
 ## Practice
 

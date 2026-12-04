@@ -190,7 +190,7 @@ Nghiên cứu cho thấy vật liệu tham chiếu được mô tả kỹ và kh
 
 ## 7. Một công cụ thực hành: kiểm tra biến thể đa nền tảng
 
-Vì bài báo gốc không phải truy cập mở, phần điểm lại trên chỉ đi được một phần chặng đường. Để áp dụng cùng cách lập luận vào thực tế, chúng tôi xây dựng một bộ công cụ genomics nhỏ dựa trên `igv-reports` cho việc trực quan hóa tương tác trên trình duyệt các lời gọi biến thể giữa nhiều bộ dữ liệu.
+Vì bài báo gốc không phải truy cập mở, phần điểm lại trên chỉ đi được một phần chặng đường. Để áp dụng cùng cách lập luận vào thực tế, một bộ công cụ genomics nhỏ đã được xây dựng dựa trên `igv-reports` cho việc trực quan hóa tương tác trên trình duyệt các lời gọi biến thể giữa nhiều bộ dữ liệu.
 
 Bộ công cụ tự động hóa việc trích xuất tập con BAM/VCF cho các vùng quan tâm và tạo báo cáo IGV tích hợp, giúp việc hiệu chỉnh thủ công nhanh các lời gọi mâu thuẫn trở nên thực tế hơn. Việc rà soát thủ công như vậy vẫn là bước thường quy trong phát triển benchmark và kiểm chứng biến thể.
 

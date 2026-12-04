@@ -35,6 +35,10 @@ Cách hiệu chỉnh rẻ nhất là một thiết kế trong đó các lô tr�
 
 *Bảng 1 — Ba kiểu quan sát và điều chúng gợi ý trước khi hiệu chỉnh.*
 
+![Bốn panel PCA của cùng các mẫu RNA-seq trước và sau hiệu chỉnh lô, tô màu theo lô và ký hiệu theo nhóm can thiệp, kèm boxplot phần phương sai được giải thích](./imgs/batch-pca-combatseq.jpg)
+
+*Hình 1 — Trước và sau hiệu chỉnh. Cùng các mẫu RNA-seq của một bộ dữ liệu kích hoạt con đường tín hiệu, đến từ ba lô xử lý, được chiếu lên hai thành phần chính đầu: điểm tô màu theo lô và ký hiệu theo nhóm can thiệp. Ở dữ liệu chưa hiệu chỉnh (trên), ba lô chiếm những vùng riêng trên đồ thị, và riêng PC1 đã mang 85,4% phương sai; hai panel giữa là cùng dữ liệu sau RUV-Seq và ComBat gốc. Sau ComBat-seq (dưới), mức tách biệt theo lô giảm — PC1 từ 85,4% xuống 49,3% — nhưng các lô chưa hoàn toàn trộn lẫn. Thiết kế không cân bằng — mỗi điều kiện can thiệp chỉ có trong một lô — nên nhóm tác giả dùng các mẫu đối chứng làm phép kiểm cho việc hiệu chỉnh đã hành xử đúng, thay vì khẳng định các nhóm can thiệp đã tách biệt hoàn toàn. Cột bên phải cho thấy phần phương sai được giải thích bởi điều kiện và lô trước và sau hiệu chỉnh, trong đó thành phần lô giảm mạnh. Hình 4 từ [Zhang, Parmigiani & Johnson (2020), *NAR Genomics and Bioinformatics* 2:lqaa078](https://doi.org/10.1093/nargab/lqaa078), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); ảnh qua [PMC7518324](https://pmc.ncbi.nlm.nih.gov/articles/PMC7518324/), thu nhỏ còn 1400 px chiều rộng, các phần còn lại không đổi.*
+
 ## Thực hành
 
 Mô phỏng dựng một bảng 6 gene × 8 mẫu: dịch chuyển +1.5 ở lô B trên mọi gene, hiệu ứng can thiệp trên 3 trong 6 gene, và can thiệp được cân bằng giữa các lô. PC1 tính bằng power iteration trên ma trận hiệp phương sai, còn chênh lệch là khác biệt về điểm PC1 trung bình.

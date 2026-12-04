@@ -39,7 +39,7 @@ Sequence spanning the full genes resolves most of this, which is where long-read
 
 ## Agreement between methods
 
-Comparisons of typing tools report high concordance at two-digit resolution and lower concordance at four-digit resolution, with the extent depending on input data type, coverage and database version. For our own analyses, we record the tool version and database release with every HLA call.
+Comparisons of typing tools report high concordance at two-digit resolution and lower concordance at four-digit resolution, with the extent depending on input data type, coverage and database version. In the analyses described here, the tool version and database release are recorded with every HLA call.
 
 | Input data | Typical achievable resolution | Example tools | Main limitation |
 |---|---|---|---|
@@ -52,7 +52,7 @@ Comparisons of typing tools report high concordance at two-digit resolution and 
 
 ## On the platform
 
-nf-core/hlatyping runs OptiType-based typing on RNA-seq and whole-exome data, and we use it as a standard entry point for class I typing alongside variant-calling and expression pipelines. Database release and ambiguity status are part of what we return, not extras.
+nf-core/hlatyping runs OptiType-based typing on RNA-seq and whole-exome data, and it is used as a standard entry point for class I typing alongside variant-calling and expression pipelines. Database release and ambiguity status are part of what is returned, not extras.
 
 :::info
 **Have your own data?** Omicslab runs immunogenomics analyses on private datasets. [Contact us](/contact) to discuss scope.

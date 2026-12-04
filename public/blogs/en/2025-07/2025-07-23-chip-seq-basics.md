@@ -13,7 +13,11 @@ ChIP-seq maps where a protein of interest — a transcription factor or a histon
 
 ## From fragments to peaks
 
-The experimental core is selective enrichment: chromatin is fragmented by sonication or enzymatic digestion, an antibody captures the fragments carrying the target protein, and a sequencing library is built from that subset. After alignment, the genome shows a characteristic pattern — reads pile up at enriched sites and trail off on both sides.
+The experimental core is selective enrichment: chromatin is fragmented by sonication or enzymatic digestion, an antibody captures the fragments carrying the target protein, and a sequencing library is built from that subset (Ma and Zhang, 2020). After alignment, the genome shows a characteristic pattern — reads pile up at enriched sites and trail off on both sides.
+
+![ChIP-seq workflow: nucleus, crosslinking, sonication, immunoprecipitation with antibody on beads, DNA purification, library preparation, sequencing](./imgs/chip-seq-workflow.png)
+
+*Figure — The ChIP-seq workflow. Cells are fixed so that the target protein is cross-linked to the DNA it contacts, chromatin is sonicated into short fragments, an antibody against the protein captures the bound fragments on beads, the DNA is purified and a sequencing library is prepared, and the library is sequenced. The reads that come back are then mapped and counted over the genome. Cropped to panel a of Figure 1 from Ma and Zhang (2020), *Molecular Biomedicine* 1:9, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [doi:10.1186/s43556-020-00009-w](https://doi.org/10.1186/s43556-020-00009-w); otherwise unchanged.*
 
 Peak callers formalise the comparison with background. MACS introduced a dynamic local background estimated from windows around a candidate site, a shift model that places the binding site at the midpoint between forward- and reverse-strand read summits for narrow transcription-factor peaks, and a similar treatment for broader histone-mark profiles. The caller's model must match the mark: narrow TF peaks and broad domains such as H3K36me3 are different problems, and a caller tuned for one will under- or over-call the other.
 
@@ -56,3 +60,4 @@ A practical reading rule follows from all of this: a peak that disappears in the
 - Landt et al. (2012), *Genome Research* — [doi:10.1101/gr.136184.111](https://doi.org/10.1101/gr.136184.111)
 - Li et al. (2011), *The Annals of Applied Statistics* — [doi:10.1214/11-aoas466](https://doi.org/10.1214/11-aoas466)
 - Amemiya et al. (2019), *Scientific Reports* — [doi:10.1038/s41598-019-45839-z](https://doi.org/10.1038/s41598-019-45839-z)
+- Ma and Zhang (2020), *Molecular Biomedicine* — [doi:10.1186/s43556-020-00009-w](https://doi.org/10.1186/s43556-020-00009-w)

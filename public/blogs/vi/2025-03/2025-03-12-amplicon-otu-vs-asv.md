@@ -45,11 +45,17 @@ Edgar đã xem lại con số 97% và ước tính ngưỡng tương ứng với
 
 Lựa chọn này thay đổi độ giàu tuyệt đối và thay đổi danh tính của các đơn vị có độ phong phú thấp. Nó thay đổi kết luận ít hơn nhiều khi câu hỏi là về các taxon trội, về cấu trúc quần xã, hoặc về một hiệu ứng điều trị do một chi đã được phân giải rõ mang lại. Nó thay đổi kết luận nhiều hơn khi tín hiệu nằm ở các sinh vật gần nhau, hoặc khi nghiên cứu so bảng của mình với một bảng đã công bố theo quy ước khác.
 
+Một phép so sánh trên quần xã ruột trai nước ngọt, trầm tích và seston ghi nhận rằng lựa chọn quy trình thay đổi đa dạng alpha, đa dạng beta và tín hiệu sinh thái thu được, mạnh nhất ở độ giàu và các chỉ số hiện diện/vắng mặt, và rằng hiếm hóa làm hẹp khoảng cách giữa đầu ra OTU và ASV. Trong bộ dữ liệu đó, ngưỡng OTU (97% so với 99%) và hiếm hóa có ảnh hưởng nhỏ hơn bản thân quy trình (Chiarello và cộng sự, 2022).
+
+![Độ giàu (số đơn vị mỗi mẫu) và đa dạng Shannon của quần xã ruột trai, trầm tích và seston khi phân tích dưới dạng ASV, OTU 97% và OTU 99% ở mức 1.000, 2.000, 3.000 trình tự mỗi mẫu và không hiếm hóa; độ giàu tăng theo ngưỡng gom nhóm, còn đa dạng Shannon khác nhau ít hơn giữa ba cách định nghĩa](./imgs/otu-asv-chiarello2022-fig2.jpg)
+
+*Hình — Số đơn vị thay đổi nhiều hơn mẫu hình đa dạng: boxplot độ giàu và đa dạng Shannon mỗi mẫu cho cùng ba kiểu quần xã, xử lý dưới dạng ASV, OTU 97% và OTU 99%, ở bốn mức hiếm hóa. Trong dữ liệu này, bảng OTU 97% chứa số đơn vị mỗi mẫu lớn hơn nhiều lần so với bảng ASV, và khoảng cách thu hẹp khi hiếm hóa. Từ Chiarello M, McCauley M, Villéger S, Jackson CR, "Ranking the biases: the choice of OTUs vs. ASVs in 16S rRNA amplicon data analysis has stronger effects on diversity measures than rarefaction and OTU identity threshold", _PLoS ONE_ 17(2):e0264443, 2022, Hình 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [PMC8870492](https://pmc.ncbi.nlm.nih.gov/articles/PMC8870492/figure/pone.0264443.g002/); thu nhỏ còn 1.200 px chiều rộng, ngoài ra không thay đổi.*
+
 Với phân tích tổng hợp, ASV dễ kết hợp hơn, nhưng ghép giữa các nghiên cứu vẫn đòi hỏi cùng cặp mồi và cùng vùng. Bảng ASV từ dữ liệu V4 không ghép được với bảng V3–V4, bất kể định nghĩa đơn vị là gì.
 
 ## Chọn và báo cáo
 
-Chúng tôi dùng ASV cho công việc mới, vì bảng tái lập được và so sánh được, và vì cách còn lại đòi hỏi một ngưỡng mà chúng tôi sẽ phải biện luận. Chúng tôi báo cáo tham số khử nhiễu, vùng và cặp mồi, số đoạn đọc giữ lại sau lọc. Khi một kết quả phụ thuộc vào định nghĩa đơn vị, chúng tôi nói rõ, và khi dùng lại một bảng OTU đã công bố, chúng tôi giữ nguyên đơn vị gốc thay vì chuyển đổi.
+ASV được dùng cho công việc mới, vì bảng tái lập được và so sánh được, và vì cách còn lại đòi hỏi một ngưỡng mà sẽ phải biện luận. Tham số khử nhiễu, vùng và cặp mồi, số đoạn đọc giữ lại sau lọc được báo cáo. Khi một kết quả phụ thuộc vào định nghĩa đơn vị, điều đó được nói rõ, và khi dùng lại một bảng OTU đã công bố, đơn vị gốc được giữ nguyên thay vì chuyển đổi.
 
 ## Thực hành
 
@@ -104,3 +110,4 @@ Tài liệu nền tảng: [Analysis jobs](https://docs.omicslab.io/en/tools/anal
 - Edgar RC (2018), *Bioinformatics* 34(14):2371–2375 — [doi:10.1093/bioinformatics/bty113](https://doi.org/10.1093/bioinformatics/bty113)
 - Schloss PD và cộng sự (2021), *mSphere* 6(4):e00191-21 — [doi:10.1128/mSphere.00191-21](https://doi.org/10.1128/mSphere.00191-21)
 - Amir A và cộng sự (2017), *mSystems* 2(2):e00191-16 — [doi:10.1128/mSystems.00191-16](https://doi.org/10.1128/mSystems.00191-16)
+- Chiarello M và cộng sự (2022), *PLoS ONE* 17(2):e0264443 — [doi:10.1371/journal.pone.0264443](https://doi.org/10.1371/journal.pone.0264443)

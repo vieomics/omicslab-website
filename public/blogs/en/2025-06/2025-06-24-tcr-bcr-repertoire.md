@@ -51,7 +51,7 @@ The main limitation is that receptor sequence does not, by itself, reveal the an
 
 ## On the platform
 
-nf-core/airrflow implements a B-cell and T-cell repertoire workflow with AIRR Community-format output, and we run it as the standard processing path for repertoire data, with MiXCR-based annotation and per-repertoire quality summaries.
+nf-core/airrflow implements a B-cell and T-cell repertoire workflow with AIRR Community-format output, and it is run as the standard processing path for repertoire data, with MiXCR-based annotation and per-repertoire quality summaries.
 
 :::info
 **Have your own data?** Omicslab runs immunogenomics analyses on private datasets. [Contact us](/contact) to discuss scope.

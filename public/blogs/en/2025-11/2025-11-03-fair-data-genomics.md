@@ -38,7 +38,7 @@ Several frameworks turn the principles into questions and scores (Wilkinson et a
 | Interoperable | Can another tool parse it? | CRAM with a declared reference build and MIxS terms |
 | Reusable | Could another team repeat it? | Code, container, parameters, QC and a licence |
 
-*Table 1 — Four questions we use to check a dataset before calling it FAIR.*
+*Table 1 — Four questions used to check a dataset before calling it FAIR.*
 
 ## On the platform
 

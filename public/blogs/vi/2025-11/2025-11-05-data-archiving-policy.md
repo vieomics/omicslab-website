@@ -40,7 +40,7 @@ Việc xoá nên có kế hoạch, được ghi lại và kiểm toán được.
 | Metadata và đồng thuận | Có | Bằng thời hạn của dữ liệu | Quyết định tái sử dụng và xoá |
 | Mã và container | Có | Bằng thời hạn của dữ liệu | Cần để diễn giải kết quả |
 
-*Bảng 1 — Ma trận lưu giữ chúng tôi dùng làm điểm xuất phát, không phải quy tắc pháp lý.*
+*Bảng 1 — Ma trận lưu giữ dùng làm điểm xuất phát, không phải quy tắc pháp lý.*
 
 ## Trên nền tảng
 

@@ -17,11 +17,11 @@ The database links genomic information to higher-level functions: KO identifiers
 
 ## Assigning orthologs
 
-KofamKOALA assigns KOs with profile HMMs and adaptive thresholds, which reduces the arbitrary cut-offs of pairwise searches. eggNOG-mapper is a common alternative. Both depend on the gene models: fragmented genes, pseudogenes and short proteins are easily missed, and a genuinely divergent protein may fall below the threshold. We report the proportion of predicted proteins that received a KO, so the reader can judge how complete the annotation is.
+KofamKOALA assigns KOs with profile HMMs and adaptive thresholds, which reduces the arbitrary cut-offs of pairwise searches. eggNOG-mapper is a common alternative. Both depend on the gene models: fragmented genes, pseudogenes and short proteins are easily missed, and a genuinely divergent protein may fall below the threshold. The proportion of predicted proteins that received a KO is reported, so the reader can judge how complete the annotation is.
 
 ## What pathway completeness can support
 
-A module score is the fraction of its KOs that were found. This is more informative than a fully coloured map, because it shows where the gaps are. In our experience a module at 60–80% often reflects one or two undetected genes rather than a lost function, particularly where contig breaks interrupt genes. A complete module still says nothing about expression, substrate availability or flux.
+A module score is the fraction of its KOs that were found. This is more informative than a fully coloured map, because it shows where the gaps are. In practice a module at 60–80% often reflects one or two undetected genes rather than a lost function, particularly where contig breaks interrupt genes. A complete module still says nothing about expression, substrate availability or flux.
 
 | Unit | What it represents | Typical use |
 |---|---|---|
@@ -33,7 +33,7 @@ A module score is the fraction of its KOs that were found. This is more informat
 
 ## Comparing samples
 
-For metagenomes, pathway abundance inherits the biases of taxonomic profiling and sequencing depth. Normalisation and compositionality need to be handled explicitly, and a difference at pathway level can be driven by a single organism. We treat pathway comparisons as hypotheses to be checked against the gene tables.
+For metagenomes, pathway abundance inherits the biases of taxonomic profiling and sequencing depth. Normalisation and compositionality need to be handled explicitly, and a difference at pathway level can be driven by a single organism. Pathway comparisons are treated as hypotheses to be checked against the gene tables.
 
 ## Practice
 

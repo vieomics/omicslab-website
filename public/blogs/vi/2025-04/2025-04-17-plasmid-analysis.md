@@ -52,7 +52,7 @@ Phần gene đi kèm cần được xử lý riêng. Một gene kháng thuốc n
 
 ## Báo cáo
 
-Chúng tôi báo phương pháp lắp ráp trước, vì một bản draft từ read ngắn và một bản đóng từ read dài hỗ trợ những kết luận khác nhau. Với mỗi plasmid, chúng tôi ghi mã contig, độ dài, độ phủ trung bình, tính tròn nếu xác lập được, các dấu hiệu định kiểu tìm thấy, và kết quả khớp gần nhất trong cơ sở dữ liệu kèm phiên bản. Khi không tách được plasmid khỏi nhiễm sắc thể, chúng tôi nói rõ điều đó thay vì gán theo nét tương đồng.
+Phương pháp lắp ráp được báo trước, vì một bản draft từ read ngắn và một bản đóng từ read dài hỗ trợ những kết luận khác nhau. Với mỗi plasmid, mã contig, độ dài, độ phủ trung bình, tính tròn nếu xác lập được, các dấu hiệu định kiểu tìm thấy, và kết quả khớp gần nhất trong cơ sở dữ liệu kèm phiên bản được ghi. Khi không tách được plasmid khỏi nhiễm sắc thể, điều đó được nói rõ thay vì gán theo nét tương đồng.
 
 ## Trên nền tảng
 

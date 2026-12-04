@@ -13,7 +13,11 @@ RNA-seq đọc ngắn đếm gene đáng tin cậy nhưng hiếm khi phân giả
 
 ## Read ngắn để lại điều gì chưa rõ
 
-Một read 100–150 bp từ thư viện 3′ nhận diện được một gene và, nếu cẩn thận, một bản phiên mã đã chú giải. Read đó không bắc qua các điểm nối phân tách những isoform dùng chung phần lớn exon. Vì vậy việc định lượng phải chia các fragment nhập nhằng cho những mô hình đã biết; cách này ổn khi chú giải đầy đủ và kém hơn khi điều đáng quan tâm là một tổ hợp exon mới.
+Một read 100–150 bp từ thư viện 3′ nhận diện được một gene và, nếu cẩn thận, một bản phiên mã đã chú giải. Read đó không bắc qua các điểm nối phân tách những isoform dùng chung phần lớn exon. Vì vậy việc định lượng phải chia các fragment nhập nhằng cho những mô hình đã biết; cách này ổn khi chú giải đầy đủ và kém hơn khi điều đáng quan tâm là một tổ hợp exon mới. Hình 1 cho thấy read dài thay đổi điều đó ở đâu: những read băng qua nhiều điểm nối được nhóm theo các điểm nối chung và gộp thành mô hình isoform, với intron đã chú giải và intron từ read ngắn được dùng để hiệu chỉnh vị trí nối (Tang và cộng sự, 2020).
+
+![Read nanopore dài căn chỉnh qua nhiều điểm nối, được nhóm và gộp thành các mô hình isoform toàn chiều dài](./imgs/long-read-full-length-isoforms.png)
+
+*Hình 1 — Từ read dài đến mô hình isoform. Read căn chỉnh vào hệ gen được hiệu chỉnh tại các điểm nối, nhóm theo những điểm nối chung rồi gộp thành cấu trúc isoform; bộ isoform lượt đầu sau đó được lọc theo độ phủ để cho bộ tham chiếu bản phiên mã có độ tin cậy cao dùng cho các so sánh tiếp theo (b). Mỗi thanh xám là một read dài, và khoảng trống trong một thanh là intron mà read băng qua, nên các điểm nối phân tách isoform được quan sát trong từng read thay vì suy ra từ cặp fragment ngắn. Các intron đã chú giải và intron từ read ngắn ở bên phải là tham chiếu dùng để hiệu chỉnh các điểm nối. Từ panel b của Hình 1 trong [Tang và cộng sự (2020), *Nature Communications* 11:1438](https://doi.org/10.1038/s41467-020-15171-6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); cắt lấy panel đó. Panel a chứa một ảnh thiết bị mà bài báo nêu rõ không thuộc giấy phép CC BY của bài, nên được loại bỏ; các phần còn lại không đổi.*
 
 ## Giải trình tự RNA bằng Nanopore diễn ra thế nào
 

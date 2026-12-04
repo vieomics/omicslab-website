@@ -101,9 +101,9 @@ None of these need the agent to hold a long-lived token. They need the agent to 
 For Git or the Platform API, the agent uses the broker instead of a token in the environment. If an action is refused, check the token's scope before widening it.
 
 :::info
-**Coming soon: an LLM provider in Vietnam and a full sandbox.** Vieomics is working with an LLM provider in Vietnam. When that is complete, Studio will move toward a full sandbox with new features, designed to keep prompts and data within Vietnam's legal scope. We will announce when it is available.
+**Coming soon: an LLM provider in Vietnam and a full sandbox.** Vieomics is working with an LLM provider in Vietnam. When that is complete, Studio will move toward a full sandbox with new features, designed to keep prompts and data within Vietnam's legal scope. An announcement will follow when it is available.
 
-Until then, the free model is the right way to become familiar with the workflow. Avoid putting sensitive or personal data into an external provider before the configuration and agreements are in place. The compliance scope depends on the provider, the data and the configuration; we will publish it clearly when the service launches.
+Until then, the free model is the right way to become familiar with the workflow. Avoid putting sensitive or personal data into an external provider before the configuration and agreements are in place. The compliance scope depends on the provider, the data and the configuration; it will be published clearly when the service launches.
 :::
 
 ## Common questions

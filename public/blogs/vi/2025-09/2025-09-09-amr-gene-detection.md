@@ -1,14 +1,14 @@
 ---
 slug: amr-gene-detection
 title: "Phát hiện gene kháng kháng sinh từ bộ genome đã lắp ráp"
-description: "AMRFinderPlus và các công cụ tương tự so sánh bộ genome với cơ sở dữ liệu kháng thuốc có kiểm duyệt. Bài viết mô tả cách một kết quả được tạo ra, vì sao gene được phát hiện không phải kiểu hình, và khi nào chúng tôi kiểm tra lại ở mức read."
+description: "AMRFinderPlus và các công cụ tương tự so sánh bộ genome với cơ sở dữ liệu kháng thuốc có kiểm duyệt. Bài viết mô tả cách một kết quả được tạo ra, vì sao gene được phát hiện không phải kiểu hình, và khi nào một kết quả được kiểm tra lại ở mức read."
 tags: [genomics, article]
 authors: [vieomics]
 image: ./imgs/amr-gene-detection-cover.jpg
 ---
 
 :::info
-Các công cụ phát hiện gene kháng kháng sinh so sánh protein dự đoán hoặc contig với cơ sở dữ liệu kháng thuốc có kiểm duyệt. Chúng nhanh và hữu ích cho giám sát, nhưng gene được phát hiện chỉ là nhận định về tương đồng trình tự, không phải nồng độ ức chế tối thiểu của chủng. Bài viết mô tả cách tìm kiếm hoạt động và khi nào chúng tôi kiểm chứng lại.
+Các công cụ phát hiện gene kháng kháng sinh so sánh protein dự đoán hoặc contig với cơ sở dữ liệu kháng thuốc có kiểm duyệt. Chúng nhanh và hữu ích cho giám sát, nhưng gene được phát hiện chỉ là nhận định về tương đồng trình tự, không phải nồng độ ức chế tối thiểu của chủng. Bài viết mô tả cách tìm kiếm hoạt động và khi nào một kết quả được kiểm chứng lại.
 :::
 
 ## Các công cụ tìm kiếm gì
@@ -25,11 +25,11 @@ Kết quả khớp toàn chiều dài, tương đồng cao có thể được hi
 | Một phần, ở ranh giới contig | Chưa kết luận; cần kiểm tra read |
 | Gene nội tại của loài | Dự kiến, không phải bằng chứng thu nhận |
 
-*Bảng 1 — Cách chúng tôi đọc các nhóm kết quả tìm kiếm AMR thường gặp.*
+*Bảng 1 — Cách đọc các nhóm kết quả tìm kiếm AMR thường gặp.*
 
 ## Điều tìm kiếm gene không cho biết
 
-Sự hiện diện của gene không phản ánh biểu hiện, mất porin, điều hòa bơm thải hay allele mới dưới ngưỡng báo cáo. Nó cũng không cho biết gene nằm trên plasmid hay nhiễm sắc thể, yếu tố quan trọng cho nguy cơ lan truyền, vốn cần phân tích plasmid riêng. Khi có kháng sinh đồ, chúng tôi đối chiếu với kiểu gene và báo điểm không khớp như một phát hiện.
+Sự hiện diện của gene không phản ánh biểu hiện, mất porin, điều hòa bơm thải hay allele mới dưới ngưỡng báo cáo. Nó cũng không cho biết gene nằm trên plasmid hay nhiễm sắc thể, yếu tố quan trọng cho nguy cơ lan truyền, vốn cần phân tích plasmid riêng. Khi có kháng sinh đồ, kết quả được đối chiếu với kiểu gene và điểm không khớp được báo như một phát hiện.
 
 ## Thực hành
 

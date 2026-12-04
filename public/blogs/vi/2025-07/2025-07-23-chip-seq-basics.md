@@ -13,7 +13,11 @@ ChIP-seq lập bản đồ nơi một protein quan tâm — một transcription 
 
 ## Từ fragment đến peak
 
-Lõi thí nghiệm là bước làm giàu có chọn lọc: chromatin bị cắt nhỏ bằng sonication hoặc tiêu hóa bằng enzyme, kháng thể bắt giữ các fragment mang protein đích, và thư viện giải trình tự được dựng từ tập con đó. Sau alignment, genome hiện một mô hình đặc trưng — read dồn ở các vị trí được làm giàu và trải mờ về hai bên.
+Lõi thí nghiệm là bước làm giàu có chọn lọc: chromatin bị cắt nhỏ bằng sonication hoặc tiêu hóa bằng enzyme, kháng thể bắt giữ các fragment mang protein đích, và thư viện giải trình tự được dựng từ tập con đó (Ma và Zhang, 2020). Sau alignment, genome hiện một mô hình đặc trưng — read dồn ở các vị trí được làm giàu và trải mờ về hai bên.
+
+![Quy trình ChIP-seq: nhân tế bào, liên kết chéo, sonication, immunoprecipitation với kháng thể trên bead, tinh sạch DNA, chuẩn bị thư viện, giải trình tự](./imgs/chip-seq-workflow.png)
+
+*Hình — Quy trình ChIP-seq. Tế bào được cố định để protein đích liên kết chéo với DNA mà nó tiếp xúc, chromatin được cắt nhỏ bằng sonication, kháng thể nhắm protein đích bắt các fragment gắn protein trên bead, DNA được tinh sạch và thư viện giải trình tự được chuẩn bị, rồi thư viện được giải trình tự. Các read thu về sau đó được map và đếm trên genome. Cắt lấy panel a của Hình 1 trong Ma và Zhang (2020), *Molecular Biomedicine* 1:9, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [doi:10.1186/s43556-020-00009-w](https://doi.org/10.1186/s43556-020-00009-w); phần còn lại giữ nguyên.*
 
 Các công cụ gọi peak hình thức hóa phép so sánh với nền. MACS đưa vào một nền cục bộ động ước lượng từ các cửa sổ quanh vị trí ứng viên, một mô hình dịch chuyển đặt vị trí liên kết ở điểm giữa các đỉnh read trên hai sợi cho peak hẹp của transcription factor, và cách xử lý tương tự cho phổ histone rộng hơn. Mô hình của công cụ phải khớp với loại mark: peak hẹp của TF và các miền rộng như H3K36me3 là hai bài toán khác nhau, và một công cụ tinh chỉnh cho loại này sẽ gọi thiếu hoặc thừa loại kia.
 
@@ -56,3 +60,4 @@ Một quy tắc đọc thực dụng rút ra từ tất cả những điều tr�
 - Landt và cộng sự (2012), *Genome Research* — [doi:10.1101/gr.136184.111](https://doi.org/10.1101/gr.136184.111)
 - Li và cộng sự (2011), *The Annals of Applied Statistics* — [doi:10.1214/11-aoas466](https://doi.org/10.1214/11-aoas466)
 - Amemiya và cộng sự (2019), *Scientific Reports* — [doi:10.1038/s41598-019-45839-z](https://doi.org/10.1038/s41598-019-45839-z)
+- Ma và Zhang (2020), *Molecular Biomedicine* — [doi:10.1186/s43556-020-00009-w](https://doi.org/10.1186/s43556-020-00009-w)
