@@ -31,6 +31,10 @@ Ba quan sát nên được tách riêng:
 2. **Độ phủ tương quan với GC.** Chia reference thành các cửa sổ rồi vẽ độ sâu trung bình theo GC thường cho một đường cong thay vì một đường phẳng. Hình dạng đường cong hữu ích hơn một hệ số tương quan đơn lẻ.
 3. **Mất phủ cục bộ.** Các exon giàu GC hoặc vùng gian gen nghèo GC có thể được phủ thấp hơn nhiều so với trung bình hệ gen trong khi trung bình tổng thể vẫn ổn. Đây là một lý do nên báo breadth của độ phủ cùng với độ sâu trung bình.
 
+![Độ phủ vùng theo hàm lượng GC trong ba panel, với độ dốc âm, phẳng và dương](./imgs/gc-coverage-vs-gc-content.jpg)
+
+*Hình 1 — Độ phủ được vẽ theo hàm lượng GC trong ba panel. Mỗi điểm là một cửa sổ hệ gen và đường thẳng là quan hệ được khớp giữa độ phủ vùng (chuẩn hoá theo trung bình) và hàm lượng GC của cửa sổ; phần chú giải ghi độ dốc −3,82; 0,04 và 3,71. Ở panel đầu, độ phủ giảm khi GC tăng; panel thứ hai gần như phẳng; panel thứ ba tăng theo GC, nên hướng và độ mạnh của thiên lệch là thuộc tính của thư viện và quy trình. Vì thế nên so đường cong giữa các mẫu trong cùng lượt chạy hơn là hiệu chỉnh dựa trên giả định rằng giàu GC luôn khuếch đại kém hơn. Từ [File:GC plot slope.jpg](https://commons.wikimedia.org/wiki/File:GC_plot_slope.jpg), Mindaugas, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
+
 Duplicate có thể xuất hiện cùng thiên lệch GC — các đoạn khuếch đại kém có thể bị khuếch đại bù — nhưng cái này không chứng minh cái kia.
 
 ## Kiểm tra gì trước khi hiệu chỉnh

@@ -24,6 +24,10 @@ The logarithm exists because error probabilities span several orders of magnitud
 
 The table is a definition, not a promise. A Q30 base is not guaranteed to be correct; it is a base the caller considers 99.9% likely to be correct under its model.
 
+![Phred quality scores in a sequence trace: high-scoring and low-scoring bases, and a base with no score](./imgs/phred-quality-scale.jpg)
+
+*Figure 1 — Phred scores on a real trace: a high-scoring base, a low-scoring base, and a base with no score (N), with the Q20 line marked. The score is the basecaller's estimate, not an independent check. From the Phred authors, Wikimedia Commons, public domain.*
+
 ## Per-base, per-read, and the difference that matters
 
 FastQC and similar tools report a mean quality per position and a distribution per read. A read with a good mean can still contain a low-quality stretch, and a read with a low mean can be mostly sound. For trimming decisions, the per-base profile is usually more useful than the single mean, because it shows where quality falls.

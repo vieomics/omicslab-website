@@ -20,6 +20,10 @@ Một thư viện giải trình tự không chỉ gồm đoạn chèn sinh học
 - một **index** tuỳ chọn để phân mẫu;
 - **đoạn chèn**, phần có nguồn gốc từ mẫu.
 
+![Phân tử thư viện Illumina với adapter, vị trí gắn mồi, index và trình tự đầu cuối ở mỗi đầu](./imgs/illumina-library-adapter-structure.jpg)
+
+*Hình 1 — Vị trí của adapter trong một phân tử thư viện. DNA sợi đôi (xanh dương) được transposome (tím sẫm) cắt nhỏ, rồi adapter (hồng/xanh lá), vị trí gắn mồi (tím/vàng), index (đỏ sẫm/tím nhạt) và trình tự đầu cuối (xanh lơ/ô-liu) được gắn vào cả hai đầu. Thiết bị vì thế đọc cả adapter và index bên cạnh đoạn chèn, nên hai đầu read có thể chứa trình tự không có trong reference. Sơ đồ minh hoạ quy trình dựa trên tagmentation; thư viện nối adapter gắn cùng các thành phần chức năng theo thứ tự khác. Từ [File:DNA prep for illumina sequencing.jpg](https://commons.wikimedia.org/wiki/File:DNA_prep_for_illumina_sequencing.jpg), DMLapato, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
+
 Với paired-end, read 1 bắt đầu từ một đầu đoạn chèn và read 2 từ đầu kia. Chiều dài read do lượt chạy chọn, còn chiều dài đoạn chèn là thuộc tính của thư viện. Khi đoạn chèn ([kích thước đoạn chèn nghĩa là gì](/blogs/insert-size)) ngắn hơn read, polymerase không còn gì để sao chép và đọc tiếp vào adapter.
 
 ## Vì sao xảy ra

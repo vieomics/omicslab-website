@@ -31,6 +31,10 @@ Three observations are worth separating:
 2. **Coverage that correlates with GC.** Binning the reference into windows and plotting mean depth against window GC often shows a curve rather than a flat line. The shape of that curve is more informative than a single correlation coefficient.
 3. **Local dropouts.** High-GC exons or GC-poor intergenic regions may be covered far below the genome average while the overall mean looks acceptable. This is one reason breadth of coverage is reported alongside mean depth.
 
+![Regional coverage against GC content in three panels, showing negative, flat and positive slopes](./imgs/gc-coverage-vs-gc-content.jpg)
+
+*Figure 1 — Coverage plotted against GC content in three panels. Each point is a genomic window and the line is the fitted relationship between regional coverage (normalised to the mean) and the GC content of the window; the legends give slopes of −3.82, 0.04 and 3.71. In the first panel coverage falls as GC rises, the second is almost flat, and the third rises with GC, so the direction and strength of the bias are properties of the library and its protocol. That is why a curve is best compared across samples from the same run rather than corrected on the assumption that GC-rich always amplifies worse. From [File:GC plot slope.jpg](https://commons.wikimedia.org/wiki/File:GC_plot_slope.jpg), Mindaugas, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
+
 Duplication can co-occur with GC bias — inefficient fragments may be over-amplified to compensate — but one does not prove the other.
 
 ## What to check before correcting

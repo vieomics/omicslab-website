@@ -15,6 +15,10 @@ Insert size is the length of the DNA fragment between the two adapter ends, not 
 
 A paired-end read comes from one fragment: read 1 from one end, read 2 from the other. If each read is 150 bp and the fragment is 400 bp, the two reads cover 300 bp and leave a 100 bp gap in the middle. The insert size is 400 bp — the outer distance — while the template length recorded in the SAM `TLEN` field is usually the same value with a sign that indicates which read is leftmost.
 
+![Paired-end reads mapped to a reference, with the unsequenced middle of each fragment marked](./imgs/paired-end-insert-span.png)
+
+*Figure 1 — Paired-end reads on a reference. Each fragment contributes a read from each end (red blocks, 35 bp in this example) separated by the unsequenced middle of the fragment (330–430 bp in the lower example). Insert size is the outer distance between the two read ends, not the length of either read; the gap in the middle is the part that a longer read or a shorter insert would close. From [File:Mapping Reads.png](https://commons.wikimedia.org/wiki/File:Mapping_Reads.png), Suspencewl, Wikimedia Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).*
+
 Insert size is therefore a property of the library preparation, not of the sequencing run. Fragmentation, size selection and the input material set it; the read length is chosen later. A library can have a narrow distribution around 350 bp or a broad one from 200 to 800 bp, and both can be valid for different applications.
 
 ## How it is estimated
@@ -39,6 +43,10 @@ A few patterns are worth recognising:
 - a shoulder at short inserts: some fragments are shorter than expected, and adapter trimming will be more active;
 - a broad or bimodal distribution: size selection was weak, or two libraries were mixed;
 - a peak far from the protocol's target: the fragmentation or selection step differed from what the methods say.
+
+![Insert-size distribution measured from alignments, with a peak near 175 bp and a tail towards longer fragments](./imgs/insert-size-distribution.jpg)
+
+*Figure 2 — An insert-size distribution measured from alignments. The grey curve is the distribution of insert lengths obtained by aligning the original reads to the reference, and the red line the lengths of composite reads retained after overlapping pairs were merged. The peak near 175 bp and the long right tail are properties of this library; a shoulder at short inserts, as in the previous list, would be the part of the distribution where adapter read-through becomes common. From Fig. 4 of Rodrigue et al. (2010), [PLOS ONE 5(8):e11840](https://doi.org/10.1371/journal.pone.0011840), CC BY 3.0; image file from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unlocking-Short-Read-Sequencing-for-Metagenomics-pone.0011840.g004.jpg).*
 
 None of these is automatically a failure. The question is whether the distribution matches the protocol and whether the downstream step — mapping, assembly or SV calling — depends on the property that changed.
 

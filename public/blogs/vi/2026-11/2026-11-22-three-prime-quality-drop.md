@@ -17,6 +17,10 @@ Giải trình tự Illumina dùng terminator thuận nghịch: mỗi chu kỳ m�
 
 Khi số chu kỳ tăng, tỉ lệ cluster đúng pha giảm và tỉ lệ tín hiệu trên nhiễu giảm. Bộ gọi base nhận ra điều này và hạ độ tin cậy, biểu hiện thành độ dốc đi xuống trên đồ thị chất lượng theo base.
 
+![Chất lượng theo base của một read Illumina 75 bp, cao nhất ở đầu và giảm về đầu 3'](./imgs/fastqc-per-base-quality.jpg)
+
+*Hình 1 — Hồ sơ chất lượng theo base của một lượt chạy đọc ngắn 75 bp: điểm Phred trung bình tại mỗi chu kỳ (đường xanh dương), trung vị và tứ phân vị (hộp vàng) cùng khoảng 10–90 phân vị (râu), đặt trên các dải chất lượng của thiết bị. Chất lượng cao nhất ở những chu kỳ đầu và giảm về đầu 3′, đúng hình dạng kỳ vọng từ phasing, suy giảm tín hiệu và giảm độ phân giải cluster; độ phân tán rộng dần cho thấy một số read mất chất lượng nhanh hơn nhiều so với phần còn lại. Từ [File:FastQC graph.jpg](https://commons.wikimedia.org/wiki/File:FastQC_graph.jpg), Mindaugas, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
+
 ## Độ dốc gồm những gì
 
 Một số hiệu ứng cộng vào cùng một đường cong:

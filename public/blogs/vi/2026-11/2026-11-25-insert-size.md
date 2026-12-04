@@ -15,6 +15,10 @@ Kích thước đoạn chèn là chiều dài đoạn DNA giữa hai đầu adap
 
 Một read paired-end đến từ một đoạn DNA: read 1 từ một đầu, read 2 từ đầu kia. Nếu mỗi read dài 150 bp và đoạn dài 400 bp, hai read phủ 300 bp và để lại khoảng trống 100 bp ở giữa. Kích thước đoạn chèn là 400 bp — khoảng cách hai đầu ngoài — trong khi trường `TLEN` trong SAM thường ghi cùng giá trị với dấu cho biết read nào ở bên trái.
 
+![Read paired-end được mapping lên reference, với phần giữa đoạn chèn chưa được đọc](./imgs/paired-end-insert-span.png)
+
+*Hình 1 — Read paired-end trên một reference. Mỗi đoạn đóng góp một read từ mỗi đầu (khối đỏ, 35 bp trong ví dụ này), cách nhau bởi phần giữa đoạn chèn chưa được đọc (330–430 bp ở ví dụ phía dưới). Kích thước đoạn chèn là khoảng cách giữa hai đầu ngoài của hai read, không phải chiều dài của read nào; khoảng trống ở giữa là phần mà read dài hơn hoặc đoạn chèn ngắn hơn sẽ lấp kín. Từ [File:Mapping Reads.png](https://commons.wikimedia.org/wiki/File:Mapping_Reads.png), Suspencewl, Wikimedia Commons, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).*
+
 Kích thước đoạn chèn vì thế là thuộc tính của quy trình chuẩn bị thư viện, không phải của lượt chạy giải trình tự. Bước cắt đoạn, chọn kích thước và vật liệu đầu vào quyết định nó; chiều dài read được chọn sau. Một thư viện có thể có phân bố hẹp quanh 350 bp hoặc rộng từ 200 đến 800 bp, và cả hai đều có thể phù hợp với các ứng dụng khác nhau.
 
 ## Cách ước lượng
@@ -39,6 +43,10 @@ Vài kiểu hình đáng nhận ra:
 - vai ở phía đoạn ngắn: một số đoạn ngắn hơn kỳ vọng, và bước cắt adapter sẽ hoạt động nhiều hơn;
 - phân bố rộng hoặc hai đỉnh: chọn kích thước yếu, hoặc hai thư viện bị trộn;
 - đỉnh cách xa mục tiêu của quy trình: bước cắt đoạn hoặc chọn kích thước khác với mô tả trong phương pháp.
+
+![Phân bố kích thước đoạn chèn đo từ alignment, đỉnh gần 175 bp và đuôi về phía đoạn dài](./imgs/insert-size-distribution.jpg)
+
+*Hình 2 — Phân bố kích thước đoạn chèn đo từ alignment. Đường xám là phân bố chiều dài đoạn chèn thu được khi mapping các read gốc lên reference, đường đỏ là chiều dài các read composite được giữ lại sau khi gộp các cặp chồng lấn. Đỉnh gần 175 bp và đuôi dài về bên phải là thuộc tính của thư viện này; một vai ở phía đoạn ngắn, như trong danh sách trên, sẽ là phần phân bố nơi adapter read-through trở nên phổ biến. Từ Hình 4 của Rodrigue et al. (2010), [PLOS ONE 5(8):e11840](https://doi.org/10.1371/journal.pone.0011840), CC BY 3.0; tệp ảnh từ [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Unlocking-Short-Read-Sequencing-for-Metagenomics-pone.0011840.g004.jpg).*
 
 Không kiểu nào tự động là thất bại. Câu hỏi là phân bố có khớp với quy trình không, và bước hạ nguồn — mapping, lắp ráp hay gọi SV — có phụ thuộc vào thuộc tính đã thay đổi không.
 

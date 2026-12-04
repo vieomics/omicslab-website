@@ -24,6 +24,10 @@ Logarit xuất hiện vì xác suất lỗi trải trên nhiều bậc độ l�
 
 Bảng này là định nghĩa, không phải lời hứa. Một base Q30 không được bảo đảm là đúng; đó là base mà bộ gọi cho rằng có 99,9% khả năng đúng theo mô hình của nó.
 
+![Điểm Phred trên một trace thật: base điểm cao, base điểm thấp và base không có điểm](./imgs/phred-quality-scale.jpg)
+
+*Hình 1 — Điểm Phred trên một trace thật: một base điểm cao, một base điểm thấp và một base không có điểm (N), với đường Q20 được đánh dấu. Điểm là ước lượng của bộ gọi base, không phải kiểm tra độc lập. Từ nhóm tác giả Phred, Wikimedia Commons, phạm vi công cộng.*
+
 ## Theo base, theo read, và khác biệt quan trọng
 
 FastQC và các công cụ tương tự báo chất lượng trung bình theo vị trí và phân bố theo read. Một read có trung bình tốt vẫn có thể chứa một đoạn chất lượng thấp, và một read có trung bình thấp có thể phần lớn vẫn ổn. Với quyết định cắt tỉa, profile theo base thường hữu ích hơn một con số trung bình, vì nó cho thấy chất lượng giảm ở đâu.

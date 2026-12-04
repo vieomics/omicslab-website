@@ -20,6 +20,10 @@ A sequencing library is not just the biological insert. Each fragment carries:
 - an optional **index** read for demultiplexing;
 - the **insert**, which is the part derived from the sample.
 
+![Illumina library molecule showing adapters, primer binding sites, index reads and terminal sequences at each end](./imgs/illumina-library-adapter-structure.jpg)
+
+*Figure 1 — Where the adapter sits in a library molecule. Double-stranded DNA (blue) is fragmented by transposomes (dark purple), and adapters (pink/green), primer-binding sites (purple/yellow), index reads (dark red/light purple) and terminal sequences (cyan/olive) are added at both ends. The sequencer therefore reads adapter and index in addition to the insert, which is why the ends of a read can contain sequence that is not in the reference. The diagram shows a tagmentation-based protocol; ligation-based libraries attach the same functional elements in a different order. From [File:DNA prep for illumina sequencing.jpg](https://commons.wikimedia.org/wiki/File:DNA_prep_for_illumina_sequencing.jpg), DMLapato, Wikimedia Commons, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
+
 For a paired-end run, read 1 starts from one end of the insert and read 2 from the other. The read length is chosen by the run, while the insert length is a property of the library. When the insert is shorter than the read ([what insert size means](/en/blogs/insert-size)), the polymerase has nothing left to copy and continues into the adapter.
 
 ## Why it happens

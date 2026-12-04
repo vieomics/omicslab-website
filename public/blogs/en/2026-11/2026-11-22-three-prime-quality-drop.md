@@ -17,6 +17,10 @@ Illumina sequencing uses reversible terminators: in each cycle one fluorescently
 
 As cycles increase, the in-phase fraction decays and the signal-to-noise ratio falls. The basecaller notices this and lowers its confidence, which appears as a downward slope in the per-base quality plot.
 
+![Per-base quality across a 75 bp Illumina read, highest at the start and falling towards the 3-prime end](./imgs/fastqc-per-base-quality.jpg)
+
+*Figure 1 — A per-base quality profile from a 75 bp short-read run: mean Phred score at each cycle (blue line), median and quartiles (yellow boxes) and the 10th–90th percentile range (whiskers), placed against the instrument's quality bands. Quality is highest in the first cycles and falls towards the 3′ end, the shape expected from phasing, signal decay and reduced cluster resolution; the widening spread shows that some reads lose quality much faster than others. From [File:FastQC graph.jpg](https://commons.wikimedia.org/wiki/File:FastQC_graph.jpg), Mindaugas, Wikimedia Commons, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
+
 ## What the slope includes
 
 Several effects add to the same curve:
