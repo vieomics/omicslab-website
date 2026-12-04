@@ -41,6 +41,10 @@ Chúng tôi thường làm ngược từ tín hiệu nhỏ nhất mà dự án p
 [nf-core/rnaseq](https://nf-co.re/rnaseq) báo cáo kết quả ánh xạ và đếm feature cho từng mẫu ngay trong lần chạy, nên các số read phục vụ quyết định độ sâu được tạo ra cùng lúc với phân tích thay vì sau đó. Trên Omicslab, quy trình chạy như một tác vụ phân tích (Analysis job), và các chỉ số nằm cùng chỗ với kết quả mà chúng giải thích.
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth). Repo đo độ phủ trên reference 1 kb với độ phủ đã biết — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

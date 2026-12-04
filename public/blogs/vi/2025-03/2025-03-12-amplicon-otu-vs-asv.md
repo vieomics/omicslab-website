@@ -56,6 +56,10 @@ Chúng tôi dùng ASV cho công việc mới, vì bảng tái lập được và
 Bước khử nhiễu và bảng feature được tạo bởi [nf-core/ampliseq](https://nf-co.re/ampliseq), quy trình hỗ trợ DADA2 và hiện thực các bước lọc, khử nhiễu và loại chimera thành những giai đoạn có thể cấu hình. Trên Omicslab, tham số và bảng feature kèm theo được lưu cùng lần chạy, để có thể kiểm tra lại định nghĩa đơn vị phía sau một hình.
 
 :::info
+**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats). Repo báo độ dài amplicon và N50, bước kiểm tra đầu tiên trước khi quyết định OTU/ASV — `pixi install`, sau đó `pixi run all`.
+:::
+
+:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích microbiome trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
 

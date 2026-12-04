@@ -56,6 +56,10 @@ We use ASVs for new work, because the table is reproducible and comparable, and 
 Amplicon denoising and feature tables are produced by [nf-core/ampliseq](https://nf-co.re/ampliseq), which supports DADA2 and implements the filtering, denoising and chimera removal steps as configurable stages. On Omicslab the parameters and the resulting feature table are stored with the run, so the unit definition behind a figure can be checked later.
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [seqkit-16s-stats](https://github.com/vieomics/solutions/tree/main/seqkit-16s-stats). It reports amplicon length and N50, the first check before any OTU/ASV decision — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs microbiome analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 

@@ -41,6 +41,10 @@ We usually work backwards from the smallest signal the project must detect: a va
 [nf-core/rnaseq](https://nf-co.re/rnaseq) reports per-sample alignment and feature counts as part of the run, so the read counts feeding a depth decision are produced alongside the analysis rather than afterwards. On Omicslab the pipeline runs as an Analysis job, and the metrics land in the same place as the results they explain.
 
 :::info
+**Reproduce it.** The runnable example is in the solutions repository: [coverage-mosdepth](https://github.com/vieomics/solutions/tree/main/coverage-mosdepth). It measures depth on a 1 kb reference with known coverage — `pixi install`, then `pixi run all`.
+:::
+
+:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
 
