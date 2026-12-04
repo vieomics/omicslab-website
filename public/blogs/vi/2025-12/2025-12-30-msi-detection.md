@@ -58,7 +58,7 @@ Mở `http://localhost:8000/?locus=chr4:55,598,000-55,598,100`:
 
 Điểm chính là cách xem bằng chứng: độ dài read, độ dài đoạn lặp và phân bố alignment trên đoạn lặp đều nhìn thấy trước khi tin vào bất kỳ caller nào. Cùng trang nhận marker MSI khác qua tham số `locus`.
 
-Ví dụ đầy đủ: [repeat-expansion-igv](https://github.com/vieomics/solutions/tree/main/repeat-expansion-igv).
+Ví dụ đầy đủ: [repeat-expansion-igv](https://github.com/vieomics/solutions/pull/17).
 
 ## Trên nền tảng
 

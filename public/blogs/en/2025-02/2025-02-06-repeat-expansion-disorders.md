@@ -79,7 +79,7 @@ Switch to the BAT-25 mononucleotide repeat with `?locus=chr4:55,598,000-55,598,1
 
 The same page works for DMPK, FMR1, C9orf72 or any other repeat or MSI marker: change the `locus` parameter, or replace the BAM/BAI URLs in `index.html` with the sample you want to inspect. The BAMs stay on the public server; the browser uses HTTP range requests, so no full copy is made.
 
-Full example: [repeat-expansion-igv](https://github.com/vieomics/solutions/tree/main/repeat-expansion-igv).
+Full example: [repeat-expansion-igv](https://github.com/vieomics/solutions/pull/17).
 
 ## References
 
