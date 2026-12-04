@@ -300,12 +300,18 @@
 
 .blog-details ul {
   margin-bottom: 2rem;
-  list-style: disc inside;
+  list-style: disc outside;
+  padding-left: 1.5rem;
 }
 
 .blog-details ol {
   margin-bottom: 2rem;
-  list-style: decimal inside;
+  list-style: decimal outside;
+  padding-left: 1.9rem;
+}
+
+.blog-details li {
+  padding-left: 0.35rem;
 }
 
 .blog-details li + li {
