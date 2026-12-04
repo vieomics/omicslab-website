@@ -45,12 +45,47 @@ When the question is low-frequency variant detection or molecule counting, coord
 `nf-core/sarek` marks duplicates with GATK MarkDuplicates during preprocessing and reports the resulting metrics in the MultiQC summary; the step can also be used as an entry point with `--step markduplicates`. The pipeline, its parameters and its containers are described at [nf-co.re/sarek](https://nf-co.re/sarek). On Omicslab it runs as an Analysis job, so the duplicate metrics are available in the run report before variant calling proceeds.
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [duplication-markdup](https://github.com/vieomics/solutions/tree/main/duplication-markdup). It writes 100 read pairs plus 100 exact copies and marks duplicates with samtools — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.
 :::
+
+## Reproduce it
+
+The generator writes 100 read pairs and then 100 exact copies of them, so the duplicate rate is known before marking: 50%. The example shows the part that usually goes wrong — marking needs mate information, which means name-sorting and `fixmate -m` before coordinate sorting.
+
+![Workflow: pairs plus copies, fixmate and markdup, flagstat counts](./imgs/duplication-workflow.svg)
+
+*Figure — Exact copies make the expected rate checkable; the pipeline is what the example is teaching.*
+
+Test data:
+
+```text
+orig_0  99   ref  100  60  100M  =  300   300  GGATGAAGGCTTCCGATCCGTCGTCGCGTCGTAGTTAAAAGCTT
+orig_0  147  ref  300  60  100M  =  100  -300  GGATGAAGGCTTCCGATCCGTCGTCGCGTCGTAGTTAAAAGC
+```
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+samtools sort -n -o namesort.bam data/reads.sam
+samtools fixmate -m namesort.bam fixmate.bam
+samtools sort -o possort.bam fixmate.bam
+samtools markdup possort.bam markdup.bam
+samtools flagstat markdup.bam
+```
+
+Expected:
+
+```text
+200 + 0 duplicates
+400 + 0 in total (QC-passed reads + QC-failed reads)
+```
+
+Marking is not removal. `samtools view -F 1024` drops the flagged reads, and that is a separate decision: duplicates are informative for coverage and for library quality.
+
+Full example: [duplication-markdup](https://github.com/vieomics/solutions/tree/main/duplication-markdup).
 
 ## References
 

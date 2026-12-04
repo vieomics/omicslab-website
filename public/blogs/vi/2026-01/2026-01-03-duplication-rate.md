@@ -45,12 +45,47 @@ Khi câu hỏi là phát hiện biến thể tần suất thấp hay đếm phâ
 `nf-core/sarek` đánh dấu duplicate bằng GATK MarkDuplicates trong bước tiền xử lý và đưa các chỉ số kết quả vào tóm tắt MultiQC; bước này cũng có thể dùng làm điểm vào quy trình với `--step markduplicates`. Pipeline, tham số và container được mô tả tại [nf-co.re/sarek](https://nf-co.re/sarek). Trên Omicslab, pipeline chạy như một tác vụ phân tích (Analysis job), nên các chỉ số duplicate có sẵn trong báo cáo chạy trước khi bước gọi biến thể diễn ra.
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [duplication-markdup](https://github.com/vieomics/solutions/tree/main/duplication-markdup). Repo tạo 100 cặp read và 100 bản sao y hệt, rồi đánh dấu duplicate bằng samtools — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
 :::
+
+## Tái lập
+
+Generator ghi 100 cặp read rồi 100 bản sao y hệt, nên tỉ lệ duplicate biết trước khi đánh dấu: 50%. Ví dụ cho thấy chỗ thường sai — đánh dấu cần thông tin mate, nghĩa là phải sort theo tên và chạy `fixmate -m` trước khi sort theo toạ độ.
+
+![Quy trình: cặp read và bản sao, fixmate và markdup, flagstat đếm](./imgs/duplication-workflow.svg)
+
+*Hình — Bản sao y hệt làm tỉ lệ dự kiến kiểm tra được; pipeline mới là điều ví dụ muốn dạy.*
+
+Dữ liệu thử:
+
+```text
+orig_0  99   ref  100  60  100M  =  300   300  GGATGAAGGCTTCCGATCCGTCGTCGCGTCGTAGTTAAAAGCTT
+orig_0  147  ref  300  60  100M  =  100  -300  GGATGAAGGCTTCCGATCCGTCGTCGCGTCGTAGTTAAAAGC
+```
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+samtools sort -n -o namesort.bam data/reads.sam
+samtools fixmate -m namesort.bam fixmate.bam
+samtools sort -o possort.bam fixmate.bam
+samtools markdup possort.bam markdup.bam
+samtools flagstat markdup.bam
+```
+
+Dự kiến:
+
+```text
+200 + 0 duplicates
+400 + 0 in total (QC-passed reads + QC-failed reads)
+```
+
+Đánh dấu không phải loại bỏ. `samtools view -F 1024` mới là bước bỏ các read đã gắn cờ, và đó là quyết định riêng: duplicate vẫn có thông tin về độ phủ và chất lượng thư viện.
+
+Ví dụ đầy đủ: [duplication-markdup](https://github.com/vieomics/solutions/tree/main/duplication-markdup).
 
 ## Tài liệu tham khảo
 

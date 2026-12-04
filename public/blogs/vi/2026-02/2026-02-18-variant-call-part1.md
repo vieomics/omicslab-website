@@ -675,10 +675,6 @@ zcat results/var/sample1/sample1_raw_variants.vcf.gz
 ## 5. Tóm tắt
 
 :::info
-**Tái lập.** Ví dụ chạy được nằm trong kho solutions: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools). Repo tạo reference 2 kb và read 30x với một SNP đã cài sẵn, rồi gọi biến thể bằng bcftools — `pixi install`, sau đó `pixi run all`.
-:::
-
-:::info
 Workflow bash với Pixi cung cấp môi trường tái lập được, nhưng vẫn có những hạn chế:
 
 - Thực thi tuần tự, không xử lý song song nhiều mẫu.
@@ -687,6 +683,45 @@ Workflow bash với Pixi cung cấp môi trường tái lập được, nhưng v
 
 Các framework quản lý workflow hiện đại như WDL, Snakemake, Galaxy và Nextflow giải quyết những hạn chế này. Trong bài tiếp theo, chúng tôi chuyển workflow bash này thành pipeline Nextflow để cải thiện tự động hóa và khả năng mở rộng.
 :::
+
+## Tái lập
+
+Ví dụ cài một SNP tại vị trí 1000 trên reference 2 kb và đưa nó vào mọi read phủ vị trí đó, khoảng 30x. Vì vậy phép gọi là kiểm tra câu lệnh và định dạng đầu ra, không phải kiểm tra độ nhạy của bộ gọi.
+
+![Quy trình: reference và read, mpileup và call, một bản ghi VCF](./imgs/variant-workflow.svg)
+
+*Hình — Một biến thể, độ phủ đầy đủ, không có vùng lặp: trường hợp đơn giản nhất vẫn dùng đúng mpileup và call.*
+
+Dữ liệu thử:
+
+```text
+>ref
+CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGA
+
+read_0  0  ref  1  60  100M  *  0  0  CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGAT
+```
+
+Chạy:
+
+```bash
+pixi install
+pixi run all
+# tương đương:
+samtools view -b data/reads.sam | samtools sort -o results/reads.bam
+samtools index results/reads.bam
+bcftools mpileup -f data/ref.fa results/reads.bam -Ou | bcftools call -mv -Ov -o results/calls.vcf
+bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t%QUAL\n' results/calls.vcf
+```
+
+Dự kiến:
+
+```text
+ref  1000  C  A  182.416
+```
+
+Một phép gọi germline thật cần read group, đánh dấu duplicate, BQSR và mô hình genotype; không bước nào đổi hình dạng hai câu lệnh. Điều đổi là mức độ tin vào QUAL.
+
+Ví dụ đầy đủ: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools).
 
 ## Tài liệu tham khảo
 

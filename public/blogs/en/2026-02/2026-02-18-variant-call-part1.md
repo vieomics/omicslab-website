@@ -675,10 +675,6 @@ zcat results/var/sample1/sample1_raw_variants.vcf.gz
 ## 5. Recap
 
 :::info
-**Reproduce it.** The runnable example is in the solutions repository: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools). It writes a 2 kb reference and 30x reads with one planted SNP, then calls it with bcftools — `pixi install`, then `pixi run all`.
-:::
-
-:::info
 Bash workflows with Pixi provide reproducible environments, but they have limitations:
 
 - Sequential execution, with no parallel sample processing.
@@ -687,6 +683,45 @@ Bash workflows with Pixi provide reproducible environments, but they have limita
 
 Modern workflow management frameworks such as WDL, Snakemake, Galaxy and Nextflow address these limitations. In the next post we convert this bash workflow into a Nextflow pipeline for improved automation and scalability.
 :::
+
+## Reproduce it
+
+The example plants a single SNP at position 1000 of a 2 kb reference and puts it in every read that covers the site, at roughly 30x. The call is therefore a check of the commands and the output format, not a test of a caller's sensitivity.
+
+![Workflow: reference and reads, mpileup and call, one VCF record](./imgs/variant-workflow.svg)
+
+*Figure — One variant, full coverage, no repeats: the simplest case that still exercises mpileup and call.*
+
+Test data:
+
+```text
+>ref
+CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGA
+
+read_0  0  ref  1  60  100M  *  0  0  CCGTAATGCCTTTCCCTAACAGAGTTTTTCGAACTCGTGTTGTCGAGCGACGGAATTAGAT
+```
+
+Run it:
+
+```bash
+pixi install
+pixi run all
+# equivalent to:
+samtools view -b data/reads.sam | samtools sort -o results/reads.bam
+samtools index results/reads.bam
+bcftools mpileup -f data/ref.fa results/reads.bam -Ou | bcftools call -mv -Ov -o results/calls.vcf
+bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\t%QUAL\n' results/calls.vcf
+```
+
+Expected:
+
+```text
+ref  1000  C  A  182.416
+```
+
+A real germline call adds read groups, duplicate marking, BQSR and a genotyping model; none of that changes the shape of the two commands. What changes is how much you trust the QUAL.
+
+Full example: [variant-calling-bcftools](https://github.com/vieomics/solutions/tree/main/variant-calling-bcftools).
 
 ## References
 

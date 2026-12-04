@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="A planted SNP is recovered by bcftools">
+  <rect width="1200" height="320" fill="#fafafa"/>
+  <g font-family="Inter, Arial, sans-serif" font-size="16" fill="#111111">
+<rect x="40" y="110" width="300" height="120" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="60" y="146">reference + 30x reads</text>
+<text x="60" y="176" font-size="13" fill="#6c6c6c">one SNP at position 1000</text>
+<text x="60" y="80" font-size="12" letter-spacing="3" fill="#6c6c6c">INPUT</text>
+<line x1="340" y1="170" x2="420" y2="170" stroke="#111" stroke-width="3"/><polygon points="420,161 438,170 420,179" fill="#111"/>
+<rect x="420" y="110" width="300" height="120" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="440" y="146">mpileup | call</text>
+<text x="440" y="176" font-size="13" fill="#6c6c6c">pileup, then genotype</text>
+<text x="440" y="80" font-size="12" letter-spacing="3" fill="#6c6c6c">PROCESS</text>
+<line x1="720" y1="170" x2="800" y2="170" stroke="#111" stroke-width="3"/><polygon points="800,161 818,170 800,179" fill="#111"/>
+<rect x="800" y="110" width="300" height="120" fill="#fff" stroke="#111" stroke-width="2"/>
+<text x="820" y="146">calls.tsv</text>
+<text x="820" y="176" font-size="13" fill="#6c6c6c">ref 1000 C A 182.416</text>
+<text x="820" y="80" font-size="12" letter-spacing="3" fill="#6c6c6c">OUTPUT</text>
+    <text x="40" y="290" font-size="14" fill="#6c6c6c">The variant is in every read covering the site, so the call is a check of the pipeline, not of the caller's sensitivity.</text>
+  </g>
+</svg>
