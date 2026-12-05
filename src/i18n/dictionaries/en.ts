@@ -161,6 +161,8 @@ export const en = {
     taxId: "0319713358",
     phoneLabel: "Phone",
     phone: "(+84) 364002059",
+    zalo: "0364 002 059",
+    zaloHref: "https://zalo.me/0364002059",
   },
   nav: {
     home: "Home",
@@ -228,6 +230,8 @@ export const en = {
     noDate: "No date",
     anonymous: "Anonymous",
     scrollToTop: "scroll to top",
+    zaloLabel: "Chat Zalo",
+    zaloAria: "Chat with Omicslab on Zalo",
     viewOnGitHub: "View on GitHub",
     contactUs: "Contact us",
     readInOtherLanguage: "Read in Vietnamese",
