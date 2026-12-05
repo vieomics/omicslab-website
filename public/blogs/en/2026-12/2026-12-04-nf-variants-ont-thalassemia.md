@@ -2,7 +2,7 @@
 slug: nf-variants
 title: "nf-variants: amplicon long-read variant calling for thalassemia screening"
 description: "A targeted amplicon workflow that turns ONT long reads into small-variant and copy-number calls, ACMG/AMP annotation and a carrier report — and why a whole-gene design matters in thalassemia screening."
-tags: [product, clinical-genomics]
+tags: [variant, product, clinical-genomics]
 authors: [vieomics]
 image: ./imgs/nf-variants-hbb-panel-gap.png
 updated: 2026-12-05

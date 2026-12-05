@@ -639,10 +639,11 @@ export const vi: Dictionary = {
       intro:
         "Phân tích biến thể là một chuỗi quyết định: align, gọi biến thể, lọc, chú giải và QC. Với WGS và WES, kết quả phụ thuộc vào độ phủ, thiết kế mẫu (germline, tumour-normal, tumour-only) và cách xử lý vùng lặp. Ở quy mô cohort, gVCF và joint calling giữ cách biểu diễn nhất quán giữa các mẫu. Omicslab giữ read, tham chiếu, VCF/gVCF và manifest của từng lượt chạy trong cùng một dự án.",
       blog: {
-        title: "Phân tích mẫu từ dữ liệu thực tế",
+        title: "Phân tích và quy trình sản phẩm",
         subtitle:
-          "Các ví dụ trên dữ liệu công khai và dữ liệu benchmark, kèm hướng dẫn cho từng phân tích.",
+          "Các ví dụ trên dữ liệu công khai và benchmark, cùng quy trình sản phẩm panel mục tiêu, kèm hướng dẫn cho từng phân tích.",
         slugs: [
+          "nf-variants",
           "short-read-germline-variant-calling-pipeline",
           "short-read-somatic-variant-calling-pipeline",
           "gvcf-population-scale-genotyping",

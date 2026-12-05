@@ -2,7 +2,7 @@
 slug: nf-variants
 title: "nf-variants: gọi biến thể amplicon long read cho sàng lọc thalassemia"
 description: "Quy trình amplicon mục tiêu biến read dài ONT thành lệnh gọi biến thể nhỏ và số bản sao, chú giải ACMG/AMP và báo cáo người mang gen — và vì sao thiết kế toàn gen lại quan trọng trong sàng lọc thalassemia."
-tags: [product, clinical-genomics]
+tags: [variant, product, clinical-genomics]
 authors: [vieomics]
 image: ./imgs/nf-variants-hbb-panel-gap.png
 updated: 2026-12-05

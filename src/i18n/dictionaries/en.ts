@@ -637,10 +637,11 @@ export const en = {
       intro:
         "Variant analysis is a chain of decisions: alignment, calling, filtering, annotation and QC. For WGS and WES, the result depends on coverage, the sample design (germline, tumour-normal, tumour-only) and how repeats and low-complexity regions are handled. At cohort scale, gVCFs and joint calling keep the representation consistent across samples. Omicslab keeps reads, references, VCF/gVCF files and the manifest of each run in the same project.",
       blog: {
-        title: "Sample analyses from real data",
+        title: "Analyses and product workflows",
         subtitle:
-          "Worked examples on public and benchmark data, with the guide for each analysis.",
+          "Worked examples on public and benchmark data, plus the targeted-panel product workflow, with the guide for each analysis.",
         slugs: [
+          "nf-variants",
           "short-read-germline-variant-calling-pipeline",
           "short-read-somatic-variant-calling-pipeline",
           "gvcf-population-scale-genotyping",
