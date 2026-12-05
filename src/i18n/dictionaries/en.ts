@@ -680,6 +680,58 @@ export const en = {
         },
         { text: "." },
       ] as TextSegment[],
+      deployments: {
+        eyebrow: "Deployment models",
+        title: "Public platform or OMX-1 in your lab",
+        intro:
+          "Both run the same analysis stack. The choice is about the data boundary, operation and support, not a different pipeline.",
+        items: [
+          {
+            name: "Public platform",
+            label: "Managed cloud",
+            description:
+              "Self-service access to the Omicslab Platform on infrastructure we manage.",
+            points: [
+              "For non-human data, simulated or benchmark data, and lawfully published or properly de-identified public data.",
+              "Omicslab manages the platform, updates and compute.",
+              "Web access with subscription or usage billing.",
+            ],
+            ctaLabel: "Open the platform",
+            ctaHref: "https://platform.omicslab.io",
+            secondaryLabel: "",
+            secondaryHref: "",
+          },
+          {
+            name: "OMX-1",
+            label: "Local / in-house",
+            description:
+              "The platform installed on a server in the lab, connected to the sequencer and the lab NAS.",
+            points: [
+              "For non-public human genomic and health data under a separate agreement.",
+              "The customer deploys and operates the stack; Vieomics provides software, updates and support.",
+              "No customer data is automatically transmitted to Vieomics; data residency follows the lab infrastructure.",
+            ],
+            ctaLabel: "Discuss OMX-1",
+            ctaHref: "/contact",
+            secondaryLabel: "Read the OMX-1 post",
+            secondaryHref: "/blogs/omx-1-local-deployment",
+          },
+        ],
+        note: [
+          {
+            text: "The public platform is intended only for non-human data, simulated or benchmark data, and lawfully published or properly de-identified public data. Non-public sensitive personal data is handled only through a separate, contracted local deployment. See the ",
+          },
+          { link: { href: "/privacy", text: "Privacy Policy" } },
+          { text: " and " },
+          {
+            link: {
+              href: "/policies/service-provision",
+              text: "Service Provision Policy",
+            },
+          },
+          { text: "." },
+        ] as TextSegment[],
+      },
       promo: {
         eyebrow: "Redeem · Promo code",
         title: "Lite plan — 1,000,000 VND/month, with 20,000 VND credit",

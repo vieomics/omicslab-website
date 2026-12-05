@@ -99,6 +99,14 @@ export default function DataPlatformView({
 }) {
   const t = dict.solutions.dataPlatform;
 
+  const linkProps = (href: string) => {
+    const external = href.startsWith("http");
+    return {
+      href: external ? href : localizeHref(href, locale),
+      ...(external ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+    };
+  };
+
   return (
     <div>
       <section className="band-dark pt-36 pb-16 lg:pt-[190px] lg:pb-24">
@@ -128,6 +136,70 @@ export default function DataPlatformView({
               <RichText segments={t.note} locale={locale} />
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="section-pad rule-top">
+        <div className="page-width">
+          <p className="eyebrow text-muted">
+            <span aria-hidden="true" className="eyebrow-line" />
+            {t.deployments.eyebrow}
+          </p>
+          <h2 className="display-md text-ink mt-5">{t.deployments.title}</h2>
+          <p className="text-muted mt-5 max-w-[820px] text-base leading-relaxed">
+            {t.deployments.intro}
+          </p>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            {t.deployments.items.map((item) => {
+              const primary = linkProps(item.ctaHref);
+              return (
+                <div
+                  key={item.name}
+                  className="border-line bg-paper-light border p-8"
+                >
+                  <p className="micro-label text-muted">{item.label}</p>
+                  <h3 className="display-sm text-ink mt-3">{item.name}</h3>
+                  <p className="text-muted mt-4 text-sm leading-relaxed">
+                    {item.description}
+                  </p>
+
+                  <ul className="border-line mt-6 border-t">
+                    {item.points.map((point) => (
+                      <li
+                        key={point}
+                        className="border-line text-muted flex gap-3 border-b py-3 text-sm leading-relaxed last:border-b-0"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="bg-ink mt-2 inline-block h-[6px] w-[6px] shrink-0"
+                        />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <Link {...primary} className="btn-editorial">
+                      {item.ctaLabel}
+                    </Link>
+                    {item.secondaryLabel && item.secondaryHref && (
+                      <Link
+                        href={localizeHref(item.secondaryHref, locale)}
+                        className="text-ink text-sm underline underline-offset-4"
+                      >
+                        {item.secondaryLabel}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="text-muted mt-8 max-w-[900px] text-sm leading-relaxed">
+            <RichText segments={t.deployments.note} locale={locale} />
+          </p>
         </div>
       </section>
 
