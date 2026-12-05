@@ -51,9 +51,11 @@ A 2026 Thai study put 63 samples with known genotypes through multiplex long-amp
 
 The trade-off is not close at population scale. Gap-PCR and a small targeted NGS panel are cheap per sample, run in multiplex and return the variants that explain most carriers; long-read sequencing costs more per sample and has lower throughput. That makes long reads a reflex rather than a first-line test. In this reading, the defensible pathway is gap-PCR plus targeted NGS for carrier screening and for the NIPT sample, and long-read sequencing for the cases the first line cannot resolve: a suspected hybrid gene, an atypical breakpoint, a complex rearrangement, or a prenatal case where phase changes the interpretation. The Thai validation supports that second-line use; it is not an argument for replacing the first.
 
+> **Update (December 2026).** A variant-first long-read design is now practical to evaluate for the coding-exon gap discussed above; the amplicon long-read workflow is described in [nf-variants](/en/blogs/nf-variants). The cost argument in this section still applies to population-scale gap-PCR plus a small NGS panel.
+
 ## On the platform
 
-Targeted panels are handled as analysis jobs: per-amplicon depth, primer-site variants and deletion calls are kept alongside the sample metadata. For genome or exome inputs, `nf-variants` covers copy-number and structural-variant calling with ACMG/AMP annotation on Illumina, ONT and MGI data; it is not public yet — see [nf-variants](/en/blogs/nf-variants) or [contact](/en/contact).
+Targeted panels are handled as analysis jobs: per-amplicon depth, primer-site variants and deletion calls are kept alongside the sample metadata. For targeted panels, `nf-variants` covers SNV/indel, CNV and structural-variant calling with ACMG/AMP annotation on Illumina, ONT and MGI data; see [nf-variants](/en/blogs/nf-variants) for the amplicon long-read workflow and its application in thalassemia screening.
 
 :::info
 **Have your own data?** Omicslab runs sequencing analyses on private datasets. [Contact us](/contact) to discuss scope.

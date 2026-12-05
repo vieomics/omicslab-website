@@ -51,9 +51,11 @@ Một nghiên cứu Thái Lan năm 2026 đưa 63 mẫu đã biết genotype qua 
 
 Sự đánh đổi không cân bằng ở quy mô quần thể. Gap-PCR và một panel NGS mục tiêu nhỏ có chi phí mỗi mẫu thấp, chạy multiplex và trả về các biến thể giải thích phần lớn người mang gen; giải trình tự long read tốn hơn mỗi mẫu và có thông lượng thấp hơn. Điều đó làm cho long read trở thành xét nghiệm phản xạ thay vì xét nghiệm đầu tay. Theo cách đọc ở đây, con đường hợp lý là gap-PCR cộng NGS mục tiêu cho sàng lọc người mang gen và cho mẫu NIPT, còn long read cho những ca mà tuyến đầu không giải quyết được: nghi ngờ gene lai, điểm gãy không điển hình, tái sắp xếp phức tạp, hoặc một ca trước sinh mà pha làm thay đổi cách diễn giải. Nghiên cứu Thái Lan ủng hộ việc dùng ở tuyến hai đó; nó không phải lập luận để thay thế tuyến đầu.
 
+> **Cập nhật (tháng 12/2026).** Một thiết kế long read theo hướng gọi biến thể trước giờ đã có thể đánh giá cho khoảng trống coding-exon ở trên; quy trình amplicon long read được mô tả trong [nf-variants](/blogs/nf-variants). Lập luận về chi phí trong mục này vẫn đúng cho gap-PCR cộng panel NGS nhỏ ở quy mô quần thể.
+
 ## Trên nền tảng
 
-Các panel mục tiêu được xử lý như job phân tích: độ sâu từng amplicon, biến thể ở vị trí primer và các lệnh gọi mất đoạn được giữ cùng metadata mẫu. Với đầu vào genome hoặc exome, `nf-variants` bao phủ việc gọi biến đổi số bản sao và biến thể cấu trúc với chú giải ACMG/AMP trên dữ liệu Illumina, ONT và MGI; pipeline chưa công khai — xem [nf-variants](/blogs/nf-variants) hoặc [liên hệ](/contact).
+Các panel mục tiêu được xử lý như job phân tích: độ sâu từng amplicon, biến thể ở vị trí primer và các lệnh gọi mất đoạn được giữ cùng metadata mẫu. Với panel mục tiêu, `nf-variants` bao phủ việc gọi SNV/indel, CNV và biến thể cấu trúc với chú giải ACMG/AMP trên dữ liệu Illumina, ONT và MGI; xem [nf-variants](/blogs/nf-variants) để biết quy trình amplicon long read và ứng dụng trong sàng lọc thalassemia.
 
 :::info
 **Bạn có dữ liệu riêng?** Omicslab chạy phân tích giải trình tự trên dữ liệu riêng. [Liên hệ](/contact) để trao đổi.
