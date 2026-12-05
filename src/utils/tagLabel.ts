@@ -5,7 +5,7 @@ import type { Locale } from "@/i18n/config";
  * a localized display name. The key stays canonical for filtering and URLs.
  */
 const TAG_LABELS: Record<string, Record<Locale, string>> = {
-  fundamental: { en: "fundamental", vi: "nền tảng" },
+  fundamental: { en: "fundamentals", vi: "fundamentals" },
 };
 
 export function tagLabel(tag: string, locale: Locale): string {
