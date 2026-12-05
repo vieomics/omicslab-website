@@ -37,7 +37,7 @@ export default function GlobalNotFound() {
             <Link href="/" className="btn-editorial">
               Trang chủ (Tiếng Việt)
             </Link>
-            <Link href="/en" className="btn-editorial btn-editorial-ghost">
+            <Link href="/en/" className="btn-editorial btn-editorial-ghost">
               Home (English)
             </Link>
           </div>

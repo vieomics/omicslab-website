@@ -1,46 +1,77 @@
 import { Locale, defaultLocale } from "./config";
 
 /**
+ * Split a path into the route part and its `?query` / `#hash` suffix so a
+ * trailing slash can be added without mangling the suffix.
+ */
+function splitSuffix(path: string): [string, string] {
+  const index = path.search(/[?#]/);
+  return index === -1 ? [path, ""] : [path.slice(0, index), path.slice(index)];
+}
+
+/**
  * Prefix a locale-independent path with the locale prefix.
  * Vietnamese (default) has no prefix, English is served under /en.
  *
- * localizePath("/about", "vi") -> "/about"
- * localizePath("/about", "en") -> "/en/about"
+ * Routes are served with a trailing slash (`trailingSlash: true`), which is
+ * what lets GitHub Pages answer both `/blogs` (301) and `/blogs/` (200) from
+ * `blogs/index.html`.
+ *
+ * localizePath("/about", "vi") -> "/about/"
+ * localizePath("/about", "en") -> "/en/about/"
+ * localizePath("/", "en")       -> "/en/"
+ * localizePath("/blogs?tag=x")  -> "/blogs/?tag=x"
  */
 export function localizePath(path: string, locale: Locale): string {
-  const clean = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
-  if (locale === defaultLocale) {
-    return clean || "/";
-  }
-  return `/${locale}${clean}` || `/${locale}`;
+  const [rawPath, suffix] = splitSuffix(path);
+  const trimmed = `/${rawPath}`.replace(/\/+/g, "/").replace(/\/+$/, "");
+  const pathname = trimmed ? `${trimmed}/` : "/";
+
+  return locale === defaultLocale
+    ? `${pathname}${suffix}`
+    : `/${locale}${pathname}${suffix}`;
 }
 
 /**
  * Prefix internal links with the locale, leaving external URLs untouched.
  */
 export function localizeHref(href: string, locale: Locale): string {
-  if (href.startsWith("http") || href.startsWith("#") || href.startsWith("mailto:")) {
+  if (
+    href.startsWith("http") ||
+    href.startsWith("#") ||
+    href.startsWith("mailto:")
+  ) {
     return href;
   }
   return localizePath(href, locale);
 }
 
 /**
+ * Remove a trailing slash so route comparisons and the blog-slug match work
+ * whether `usePathname()` reports `/blogs/` or `/blogs`.
+ */
+function withoutTrailingSlash(pathname: string): string {
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed || "/";
+}
+
+/**
  * Remove the locale prefix from a pathname.
  *
- * stripLocale("/en/about") -> { locale: "en", path: "/about" }
- * stripLocale("/about")     -> { locale: "vi", path: "/about" }
+ * stripLocale("/en/about/") -> { locale: "en", path: "/about" }
+ * stripLocale("/about/")    -> { locale: "vi", path: "/about" }
+ * stripLocale("/")          -> { locale: "vi", path: "/" }
  */
-export function stripLocale(pathname: string): { locale: Locale; path: string } {
+export function stripLocale(pathname: string): {
+  locale: Locale;
+  path: string;
+} {
   const englishPrefix = "/en";
-  if (
-    pathname === englishPrefix ||
-    pathname.startsWith(`${englishPrefix}/`)
-  ) {
+  if (pathname === englishPrefix || pathname.startsWith(`${englishPrefix}/`)) {
     const rest = pathname.slice(englishPrefix.length);
-    return { locale: "en", path: rest || "/" };
+    return { locale: "en", path: withoutTrailingSlash(rest) };
   }
-  return { locale: defaultLocale, path: pathname || "/" };
+  return { locale: defaultLocale, path: withoutTrailingSlash(pathname) };
 }
 
 /**
