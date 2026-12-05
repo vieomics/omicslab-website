@@ -94,6 +94,13 @@ export default function getMenuData(dict: Dictionary): Menu[] {
       newTab: false,
       submenu: [
         {
+          id: 70,
+          title: dict.common.all,
+          path: "/blogs",
+          svg: TABLER_ICONS["app-window"],
+          newTab: false,
+        },
+        {
           id: 71,
           title: dict.nav.blogHowTos,
           path: "/blogs?tag=how-to",
