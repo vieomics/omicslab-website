@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import ChunkLoadGuard from "@/components/Common/ChunkLoadGuard";
 import JsonLd from "@/components/Seo/JsonLd";
 import { getDictionary } from "@/i18n";
 import { siteName, siteUrl } from "@/i18n/site";
@@ -51,6 +52,7 @@ export default function EnglishRootLayout({
       lang="en"
     >
       <head>
+        <ChunkLoadGuard />
         <link
           rel="icon"
           href="/images/logo/omicslab-ico.svg"

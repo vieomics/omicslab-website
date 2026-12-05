@@ -45,6 +45,19 @@ function staticAlternates(path: string): Record<string, string> {
   };
 }
 
+/**
+ * `updated` (frontmatter) is the last substantive edit and is what the page
+ * exposes as `dateModified`; the publication date is only the fallback.
+ */
+function toLastModified(value: unknown): Date | undefined {
+  if (!value) {
+    return undefined;
+  }
+
+  const date = value instanceof Date ? value : new Date(String(value));
+  return isNaN(date.getTime()) ? undefined : date;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
@@ -62,7 +75,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const locale of localeList) {
-    for (const post of getAllPosts(locale, ["slug", "date", "coverImage"])) {
+    for (const post of getAllPosts(locale, [
+      "slug",
+      "date",
+      "updated",
+      "coverImage",
+    ])) {
       const slug = post.slug as string;
       const coverImage = post.coverImage as string | null;
       const translation = getPostTranslation(locale, slug);
@@ -86,7 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       entries.push({
         url: `${siteUrl}${localizePath(`/blogs/${slug}`, locale)}`,
-        lastModified: new Date(post.date as string),
+        lastModified: toLastModified(post.updated) ?? toLastModified(post.date),
         changeFrequency: "monthly",
         priority: 0.6,
         alternates: { languages },
