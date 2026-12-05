@@ -4,7 +4,7 @@ title: "OMX-1: the local deployment of the Omicslab Platform"
 description: "The public platform and OMX-1 run the same analysis stack; they differ in where it runs, who operates it and what data it is designed to hold. A deployment comparison for labs working with sensitive genomic data."
 tags: [platform, product, data-governance]
 authors: [vieomics]
-image: ./imgs/nf-variants-omx1.png
+image: ./imgs/omx-1-local-deployment-cover.png
 updated: 2026-12-05
 ---
 
@@ -17,6 +17,10 @@ OMX-1 is the local, in-house deployment of the Omicslab Platform. It runs the sa
 The public platform is the managed option. You sign in through the web, run analyses on infrastructure Omicslab operates, and pay by subscription or usage. It is intended for non-human data, simulated or benchmark data, and lawfully published or properly de-identified public data. Omicslab manages the platform, its updates and the compute behind it.
 
 OMX-1 is the local option. The platform is installed on a server in the lab, connected to the sequencing machine and the lab NAS. The analysis runs on the lab network, and the report is opened from a laptop or desktop inside the lab. OMX-1 is the deployment used for non-public human genomic and health data under a separate agreement: the customer deploys and operates the stack, and Vieomics provides the software, updates and support.
+
+![OMX-1 in the lab](./imgs/nf-variants-omx1.png)
+
+*Figure 1 — Sequencing machine → NAS → OMX-1 → local network → report. OMX-1 runs the platform and pipelines inside the lab.*
 
 Both run the same platform and the same analysis stack — `nf-variants` included. The difference is the data boundary, the infrastructure and who operates it, not a different caller or a different report.
 

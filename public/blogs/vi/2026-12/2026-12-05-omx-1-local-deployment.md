@@ -4,7 +4,7 @@ title: "OMX-1: triển khai tại chỗ của Nền tảng Omicslab"
 description: "Nền tảng công khai và OMX-1 chạy cùng một bộ phân tích; khác nhau ở nơi chạy, ai vận hành và loại dữ liệu được thiết kế để lưu. So sánh mô hình triển khai cho lab làm việc với dữ liệu hệ gen nhạy cảm."
 tags: [platform, product, data-governance]
 authors: [vieomics]
-image: ./imgs/nf-variants-omx1.png
+image: ./imgs/omx-1-local-deployment-cover.png
 updated: 2026-12-05
 ---
 
@@ -17,6 +17,10 @@ OMX-1 là mô hình triển khai tại chỗ (in-house) của Nền tảng Omics
 Nền tảng công khai là lựa chọn được quản lý. Người dùng đăng nhập qua web, chạy phân tích trên hạ tầng do Omicslab vận hành, và trả theo gói thuê bao hoặc mức sử dụng. Nền tảng này dành cho dữ liệu phi người, dữ liệu mô phỏng hoặc benchmark, và dữ liệu đã được công bố hợp pháp hoặc đã ẩn danh hóa đúng cách. Omicslab quản lý nền tảng, các bản cập nhật và tài nguyên tính toán phía sau.
 
 OMX-1 là lựa chọn tại chỗ. Nền tảng được cài trên một máy chủ trong lab, kết nối với máy giải trình tự và NAS của lab. Phân tích chạy trong mạng nội bộ, và báo cáo được mở từ laptop hoặc desktop trong lab. OMX-1 là mô hình triển khai dùng cho dữ liệu hệ gen và sức khỏe của người chưa được công bố công khai, theo một thỏa thuận riêng: khách hàng triển khai và vận hành toàn bộ hệ thống, còn Vieomics cung cấp phần mềm, bản cập nhật và hỗ trợ.
+
+![OMX-1 trong lab](./imgs/nf-variants-omx1.png)
+
+*Hình 1 — Máy giải trình tự → NAS → OMX-1 → mạng nội bộ → báo cáo. OMX-1 chạy nền tảng và pipeline trong lab.*
 
 Cả hai chạy cùng một nền tảng và cùng một bộ phân tích — bao gồm `nf-variants`. Khác biệt nằm ở ranh giới dữ liệu, hạ tầng và người vận hành, không phải ở bộ gọi biến thể hay định dạng báo cáo.
 
