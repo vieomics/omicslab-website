@@ -9,6 +9,27 @@ const GA_ID = "G-H4DR9KS6SL";
 let analyticsLoaded = false;
 
 /**
+ * `localStorage` throws when storage is blocked (privacy settings, embedded
+ * browsers, quota). Consent is a preference, not a requirement, so a failure
+ * must not take the page down with it.
+ */
+function readStoredConsent(): string | null {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function storeConsent(value: "accepted" | "declined"): void {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, value);
+  } catch {
+    // The choice still applies to this page view.
+  }
+}
+
+/**
  * Loads Google Analytics only after the visitor accepted analytics.
  * Consent Mode starts everything as denied, so no cookie is written before
  * the visitor presses "Accept".
@@ -51,7 +72,7 @@ const CookieConsent = ({ dict }: { dict: Dictionary }) => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    const stored = readStoredConsent();
     if (stored === "accepted") {
       enableAnalytics();
     } else if (stored !== "declined") {
@@ -60,7 +81,7 @@ const CookieConsent = ({ dict }: { dict: Dictionary }) => {
   }, []);
 
   const decide = (value: "accepted" | "declined") => {
-    window.localStorage.setItem(STORAGE_KEY, value);
+    storeConsent(value);
     if (value === "accepted") {
       enableAnalytics();
     }
