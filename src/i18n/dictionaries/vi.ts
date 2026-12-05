@@ -161,6 +161,8 @@ export const vi: Dictionary = {
     taxId: "0319713358",
     phoneLabel: "Điện thoại",
     phone: "(+84) 364002059",
+    zalo: "0364 002 059",
+    zaloHref: "https://zalo.me/0364002059",
   },
   nav: {
     home: "Trang chủ",
@@ -228,6 +230,8 @@ export const vi: Dictionary = {
     noDate: "Không có ngày",
     anonymous: "Ẩn danh",
     scrollToTop: "cuộn lên đầu trang",
+    zaloLabel: "Nhắn Zalo",
+    zaloAria: "Nhắn tin với Omicslab qua Zalo",
     viewOnGitHub: "Xem trên GitHub",
     contactUs: "Liên hệ với chúng tôi",
     readInOtherLanguage: "Đọc bằng tiếng Anh",

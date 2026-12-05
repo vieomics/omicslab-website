@@ -5,6 +5,7 @@ import CookieConsent from "@/components/CookieConsent";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollToTop from "@/components/ScrollToTop";
+import ZaloButton from "@/components/ZaloButton";
 
 interface SiteShellProps {
   dict: Dictionary;
@@ -28,6 +29,7 @@ export default function SiteShell({
         <Header dict={dict} locale={locale} translatedSlugs={translatedSlugs} />
         {children}
         <Footer dict={dict} locale={locale} />
+        <ZaloButton dict={dict} />
         <ScrollToTop label={dict.common.scrollToTop} />
         <CookieConsent dict={dict} />
       </div>
