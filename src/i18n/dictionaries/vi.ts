@@ -682,6 +682,58 @@ export const vi: Dictionary = {
         },
         { text: "." },
       ] as TextSegment[],
+      deployments: {
+        eyebrow: "Mô hình triển khai",
+        title: "Nền tảng công khai hay OMX-1 trong lab của bạn",
+        intro:
+          "Cả hai chạy cùng một bộ phân tích. Lựa chọn nằm ở ranh giới dữ liệu, cách vận hành và hỗ trợ, không phải một pipeline khác.",
+        items: [
+          {
+            name: "Nền tảng công khai",
+            label: "Cloud được quản lý",
+            description:
+              "Truy cập tự phục vụ Nền tảng Omicslab trên hạ tầng do chúng tôi quản lý.",
+            points: [
+              "Dành cho dữ liệu phi người, dữ liệu mô phỏng hoặc benchmark, và dữ liệu đã công bố hợp pháp hoặc đã ẩn danh đúng cách.",
+              "Omicslab quản lý nền tảng, bản cập nhật và tài nguyên tính toán.",
+              "Truy cập web, thanh toán theo thuê bao hoặc mức sử dụng.",
+            ],
+            ctaLabel: "Mở nền tảng",
+            ctaHref: "https://platform.omicslab.io",
+            secondaryLabel: "",
+            secondaryHref: "",
+          },
+          {
+            name: "OMX-1",
+            label: "Tại chỗ / in-house",
+            description:
+              "Nền tảng được cài trên máy chủ trong lab, kết nối với máy giải trình tự và NAS.",
+            points: [
+              "Dành cho dữ liệu hệ gen và sức khỏe của người chưa công bố, theo thỏa thuận riêng.",
+              "Khách hàng triển khai và vận hành; Vieomics cung cấp phần mềm, cập nhật và hỗ trợ.",
+              "Không có dữ liệu của khách hàng nào được tự động truyền tới Vieomics; vị trí dữ liệu phụ thuộc hạ tầng của lab.",
+            ],
+            ctaLabel: "Trao đổi về OMX-1",
+            ctaHref: "/contact",
+            secondaryLabel: "Đọc bài OMX-1",
+            secondaryHref: "/blogs/omx-1-local-deployment",
+          },
+        ],
+        note: [
+          {
+            text: "Nền tảng công khai chỉ dành cho dữ liệu phi người, dữ liệu mô phỏng hoặc benchmark, và dữ liệu đã công bố hợp pháp hoặc đã ẩn danh đúng cách. Dữ liệu cá nhân nhạy cảm chưa công bố chỉ được xử lý qua một mô hình triển khai tại chỗ theo hợp đồng riêng. Xem ",
+          },
+          { link: { href: "/privacy", text: "Chính sách bảo mật" } },
+          { text: " và " },
+          {
+            link: {
+              href: "/policies/service-provision",
+              text: "Chính sách cung cấp dịch vụ",
+            },
+          },
+          { text: "." },
+        ] as TextSegment[],
+      },
       promo: {
         eyebrow: "Redeem · Mã khuyến mãi",
         title: "Gói Lite — 1.000.000 VND/tháng, nhận 20.000 VND credit",
