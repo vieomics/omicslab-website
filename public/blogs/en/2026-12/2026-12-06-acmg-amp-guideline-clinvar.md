@@ -77,6 +77,10 @@ At the general level, ClinGen has also revised recommendations: PM2 was downgrad
 
 These numbers make a simple point: if the 2015 guideline were a fixed mould, dozens of VCEPs would not need to revise dozens of criteria for individual genes. Specification is a normal part of the method, not an exception.
 
+:::info
+For Vietnam, developing local specifications for gene–disease pairs — based on Vietnamese population data and local clinical practice — is worth considering. International guidelines such as ACMG/AMP are designed for general use; when applied unchanged to a population with a different genetic architecture, disease spectrum and data availability, some criteria may need adjustment. This does not diminish the original guideline, but it could make reports more relevant to Vietnamese patients, reduce the number of VUS and better support clinical decisions. It is a methodological proposal, not a claim that the current guideline is unusable.
+:::
+
 ### 1.3 "Anyone can define it" — but where does trust come from?
 
 Any laboratory can build its own standard operating procedure on top of ACMG/AMP, choose how to apply the criteria, and submit results to ClinVar. That is how the system is designed to work: a shared language, many users, shared data.

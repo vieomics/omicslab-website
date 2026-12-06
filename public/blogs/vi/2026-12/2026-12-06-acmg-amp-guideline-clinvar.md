@@ -79,6 +79,10 @@ Mức độ điều chỉnh không nhỏ:
 
 Những con số này cho thấy một điều đơn giản: nếu hướng dẫn 2015 là một khuôn cứng, sẽ không cần hàng chục VCEP sửa lại hàng chục tiêu chí cho từng gen. Việc "đặc tả" là một phần bình thường của phương pháp, không phải một ngoại lệ.
 
+:::info
+Với Việt Nam, việc xây dựng các đặc tả riêng cho từng cặp gen–bệnh, dựa trên dữ liệu quần thể Việt Nam và thực hành lâm sàng tại đây, là một hướng đáng cân nhắc. Hướng dẫn quốc tế như ACMG/AMP được thiết kế để dùng chung; khi áp dụng nguyên bản cho một quần thể có cấu trúc di truyền, phổ bệnh và nguồn dữ liệu khác, một số tiêu chí có thể cần điều chỉnh. Việc này không làm giảm giá trị của hướng dẫn gốc, nhưng có thể giúp báo cáo phù hợp hơn với bệnh nhân Việt Nam, giảm số VUS và hỗ trợ quyết định lâm sàng tốt hơn. Đây là một đề xuất về phương pháp, không phải kết luận rằng hướng dẫn hiện tại không dùng được.
+:::
+
 ### 1.3 "Ai cũng có thể định nghĩa" — nhưng niềm tin đến từ đâu?
 
 Bất kỳ phòng xét nghiệm nào cũng có thể xây dựng quy trình chuẩn (SOP) của mình dựa trên ACMG/AMP, chọn cách áp dụng tiêu chí, và gửi kết quả lên ClinVar. Đó là cách hệ thống được thiết kế để hoạt động: một ngôn ngữ chung, nhiều người sử dụng, dữ liệu được chia sẻ.
