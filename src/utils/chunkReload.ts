@@ -15,11 +15,45 @@ export const CHUNK_RELOAD_KEY = "omicslab:chunk-reload";
 export const CHUNK_RELOAD_COOLDOWN_MS = 15_000;
 
 /**
+ * The asset whose request failed, kept so the fallback can show what the
+ * browser was missing when the page broke.
+ */
+export const FAILED_ASSET_KEY = "omicslab:failed-asset";
+
+/**
  * Set once React has hydrated the page. Before that there is no error boundary
  * to catch a failed chunk, so the inline guard has to reload the document
  * itself; afterwards the app's `global-error` boundary handles it.
  */
 export const HYDRATION_FLAG = "__omicslabHydrated";
+
+export function recordFailedAsset(url: string): void {
+  try {
+    window.sessionStorage.setItem(FAILED_ASSET_KEY, url);
+  } catch {
+    // Diagnostics only; never block recovery on storage.
+  }
+}
+
+export function readFailedAsset(): string | null {
+  try {
+    return window.sessionStorage.getItem(FAILED_ASSET_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A page that hydrated successfully has current assets, so the next failure
+ * (for example a later client navigation) may recover again.
+ */
+export function clearAutoReload(): void {
+  try {
+    window.sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+  } catch {
+    // Nothing to clear when storage is unavailable.
+  }
+}
 
 export function isChunkLoadError(error: unknown): boolean {
   if (!error || typeof error !== "object") {

@@ -1,6 +1,7 @@
 import {
   CHUNK_RELOAD_COOLDOWN_MS,
   CHUNK_RELOAD_KEY,
+  FAILED_ASSET_KEY,
   HYDRATION_FLAG,
 } from "@/utils/chunkReload";
 
@@ -19,6 +20,15 @@ export default function ChunkLoadGuard() {
   var KEY = ${JSON.stringify(CHUNK_RELOAD_KEY)};
   var COOLDOWN = ${JSON.stringify(CHUNK_RELOAD_COOLDOWN_MS)};
   var HYDRATED = ${JSON.stringify(HYDRATION_FLAG)};
+  var FAILED = ${JSON.stringify(FAILED_ASSET_KEY)};
+
+  function rememberAsset(url) {
+    try {
+      window.sessionStorage.setItem(FAILED, url);
+    } catch (error) {
+      // Diagnostics only.
+    }
+  }
 
   function reloadOnce() {
     var now = Date.now();
@@ -39,6 +49,7 @@ export default function ChunkLoadGuard() {
     if (tag !== "SCRIPT" && tag !== "LINK") return;
     var url = target.src || target.href || "";
     if (typeof url !== "string" || url.indexOf("/_next/") === -1) return;
+    rememberAsset(url);
     // Once hydrated, the app's global-error boundary reloads too, and it does
     // so after the router has committed the destination URL.
     if (window[HYDRATED]) return;

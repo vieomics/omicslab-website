@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isChunkLoadError, reloadOncePerWindow } from "@/utils/chunkReload";
+import {
+  isChunkLoadError,
+  readFailedAsset,
+  reloadOncePerWindow,
+} from "@/utils/chunkReload";
 
 const styles = {
   body: {
@@ -80,6 +84,46 @@ const styles = {
     fontSize: "11px",
     color: "#888888",
   },
+  details: {
+    marginTop: "28px",
+    borderTop: "1px solid #e5e5e5",
+    paddingTop: "18px",
+    textAlign: "left",
+  },
+  summary: {
+    cursor: "pointer",
+    fontSize: "11px",
+    fontWeight: 700,
+    letterSpacing: "0.08em",
+    textTransform: "uppercase",
+    color: "#555555",
+  },
+  pre: {
+    margin: "12px 0 0",
+    padding: "12px",
+    background: "#f4f4f4",
+    color: "#333333",
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+    fontSize: "11px",
+    lineHeight: 1.5,
+    whiteSpace: "pre-wrap",
+    wordBreak: "break-word",
+    userSelect: "text",
+    WebkitUserSelect: "text",
+  },
+  copy: {
+    marginTop: "10px",
+    appearance: "none",
+    border: "1px solid #0a0a0a",
+    background: "transparent",
+    color: "#0a0a0a",
+    padding: "8px 14px",
+    fontSize: "10px",
+    fontWeight: 800,
+    letterSpacing: "0.1em",
+    textTransform: "uppercase",
+    cursor: "pointer",
+  },
 } as const;
 
 /**
@@ -95,12 +139,40 @@ export default function GlobalError({
   error: Error & { digest?: string };
 }) {
   const [reloading, setReloading] = useState(false);
+  const [details, setDetails] = useState("");
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (isChunkLoadError(error) && reloadOncePerWindow()) {
       setReloading(true);
     }
   }, [error]);
+
+  useEffect(() => {
+    const lines = [
+      `URL: ${window.location.href}`,
+      `Error: ${error.name || "Error"}: ${error.message || "(no message)"}`,
+    ];
+    const failedAsset = readFailedAsset();
+    if (failedAsset) {
+      lines.push(`Failed asset: ${failedAsset}`);
+    }
+    if (error.digest) {
+      lines.push(`Digest: ${error.digest}`);
+    }
+    lines.push(`Agent: ${navigator.userAgent}`);
+    setDetails(lines.join("\n"));
+  }, [error]);
+
+  const copyDetails = async () => {
+    try {
+      await navigator.clipboard.writeText(details);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard unavailable; the text below can still be selected by hand.
+    }
+  };
 
   return (
     <html lang="vi">
@@ -130,6 +202,17 @@ export default function GlobalError({
           </div>
           {error.digest ? (
             <p style={styles.digest}>Mã lỗi / Error code: {error.digest}</p>
+          ) : null}
+          {details ? (
+            <details style={styles.details}>
+              <summary style={styles.summary}>
+                Chi tiết lỗi / Error details
+              </summary>
+              <pre style={styles.pre}>{details}</pre>
+              <button type="button" onClick={copyDetails} style={styles.copy}>
+                {copied ? "Đã sao chép / Copied" : "Sao chép / Copy"}
+              </button>
+            </details>
           ) : null}
         </main>
       </body>
