@@ -48,6 +48,10 @@ The five tiers:
 | Likely benign (LB) | Evidence leans toward a benign role |
 | Benign (B) | Strong evidence for a benign role |
 
+![ACMG/AMP five-tier classification: from benign (green) to pathogenic (red)](./imgs/acmg-five-tier-bar.png)
+
+*Figure 2 — The five ACMG/AMP tiers form a spectrum from benign (green) to pathogenic (red). VUS sits in the middle because the evidence is insufficient or conflicting; this is an evidence axis, not a measure of how ill the patient is.*
+
 The 28 criteria are grouped for the pathogenic direction — PVS1 (very strong), PS1–PS4 (strong), PM1–PM6 (moderate), PP1–PP5 (supporting) — and for the benign direction: BA1 (stand-alone), BS1–BS4 (strong), BP1–BP7 (supporting). Each criterion describes a type of evidence: a nonsense variant in a gene where loss of function is the disease mechanism (PVS1), family segregation (PP1), population frequency (BA1/BS1/PM2), or in silico prediction (PP3/BP4), among others.
 
 The combining rules in the original paper can be summarised as:

@@ -50,6 +50,10 @@ Năm mức phân loại:
 | Likely benign (LB) | Bằng chứng nghiêng về lành tính |
 | Benign (B) | Có bằng chứng mạnh cho vai trò lành tính |
 
+![Thang năm mức phân loại ACMG/AMP: từ lành tính (xanh) đến gây bệnh (đỏ)](./imgs/acmg-five-tier-bar.png)
+
+*Hình 2 — Năm mức phân loại ACMG/AMP là một trục liên tục từ lành tính (xanh) đến gây bệnh (đỏ). VUS nằm ở giữa vì bằng chứng chưa đủ hoặc còn mâu thuẫn; đây là một trục phân loại bằng chứng, không phải thang đo mức độ bệnh của bệnh nhân.*
+
 28 tiêu chí được chia thành bốn nhóm cho hướng gây bệnh — PVS1 (very strong), PS1–PS4 (strong), PM1–PM6 (moderate), PP1–PP5 (supporting) — và ba nhóm cho hướng lành tính: BA1 (stand-alone), BS1–BS4 (strong), BP1–BP7 (supporting). Mỗi tiêu chí mô tả một loại bằng chứng, ví dụ: biến thể vô nghĩa ở gen mà mất chức năng là cơ chế bệnh (PVS1), bằng chứng phân ly trong gia đình (PP1), tần suất quần thể (BA1/BS1/PM2), hoặc dự đoán in silico (PP3/BP4).
 
 Các quy tắc tổ hợp trong bài báo gốc được tóm tắt như sau:
