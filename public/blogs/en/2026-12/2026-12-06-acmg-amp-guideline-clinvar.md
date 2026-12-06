@@ -13,6 +13,9 @@ citations:
   - https://doi.org/10.1002/humu.24152
   - https://doi.org/10.1155/2024/3043736
   - https://doi.org/10.1016/j.ajhg.2024.07.013
+  - https://doi.org/10.1053/j.gastro.2011.12.048
+  - https://doi.org/10.7150/thno.14596
+  - https://www.ncbi.nlm.nih.gov/clinvar/variation/3859/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_guidelines/
   - https://www.ncbi.nlm.nih.gov/clinvar/submitters/508641
@@ -205,25 +208,29 @@ Comparing GS-MGI's classifications with ClinVar's aggregate, most submissions ma
 
 The notable part is the conflict group: **86 variants** (about 20% of submissions) sit in records that ClinVar aggregates as "Conflicting classifications of pathogenicity". This includes 33 LP submissions, 30 VUS, 19 P, and 4 mixed cases. In other words, a non-trivial share of the submissions from a high-volume laboratory still falls in the community's area of disagreement.
 
-In the 11 records with an expert panel, eight GS-MGI submissions were in the same direction as the panel (P or LP); the three differences were F8, BRAF and ITGB3.
+In the 11 records with an expert panel, eight GS-MGI submissions were in the same direction as the panel (P or LP); three differed.
 
-### 3.3 Five concrete examples
+### 3.3 One example: ATP7B p.Asn1270Ser
 
-The table below is taken from ClinVar's aggregate; the "Other submissions" column describes the remaining submissions and is not a clinical recommendation.
+Among the 86 conflicting records, take one case where GS-MGI called the variant Pathogenic: `ATP7B c.3809A>G (p.Asn1270Ser)`, associated with Wilson disease.
 
-| Variant | Gene | GS-MGI | Other submissions / status | ClinVar aggregate |
+| Variant | Gene | GS-MGI | Other submissions | ClinVar aggregate |
 | --- | --- | --- | --- | --- |
-| `c.4056G>C (p.Gln1352H)` | CFTR | VUS | 24 submissions: 14 VUS, 3 P, 3 LP, 3 LB, 1 B | Conflicting |
-| `c.1741C>T (p.Arg581Ter)` | KCNQ2 | VUS | 11 submissions: 8 P, 2 no classification, 1 VUS (GS-MGI) | Conflicting |
-| `c.1282G>A (p.Val428Met)` | PTPN11 | P | 16 submissions: 7 LP, 6 VUS, 3 P | Conflicting |
-| `c.3169G>A (p.Glu1057Lys)` | F8 | VUS | F8 expert panel: Benign; GS-MGI does not contribute | Benign (expert panel) |
-| `c.1455G>T (p.Leu485Phe)` | BRAF | VUS | BRAF expert panel: Pathogenic; GS-MGI does not contribute | Pathogenic (expert panel) |
+| `c.3809A>G (p.Asn1270Ser)` | ATP7B | Pathogenic | 31 submissions: 29 P, 2 VUS | Conflicting |
 
-The first two rows show that the same variant can be called VUS by one laboratory and P by several others. For KCNQ2, the variant is a nonsense change in a gene where loss of function is the disease mechanism; eight submissions call it P, two provide no classification, and GS-MGI calls it VUS. The table alone cannot say who is right: the criteria, evidence and patient context would need to be read. But it does show one thing: a "VUS" label is not a final ruling, and a "P" label does not automatically become a diagnosis.
+ATP7B causes Wilson disease, an autosomal recessive disorder in which loss of copper transport is the disease mechanism. p.Asn1270Ser is a missense variant in the ATP hinge/P-domain. The evidence that supports a pathogenic call includes:
 
-The last two rows illustrate ClinVar's precedence mechanism: when an expert panel exists, the panel's classification is used for the aggregate, and the single submission — even with ACMG/AMP criteria — does not contribute. For F8, the panel concluded Benign while GS-MGI called VUS; for BRAF, the panel concluded Pathogenic while GS-MGI called VUS. This is not evidence that either side erred; it is how the system expresses different levels of confidence.
+- **Patient data:** the variant has been reported in many Wilson disease patients across populations, including homozygotes and compound heterozygotes with known ATP7B variants, and has segregated in families (PS4/PP1).
+- **Function:** functional studies show loss of copper transport activity (PS3) [Huster et al., 2012](https://doi.org/10.1053/j.gastro.2011.12.048).
+- **Population frequency:** the variant is very rare in population databases, consistent with a recessive disease allele (PM2).
+- **Location and phase:** it lies in a functionally important region and has been reported in trans with another pathogenic ATP7B variant (PM1/PM3).
+- **Prediction:** in silico tools consistently predict a damaging effect (PP3).
 
-In addition, six GS-MGI submissions carry the **flagged** status: TNFRSF13B, SLC37A4, SLC25A13, PKHD1, SERAC1 and PIGA. Flagged records remain visible but do not count toward the aggregate. The reason for each flag is recorded on the individual record; this article does not speculate about the reason for each case.
+With the combination 1 PS + 2 PM + at least 2 PP, the 2015 ACMG/AMP rules are sufficient for **Pathogenic** (section 1.1). A Chinese Wilson disease cohort classified p.Asn1270Ser as Pathogenic with 1*PS, 2*PM, 5*PP [Theranostics, 2016](https://doi.org/10.7150/thno.14596). This does not mean GS-MGI used that exact combination — ClinVar does not publish the criteria codes in the submission summary — but it shows that a Pathogenic conclusion for this variant is well grounded.
+
+Why is the record still "conflicting"? Two other submissions call it VUS. The difference may come from missing case-level data, a stricter application of the criteria, or a different condition being assessed. ClinVar does not adjudicate; it records that the submissions disagree. With 29 of 31 submissions calling P, this is a case where the "conflicting" label reflects heterogeneity among submissions, not a balance between two equally supported conclusions.
+
+Separately, six GS-MGI submissions carry the flagged status; flagged records remain visible but do not count toward the aggregate. The reason for each flag is recorded on the individual record; this article does not speculate about the reason for each case.
 
 ### 3.4 The lesson: volume does not replace confidence
 
