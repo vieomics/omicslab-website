@@ -1,6 +1,6 @@
 ---
 slug: acmg-amp-guideline-clinvar
-title: "ACMG/AMP is a guideline, not a fixed framework: reading ClinVar in clinical practice"
+title: "Beyond the ACMG/AMP framework: reasoning when consulting ClinVar in clinical practice"
 description: "ACMG/AMP provides 28 criteria and five classification tiers, but it is not a deterministic algorithm. This article reviews how the guideline supports clinicians, where it stops, and what Gene Solutions' ClinVar submissions show in practice."
 tags: [clinical-genomics, variant-calling, article]
 authors: [vieomics]
@@ -13,9 +13,6 @@ citations:
   - https://doi.org/10.1002/humu.24152
   - https://doi.org/10.1155/2024/3043736
   - https://doi.org/10.1016/j.ajhg.2024.07.013
-  - https://doi.org/10.1002/humu.23626
-  - https://doi.org/10.1038/s10038-022-01112-2
-  - https://www.ncbi.nlm.nih.gov/clinvar/variation/193371/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_guidelines/
   - https://www.ncbi.nlm.nih.gov/clinvar/submitters/508641
@@ -177,13 +174,11 @@ These six steps do not replace professional judgement, but they prevent a single
 
 Factors such as consanguinity, founder variants in some populations, and phenotype fit can change how evidence is interpreted. However, it is unwise to generalise from a few local observations to an entire population without adequate frequency data. For rare variants, the lack of Vietnamese population data can increase the number of VUS; that is a data limitation, not evidence that the variant is benign.
 
-## 3. Gene Solutions in ClinVar — a case study
+## 3. Why ClinVar records can conflict
 
-### 3.1 The submitter and the scope of the data
+ACMG/AMP criteria are applied by many laboratories, and the same variant can receive different classifications. ClinVar aggregates the submissions and can mark a record as "Conflicting classifications of pathogenicity" even when every submission has criteria. A submission can also be flagged: it remains visible but does not contribute to the aggregate.
 
-In ClinVar, the submitter **"Genesolutions, Medical Genetics Institutes, Ho Chi Minh City, Vietnam"** (GS-MGI, organisation ID 508641) is one of the Vietnamese submitters with the largest number of submissions in the group observed here. The submitter page records "ACMG Guidelines, 2015" as the assertion criteria and "clinical testing" as the collection method [ClinVar submitter 508641](https://www.ncbi.nlm.nih.gov/clinvar/submitters/508641).
-
-We compiled the figures from ClinVar's `submission_summary.txt` (release dated 29 November 2026) and cross-checked them against the VCV summaries. At that point, GS-MGI had **437 submissions**, corresponding to 437 variant records:
+For Gene Solutions, the ClinVar release dated 29 November 2026 lists 437 submissions:
 
 | Group | Count |
 | --- | --- |
@@ -198,41 +193,7 @@ We compiled the figures from ClinVar's `submission_summary.txt` (release dated 2
 | Not contributing to the aggregate | 17 |
 | In records with conflicting classifications | 86 |
 
-The absence of Benign/Likely benign submissions may reflect the clinical testing context: a laboratory usually reports variants observed in patients, so pathogenic or uncertain variants are over-represented relative to a population screening study. That is a reasonable hypothesis, not a judgement about quality.
-
-For a rough comparison: when submitter names containing "Vietnam", "Việt Nam" or the names of several Vietnamese institutions were filtered in the same file, the largest count was 437 for GS-MGI; the other names in that filtered sample had 17, 1 and 1 submissions. This filter does not cover every Vietnamese laboratory, because submitter names do not always contain a place name, so it is a signal of presence — not a ranking.
-
-### 3.2 Mostly concordant, with a meaningful minority of conflicts
-
-Comparing GS-MGI's classifications with ClinVar's aggregate, most submissions match: 92 P submissions match P, 55 LP match LP, and 115 VUS match VUS; a further 53 P and 25 LP fall into the P/LP aggregate. That is a substantial level of agreement.
-
-The notable part is the conflict group: **86 variants** (about 20% of submissions) sit in records that ClinVar aggregates as "Conflicting classifications of pathogenicity". This includes 33 LP submissions, 30 VUS, 19 P, and 4 mixed cases. In other words, a non-trivial share of the submissions from a high-volume laboratory still falls in the community's area of disagreement.
-
-In the 11 records with an expert panel, eight GS-MGI submissions were in the same direction as the panel (P or LP); three differed.
-
-### 3.3 One example: SLC25A13 c.2T>C (p.Met1Thr)
-
-There are cases where a laboratory's internal conclusion differs from ClinVar's aggregate. One example is `SLC25A13 c.2T>C (p.Met1Thr)`, a start-codon variant in the gene for citrin deficiency (autosomal recessive).
-
-| Variant | Gene | GS-MGI | Other submissions | ClinVar aggregate |
-| --- | --- | --- | --- | --- |
-| `c.2T>C (p.Met1Thr)` | SLC25A13 | Pathogenic (flagged, `SCV002546531.3`) | 16 VUS submissions (15 with criteria) | VUS |
-
-GS-MGI calls this variant **Pathogenic** in submission `SCV002546531.3`, co-submitted with the Hepatology Department, National Children's Hospital. The conclusion cites a Vietnamese paediatric cohort study in which c.2T>C (p.M1T) was found in 4 of 292 infants with neonatal intrahepatic cholestasis, all compound heterozygous with the common c.851_854del; the paper lists it among 12 pathogenic SLC25A13 mutations, based on previous reports [Nguyen et al., 2023](https://doi.org/10.1038/s10038-022-01112-2). The paper does not state ACMG criteria codes for c.2T>C and provides no functional or RNA assay for this variant. The reasoning is understandable: it is a start-loss variant, and loss of function is the mechanism of citrin deficiency, so PVS1 is the first criterion to consider. In addition, the variant is rare in the population (PM2), may be in trans with another SLC25A13 variant (PM3), and in silico tools may support a damaging effect (PP3). Depending on the accompanying evidence, a laboratory could reach P or LP.
-
-But the other 16 submissions — 15 of them with criteria, from large laboratories — all call it **VUS**. The missing piece may be functional evidence: the paper shows the variant in trans with a pathogenic allele and a compatible phenotype, but does not demonstrate that the start-loss actually abolishes citrin function. Why? PVS1 for a start-loss variant is not an automatic rule [Abou Tayoun et al., 2018](https://doi.org/10.1002/humu.23626). One has to check whether a downstream in-frame start codon exists, whether the reading frame is preserved, and whether the truncated protein retains function. If the transcript can still produce a partial protein, or if phase (in trans with a pathogenic variant) is not established, the evidence may not be sufficient to move past VUS. This is where a general guideline needs gene–disease specification, and why laboratories can reach different conclusions from the same criteria set.
-
-In ClinVar, submission `SCV002546531.3` is **flagged** and does not contribute to the aggregate. The reason recorded by ClinGen on the record is **"Outlier claim with insufficient supporting evidence"**. On the VCV page, flagged submissions sit outside the main table, under "not contributing to aggregate classification" (or behind a "Show all submissions" filter); search for `SCV002546531.3` to find it. The aggregate is therefore VUS — not because the 15 other laboratories are certainly right, but because that is the level of evidence the community accepts at this point.
-
-This illustrates the article's argument directly: a Pathogenic conclusion in an internal report may have a technical rationale, but it does not automatically become a community-accepted conclusion. When reading ClinVar, look at the review status, the number of independent submissions and the nature of the evidence, not only the classification label. The reverse also occurs: some variants GS-MGI calls VUS are called Pathogenic by an expert panel; the common point is that the conclusion depends on the evidence and the level of review, not merely on whether ACMG/AMP was applied.
-
-### 3.4 The lesson: volume does not replace confidence
-
-A total of 437 submissions shows a significant investment and presence in the public database. But submission volume is not a measure of correctness. In ClinVar, the closest available proxy for confidence is the **review status**: a single submission with criteria gets one star; multiple concordant submissions get two; an expert panel gets three; a practice guideline gets four.
-
-This is not unique to Gene Solutions. Many laboratories worldwide also submit one-star records; conflict is a structural feature of a field where evidence is incomplete and interpretation varies. The article uses GS-MGI's data because it is one of the Vietnamese submitters with the most records, and because the public data are sufficient to illustrate the mechanism — not to single out one company.
-
-To reduce VUS and conflict, the community's established directions include: gene–disease-specific criteria, sharing internal evidence between laboratories, bringing important genes to expert panels, updating submissions when new data appear, and — on the reader's side — always checking the review status rather than reading only the classification label.
+The detailed example — SLC25A13 c.2T>C, where the submission and the international/ClinVar reading differ — is in [the next article](/en/blogs/slc25a13-c2t-c-vietnamese-acmg/).
 
 ## A short conclusion
 

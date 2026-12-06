@@ -1,6 +1,6 @@
 ---
 slug: acmg-amp-guideline-clinvar
-title: "ACMG/AMP là hướng dẫn, không phải khuôn cứng: đọc ClinVar trong thực hành lâm sàng"
+title: "Vượt ra khỏi khuôn khổ ACMG/AMP: Tư duy biện luận khi tra cứu ClinVar trong thực hành lâm sàng"
 description: "ACMG/AMP đưa ra 28 tiêu chí và năm mức phân loại, nhưng không phải một thuật toán cố định. Bài viết xem lại cách hướng dẫn này hỗ trợ bác sĩ, những giới hạn khi đọc ClinVar, và dữ liệu bản gửi của Gene Solutions trên ClinVar."
 tags: [clinical-genomics, variant-calling, article]
 authors: [vieomics]
@@ -13,9 +13,6 @@ citations:
   - https://doi.org/10.1002/humu.24152
   - https://doi.org/10.1155/2024/3043736
   - https://doi.org/10.1016/j.ajhg.2024.07.013
-  - https://doi.org/10.1002/humu.23626
-  - https://doi.org/10.1038/s10038-022-01112-2
-  - https://www.ncbi.nlm.nih.gov/clinvar/variation/193371/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_guidelines/
   - https://www.ncbi.nlm.nih.gov/clinvar/submitters/508641
@@ -179,13 +176,11 @@ Sáu bước này không thay thế phán đoán chuyên môn, nhưng giúp trá
 
 Các yếu tố như hôn nhân cận huyết, biến thể nền (founder variant) trong một số quần thể, và sự phù hợp kiểu hình có thể làm thay đổi cách diễn giải bằng chứng. Tuy nhiên, không nên suy rộng từ một vài quan sát địa phương sang toàn bộ quần thể nếu chưa có dữ liệu tần suất đủ lớn. Với các biến thể hiếm, việc thiếu dữ liệu quần thể Việt Nam có thể làm tăng số VUS; đó là một hạn chế của dữ liệu, không phải bằng chứng rằng biến thể lành tính.
 
-## 3. Gene Solutions trên ClinVar — một case study
+## 3. Vì sao các bản ghi ClinVar có thể mâu thuẫn
 
-### 3.1 Đơn vị gửi và phạm vi dữ liệu
+Tiêu chí ACMG/AMP được nhiều phòng xét nghiệm áp dụng, và cùng một biến thể có thể nhận các phân loại khác nhau. ClinVar tổng hợp các bản gửi và có thể ghi một bản ghi là "Conflicting classifications of pathogenicity" ngay cả khi mọi bản gửi đều có tiêu chí. Một bản gửi cũng có thể bị gắn cờ: khi đó nó vẫn hiển thị nhưng không góp vào phân loại tổng hợp.
 
-Trong ClinVar, tên người gửi **"Genesolutions, Medical Genetics Institutes, Ho Chi Minh City, Vietnam"** (viết tắt GS-MGI, mã tổ chức 508641) là một trong những đơn vị Việt Nam có số bản gửi lớn nhất trong nhóm quan sát được. Trang người gửi ghi nhận tiêu chí là "ACMG Guidelines, 2015" và phương thức thu thập là xét nghiệm lâm sàng [ClinVar submitter 508641](https://www.ncbi.nlm.nih.gov/clinvar/submitters/508641).
-
-Chúng tôi tổng hợp từ file `submission_summary.txt` của ClinVar (bản cập nhật ngày 29/11/2026) và đối chiếu với bản tổng hợp VCV. Tại thời điểm này, GS-MGI có **437 bản gửi**, tương ứng 437 bản ghi biến thể:
+Với Gene Solutions, bản phát hành ClinVar ngày 29/11/2026 ghi nhận 437 bản gửi:
 
 | Nhóm | Số lượng |
 | --- | --- |
@@ -200,41 +195,7 @@ Chúng tôi tổng hợp từ file `submission_summary.txt` của ClinVar (bản
 | Không góp vào phân loại tổng hợp | 17 |
 | Nằm trong bản ghi có kết luận mâu thuẫn | 86 |
 
-Việc không có bản gửi Benign/Likely benign có thể phản ánh bối cảnh xét nghiệm lâm sàng: phòng xét nghiệm thường báo cáo các biến thể được quan sát ở người bệnh, nên tỷ lệ biến thể gây bệnh hoặc chưa rõ cao hơn so với một nghiên cứu sàng lọc quần thể. Đây là một giả thuyết hợp lý, không phải kết luận về chất lượng.
-
-Để so sánh tương đối: khi lọc các tên người gửi có chứa "Vietnam", "Việt Nam" hoặc tên một số đơn vị Việt Nam trong cùng file, con số lớn nhất là 437 của GS-MGI; các đơn vị còn lại trong mẫu lọc có 17, 1 và 1 bản gửi. Cách lọc này không bao quát hết mọi phòng xét nghiệm Việt Nam, vì tên người gửi không phải lúc nào cũng chứa địa danh, nên đây chỉ là một chỉ dấu về mức độ hiện diện — không phải bảng xếp hạng.
-
-### 3.2 Đa số đồng thuận, một thiểu số mâu thuẫn
-
-Khi so sánh phân loại của GS-MGI với phân loại tổng hợp của ClinVar, phần lớn bản gửi khớp với tổng hợp: 92 bản gửi P khớp P, 55 LP khớp LP, 115 VUS khớp VUS; thêm 53 P và 25 LP nằm trong nhóm tổng hợp P/LP. Đây là mức đồng thuận đáng kể.
-
-Điểm đáng chú ý là nhóm mâu thuẫn: **86 biến thể** (khoảng 20% số bản gửi) nằm trong các bản ghi mà ClinVar tổng hợp thành "Conflicting classifications of pathogenicity". Trong đó có 33 bản gửi LP, 30 VUS, 19 P và 4 trường hợp hỗn hợp. Nói cách khác, một phần không nhỏ các bản gửi của một đơn vị có số lượng lớn vẫn rơi vào vùng tranh luận của cộng đồng.
-
-Trong 11 bản ghi có hội đồng chuyên gia, 8 bản gửi của GS-MGI cùng hướng với kết luận của hội đồng (P hoặc LP); ba trường hợp còn lại khác hướng.
-
-### 3.3 Một ví dụ: SLC25A13 c.2T>C (p.Met1Thr)
-
-Có những trường hợp kết luận nội bộ của một phòng xét nghiệm khác với tổng hợp của ClinVar. Một ví dụ là `SLC25A13 c.2T>C (p.Met1Thr)`, biến thể ở codon khởi đầu của gen gây bệnh thiếu hụt citrin (di truyền lặn).
-
-| Biến thể | Gen | GS-MGI | Các bản gửi khác | Tổng hợp ClinVar |
-| --- | --- | --- | --- | --- |
-| `c.2T>C (p.Met1Thr)` | SLC25A13 | Pathogenic (flagged, `SCV002546531.3`) | 16 bản gửi VUS (15 có tiêu chí) | VUS |
-
-GS-MGI gọi biến thể này là **Pathogenic** trong bản gửi `SCV002546531.3`, có thêm sự tham gia của Khoa Tiêu hóa, Bệnh viện Nhi Trung ương. Kết luận dẫn một nghiên cứu đoàn hệ trẻ em Việt Nam, trong đó c.2T>C (p.M1T) được tìm thấy ở 4/292 bệnh nhân vàng da ứ mật sơ sinh, tất cả đều dị hợp tử kép với đột biến phổ biến c.851_854del; bài báo xếp biến thể vào nhóm 12 đột biến SLC25A13 gây bệnh, dựa trên các báo cáo trước đó [Nguyen và cộng sự, 2023](https://doi.org/10.1038/s10038-022-01112-2). Bài báo không nêu mã tiêu chí ACMG riêng cho c.2T>C và không có thí nghiệm chức năng hoặc RNA cho biến thể này. Cách lập luận có thể hiểu được: đây là biến thể ở codon khởi đầu (start-loss), và mất chức năng là cơ chế của bệnh thiếu hụt citrin, nên PVS1 là tiêu chí được nghĩ đến đầu tiên. Thêm vào đó, biến thể hiếm trong quần thể (PM2), có thể nằm in trans với một biến thể SLC25A13 khác (PM3), và các công cụ dự đoán có thể ủng hộ tác động có hại (PP3). Tùy bằng chứng đi kèm, một phòng xét nghiệm có thể đi đến P hoặc LP.
-
-Nhưng 16 bản gửi còn lại — trong đó 15 bản gửi có tiêu chí từ các phòng xét nghiệm lớn — đều gọi **VUS**. Điểm còn thiếu có thể là bằng chứng chức năng: bài báo cho thấy biến thể nằm in trans với một đột biến gây bệnh và phù hợp kiểu hình, nhưng không chứng minh start-loss thực sự làm mất chức năng citrin. Vì sao? PVS1 cho biến thể start-loss không phải là một quy tắc tự động [Abou Tayoun và cộng sự, 2018](https://doi.org/10.1002/humu.23626). Cần kiểm tra liệu có codon khởi đầu thay thế ở phía sau, khung đọc của protein có được giữ không, và protein rút ngắn có còn chức năng không. Nếu transcript vẫn tạo được một protein bán phần, hoặc nếu không có bằng chứng về pha (in trans với một biến thể gây bệnh), bằng chứng có thể không đủ để vượt qua VUS. Đây là điểm mà hướng dẫn chung cần được đặc tả cho gen-bệnh, và là lý do các phòng xét nghiệm có thể đi đến kết luận khác nhau từ cùng một bộ tiêu chí.
-
-Trong ClinVar, bản gửi `SCV002546531.3` đang ở trạng thái **flagged** và không góp vào phân loại tổng hợp. Lý do được ClinGen ghi trên bản ghi là **"Outlier claim with insufficient supporting evidence"**. Trên trang VCV, bản gửi bị gắn cờ thường nằm ngoài bảng chính, ở phần "not contributing to aggregate classification" (hoặc dưới bộ lọc "Show all submissions"); có thể tìm bằng mã `SCV002546531.3`. Vì vậy, kết luận tổng hợp là VUS — không phải vì 15 phòng xét nghiệm kia chắc chắn đúng, mà vì đó là mức bằng chứng mà cộng đồng chấp nhận được ở thời điểm này.
-
-Điều này minh họa trực tiếp luận điểm của bài: một kết luận Pathogenic trong báo cáo nội bộ có thể có lý do kỹ thuật, nhưng không tự động trở thành kết luận được cộng đồng chấp nhận. Khi đọc ClinVar, cần xem trạng thái xét duyệt, số bản gửi độc lập và bản chất bằng chứng, không chỉ nhãn phân loại. Chiều ngược lại cũng tồn tại: có biến thể GS-MGI gọi VUS trong khi hội đồng chuyên gia gọi Pathogenic; điểm chung vẫn là kết luận phụ thuộc vào bằng chứng và mức xét duyệt, không chỉ vào việc có áp dụng ACMG/AMP hay không.
-
-### 3.4 Bài học: số lượng không thay thế mức tin cậy
-
-Con số 437 bản gửi cho thấy một mức độ đầu tư và hiện diện đáng kể trong cơ sở dữ liệu công cộng. Nhưng số lượng bản gửi không phải là thước đo độ đúng. Trong ClinVar, thước đo gần nhất với độ tin cậy là **trạng thái xét duyệt**: một bản gửi đơn lẻ có tiêu chí nhận một sao; nhiều bản gửi đồng thuận nhận hai sao; hội đồng chuyên gia ba sao; hướng dẫn thực hành bốn sao.
-
-Điều này không riêng Gene Solutions. Nhiều phòng xét nghiệm trên thế giới cũng gửi các bản ghi một sao; mâu thuẫn là đặc điểm cấu trúc của một lĩnh vực mà bằng chứng còn thiếu và cách diễn giải còn khác nhau. Bài viết dùng dữ liệu của GS-MGI vì đây là một trong những đơn vị Việt Nam có nhiều bản gửi nhất, và vì dữ liệu công khai đủ để minh họa cơ chế — không phải để đánh giá riêng một công ty.
-
-Nếu muốn giảm số VUS và mâu thuẫn, hướng đi đã được cộng đồng áp dụng gồm: đặc tả tiêu chí theo gen-bệnh, chia sẻ bằng chứng nội bộ giữa các phòng xét nghiệm, đưa các gen quan trọng vào hội đồng chuyên gia, cập nhật bản gửi khi có dữ liệu mới, và — phía người đọc — luôn kiểm tra trạng thái xét duyệt thay vì chỉ đọc nhãn phân loại.
+Ví dụ chi tiết — SLC25A13 c.2T>C, nơi bản gửi và cách đọc quốc tế/ClinVar khác nhau — được trình bày trong [bài tiếp theo](/blogs/slc25a13-c2t-c-vietnamese-acmg/).
 
 ## Kết luận ngắn
 

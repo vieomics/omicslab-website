@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <rect x="0" y="0" width="1600" height="6" fill="#fafafa"/>
+
+  <text x="110" y="112" fill="#8f8f8f" font-family="Inter" font-size="18" font-weight="700" letter-spacing="4">OMICSLAB / CLINICAL GENOMICS</text>
+
+  <text x="104" y="272" fill="#fafafa" font-family="Barlow Condensed" font-size="152" font-weight="700" letter-spacing="-2">SLC25A13</text>
+  <text x="104" y="404" fill="#fafafa" font-family="Barlow Condensed" font-size="152" font-weight="700" letter-spacing="-2">c.2T&gt;C</text>
+
+  <rect x="110" y="448" width="720" height="2" fill="#2a2a2a"/>
+
+  <text x="110" y="520" fill="#e6e6e6" font-family="Barlow Condensed" font-size="48" font-weight="700" letter-spacing="1">A VIETNAMESE READING</text>
+  <text x="110" y="574" fill="#e6e6e6" font-family="Barlow Condensed" font-size="48" font-weight="700" letter-spacing="1">OF ACMG/AMP</text>
+  <text x="110" y="642" fill="#9a9a9a" font-family="Inter" font-size="21">Same variant · different population · different label</text>
+
+  <!-- frequency comparison -->
+  <text x="980" y="248" fill="#8f8f8f" font-family="Inter" font-size="16" font-weight="700" letter-spacing="3">ALLELE FREQUENCY</text>
+
+  <text x="980" y="320" fill="#bdbdbd" font-family="Inter" font-size="19">Global gnomAD</text>
+  <rect x="980" y="336" width="34" height="18" fill="#4a4a4a"/>
+  <text x="1030" y="352" fill="#8f8f8f" font-family="Inter" font-size="17">0.02–0.06%</text>
+
+  <text x="980" y="424" fill="#bdbdbd" font-family="Inter" font-size="19">East Asian</text>
+  <rect x="980" y="440" width="170" height="18" fill="#d9b44a"/>
+  <text x="1170" y="456" fill="#c9a93f" font-family="Inter" font-size="17">0.7–1.6%</text>
+
+  <text x="980" y="528" fill="#bdbdbd" font-family="Inter" font-size="19">1000G KHV (Kinh)</text>
+  <rect x="980" y="544" width="440" height="18" fill="#c0392b"/>
+  <text x="1440" y="560" fill="#c0392b" font-family="Inter" font-size="17">5.45%</text>
+
+  <text x="980" y="640" fill="#777777" font-family="Inter" font-size="15">KHV: 11/202 alleles</text>
+
+  <rect x="110" y="790" width="1380" height="1" fill="#2a2a2a"/>
+  <text x="110" y="836" fill="#fafafa" font-family="Inter" font-size="20" font-weight="700" letter-spacing="2">OMICSLAB.IO</text>
+  <text x="1490" y="836" fill="#8f8f8f" font-family="Inter" font-size="18" font-weight="500" letter-spacing="2" text-anchor="end">DECEMBER 2026</text>
+</svg>
