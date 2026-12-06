@@ -65,7 +65,7 @@ These rules are the part most often read as fixed. They are a framework for weig
 
 ### 1.2 Why the guideline needs gene-specific specification
 
-The 2015 document was written to apply across all genes, so its criteria had to remain general. That is precisely why ClinGen, an NIH-funded resource, convened Variant Curation Expert Panels (VCEPs) to write specifications for individual genes or disease groups.
+The 2015 document was written to apply across all genes, so its criteria had to remain general. That is precisely why ClinGen, a resource funded by the U.S. National Institutes of Health (NIH), convened Variant Curation Expert Panels (VCEPs) to write specifications for individual genes or disease groups.
 
 The adjustments are substantial:
 
@@ -139,6 +139,10 @@ Therefore:
 One common confusion: the ACMG secondary findings list (for example the SF v3.x updates) is a separate document about which genes to report incidentally during sequencing. It is not the 2015 variant interpretation guideline. The two documents answer different questions.
 
 ### 2.3 Reading ClinVar correctly: an archive, not an oracle
+
+:::info
+**Who are NIH and NCBI?** The NIH (National Institutes of Health) is the U.S. federal biomedical research agency; ClinGen is an NIH-funded programme. The NCBI (National Center for Biotechnology Information) is part of the U.S. National Library of Medicine (NLM), which sits within the NIH; NCBI builds and runs public databases such as ClinVar, PubMed and GenBank. These are public data infrastructures, not clinical adjudicators: a record being in ClinVar does not mean the NIH or NCBI endorses its classification.
+:::
 
 ClinVar is a public archive of submissions about the relationship between variants and disease. NCBI does not read the entire literature to build the content, and it does not issue clinical conclusions on behalf of the clinician. Each record is an opinion with supporting evidence, submitted by an organisation.
 

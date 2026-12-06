@@ -67,7 +67,7 @@ Bảng tổ hợp này là phần bị hiểu cứng nhất. Nó là một khung
 
 ### 1.2 Vì sao nó cần được "đặc tả" cho từng gen
 
-Hướng dẫn 2015 được viết để dùng chung cho mọi gen, nên các tiêu chí phải giữ ở mức tổng quát. Chính vì vậy, ClinGen — chương trình do NIH tài trợ — đã xây dựng các nhóm chuyên gia gọi là Variant Curation Expert Panel (VCEP) để viết đặc tả cho từng gen hoặc nhóm bệnh.
+Hướng dẫn 2015 được viết để dùng chung cho mọi gen, nên các tiêu chí phải giữ ở mức tổng quát. Chính vì vậy, ClinGen — chương trình do Viện Y tế Quốc gia Hoa Kỳ (NIH) tài trợ — đã xây dựng các nhóm chuyên gia gọi là Variant Curation Expert Panel (VCEP) để viết đặc tả cho từng gen hoặc nhóm bệnh.
 
 Mức độ điều chỉnh không nhỏ:
 
@@ -141,6 +141,10 @@ Vì vậy:
 Một điểm dễ nhầm: danh sách "secondary findings" của ACMG (ví dụ các bản cập nhật SF v3.x) là một tài liệu riêng về những gen nên báo cáo tình cờ khi giải trình tự, không phải hướng dẫn phân loại biến thể 2015. Hai tài liệu trả lời hai câu hỏi khác nhau.
 
 ### 2.3 Đọc ClinVar đúng cách: kho lưu trữ, không phải nhà tiên tri
+
+:::info
+**NIH và NCBI là ai?** NIH (National Institutes of Health) là cơ quan nghiên cứu y sinh trực thuộc chính phủ Hoa Kỳ; ClinGen là một chương trình do NIH tài trợ. NCBI (National Center for Biotechnology Information) là một đơn vị của Thư viện Y học Quốc gia Hoa Kỳ (NLM), thuộc NIH; NCBI xây dựng và vận hành các cơ sở dữ liệu công khai như ClinVar, PubMed và GenBank. Đây là hạ tầng dữ liệu công, không phải cơ quan ra phán quyết lâm sàng: một bản ghi nằm trong ClinVar không có nghĩa là NIH hay NCBI xác nhận kết luận của bản ghi đó.
+:::
 
 ClinVar là một kho lưu trữ công khai các bản gửi về mối liên hệ giữa biến thể và bệnh. NCBI không tự đọc toàn bộ y văn để xây dựng nội dung, và không đưa ra kết luận lâm sàng thay cho bác sĩ. Mỗi bản ghi là một ý kiến có bằng chứng đi kèm, do một đơn vị gửi lên.
 
