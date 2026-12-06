@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="520" viewBox="0 0 1600 520">
+  <rect width="1600" height="520" fill="#fafafa"/>
+
+  <text x="100" y="78" fill="#555555" font-family="Inter" font-size="19" font-weight="700" letter-spacing="3">ACMG/AMP · FIVE-TIER CLASSIFICATION</text>
+
+  <!-- direction arrow -->
+  <line x1="100" y1="136" x2="1484" y2="136" stroke="#0a0a0a" stroke-width="2"/>
+  <polygon points="1500,136 1476,126 1476,146" fill="#0a0a0a"/>
+  <text x="100" y="122" fill="#1E7A46" font-family="Inter" font-size="15" font-weight="700" letter-spacing="2">BENIGN / LÀNH TÍNH</text>
+  <text x="1500" y="122" fill="#C0392B" font-family="Inter" font-size="15" font-weight="700" letter-spacing="2" text-anchor="end">PATHOGENIC / GÂY BỆNH</text>
+
+  <!-- five segments -->
+  <rect x="100" y="176" width="280" height="112" fill="#1E7A46"/>
+  <rect x="380" y="176" width="280" height="112" fill="#7CC49A"/>
+  <rect x="660" y="176" width="280" height="112" fill="#D9B44A"/>
+  <rect x="940" y="176" width="280" height="112" fill="#E38B4F"/>
+  <rect x="1220" y="176" width="280" height="112" fill="#C0392B"/>
+
+  <!-- labels -->
+  <text x="240" y="336" fill="#1E7A46" font-family="Inter" font-size="23" font-weight="700" text-anchor="middle">Benign</text>
+  <text x="240" y="362" fill="#5f5f5f" font-family="Inter" font-size="16" text-anchor="middle">Lành tính</text>
+
+  <text x="520" y="336" fill="#2F7A50" font-family="Inter" font-size="23" font-weight="700" text-anchor="middle">Likely benign</text>
+  <text x="520" y="362" fill="#5f5f5f" font-family="Inter" font-size="16" text-anchor="middle">Có khả năng lành tính</text>
+
+  <text x="800" y="336" fill="#8A6A12" font-family="Inter" font-size="23" font-weight="700" text-anchor="middle">Uncertain significance</text>
+  <text x="800" y="362" fill="#5f5f5f" font-family="Inter" font-size="16" text-anchor="middle">Chưa rõ ý nghĩa (VUS)</text>
+
+  <text x="1080" y="336" fill="#A8501F" font-family="Inter" font-size="23" font-weight="700" text-anchor="middle">Likely pathogenic</text>
+  <text x="1080" y="362" fill="#5f5f5f" font-family="Inter" font-size="16" text-anchor="middle">Có khả năng gây bệnh</text>
+
+  <text x="1360" y="336" fill="#A02A1F" font-family="Inter" font-size="23" font-weight="700" text-anchor="middle">Pathogenic</text>
+  <text x="1360" y="362" fill="#5f5f5f" font-family="Inter" font-size="16" text-anchor="middle">Gây bệnh</text>
+
+  <!-- footer note -->
+  <line x1="100" y1="424" x2="1500" y2="424" stroke="#dddddd" stroke-width="1"/>
+  <text x="100" y="462" fill="#777777" font-family="Inter" font-size="17">Một trục phân loại, không phải chẩn đoán</text>
+  <text x="1500" y="462" fill="#777777" font-family="Inter" font-size="17" text-anchor="end">One axis, not a diagnosis</text>
+</svg>

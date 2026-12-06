@@ -1,0 +1,208 @@
+---
+slug: acmg-amp-guideline-clinvar
+title: "Beyond the ACMG/AMP framework: reasoning when consulting ClinVar in clinical practice"
+description: "ACMG/AMP provides 28 criteria and five classification tiers, but it is not a deterministic algorithm. This article reviews how the guideline supports clinicians, where it stops, and what Gene Solutions' ClinVar submissions show in practice."
+tags: [clinical-genomics, variant-calling, article]
+authors: [vieomics]
+image: ./imgs/acmg-amp-guideline-cover.png
+citations:
+  - https://doi.org/10.1038/gim.2015.30
+  - https://doi.org/10.1016/j.ajhg.2016.03.024
+  - https://doi.org/10.1038/gim.2017.14
+  - https://doi.org/10.1002/humu.23645
+  - https://doi.org/10.1002/humu.24152
+  - https://doi.org/10.1155/2024/3043736
+  - https://doi.org/10.1016/j.ajhg.2024.07.013
+  - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/
+  - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_guidelines/
+  - https://www.ncbi.nlm.nih.gov/clinvar/submitters/508641
+  - https://www.clinicalgenome.org/curation-activities/clingen-curation-of-clinvar
+  - https://www.clinicalgenome.org/site/assets/files/3635/clingen_vcep_protocol_v12.pdf
+  - https://www.clinicalgenome.org/tools/clingen-variant-classification-guidance
+  - https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/submission_summary.txt.gz
+---
+
+:::info
+A gene report shows that the patient carries a variant — a difference from the reference genome. Carrying a variant does not mean the variant causes disease. To decide whether a variant can explain the patient's condition, the report compares it with databases (ClinVar and others), integrates prediction tools, and weighs the evidence under a common guideline. This article looks at two inputs in that process that are often read too strongly: the ACMG/AMP guideline and the ClinVar record.
+:::
+
+A clinician receives a report for a child with early-onset epilepsy. The conclusion reads `KCNQ2 c.1741C>T (p.Arg581Ter)`, classified as a *variant of uncertain significance* (VUS) under ACMG/AMP. The clinician opens ClinVar and finds the same variant with eight submissions calling it pathogenic, two submissions with no classification, and one calling it VUS — the VUS submission is the report's own laboratory.
+
+So is the laboratory wrong, or is ClinVar right? The short answer is that the data are not sufficient to decide. Both are interpreting the same evidence under the same guideline, with different evidence and different weights. Understanding why that happens matters more than picking a side.
+
+## 1. What ACMG/AMP is — and what it is not
+
+### 1.1 A consensus document, not a body of law
+
+In 2015, the American College of Medical Genetics and Genomics (ACMG) and the Association for Molecular Pathology (AMP) published a joint consensus recommendation for the interpretation of germline sequence variants [Richards et al., 2015](https://doi.org/10.1038/gim.2015.30). ACMG and AMP are professional societies, not degree-granting colleges: "College" in the ACMG name is used in the sense of a learned society.
+
+It defines five classification tiers, 28 evidence criteria, and rules for combining criteria. It is the most widely used framework in the field, but it is a **consensus guideline**, not a legal standard or an algorithm that returns the same answer in every laboratory.
+
+The five tiers:
+
+| Tier | Practical meaning |
+| --- | --- |
+| Pathogenic (P) | Strong evidence for a causal role |
+| Likely pathogenic (LP) | Evidence leans strongly toward pathogenicity, but is not sufficient for P |
+| Uncertain significance (VUS) | Evidence is insufficient or conflicting |
+| Likely benign (LB) | Evidence leans toward a benign role |
+| Benign (B) | Strong evidence for a benign role |
+
+![ACMG/AMP five-tier classification: from benign (green) to pathogenic (red)](./imgs/acmg-five-tier-bar.png)
+
+*Figure 2 — The five ACMG/AMP tiers form a spectrum from benign (green) to pathogenic (red). VUS sits in the middle because the evidence is insufficient or conflicting; this is an evidence axis, not a measure of how ill the patient is.*
+
+The 28 criteria are grouped for the pathogenic direction — PVS1 (very strong), PS1–PS4 (strong), PM1–PM6 (moderate), PP1–PP5 (supporting) — and for the benign direction: BA1 (stand-alone), BS1–BS4 (strong), BP1–BP7 (supporting). Each criterion describes a type of evidence: a nonsense variant in a gene where loss of function is the disease mechanism (PVS1), family segregation (PP1), population frequency (BA1/BS1/PM2), or in silico prediction (PP3/BP4), among others.
+
+The combining rules in the original paper can be summarised as:
+
+- **Pathogenic**: one PVS plus at least one PS; or at least two PS; or one PS plus at least three PM; or one PS plus two PM plus at least two PP; or one PS plus at least four PP.
+- **Likely pathogenic**: one PVS plus one PM; or one PS plus one or two PM; or one PS plus at least two PP; or at least three PM; or two PM plus at least two PP; or one PM plus at least four PP.
+- **Benign**: BA1 alone, or at least two BS.
+- **Likely benign**: one BS plus one BP, or at least two BP.
+
+These rules are the part most often read as fixed. They are a framework for weighing evidence, not a formula that guarantees correctness. The same criterion can be applied with different confidence depending on the gene, the disease, the population, and the available data.
+
+### 1.2 Why the guideline needs gene-specific specification
+
+The 2015 document was written to apply across all genes, so its criteria had to remain general. That is precisely why ClinGen, a resource funded by the U.S. National Institutes of Health (NIH), convened Variant Curation Expert Panels (VCEPs) to write specifications for individual genes or disease groups.
+
+The adjustments are substantial:
+
+- For **TP53**, the VCEP excluded 9 of the 28 criteria as inapplicable or redundant and modified the remaining 19. In pilot testing, the proportion of VUS fell from 28% to 12% [Fortuno et al., 2021](https://doi.org/10.1002/humu.24152).
+- For **ENG** and **ACVRL1** (hereditary haemorrhagic telangiectasia), the VCEP found 8 criteria inapplicable or already recommended for removal, left 2 unchanged, modified 18, and added two new combining rules [DeMille et al., 2024](https://doi.org/10.1155/2024/3043736).
+- For **BRCA1/BRCA2**, the ENIGMA panel found 13 criteria inapplicable or overlapping, extended or repurposed 8, and calibrated the weight of every remaining code. In a pilot, this resolved 11 of 13 VUS or conflicting variants [ENIGMA VCEP, 2024](https://doi.org/10.1016/j.ajhg.2024.07.013).
+
+At the general level, ClinGen has also revised recommendations: PM2 was downgraded from moderate to supporting (PM2_Supporting), and PP5 and BP6 — two criteria based on "reputable sources" — are recommended for disuse. Splicing, PS3/BS3 and PP3/BP4 have their own calibration guidance. An update to the 2015 guideline is in progress under a joint ACMG/AMP/CAP/ClinGen working group, as noted in version 12 of the VCEP protocol [ClinGen, 2025](https://www.clinicalgenome.org/site/assets/files/3635/clingen_vcep_protocol_v12.pdf).
+
+These numbers make a simple point: if the 2015 guideline were a fixed mould, dozens of VCEPs would not need to revise dozens of criteria for individual genes. Specification is a normal part of the method, not an exception.
+
+:::info
+For Vietnam, developing local specifications for gene–disease pairs — based on Vietnamese population data and local clinical practice — is worth considering. International guidelines such as ACMG/AMP are designed for general use; when applied unchanged to a population with a different genetic architecture, disease spectrum and data availability, some criteria may need adjustment. This does not diminish the original guideline, but it could make reports more relevant to Vietnamese patients, reduce the number of VUS and better support clinical decisions. It is a methodological proposal, not a claim that the current guideline is unusable.
+:::
+
+### 1.3 "Anyone can define it" — but where does trust come from?
+
+Any laboratory can build its own standard operating procedure on top of ACMG/AMP, choose how to apply the criteria, and submit results to ClinVar. That is how the system is designed to work: a shared language, many users, shared data.
+
+But "uses ACMG/AMP" does not mean "equally reliable". The community has two mechanisms to distinguish:
+
+1. **Review status** in ClinVar, expressed as stars for each submission and for the aggregate record.
+2. **Expert panels** and **practice guidelines**, which take precedence over a single submission.
+
+In other words, ACMG/AMP provides vocabulary and an evidence framework; it does not certify the user. Whether a submission deserves trust depends on the evidence, the level of review, and community agreement — not on whether the submission mentions ACMG/AMP.
+
+### 1.4 Same variant, same guideline, different conclusions
+
+This is not hypothetical. In a study across nine laboratories in the CSER consortium, the same set of variants was classified independently. Initial cross-laboratory concordance was about 34%; after discussion and detailed review of the ACMG/AMP criteria, it rose to about 71% [Amendola et al., 2016](https://doi.org/10.1016/j.ajhg.2016.03.024). Notably, applying the guideline did not by itself produce agreement; comparing differences and having a common framework for discussion did.
+
+A second study analysed 6,169 variants submitted by at least two of four large laboratories to ClinVar: 88.3% were initially concordant. Of 724 discordant variants, 242 were reassessed; 87.2% of those were resolved after sharing internal data and reapplying the criteria. About 12.8% remained discordant, and the recorded cause was differences in applying the ACMG/AMP guideline itself [Harrison et al., 2017](https://doi.org/10.1038/gim.2017.14).
+
+These studies do not show that ACMG/AMP is "bad". They show something else: the guideline is a language for resolving disagreement, not a machine that eliminates it. When evidence is incomplete or weights differ, disagreement is an expected outcome.
+
+![ACMG/AMP is a guideline; ClinVar is a repository of submissions with confidence levels](./imgs/acmg-amp-guideline-cover.png)
+
+*Figure 1 — ACMG/AMP provides the evidence framework and five tiers; ClinVar adds a review status to each submission. The two are complementary, but they do not replace clinical assessment.*
+
+## 2. How it supports clinical decisions — and where it stops
+
+### 2.1 The practical value: a shared language for reports
+
+In practice, the greatest value of ACMG/AMP is not the P/LP/VUS label. It is that the framework forces a report to answer specific questions:
+
+- Which variant, on which transcript, with which nucleotide and protein change?
+- What is the zygosity (heterozygous, homozygous, compound heterozygous)?
+- Does the gene and associated disease fit the patient's phenotype?
+- Which criteria were applied, with which evidence?
+- What data are missing, and could the conclusion change with more evidence?
+- What is the recommended next step: additional testing, family screening, surveillance, or no action?
+
+A report that answers these six questions is more useful than one that says only "Pathogenic" or "VUS". ACMG/AMP gives clinicians, laboratories and expert panels a shared vocabulary for discussing evidence.
+
+### 2.2 A variant classification is not a patient diagnosis
+
+This is the most important stopping point. ACMG/AMP classifies **variants**, not **patients**. Many factors that shape a clinical decision sit outside the 28 criteria:
+
+- Penetrance and expressivity of the disease.
+- Age of onset and the patient's detailed phenotype.
+- Family history and segregation.
+- Other variants in the same gene, variants in other genes, or copy-number variants.
+- Polygenic, environmental and lifestyle factors.
+- Available surveillance, intervention and treatment.
+
+Therefore:
+
+- **VUS does not mean no pathogenic variant is present.** It means the current evidence is insufficient to place the variant in P/LP or B/LB.
+- **P/LP does not mean the patient will certainly develop the disease.** It is a conclusion about the variant's role in a gene–disease context, and it must be read alongside phenotype and history.
+- **B/LB does not mean no risk.** It is a conclusion about benign evidence for that variant in a specific disease context.
+
+One common confusion: the ACMG secondary findings list (for example the SF v3.x updates) is a separate document about which genes to report incidentally during sequencing. It is not the 2015 variant interpretation guideline. The two documents answer different questions.
+
+### 2.3 Reading ClinVar correctly: an archive, not an oracle
+
+:::info
+**Who are NIH and NCBI?** The NIH (National Institutes of Health) is the U.S. federal biomedical research agency; ClinGen is an NIH-funded programme. The NCBI (National Center for Biotechnology Information) is part of the U.S. National Library of Medicine (NLM), which sits within the NIH; NCBI builds and runs public databases such as ClinVar, PubMed and GenBank. These are public data infrastructures, not clinical adjudicators: a record being in ClinVar does not mean the NIH or NCBI endorses its classification.
+:::
+
+ClinVar is a public archive of submissions about the relationship between variants and disease. NCBI does not read the entire literature to build the content, and it does not issue clinical conclusions on behalf of the clinician. Each record is an opinion with supporting evidence, submitted by an organisation.
+
+ClinVar assigns a **review status** to each submission and to the aggregate record:
+
+| Stars | Status | Practical meaning |
+| --- | --- | --- |
+| ★★★★ | Practice guideline | A submission from a practice guideline |
+| ★★★ | Reviewed by expert panel | A submission from an expert panel |
+| ★★ | Multiple submitters, no conflicts | Multiple submissions with criteria that agree (aggregate only) |
+| ★ | Single submitter, criteria provided | One submission with criteria, or an aggregate with conflicts |
+| ☆ | No assertion criteria provided | A classification without criteria |
+| ☆ | Flagged submission | A submission that is flagged and does not contribute to the aggregate |
+
+A one-star "criteria provided, single submitter" record is not equivalent to a three-star expert-panel record, even if both display "Pathogenic". When a submission is **flagged**, it remains visible so readers can see the evidence, but it does not count toward the aggregate classification. ClinGen lists common reasons: older submissions missing recent evidence, an outlier conclusion that conflicts with most others without supporting evidence, a record that appears to have been superseded by a newer submission, or a classification made for a condition that is not the gene's primary disease [ClinGen](https://www.clinicalgenome.org/curation-activities/clingen-curation-of-clinvar).
+
+A practical checklist for reading a ClinVar record:
+
+1. **Review status** and the number of independent submissions.
+2. The **condition** being classified: does it match the patient?
+3. The **last evaluated date** and the history of reclassification.
+4. The **criteria and evidence**, when provided.
+5. Whether an **expert panel or practice guideline** exists for that gene–disease pair.
+6. The **conflicting submissions** below the summary, and why they disagree.
+
+These six steps do not replace professional judgement, but they prevent a single record from becoming a firm conclusion.
+
+### 2.4 A note on the Vietnamese context
+
+Factors such as consanguinity, founder variants in some populations, and phenotype fit can change how evidence is interpreted. However, it is unwise to generalise from a few local observations to an entire population without adequate frequency data. For rare variants, the lack of Vietnamese population data can increase the number of VUS; that is a data limitation, not evidence that the variant is benign.
+
+## 3. Why ClinVar records can conflict
+
+ACMG/AMP criteria are applied by many laboratories, and the same variant can receive different classifications. ClinVar aggregates the submissions and can mark a record as "Conflicting classifications of pathogenicity" even when every submission has criteria. A submission can also be flagged: it remains visible but does not contribute to the aggregate.
+
+For Gene Solutions, the ClinVar release dated 29 November 2026 lists 437 submissions:
+
+| Group | Count |
+| --- | --- |
+| Total submissions | 437 |
+| Pathogenic | 168 |
+| Likely pathogenic | 113 |
+| Uncertain significance | 155 |
+| Drug response | 1 |
+| Criteria provided, single submitter | 428 |
+| Flagged submissions | 6 |
+| No assertion criteria | 3 |
+| Not contributing to the aggregate | 17 |
+| In records with conflicting classifications | 86 |
+
+The detailed example — SLC25A13 c.2T>C, where the submission and the international/ClinVar reading differ — is in [the next article](/en/blogs/slc25a13-c2t-c-vietnamese-acmg/).
+
+## A short conclusion
+
+ACMG/AMP is a consensus guideline, not a fixed framework. It provides five tiers, 28 criteria and a shared language for discussing evidence; it does not guarantee that two laboratories reach the same conclusion, and it does not replace clinical assessment.
+
+ClinVar is an archive of submissions with confidence labels, not an adjudicating authority. A one-star "Pathogenic" record and a three-star "Pathogenic" record are not the same level of confidence. Reading ClinVar without the review status, the condition and the conflicting submissions is reading only half of the information.
+
+For a clinician, the useful question is not "What does ClinVar say?" but "What evidence does this record rest on, who reviewed it, does it fit this patient, and what could change the conclusion?". For a laboratory, the same question applies to its own report. A classification is an argument about evidence, not a verdict about a patient.
+
+:::info
+**Data note.** The figures in this article were compiled from ClinVar's `submission_summary.txt` (release dated 29 November 2026) and submitter page 508641. Counts change between releases. Filtering submitters by name is illustrative only and is not a complete ranking. This article is not medical advice.
+:::
