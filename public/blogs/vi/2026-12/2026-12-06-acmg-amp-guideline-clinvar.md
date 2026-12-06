@@ -13,9 +13,8 @@ citations:
   - https://doi.org/10.1002/humu.24152
   - https://doi.org/10.1155/2024/3043736
   - https://doi.org/10.1016/j.ajhg.2024.07.013
-  - https://doi.org/10.1053/j.gastro.2011.12.048
-  - https://doi.org/10.7150/thno.14596
-  - https://www.ncbi.nlm.nih.gov/clinvar/variation/3859/
+  - https://doi.org/10.1002/humu.23626
+  - https://www.ncbi.nlm.nih.gov/clinvar/variation/193371/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_guidelines/
   - https://www.ncbi.nlm.nih.gov/clinvar/submitters/508641
@@ -212,27 +211,21 @@ Khi so sánh phân loại của GS-MGI với phân loại tổng hợp của Cli
 
 Trong 11 bản ghi có hội đồng chuyên gia, 8 bản gửi của GS-MGI cùng hướng với kết luận của hội đồng (P hoặc LP); ba trường hợp còn lại khác hướng.
 
-### 3.3 Một ví dụ: ATP7B p.Asn1270Ser
+### 3.3 Một ví dụ: SLC25A13 c.2T>C (p.Met1Thr)
 
-Trong 86 bản ghi có kết luận mâu thuẫn, chọn một trường hợp GS-MGI gọi Pathogenic: `ATP7B c.3809A>G (p.Asn1270Ser)`, liên quan bệnh Wilson.
+Có những trường hợp kết luận nội bộ của một phòng xét nghiệm khác với tổng hợp của ClinVar. Một ví dụ là `SLC25A13 c.2T>C (p.Met1Thr)`, biến thể ở codon khởi đầu của gen gây bệnh thiếu hụt citrin (di truyền lặn).
 
 | Biến thể | Gen | GS-MGI | Các bản gửi khác | Tổng hợp ClinVar |
 | --- | --- | --- | --- | --- |
-| `c.3809A>G (p.Asn1270Ser)` | ATP7B | Pathogenic | 31 bản gửi: 29 P, 2 VUS | Mâu thuẫn |
+| `c.2T>C (p.Met1Thr)` | SLC25A13 | Pathogenic (flagged) | 16 bản gửi VUS (15 có tiêu chí) | VUS |
 
-ATP7B là gen gây bệnh Wilson, di truyền lặn trên nhiễm sắc thể thường; mất chức năng vận chuyển đồng là cơ chế bệnh. p.Asn1270Ser là một biến thể missense nằm ở vùng ATP hinge/P-domain. Các bằng chứng thường được dùng để xếp biến thể này vào nhóm gây bệnh gồm:
+GS-MGI gọi biến thể này là **Pathogenic**. Cách lập luận có thể hiểu được: đây là biến thể ở codon khởi đầu (start-loss), và mất chức năng là cơ chế của bệnh thiếu hụt citrin, nên PVS1 là tiêu chí được nghĩ đến đầu tiên. Thêm vào đó, biến thể hiếm trong quần thể (PM2), có thể nằm in trans với một biến thể SLC25A13 khác (PM3), và các công cụ dự đoán có thể ủng hộ tác động có hại (PP3). Tùy bằng chứng đi kèm, một phòng xét nghiệm có thể đi đến P hoặc LP.
 
-- **Dữ liệu người bệnh:** biến thể đã được báo cáo ở nhiều bệnh nhân Wilson thuộc nhiều quần thể, bao gồm thể đồng hợp tử, dị hợp tử kép với các biến thể ATP7B đã biết, và có phân ly trong gia đình (PS4/PP1).
-- **Chức năng:** nghiên cứu chức năng cho thấy biến thể làm mất hoạt tính vận chuyển đồng (PS3) [Huster và cộng sự, 2012](https://doi.org/10.1053/j.gastro.2011.12.048).
-- **Tần suất quần thể:** biến thể rất hiếm trong các cơ sở dữ liệu quần thể, phù hợp với một allele bệnh lặn (PM2).
-- **Vị trí và pha:** biến thể nằm trong vùng có ý nghĩa chức năng và đã được báo cáo in trans với biến thể gây bệnh khác (PM1/PM3).
-- **Dự đoán:** các công cụ in silico đồng thuận về tác động có hại (PP3).
+Nhưng 16 bản gửi còn lại — trong đó 15 bản gửi có tiêu chí từ các phòng xét nghiệm lớn — đều gọi **VUS**. Vì sao? PVS1 cho biến thể start-loss không phải là một quy tắc tự động [Abou Tayoun và cộng sự, 2018](https://doi.org/10.1002/humu.23626). Cần kiểm tra liệu có codon khởi đầu thay thế ở phía sau, khung đọc của protein có được giữ không, và protein rút ngắn có còn chức năng không. Nếu transcript vẫn tạo được một protein bán phần, hoặc nếu không có bằng chứng về pha (in trans với một biến thể gây bệnh), bằng chứng có thể không đủ để vượt qua VUS. Đây là điểm mà hướng dẫn chung cần được đặc tả cho gen-bệnh, và là lý do các phòng xét nghiệm có thể đi đến kết luận khác nhau từ cùng một bộ tiêu chí.
 
-Với tổ hợp 1 PS + 2 PM + ít nhất 2 PP, quy tắc của ACMG/AMP 2015 đủ để xếp **Pathogenic** (mục 1.1). Một nghiên cứu đoàn hệ bệnh Wilson tại Trung Quốc đã xếp p.Asn1270Ser là Pathogenic với tổ hợp 1*PS, 2*PM, 5*PP [Theranostics, 2016](https://doi.org/10.7150/thno.14596). Điều này không có nghĩa là GS-MGI đã dùng đúng tổ hợp đó — ClinVar không công bố mã tiêu chí trong bản tóm tắt — nhưng cho thấy kết luận Pathogenic cho biến thể này có cơ sở.
+Trong ClinVar, bản gửi của GS-MGI đang ở trạng thái **flagged**, nên không góp vào phân loại tổng hợp. Bản tóm tắt công khai không nêu lý do gắn cờ cho bản ghi này; ClinGen thường gắn cờ các bản gửi là ngoại lệ, thiếu bằng chứng, đã cũ hoặc trùng lặp. Vì vậy, kết luận tổng hợp là VUS — không phải vì 15 phòng xét nghiệm kia chắc chắn đúng, mà vì đó là mức bằng chứng mà cộng đồng chấp nhận được ở thời điểm này.
 
-Vì sao bản ghi vẫn được xếp là "mâu thuẫn"? Hai bản gửi khác gọi VUS. Sự khác biệt có thể đến từ việc thiếu dữ liệu ca bệnh, cách áp dụng tiêu chí chặt hơn, hoặc khác biệt về bệnh được xét. ClinVar không phân xử; nó ghi nhận rằng các bản gửi không đồng thuận. Với 29/31 bản gửi gọi P, đây là trường hợp mà nhãn "mâu thuẫn" phản ánh sự không đồng nhất giữa các bản gửi, không phải sự cân bằng giữa hai kết luận.
-
-Ngoài ra, 6 bản gửi của GS-MGI đang ở trạng thái flagged; bản ghi bị gắn cờ vẫn hiển thị nhưng không được tính vào phân loại tổng hợp. Lý do gắn cờ được ghi trên từng bản ghi; bài viết này không suy đoán lý do cho từng trường hợp.
+Điều này minh họa trực tiếp luận điểm của bài: một kết luận Pathogenic trong báo cáo nội bộ có thể có lý do kỹ thuật, nhưng không tự động trở thành kết luận được cộng đồng chấp nhận. Khi đọc ClinVar, cần xem trạng thái xét duyệt, số bản gửi độc lập và bản chất bằng chứng, không chỉ nhãn phân loại. Chiều ngược lại cũng tồn tại: có biến thể GS-MGI gọi VUS trong khi hội đồng chuyên gia gọi Pathogenic; điểm chung vẫn là kết luận phụ thuộc vào bằng chứng và mức xét duyệt, không chỉ vào việc có áp dụng ACMG/AMP hay không.
 
 ### 3.4 Bài học: số lượng không thay thế mức tin cậy
 

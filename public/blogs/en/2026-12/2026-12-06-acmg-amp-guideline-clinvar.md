@@ -13,9 +13,8 @@ citations:
   - https://doi.org/10.1002/humu.24152
   - https://doi.org/10.1155/2024/3043736
   - https://doi.org/10.1016/j.ajhg.2024.07.013
-  - https://doi.org/10.1053/j.gastro.2011.12.048
-  - https://doi.org/10.7150/thno.14596
-  - https://www.ncbi.nlm.nih.gov/clinvar/variation/3859/
+  - https://doi.org/10.1002/humu.23626
+  - https://www.ncbi.nlm.nih.gov/clinvar/variation/193371/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_guidelines/
   - https://www.ncbi.nlm.nih.gov/clinvar/submitters/508641
@@ -210,27 +209,21 @@ The notable part is the conflict group: **86 variants** (about 20% of submission
 
 In the 11 records with an expert panel, eight GS-MGI submissions were in the same direction as the panel (P or LP); three differed.
 
-### 3.3 One example: ATP7B p.Asn1270Ser
+### 3.3 One example: SLC25A13 c.2T>C (p.Met1Thr)
 
-Among the 86 conflicting records, take one case where GS-MGI called the variant Pathogenic: `ATP7B c.3809A>G (p.Asn1270Ser)`, associated with Wilson disease.
+There are cases where a laboratory's internal conclusion differs from ClinVar's aggregate. One example is `SLC25A13 c.2T>C (p.Met1Thr)`, a start-codon variant in the gene for citrin deficiency (autosomal recessive).
 
 | Variant | Gene | GS-MGI | Other submissions | ClinVar aggregate |
 | --- | --- | --- | --- | --- |
-| `c.3809A>G (p.Asn1270Ser)` | ATP7B | Pathogenic | 31 submissions: 29 P, 2 VUS | Conflicting |
+| `c.2T>C (p.Met1Thr)` | SLC25A13 | Pathogenic (flagged) | 16 VUS submissions (15 with criteria) | VUS |
 
-ATP7B causes Wilson disease, an autosomal recessive disorder in which loss of copper transport is the disease mechanism. p.Asn1270Ser is a missense variant in the ATP hinge/P-domain. The evidence that supports a pathogenic call includes:
+GS-MGI calls this variant **Pathogenic**. The reasoning is understandable: it is a start-loss variant, and loss of function is the mechanism of citrin deficiency, so PVS1 is the first criterion to consider. In addition, the variant is rare in the population (PM2), may be in trans with another SLC25A13 variant (PM3), and in silico tools may support a damaging effect (PP3). Depending on the accompanying evidence, a laboratory could reach P or LP.
 
-- **Patient data:** the variant has been reported in many Wilson disease patients across populations, including homozygotes and compound heterozygotes with known ATP7B variants, and has segregated in families (PS4/PP1).
-- **Function:** functional studies show loss of copper transport activity (PS3) [Huster et al., 2012](https://doi.org/10.1053/j.gastro.2011.12.048).
-- **Population frequency:** the variant is very rare in population databases, consistent with a recessive disease allele (PM2).
-- **Location and phase:** it lies in a functionally important region and has been reported in trans with another pathogenic ATP7B variant (PM1/PM3).
-- **Prediction:** in silico tools consistently predict a damaging effect (PP3).
+But the other 16 submissions — 15 of them with criteria, from large laboratories — all call it **VUS**. Why? PVS1 for a start-loss variant is not an automatic rule [Abou Tayoun et al., 2018](https://doi.org/10.1002/humu.23626). One has to check whether a downstream in-frame start codon exists, whether the reading frame is preserved, and whether the truncated protein retains function. If the transcript can still produce a partial protein, or if phase (in trans with a pathogenic variant) is not established, the evidence may not be sufficient to move past VUS. This is where a general guideline needs gene–disease specification, and why laboratories can reach different conclusions from the same criteria set.
 
-With the combination 1 PS + 2 PM + at least 2 PP, the 2015 ACMG/AMP rules are sufficient for **Pathogenic** (section 1.1). A Chinese Wilson disease cohort classified p.Asn1270Ser as Pathogenic with 1*PS, 2*PM, 5*PP [Theranostics, 2016](https://doi.org/10.7150/thno.14596). This does not mean GS-MGI used that exact combination — ClinVar does not publish the criteria codes in the submission summary — but it shows that a Pathogenic conclusion for this variant is well grounded.
+In ClinVar, the GS-MGI submission is **flagged**, so it does not contribute to the aggregate. The public summary does not state the reason for the flag; ClinGen commonly flags submissions that are outliers, lack evidence, are outdated or are redundant. The aggregate is therefore VUS — not because the 15 other laboratories are certainly right, but because that is the level of evidence the community accepts at this point.
 
-Why is the record still "conflicting"? Two other submissions call it VUS. The difference may come from missing case-level data, a stricter application of the criteria, or a different condition being assessed. ClinVar does not adjudicate; it records that the submissions disagree. With 29 of 31 submissions calling P, this is a case where the "conflicting" label reflects heterogeneity among submissions, not a balance between two equally supported conclusions.
-
-Separately, six GS-MGI submissions carry the flagged status; flagged records remain visible but do not count toward the aggregate. The reason for each flag is recorded on the individual record; this article does not speculate about the reason for each case.
+This illustrates the article's argument directly: a Pathogenic conclusion in an internal report may have a technical rationale, but it does not automatically become a community-accepted conclusion. When reading ClinVar, look at the review status, the number of independent submissions and the nature of the evidence, not only the classification label. The reverse also occurs: some variants GS-MGI calls VUS are called Pathogenic by an expert panel; the common point is that the conclusion depends on the evidence and the level of review, not merely on whether ACMG/AMP was applied.
 
 ### 3.4 The lesson: volume does not replace confidence
 
