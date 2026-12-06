@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <rect x="0" y="0" width="1600" height="6" fill="#fafafa"/>
+
+  <text x="110" y="118" fill="#8f8f8f" font-family="Inter" font-size="18" font-weight="700" letter-spacing="4">OMICSLAB / CLINICAL GENOMICS</text>
+
+  <text x="104" y="336" fill="#fafafa" font-family="Barlow Condensed" font-size="196" font-weight="700" letter-spacing="-3">ACMG / AMP</text>
+
+  <rect x="110" y="372" width="820" height="2" fill="#2a2a2a"/>
+
+  <text x="110" y="464" fill="#e6e6e6" font-family="Barlow Condensed" font-size="62" font-weight="700" letter-spacing="1">A GUIDELINE, NOT A</text>
+  <text x="110" y="530" fill="#e6e6e6" font-family="Barlow Condensed" font-size="62" font-weight="700" letter-spacing="1">FIXED FRAMEWORK</text>
+
+  <text x="110" y="606" fill="#9a9a9a" font-family="Inter" font-size="22" font-weight="400">28 criteria · 5 tiers · interpretations that still differ</text>
+
+  <line x1="1050" y1="250" x2="1050" y2="620" stroke="#2a2a2a" stroke-width="2"/>
+  <text x="1090" y="250" fill="#8f8f8f" font-family="Inter" font-size="16" font-weight="700" letter-spacing="3">CLINVAR REVIEW STATUS</text>
+
+  <text x="1210" y="322" fill="#fafafa" font-family="Inter" font-size="30" font-weight="700" text-anchor="end">★★★★</text>
+  <text x="1240" y="320" fill="#c9c9c9" font-family="Inter" font-size="20">Practice guideline</text>
+
+  <text x="1210" y="390" fill="#fafafa" font-family="Inter" font-size="30" font-weight="700" text-anchor="end">★★★</text>
+  <text x="1240" y="388" fill="#c9c9c9" font-family="Inter" font-size="20">Expert panel</text>
+
+  <text x="1210" y="458" fill="#fafafa" font-family="Inter" font-size="30" font-weight="700" text-anchor="end">★★</text>
+  <text x="1240" y="456" fill="#c9c9c9" font-family="Inter" font-size="20">Multiple submitters</text>
+
+  <text x="1210" y="526" fill="#fafafa" font-family="Inter" font-size="30" font-weight="700" text-anchor="end">★</text>
+  <text x="1240" y="524" fill="#c9c9c9" font-family="Inter" font-size="20">Single submitter</text>
+
+  <text x="1210" y="594" fill="#6f6f6f" font-family="Inter" font-size="30" font-weight="700" text-anchor="end">☆</text>
+  <text x="1240" y="592" fill="#8f8f8f" font-family="Inter" font-size="20">No criteria</text>
+
+  <rect x="110" y="790" width="1380" height="1" fill="#2a2a2a"/>
+  <text x="110" y="836" fill="#fafafa" font-family="Inter" font-size="20" font-weight="700" letter-spacing="2">OMICSLAB.IO</text>
+  <text x="1490" y="836" fill="#8f8f8f" font-family="Inter" font-size="18" font-weight="500" letter-spacing="2" text-anchor="end">DECEMBER 2026</text>
+</svg>
