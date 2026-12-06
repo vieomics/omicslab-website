@@ -14,6 +14,7 @@ citations:
   - https://doi.org/10.1155/2024/3043736
   - https://doi.org/10.1016/j.ajhg.2024.07.013
   - https://doi.org/10.1002/humu.23626
+  - https://doi.org/10.1038/s10038-022-01112-2
   - https://www.ncbi.nlm.nih.gov/clinvar/variation/193371/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_guidelines/
@@ -215,13 +216,13 @@ There are cases where a laboratory's internal conclusion differs from ClinVar's 
 
 | Variant | Gene | GS-MGI | Other submissions | ClinVar aggregate |
 | --- | --- | --- | --- | --- |
-| `c.2T>C (p.Met1Thr)` | SLC25A13 | Pathogenic (flagged) | 16 VUS submissions (15 with criteria) | VUS |
+| `c.2T>C (p.Met1Thr)` | SLC25A13 | Pathogenic (flagged, `SCV002546531.3`) | 16 VUS submissions (15 with criteria) | VUS |
 
-GS-MGI calls this variant **Pathogenic**. The reasoning is understandable: it is a start-loss variant, and loss of function is the mechanism of citrin deficiency, so PVS1 is the first criterion to consider. In addition, the variant is rare in the population (PM2), may be in trans with another SLC25A13 variant (PM3), and in silico tools may support a damaging effect (PP3). Depending on the accompanying evidence, a laboratory could reach P or LP.
+GS-MGI calls this variant **Pathogenic** in submission `SCV002546531.3`, co-submitted with the Hepatology Department, National Children's Hospital. The conclusion cites a Vietnamese paediatric cohort study that lists c.2T>C (p.M1T) among the pathogenic SLC25A13 mutations in infants with neonatal intrahepatic cholestasis [Nguyen et al., 2023](https://doi.org/10.1038/s10038-022-01112-2). The reasoning is understandable: it is a start-loss variant, and loss of function is the mechanism of citrin deficiency, so PVS1 is the first criterion to consider. In addition, the variant is rare in the population (PM2), may be in trans with another SLC25A13 variant (PM3), and in silico tools may support a damaging effect (PP3). Depending on the accompanying evidence, a laboratory could reach P or LP.
 
 But the other 16 submissions — 15 of them with criteria, from large laboratories — all call it **VUS**. Why? PVS1 for a start-loss variant is not an automatic rule [Abou Tayoun et al., 2018](https://doi.org/10.1002/humu.23626). One has to check whether a downstream in-frame start codon exists, whether the reading frame is preserved, and whether the truncated protein retains function. If the transcript can still produce a partial protein, or if phase (in trans with a pathogenic variant) is not established, the evidence may not be sufficient to move past VUS. This is where a general guideline needs gene–disease specification, and why laboratories can reach different conclusions from the same criteria set.
 
-In ClinVar, the GS-MGI submission is **flagged**, so it does not contribute to the aggregate. The public summary does not state the reason for the flag; ClinGen commonly flags submissions that are outliers, lack evidence, are outdated or are redundant. The aggregate is therefore VUS — not because the 15 other laboratories are certainly right, but because that is the level of evidence the community accepts at this point.
+In ClinVar, submission `SCV002546531.3` is **flagged** and does not contribute to the aggregate. The reason recorded by ClinGen on the record is **"Outlier claim with insufficient supporting evidence"**. On the VCV page, flagged submissions sit outside the main table, under "not contributing to aggregate classification" (or behind a "Show all submissions" filter); search for `SCV002546531.3` to find it. The aggregate is therefore VUS — not because the 15 other laboratories are certainly right, but because that is the level of evidence the community accepts at this point.
 
 This illustrates the article's argument directly: a Pathogenic conclusion in an internal report may have a technical rationale, but it does not automatically become a community-accepted conclusion. When reading ClinVar, look at the review status, the number of independent submissions and the nature of the evidence, not only the classification label. The reverse also occurs: some variants GS-MGI calls VUS are called Pathogenic by an expert panel; the common point is that the conclusion depends on the evidence and the level of review, not merely on whether ACMG/AMP was applied.
 

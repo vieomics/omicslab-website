@@ -14,6 +14,7 @@ citations:
   - https://doi.org/10.1155/2024/3043736
   - https://doi.org/10.1016/j.ajhg.2024.07.013
   - https://doi.org/10.1002/humu.23626
+  - https://doi.org/10.1038/s10038-022-01112-2
   - https://www.ncbi.nlm.nih.gov/clinvar/variation/193371/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_status/
   - https://www.ncbi.nlm.nih.gov/clinvar/docs/review_guidelines/
@@ -217,13 +218,13 @@ Có những trường hợp kết luận nội bộ của một phòng xét nghi
 
 | Biến thể | Gen | GS-MGI | Các bản gửi khác | Tổng hợp ClinVar |
 | --- | --- | --- | --- | --- |
-| `c.2T>C (p.Met1Thr)` | SLC25A13 | Pathogenic (flagged) | 16 bản gửi VUS (15 có tiêu chí) | VUS |
+| `c.2T>C (p.Met1Thr)` | SLC25A13 | Pathogenic (flagged, `SCV002546531.3`) | 16 bản gửi VUS (15 có tiêu chí) | VUS |
 
-GS-MGI gọi biến thể này là **Pathogenic**. Cách lập luận có thể hiểu được: đây là biến thể ở codon khởi đầu (start-loss), và mất chức năng là cơ chế của bệnh thiếu hụt citrin, nên PVS1 là tiêu chí được nghĩ đến đầu tiên. Thêm vào đó, biến thể hiếm trong quần thể (PM2), có thể nằm in trans với một biến thể SLC25A13 khác (PM3), và các công cụ dự đoán có thể ủng hộ tác động có hại (PP3). Tùy bằng chứng đi kèm, một phòng xét nghiệm có thể đi đến P hoặc LP.
+GS-MGI gọi biến thể này là **Pathogenic** trong bản gửi `SCV002546531.3`, có thêm sự tham gia của Khoa Tiêu hóa, Bệnh viện Nhi Trung ương. Kết luận dẫn một nghiên cứu đoàn hệ trẻ em Việt Nam, trong đó c.2T>C (p.M1T) được xếp vào nhóm các đột biến SLC25A13 gây bệnh ở bệnh nhân vàng da ứ mật sơ sinh [Nguyen và cộng sự, 2023](https://doi.org/10.1038/s10038-022-01112-2). Cách lập luận có thể hiểu được: đây là biến thể ở codon khởi đầu (start-loss), và mất chức năng là cơ chế của bệnh thiếu hụt citrin, nên PVS1 là tiêu chí được nghĩ đến đầu tiên. Thêm vào đó, biến thể hiếm trong quần thể (PM2), có thể nằm in trans với một biến thể SLC25A13 khác (PM3), và các công cụ dự đoán có thể ủng hộ tác động có hại (PP3). Tùy bằng chứng đi kèm, một phòng xét nghiệm có thể đi đến P hoặc LP.
 
 Nhưng 16 bản gửi còn lại — trong đó 15 bản gửi có tiêu chí từ các phòng xét nghiệm lớn — đều gọi **VUS**. Vì sao? PVS1 cho biến thể start-loss không phải là một quy tắc tự động [Abou Tayoun và cộng sự, 2018](https://doi.org/10.1002/humu.23626). Cần kiểm tra liệu có codon khởi đầu thay thế ở phía sau, khung đọc của protein có được giữ không, và protein rút ngắn có còn chức năng không. Nếu transcript vẫn tạo được một protein bán phần, hoặc nếu không có bằng chứng về pha (in trans với một biến thể gây bệnh), bằng chứng có thể không đủ để vượt qua VUS. Đây là điểm mà hướng dẫn chung cần được đặc tả cho gen-bệnh, và là lý do các phòng xét nghiệm có thể đi đến kết luận khác nhau từ cùng một bộ tiêu chí.
 
-Trong ClinVar, bản gửi của GS-MGI đang ở trạng thái **flagged**, nên không góp vào phân loại tổng hợp. Bản tóm tắt công khai không nêu lý do gắn cờ cho bản ghi này; ClinGen thường gắn cờ các bản gửi là ngoại lệ, thiếu bằng chứng, đã cũ hoặc trùng lặp. Vì vậy, kết luận tổng hợp là VUS — không phải vì 15 phòng xét nghiệm kia chắc chắn đúng, mà vì đó là mức bằng chứng mà cộng đồng chấp nhận được ở thời điểm này.
+Trong ClinVar, bản gửi `SCV002546531.3` đang ở trạng thái **flagged** và không góp vào phân loại tổng hợp. Lý do được ClinGen ghi trên bản ghi là **"Outlier claim with insufficient supporting evidence"**. Trên trang VCV, bản gửi bị gắn cờ thường nằm ngoài bảng chính, ở phần "not contributing to aggregate classification" (hoặc dưới bộ lọc "Show all submissions"); có thể tìm bằng mã `SCV002546531.3`. Vì vậy, kết luận tổng hợp là VUS — không phải vì 15 phòng xét nghiệm kia chắc chắn đúng, mà vì đó là mức bằng chứng mà cộng đồng chấp nhận được ở thời điểm này.
 
 Điều này minh họa trực tiếp luận điểm của bài: một kết luận Pathogenic trong báo cáo nội bộ có thể có lý do kỹ thuật, nhưng không tự động trở thành kết luận được cộng đồng chấp nhận. Khi đọc ClinVar, cần xem trạng thái xét duyệt, số bản gửi độc lập và bản chất bằng chứng, không chỉ nhãn phân loại. Chiều ngược lại cũng tồn tại: có biến thể GS-MGI gọi VUS trong khi hội đồng chuyên gia gọi Pathogenic; điểm chung vẫn là kết luận phụ thuộc vào bằng chứng và mức xét duyệt, không chỉ vào việc có áp dụng ACMG/AMP hay không.
 
