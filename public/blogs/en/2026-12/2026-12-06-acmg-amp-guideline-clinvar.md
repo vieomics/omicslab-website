@@ -34,7 +34,9 @@ So is the laboratory wrong, or is ClinVar right? The short answer is that the da
 
 ### 1.1 A consensus document, not a body of law
 
-In 2015, the American College of Medical Genetics and Genomics (ACMG) and the Association for Molecular Pathology (AMP) published a joint consensus recommendation for the interpretation of germline sequence variants [Richards et al., 2015](https://doi.org/10.1038/gim.2015.30). It defines five classification tiers, 28 evidence criteria, and rules for combining criteria. It is the most widely used framework in the field, but it is a **consensus guideline**, not a legal standard or an algorithm that returns the same answer in every laboratory.
+In 2015, the American College of Medical Genetics and Genomics (ACMG) and the Association for Molecular Pathology (AMP) published a joint consensus recommendation for the interpretation of germline sequence variants [Richards et al., 2015](https://doi.org/10.1038/gim.2015.30). ACMG and AMP are professional societies, not degree-granting colleges: "College" in the ACMG name is used in the sense of a learned society.
+
+It defines five classification tiers, 28 evidence criteria, and rules for combining criteria. It is the most widely used framework in the field, but it is a **consensus guideline**, not a legal standard or an algorithm that returns the same answer in every laboratory.
 
 The five tiers:
 

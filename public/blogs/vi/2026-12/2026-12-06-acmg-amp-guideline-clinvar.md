@@ -34,7 +34,11 @@ Vậy phòng xét nghiệm sai, hay ClinVar đúng? Câu trả lời ngắn là:
 
 ### 1.1 Một văn bản đồng thuận, không phải một bộ luật
 
-Năm 2015, American College of Medical Genetics and Genomics (ACMG) và Association for Molecular Pathology (AMP) công bố khuyến nghị đồng thuận về phân loại biến thể dòng sinh mầm [Richards và cộng sự, 2015](https://doi.org/10.1038/gim.2015.30). Văn bản này đưa ra năm mức phân loại, 28 tiêu chí bằng chứng và các quy tắc tổ hợp tiêu chí. Đây là nền tảng được dùng rộng rãi nhất hiện nay, nhưng bản chất của nó là một **hướng dẫn đồng thuận**, không phải một tiêu chuẩn pháp lý hay một thuật toán cho ra cùng một kết quả ở mọi phòng xét nghiệm.
+Năm 2015, American College of Medical Genetics and Genomics (ACMG) và Association for Molecular Pathology (AMP) công bố khuyến nghị đồng thuận về phân loại biến thể dòng sinh mầm [Richards và cộng sự, 2015](https://doi.org/10.1038/gim.2015.30).
+
+ACMG và AMP là hai **hiệp hội nghề nghiệp** (professional societies), không phải trường cao đẳng hay cơ sở đào tạo: "College" trong tên ACMG được dùng theo nghĩa một hội học thuật, tương đương "hiệp hội". Trong tiếng Việt, có thể gọi ACMG là Hiệp hội Di truyền Y học và Genomics Hoa Kỳ, và AMP là Hiệp hội Bệnh học Phân tử.
+
+Văn bản này đưa ra năm mức phân loại, 28 tiêu chí bằng chứng và các quy tắc tổ hợp tiêu chí. Đây là nền tảng được dùng rộng rãi nhất hiện nay, nhưng bản chất của nó là một **hướng dẫn đồng thuận**, không phải một tiêu chuẩn pháp lý hay một thuật toán cho ra cùng một kết quả ở mọi phòng xét nghiệm.
 
 Năm mức phân loại:
 
