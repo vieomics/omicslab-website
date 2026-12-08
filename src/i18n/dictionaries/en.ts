@@ -574,6 +574,7 @@ export const en = {
         subtitle:
           "Worked examples on public data, with the guide for each analysis and how to read the results.",
         slugs: [
+          "pa-st1971-genome-amr-analysis",
           "shotgun-metagenomics-taxprofiler",
           "hbv-ngs-analysis-guide",
           "reading-hbv-ngs-results",
