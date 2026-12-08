@@ -576,6 +576,7 @@ export const vi: Dictionary = {
         subtitle:
           "Các ví dụ trên dữ liệu công khai, kèm hướng dẫn cho từng phân tích và cách đọc kết quả.",
         slugs: [
+          "pa-st1971-genome-amr-analysis",
           "shotgun-metagenomics-taxprofiler",
           "hbv-ngs-analysis-guide",
           "reading-hbv-ngs-results",

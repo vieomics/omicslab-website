@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820" role="img">
+<title>One batch per sample on the Omicslab platform</title>
+<desc>Each sample is submitted as its own batch of size one. Several batches run at the same time on GreenNode, an ellipsis stands for further queued jobs, and the last boxes show samples 11 and 12.</desc>
+<defs>
+<marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#6c6c6c"/></marker>
+<marker id="ar2" markerWidth="10" markerHeight="10" refX="1" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M9,0 L9,6 L0,3 z" fill="#6c6c6c"/></marker>
+</defs>
+<rect width="1400" height="820" fill="#ffffff"/>
+<rect x="40" y="40" width="1320" height="215" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+<text x="700" y="78" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#111111">Workspace storage — one bucket for inputs and results</text>
+<rect x="70" y="100" width="380" height="125" rx="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text x="260" y="132" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">Launch form</text>
+<text x="260" y="160" font-family="Inter, Arial, sans-serif" font-size="16" font-style="italic" text-anchor="middle" fill="#555555">manifest (.json)</text>
+<text x="260" y="188" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333333">one manifest for the sample list</text>
+<text x="260" y="212" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#666666">rerun without a terminal</text>
+<rect x="490" y="100" width="380" height="125" rx="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text x="680" y="132" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">Workspace bucket</text>
+<text x="680" y="160" font-family="Inter, Arial, sans-serif" font-size="16" font-style="italic" text-anchor="middle" fill="#555555">s3://workspace/…</text>
+<text x="680" y="188" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333333">data/ · db/ · analysis/</text>
+<text x="680" y="212" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#666666">the jobs read and write here</text>
+<rect x="910" y="100" width="380" height="125" rx="12" fill="#ffffff" stroke="#111111" stroke-width="1.6"/>
+<text x="1100" y="132" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#111111">Public references</text>
+<text x="1100" y="160" font-family="Inter, Arial, sans-serif" font-size="16" font-style="italic" text-anchor="middle" fill="#555555">s3://omicslab/references/</text>
+<text x="1100" y="188" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#333333">amrfinderplus/2025-07-16.1</text>
+<text x="1100" y="212" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#666666">rgi/card_4.0.2 · read in place</text>
+<line x1="160" y1="255" x2="160" y2="360" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+<line x1="430" y1="255" x2="430" y2="360" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+<line x1="700" y1="255" x2="700" y2="360" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+<line x1="970" y1="255" x2="970" y2="360" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+<line x1="1240" y1="255" x2="1240" y2="360" stroke="#6c6c6c" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar2)"/>
+<rect x="40" y="360" width="240" height="250" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+<text x="160" y="400" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#111111">job-01</text>
+<text x="160" y="424" font-family="Inter, Arial, sans-serif" font-size="12.5" font-style="italic" text-anchor="middle" fill="#555555">batch size 1 · one sample</text>
+<rect x="62" y="444" width="196" height="58" rx="10" fill="#eef4ea" stroke="#b9c9b0" stroke-width="1.6"/>
+<text x="160" y="468" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#111111">sample_01</text>
+<text x="160" y="490" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555">bacass 2.6.1 · 16 CPU</text>
+<text x="160" y="532" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">runs on GreenNode</text>
+<text x="160" y="554" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">writes analysis/</text>
+<text x="160" y="574" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">sample_01/</text>
+<rect x="310" y="360" width="240" height="250" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+<text x="430" y="400" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#111111">job-02</text>
+<text x="430" y="424" font-family="Inter, Arial, sans-serif" font-size="12.5" font-style="italic" text-anchor="middle" fill="#555555">batch size 1 · one sample</text>
+<rect x="332" y="444" width="196" height="58" rx="10" fill="#eef4ea" stroke="#b9c9b0" stroke-width="1.6"/>
+<text x="430" y="468" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#111111">sample_02</text>
+<text x="430" y="490" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555">bacass 2.6.1 · 16 CPU</text>
+<text x="430" y="532" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">runs on GreenNode</text>
+<text x="430" y="554" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">writes analysis/</text>
+<text x="430" y="574" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">sample_02/</text>
+<rect x="580" y="360" width="240" height="250" rx="16" fill="#ffffff" stroke="#6c6c6c" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="700" y="440" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="700" text-anchor="middle" fill="#111111">…</text>
+<text x="700" y="482" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#111111">more jobs</text>
+<text x="700" y="508" font-family="Inter, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#666666">started as</text>
+<text x="700" y="528" font-family="Inter, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#666666">capacity frees</text>
+<rect x="850" y="360" width="240" height="250" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+<text x="970" y="400" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#111111">job-11</text>
+<text x="970" y="424" font-family="Inter, Arial, sans-serif" font-size="12.5" font-style="italic" text-anchor="middle" fill="#555555">batch size 1 · one sample</text>
+<rect x="872" y="444" width="196" height="58" rx="10" fill="#eef4ea" stroke="#b9c9b0" stroke-width="1.6"/>
+<text x="970" y="468" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#111111">sample_11</text>
+<text x="970" y="490" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555">bacass 2.6.1 · 16 CPU</text>
+<text x="970" y="532" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">runs on GreenNode</text>
+<text x="970" y="554" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">writes analysis/</text>
+<text x="970" y="574" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">sample_11/</text>
+<rect x="1120" y="360" width="240" height="250" rx="16" fill="#f7f7f7" stroke="#c9c9c9" stroke-width="2"/>
+<text x="1240" y="400" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#111111">job-12</text>
+<text x="1240" y="424" font-family="Inter, Arial, sans-serif" font-size="12.5" font-style="italic" text-anchor="middle" fill="#555555">batch size 1 · one sample</text>
+<rect x="1142" y="444" width="196" height="58" rx="10" fill="#eef4ea" stroke="#b9c9b0" stroke-width="1.6"/>
+<text x="1240" y="468" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#111111">sample_12</text>
+<text x="1240" y="490" font-family="Inter, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#555555">bacass 2.6.1 · 16 CPU</text>
+<text x="1240" y="532" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">runs on GreenNode</text>
+<text x="1240" y="554" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">writes analysis/</text>
+<text x="1240" y="574" font-family="Inter, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#333333">sample_12/</text>
+<rect x="370" y="646" width="660" height="70" rx="14" fill="#eef4ea" stroke="#b9c9b0" stroke-width="2"/>
+<text x="700" y="674" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#111111">Results in the workspace</text>
+<text x="700" y="698" font-family="Inter, Arial, sans-serif" font-size="15" text-anchor="middle" fill="#555555">analysis/sample_01/ … sample_12/ · manifests/ · pipeline_info/</text>
+<text x="700" y="766" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#555555">One sample per batch: add samples and the platform starts the next jobs as capacity frees,</text>
+<text x="700" y="790" font-family="Inter, Arial, sans-serif" font-size="16" text-anchor="middle" fill="#555555">without a queue to administer.</text>
+</svg>
