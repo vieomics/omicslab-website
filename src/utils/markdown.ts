@@ -62,7 +62,13 @@ function resolveImagePath(
   const candidates: Locale[] = locale === "vi" ? ["vi", "en"] : ["en", "vi"];
 
   for (const candidate of candidates) {
-    const absolute = join(postsRoot, candidate, folderPath, relative);
+    const absolute = join(
+      /* turbopackIgnore: true */
+      postsRoot,
+      candidate,
+      folderPath,
+      relative,
+    );
     if (fs.existsSync(absolute)) {
       return `/blogs/${candidate}/${folderPath}/${relative}`;
     }
@@ -80,7 +86,12 @@ function escapeHtmlAttribute(value: string): string {
 }
 
 function readPostFile(file: PostFile, locale: Locale) {
-  const fullPath = join(localeDirectory(locale), file.folderPath, file.fileName);
+  const fullPath = join(
+    /* turbopackIgnore: true */
+    localeDirectory(locale),
+    file.folderPath,
+    file.fileName,
+  );
   const fileContents = fs.readFileSync(fullPath, "utf8");
   return matter(fileContents);
 }
