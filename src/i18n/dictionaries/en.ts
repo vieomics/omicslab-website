@@ -172,6 +172,7 @@ export const en = {
     guideWritten: "Written guide",
     guideVideos: "Video tutorials",
     solutions: "Solutions",
+    bioinformaticsServices: "Bioinformatics Services",
     dataPlatform: "Omicslab Platform",
     pipelinesSoftwares: "Custom Solutions",
     metagenomics: "Metagenomics",
@@ -548,6 +549,12 @@ export const en = {
       postsSuffix: "posts",
       browseAll: "Browse all posts",
       browseTopics: "Browse by topic",
+    },
+    serviceBox: {
+      title: "Bioinformatics services",
+      text:
+        "Omicslab analyses NGS data and deploys its platform on your HPC or cloud. See how the service works.",
+      linkLabel: "Bioinformatics services →",
     },
   },
   solutions: {
@@ -993,6 +1000,145 @@ export const en = {
           },
         ],
       },
+    },
+  },
+  bioinformaticsServices: {
+    metadataTitle: "Bioinformatics Services | Omicslab",
+    metadataDescription:
+      "Bioinformatics services in Vietnam: NGS data analysis (genomics, transcriptomics, metagenomics, variant analysis), deployment of the Omicslab platform on your HPC or cloud, and reproducible pipelines.",
+    serviceType: "Bioinformatics analysis services and platform deployment",
+    title: "Bioinformatics services",
+    subtitle:
+      "From raw sequencing reads to a reported, reproducible result — analysis services, and the Omicslab platform to run them on your own infrastructure.",
+    intro:
+      "Bioinformatics (tin sinh học) applies computing and statistics to large biological datasets — in practice, mostly sequencing reads from NGS platforms. Turning reads into a defensible result involves quality control, alignment, variant or abundance calling, annotation, and reporting, with software versions and parameters recorded so the result can be rerun and checked.\n\nOmicslab is developed by Vieomics in Vietnam. The offering combines a managed platform — users, data, tools and compute in one workspace — with project-based analysis services around it. The public, platform-managed service is intended for non-human data (microorganisms, plants, animals, environmental samples), simulated or benchmark data, and lawfully published or properly de-identified public data. Human genomic or health data belongs in a separate, contracted self-hosted deployment on the customer's own infrastructure; see the Privacy Policy for the full scope.",
+    services: {
+      title: "What the service covers",
+      subtitle:
+        "Each area links to a worked solution with example analyses on public data.",
+      items: [
+        {
+          title: "Genome and variant analysis",
+          description:
+            "WGS, WES and targeted panels: germline and somatic variant calling, ACMG/ClinVar annotation, and cohort-scale reanalysis with recorded versions.",
+          href: "/solutions/variants",
+        },
+        {
+          title: "Metagenomics and microbial analysis",
+          description:
+            "Shotgun metagenomics, 16S/ITS amplicon, bacterial genome assembly, antimicrobial-resistance screening and functional profiling.",
+          href: "/solutions/metagenomics",
+        },
+        {
+          title: "Methylation and epigenomics",
+          description:
+            "Bisulfite/WGBS analysis with nf-core/methylseq: alignment, per-cytosine methylation, differentially methylated regions and group comparisons.",
+          href: "/solutions/methylation",
+        },
+        {
+          title: "Data platform, HPC and cloud",
+          description:
+            "Deployment of the Omicslab platform on your cluster or cloud tenancy, with workspace roles, storage, audit and job scheduling managed in one place.",
+          href: "/solutions/data-platform",
+        },
+        {
+          title: "Custom pipelines and automation",
+          description:
+            "Project-based pipeline development and integration — including MLflow experiment tracking and model deployment for machine-learning classifiers.",
+          href: "/solutions/custom-solutions",
+        },
+        {
+          title: "All solutions",
+          description:
+            "The full solution catalogue, including worked examples run on public datasets with guides for each analysis.",
+          href: "/solutions",
+        },
+      ],
+    },
+    process: {
+      title: "How a project runs",
+      subtitle:
+        "The steps below are the ones used for the worked examples linked from this site.",
+      steps: [
+        {
+          title: "Discuss the question and inspect the data",
+          text: "We first fix the clinical or research question, the label or target, and the input data format, then check sample metadata and read quality before any pipeline is chosen.",
+        },
+        {
+          title: "Design the pipeline and try it on sample data",
+          text: "A reproducible pipeline (typically Nextflow/nf-core) is configured and run on a small public or sample dataset, so output format and runtime can be checked before the full cohort.",
+        },
+        {
+          title: "Run the analysis on Omicslab",
+          text: "Jobs run in a workspace with fixed software versions, parameters and seeds recorded — on our managed infrastructure, or on your HPC/cloud in a self-hosted deployment.",
+        },
+        {
+          title: "Deliverables and interpretation support",
+          text: "You receive the result tables and figures, the exact pipeline configuration that produced them, and support reading the results — including their limits.",
+        },
+      ],
+    },
+    blog: {
+      title: "Worked examples from the blog",
+      subtitle:
+        "More than 200 articles and guides on this site document the pipelines end to end, on public data.",
+      slugs: [
+        "pa-st1971-genome-amr-analysis",
+        "shotgun-metagenomics-taxprofiler",
+        "bacterial-genome-assembly-without-coding",
+        "how-to-run-nf-core-pipelines-on-omicslab",
+        "nanopore-gpu-dorado-basecalling",
+        "ai-model-breast-cancer-workflow-part1",
+      ],
+    },
+    faq: {
+      title: "Bioinformatics services — frequently asked questions",
+      subtitle: "Short answers; the linked solution pages show each workflow in more detail.",
+      items: [
+        {
+          question: "What is bioinformatics?",
+          answer:
+            "Bioinformatics is the computational analysis of biological data — most commonly sequencing reads — covering quality control, alignment or assembly, variant and abundance estimation, annotation, and statistics. The goal is a result that another researcher can rerun and verify.",
+        },
+        {
+          question: "What does a bioinformatics service include?",
+          answer:
+            "Typically: assessment of the input data, a reproducible pipeline run on suitable infrastructure, result tables and figures, the exact configuration used, and support interpreting the output. Omicslab offers this both as a self-serve platform you operate yourself and as project-based analysis services.",
+        },
+        {
+          question: "What is the difference between the platform and a project service?",
+          answer:
+            "With the platform, your team runs standard pipelines itself in a workspace (you control data, versions and compute). With a project service, we run the analysis for a defined question and deliver the results and configuration. Many customers use the platform after an initial project.",
+        },
+        {
+          question: "Can human genomic data be uploaded to the public platform?",
+          answer:
+            "The public, platform-managed service is intended only for non-human data, simulated or benchmark data, and lawfully published or properly de-identified public data. Human genomic or health data is handled through a separate, contracted self-hosted deployment on the customer's own infrastructure. See the Privacy Policy for details.",
+        },
+        {
+          question: "How is pricing structured?",
+          answer:
+            "The platform uses prepaid plans and top-ups based on actual use; project services are scoped per analysis. Because scope varies widely (data volume, pipelines, support), contact us with your dataset size and target outputs for a concrete estimate.",
+        },
+        {
+          question: "Do I need to write code?",
+          answer:
+            "Not for standard pipelines: in Studio you select a pipeline, fill in parameters, and monitor logs in the browser. Custom development, HPC setup, and unusual analyses are handled as project services.",
+        },
+      ],
+    },
+    note: {
+      label: "Scope of use",
+      text: "Analyses on the public, platform-managed service are intended for research use with non-human, simulated/benchmark, or lawfully published/de-identified data. Human genomic or health data requires a separate self-hosted deployment on the customer's infrastructure. See the Privacy Policy and Terms of Service.",
+    },
+    cta: {
+      title: "Discuss your dataset",
+      paragraph:
+        "Tell us the assay, sample count and question you want answered. We will outline a pipeline and the data format needed for a first run.",
+      primaryLabel: "Open the platform",
+      primaryHref: "https://platform.omicslab.io",
+      secondaryLabel: "Contact us",
+      secondaryHref: "/contact",
     },
   },
   errorPage: {

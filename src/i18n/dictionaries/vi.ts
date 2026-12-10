@@ -172,6 +172,7 @@ export const vi: Dictionary = {
     guideWritten: "Tài liệu hướng dẫn",
     guideVideos: "Video hướng dẫn",
     solutions: "Giải pháp",
+    bioinformaticsServices: "Dịch vụ tin sinh học",
     dataPlatform: "Nền tảng Omicslab",
     pipelinesSoftwares: "Giải pháp tùy chỉnh",
     metagenomics: "Metagenomics",
@@ -550,6 +551,12 @@ export const vi: Dictionary = {
       postsSuffix: "bài",
       browseAll: "Xem tất cả bài viết",
       browseTopics: "Xem theo chủ đề",
+    },
+    serviceBox: {
+      title: "Dịch vụ tin sinh học",
+      text:
+        "Omicslab phân tích dữ liệu NGS và triển khai nền tảng trên HPC/cloud của bạn. Xem cách dịch vụ vận hành.",
+      linkLabel: "Xem dịch vụ tin sinh học →",
     },
   },
   solutions: {
@@ -995,6 +1002,145 @@ export const vi: Dictionary = {
           },
         ],
       },
+    },
+  },
+  bioinformaticsServices: {
+    metadataTitle: "Dịch vụ tin sinh học | Omicslab",
+    metadataDescription:
+      "Dịch vụ tin sinh học tại Việt Nam: phân tích dữ liệu NGS (hệ gen, hệ phiên mã, metagenomics, biến thể), triển khai nền tảng Omicslab trên HPC/cloud của bạn và pipeline tái lập được.",
+    serviceType: "Dịch vụ phân tích tin sinh học và triển khai nền tảng",
+    title: "Dịch vụ tin sinh học",
+    subtitle:
+      "Từ dữ liệu giải trình tự thô đến kết quả được báo cáo và tái lập được — dịch vụ phân tích tin sinh học, và nền tảng Omicslab để tự vận hành phân tích trên hạ tầng của bạn.",
+    intro:
+      "Tin sinh học (bioinformatics) là việc dùng tính toán và thống kê để phân tích dữ liệu sinh học lớn — trong thực tế chủ yếu là dữ liệu đọc (reads) từ các nền tảng giải trình tự NGS. Biến dữ liệu thô thành một kết quả tin cậy gồm các bước kiểm soát chất lượng, căn chỉnh, gọi biến thể hoặc định lượng, chú giải và báo cáo, với phiên bản phần mềm và tham số được ghi lại để kết quả có thể chạy lại và kiểm chứng.\\n\\nOmicslab được phát triển bởi Công ty TNHH Vieomics tại Việt Nam. Dịch vụ kết hợp nền tảng được quản lý — người dùng, dữ liệu, công cụ và tính toán trong một workspace — với dịch vụ phân tích theo dự án xoay quanh nền tảng. Dịch vụ công cộng do nền tảng quản lý chỉ dành cho dữ liệu không phải người (vi sinh vật, thực vật, động vật, mẫu môi trường), dữ liệu mô phỏng/benchmark và dữ liệu công khai hợp pháp hoặc đã ẩn danh đúng quy định. Dữ liệu hệ gen hoặc sức khỏe con người thuộc triển khai self-hosted theo hợp đồng riêng trên hạ tầng của khách hàng; xem Chính sách quyền riêng tư để biết phạm vi đầy đủ.",
+    services: {
+      title: "Dịch vụ tin sinh học gồm những gì",
+      subtitle:
+        "Mỗi mảng dưới đây liên kết tới một giải pháp kèm phân tích mẫu trên dữ liệu công khai.",
+      items: [
+        {
+          title: "Phân tích hệ gen và biến thể",
+          description:
+            "WGS, WES và panel đích: gọi biến thể germline và somatic, chú giải theo ACMG/ClinVar và phân tích lại ở quy mô cohort với phiên bản được ghi lại.",
+          href: "/solutions/variants",
+        },
+        {
+          title: "Metagenomics và phân tích vi sinh",
+          description:
+            "Shotgun metagenomics, amplicon 16S/ITS, lắp ráp hệ gen vi khuẩn, sàng lọc kháng kháng sinh và lập hồ sơ chức năng.",
+          href: "/solutions/metagenomics",
+        },
+        {
+          title: "Methylation và epigenomics",
+          description:
+            "Phân tích bisulfite/WGBS bằng nf-core/methylseq: căn chỉnh, methylation theo cytosine, vùng vi phân methylation (DMR) và so sánh nhóm.",
+          href: "/solutions/methylation",
+        },
+        {
+          title: "Nền tảng dữ liệu, HPC và cloud",
+          description:
+            "Triển khai nền tảng Omicslab trên cụm máy hoặc cloud của bạn, với phân quyền workspace, lưu trữ, audit và lập lịch job trong một nơi.",
+          href: "/solutions/data-platform",
+        },
+        {
+          title: "Pipeline tùy chỉnh và tự động hóa",
+          description:
+            "Phát triển và tích hợp pipeline theo dự án — bao gồm theo dõi thí nghiệm và triển khai mô hình học máy với MLflow.",
+          href: "/solutions/custom-solutions",
+        },
+        {
+          title: "Tất cả giải pháp",
+          description:
+            "Danh mục giải pháp đầy đủ, gồm các phân tích mẫu đã chạy trên dữ liệu công khai kèm hướng dẫn từng bước.",
+          href: "/solutions",
+        },
+      ],
+    },
+    process: {
+      title: "Một dự án dịch vụ tin sinh học diễn ra thế nào",
+      subtitle:
+        "Các bước dưới đây là quy trình dùng cho các phân tích mẫu được liên kết từ trang này.",
+      steps: [
+        {
+          title: "Trao đổi yêu cầu và đánh giá dữ liệu",
+          text: "Trước tiên chốt câu hỏi nghiên cứu/lâm sàng, nhãn hoặc đích cần trả lời và định dạng dữ liệu đầu vào, sau đó kiểm tra metadata mẫu và chất lượng read trước khi chọn pipeline.",
+        },
+        {
+          title: "Thiết kế quy trình và chạy thử",
+          text: "Một pipeline tái lập được (thường là Nextflow/nf-core) được cấu hình và chạy trên bộ dữ liệu mẫu nhỏ hoặc công khai, để kiểm tra định dạng đầu ra và thời gian chạy trước khi vào toàn bộ cohort.",
+        },
+        {
+          title: "Chạy phân tích trên Omicslab",
+          text: "Job chạy trong workspace với phiên bản phần mềm, tham số và seed cố định được ghi lại — trên hạ tầng do chúng tôi quản lý, hoặc trên HPC/cloud của bạn trong triển khai self-hosted.",
+        },
+        {
+          title: "Bàn giao kết quả và hỗ trợ diễn giải",
+          text: "Bạn nhận bảng và hình kết quả, cấu hình pipeline chính xác đã tạo ra chúng, cùng hỗ trợ đọc hiểu kết quả — bao gồm cả giới hạn của phân tích.",
+        },
+      ],
+    },
+    blog: {
+      title: "Phân tích mẫu từ blog",
+      subtitle:
+        "Hơn 200 bài viết và hướng dẫn trên trang này ghi lại toàn bộ quy trình, trên dữ liệu công khai.",
+      slugs: [
+        "pa-st1971-genome-amr-analysis",
+        "shotgun-metagenomics-taxprofiler",
+        "bacterial-genome-assembly-without-coding",
+        "how-to-run-nf-core-pipelines-on-omicslab",
+        "nanopore-gpu-dorado-basecalling",
+        "ai-model-breast-cancer-workflow-part1",
+      ],
+    },
+    faq: {
+      title: "Dịch vụ tin sinh học — câu hỏi thường gặp",
+      subtitle: "Các câu trả lời ngắn; từng workflow được nêu chi tiết ở các trang giải pháp liên kết.",
+      items: [
+        {
+          question: "Tin sinh học là gì?",
+          answer:
+            "Tin sinh học là phân tích tính toán dữ liệu sinh học — phổ biến nhất là dữ liệu đọc giải trình tự — bao gồm kiểm soát chất lượng, căn chỉnh hoặc lắp ráp, ước lượng biến thể/độ phong phú, chú giải và thống kê. Mục tiêu là kết quả mà nghiên cứu viên khác có thể chạy lại và kiểm chứng.",
+        },
+        {
+          question: "Dịch vụ tin sinh học gồm những gì?",
+          answer:
+            "Thông thường gồm: đánh giá dữ liệu đầu vào, chạy một pipeline tái lập được trên hạ tầng phù hợp, bảng và hình kết quả, cấu hình chính xác đã dùng, cùng hỗ trợ diễn giải đầu ra. Omicslab cung cấp cả hai hình thức: nền tảng tự vận hành và dịch vụ phân tích theo dự án.",
+        },
+        {
+          question: "Khác gì giữa dùng nền tảng tự chạy và thuê dịch vụ theo dự án?",
+          answer:
+            "Với nền tảng, đội của bạn tự chạy các pipeline chuẩn trong workspace (bạn kiểm soát dữ liệu, phiên bản và tính toán). Với dịch vụ dự án, chúng tôi chạy phân tích cho một câu hỏi cụ thể và bàn giao kết quả kèm cấu hình. Nhiều khách hàng dùng nền tảng sau dự án đầu tiên.",
+        },
+        {
+          question: "Dữ liệu hệ gen người có đưa lên nền tảng công cộng được không?",
+          answer:
+            "Dịch vụ công cộng do nền tảng quản lý chỉ dành cho dữ liệu không phải người, dữ liệu mô phỏng/benchmark và dữ liệu công khai hợp pháp hoặc đã ẩn danh đúng quy định. Dữ liệu hệ gen hoặc sức khỏe con người được xử lý qua triển khai self-hosted theo hợp đồng riêng trên hạ tầng của khách hàng. Xem Chính sách quyền riêng tư để biết chi tiết.",
+        },
+        {
+          question: "Chi phí dịch vụ tin sinh học được tính thế nào?",
+          answer:
+            "Nền tảng dùng gói trả trước và nạp thêm (top-up) theo mức sử dụng thực tế; dịch vụ dự án được xác định theo phạm vi phân tích. Vì phạm vi khác nhau nhiều (lượng dữ liệu, pipeline, hỗ trợ), hãy liên hệ với quy mô dữ liệu và đầu ra mong muốn để có ước tính cụ thể.",
+        },
+        {
+          question: "Tôi không biết lập trình có dùng được không?",
+          answer:
+            "Với pipeline chuẩn thì không cần: trong Studio bạn chọn pipeline, điền tham số và theo dõi nhật ký ngay trên trình duyệt. Phát triển tùy chỉnh, thiết lập HPC và các phân tích đặc thù được xử lý qua dịch vụ dự án.",
+        },
+      ],
+    },
+    note: {
+      label: "Phạm vi sử dụng",
+      text: "Phân tích trên dịch vụ công cộng do nền tảng quản lý dành cho mục đích nghiên cứu với dữ liệu không phải người, dữ liệu mô phỏng/benchmark hoặc dữ liệu công khai/đã ẩn danh hợp pháp. Dữ liệu hệ gen hoặc sức khỏe con người yêu cầu triển khai self-hosted riêng trên hạ tầng của khách hàng. Xem Chính sách quyền riêng tư và Điều khoản dịch vụ.",
+    },
+    cta: {
+      title: "Trao đổi về dữ liệu của bạn",
+      paragraph:
+        "Cho chúng tôi biết loại xét nghiệm, số lượng mẫu và câu hỏi cần trả lời. Chúng tôi sẽ phác thảo pipeline và định dạng dữ liệu cần thiết cho lần chạy đầu tiên.",
+      primaryLabel: "Mở nền tảng",
+      primaryHref: "https://platform.omicslab.io",
+      secondaryLabel: "Liên hệ",
+      secondaryHref: "/contact",
     },
   },
   errorPage: {

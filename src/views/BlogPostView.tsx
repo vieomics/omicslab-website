@@ -280,6 +280,21 @@ export default function BlogPostView({
                   />
                 </div>
 
+                <div className="rule-top pt-8">
+                  <h2 className="micro-label text-muted">
+                    {dict.blogPage.serviceBox.title}
+                  </h2>
+                  <p className="text-muted mt-4 text-sm leading-relaxed">
+                    {dict.blogPage.serviceBox.text}
+                  </p>
+                  <Link
+                    href={localizePath("/dich-vu-tin-sinh-hoc", locale)}
+                    className="micro-label mt-4 inline-block text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+                  >
+                    {dict.blogPage.serviceBox.linkLabel}
+                  </Link>
+                </div>
+
                 <TableOfContents
                   headings={headings}
                   title={dict.common.tableOfContents}

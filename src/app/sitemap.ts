@@ -27,6 +27,7 @@ const staticPaths = [
   "/policies/rights-obligations",
   "/policies/complaints",
   "/policies/support",
+  "/dich-vu-tin-sinh-hoc",
   "/solutions",
   "/solutions/data-platform",
   "/solutions/custom-solutions",

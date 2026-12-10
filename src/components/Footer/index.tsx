@@ -100,6 +100,12 @@ const Footer = ({ dict, locale }: { dict: Dictionary; locale: Locale }) => {
           className="micro-label flex flex-wrap items-center gap-x-7 gap-y-3 text-white/70"
         >
           <Link
+            href={localizeHref("/dich-vu-tin-sinh-hoc", locale)}
+            className="transition-opacity hover:opacity-70"
+          >
+            {dict.nav.bioinformaticsServices}
+          </Link>
+          <Link
             href={localizeHref("/terms", locale)}
             className="transition-opacity hover:opacity-70"
           >
