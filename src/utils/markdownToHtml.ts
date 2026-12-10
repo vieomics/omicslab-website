@@ -128,28 +128,63 @@ function escapeRegExp(value: string): string {
  * Patterns are longest-first with Unicode-aware boundaries so Vietnamese
  * surface forms (e.g. "độ nhạy") match correctly.
  */
+/**
+ * All-caps abbreviations (AI, DNA, SV, N50, T_CNA…) are matched
+ * case-sensitively. Otherwise everyday Vietnamese words collide with them:
+ * "ai" ("who"), "em", "sv" ("sinh viên") would open the AI / end-motif /
+ * structural-variant definitions. Mixed-case labels (cfDNA, MLflow, Slurm)
+ * and multi-word phrases stay case-insensitive.
+ */
+function isAcronymPattern(pattern: string): boolean {
+  return /[A-Z]/.test(pattern) && !/[a-z]/.test(pattern);
+}
+
 function rehypeGlossary(locale: Locale) {
   const patterns = glossaryPatterns(locale);
   const byPattern = new Map(patterns.map((p) => [p.pattern.toLocaleLowerCase(locale), p.id]));
-  const alternation = patterns.map((p) => escapeRegExp(p.pattern)).join("|");
-  const regex = new RegExp(
-    `(?<![\\p{L}\\p{N}_])(${alternation})(?![\\p{L}\\p{N}_])`,
-    "giu",
-  );
+
+  const matchers = (
+    [
+      { flags: "giu", items: patterns.filter((p) => !isAcronymPattern(p.pattern)) },
+      { flags: "gu", items: patterns.filter((p) => isAcronymPattern(p.pattern)) },
+    ] as const
+  )
+    .filter((group) => group.items.length > 0)
+    .map((group) => {
+      const alternation = group.items
+        .map((p) => escapeRegExp(p.pattern))
+        .join("|");
+      return new RegExp(
+        `(?<![\\p{L}\\p{N}_])(${alternation})(?![\\p{L}\\p{N}_])`,
+        group.flags,
+      );
+    });
 
   return (tree: any) => {
     const wrappedIds = new Set<string>();
 
     const wrapText = (value: string): any[] | null => {
-      regex.lastIndex = 0;
+      // Collect matches from the case-insensitive and case-sensitive passes,
+      // then apply them left to right so the first occurrence per term wins
+      // and overlapping matches cannot double-wrap.
+      const matches: Array<{ index: number; text: string; id: string }> = [];
+      for (const matcher of matchers) {
+        matcher.lastIndex = 0;
+        let match: RegExpExecArray | null;
+        while ((match = matcher.exec(value)) !== null) {
+          const id = byPattern.get(match[0].toLocaleLowerCase(locale));
+          if (id) matches.push({ index: match.index, text: match[0], id });
+        }
+      }
+      matches.sort((a, b) => a.index - b.index);
+
       const nodes: any[] = [];
       let last = 0;
-      let match: RegExpExecArray | null;
       let changed = false;
-      while ((match = regex.exec(value)) !== null) {
-        const id = byPattern.get(match[0].toLocaleLowerCase(locale));
-        if (!id || wrappedIds.has(id)) continue;
-        wrappedIds.add(id);
+      for (const match of matches) {
+        if (match.index < last) continue; // overlaps an earlier term
+        if (wrappedIds.has(match.id)) continue;
+        wrappedIds.add(match.id);
         changed = true;
         if (match.index > last) {
           nodes.push({ type: "text", value: value.slice(last, match.index) });
@@ -159,14 +194,14 @@ function rehypeGlossary(locale: Locale) {
           tagName: "button",
           properties: {
             className: ["glossary-term"],
-            dataGlossary: id,
+            dataGlossary: match.id,
             type: "button",
             ariaHaspopup: "dialog",
             ariaExpanded: "false",
           },
-          children: [{ type: "text", value: match[0] }],
+          children: [{ type: "text", value: match.text }],
         });
-        last = match.index + match[0].length;
+        last = match.index + match.text.length;
       }
       if (!changed) return null;
       if (last < value.length) {
