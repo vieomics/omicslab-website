@@ -298,6 +298,28 @@
   text-decoration-color: var(--color-ink);
 }
 
+/* Glossary terms (build-time buttons) — blue keyword styling at normal
+   weight, no underline. Definitions are rendered by GlossaryArticle as a
+   portal popover on hover/focus/tap. Applies to every blog post. */
+.blog-details .glossary-term {
+  color: #2563eb;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.blog-details .glossary-term:hover,
+.blog-details .glossary-term:focus-visible {
+  color: #2563eb;
+}
+
+.blog-details .glossary-term:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
 .blog-details ul {
   margin-bottom: 2rem;
   list-style: disc outside;

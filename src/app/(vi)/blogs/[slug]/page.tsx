@@ -103,7 +103,7 @@ export default async function Post({ params }: Props) {
     authorData: recent.author ? authors[recent.author] || null : null,
   }));
 
-  const content = await markdownToHtml((post.content as string) || "");
+  const content = await markdownToHtml((post.content as string) || "", "vi");
   const headings = extractHeadings(content);
 
   return (
