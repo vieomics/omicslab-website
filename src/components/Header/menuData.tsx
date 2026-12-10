@@ -51,17 +51,17 @@ export default function getMenuData(dict: Dictionary): Menu[] {
       newTab: false,
       submenu: [
         {
-          id: 61,
-          title: dict.nav.bioinformaticsServices,
-          path: "/dich-vu-tin-sinh-hoc",
-          svg: TABLER_ICONS["dna-2"],
-          newTab: false,
-        },
-        {
           id: 62,
           title: dict.nav.dataPlatform,
           path: "/solutions/data-platform",
           svg: TABLER_ICONS["app-window"],
+          newTab: false,
+        },
+        {
+          id: 61,
+          title: dict.nav.bioinformaticsServices,
+          path: "/dich-vu-tin-sinh-hoc",
+          svg: TABLER_ICONS["dna-2"],
           newTab: false,
         },
         {
