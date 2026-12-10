@@ -887,7 +887,10 @@ export const glossaryById: Record<string, GlossaryTerm> = Object.fromEntries(
  * "CNA" and "model alias" wins over "alias" in a single regex alternation.
  */
 export function glossaryPatterns(locale: Locale): Array<{ id: string; pattern: string }> {
-  const seen = new Map<string, string>();
+  // Dedupe case-insensitively but keep the original casing: acronyms are
+  // matched case-sensitively (see `rehypeGlossary`) so Vietnamese words like
+  // "ai" or "em" do not open the AI / EM definitions.
+  const seen = new Map<string, { id: string; pattern: string }>();
   for (const term of glossary) {
     // Labels may carry a parenthetical expansion ("AUC (area under …)");
     // the short head ("AUC") is what actually appears in prose.
@@ -900,10 +903,10 @@ export function glossaryPatterns(locale: Locale): Array<{ id: string; pattern: s
     ];
     for (const form of forms) {
       const key = form.toLocaleLowerCase(locale);
-      if (!seen.has(key)) seen.set(key, term.id);
+      if (!seen.has(key)) seen.set(key, { id: term.id, pattern: form });
     }
   }
-  return Array.from(seen.entries())
-    .map(([pattern, id]) => ({ id, pattern }))
-    .sort((a, b) => b.pattern.length - a.pattern.length);
+  return Array.from(seen.values()).sort(
+    (a, b) => b.pattern.length - a.pattern.length,
+  );
 }
