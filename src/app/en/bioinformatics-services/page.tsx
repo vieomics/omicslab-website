@@ -14,6 +14,7 @@ const paths = localizedRoutePaths.bioinformaticsServices;
 export const metadata: Metadata = pageMetadata({
   locale: "en",
   path: paths.en,
+  pathByLocale: paths,
   title: content.metadataTitle,
   description: content.metadataDescription,
 });
