@@ -1,4 +1,5 @@
 import CodeBlockWrapper from "@/components/Blog/CodeBlockWrapper";
+import GlossaryArticle from "@/components/Blog/GlossaryArticle";
 import JsonLd from "@/components/Seo/JsonLd";
 import TableOfContents from "@/components/Blog/TableOfContents";
 import SharePost from "@/components/Blog/SharePost";
@@ -166,10 +167,7 @@ export default function BlogPostView({
                   />
                 </div>
 
-                <div
-                  className="blog-details px-6 py-10 sm:px-10"
-                  dangerouslySetInnerHTML={{ __html: content }}
-                ></div>
+                <GlossaryArticle html={content} locale={locale} />
                 {tags.length > 0 && (
                   <div className="flex flex-wrap items-center gap-3 border-t border-line px-6 py-6 sm:px-10">
                     <span className="text-sm font-semibold text-ink">

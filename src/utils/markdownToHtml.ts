@@ -11,6 +11,8 @@ import rehypeExpressiveCode, {
 import { pluginLineNumbers } from "@expressive-code/plugin-line-numbers";
 import rehypeStringify from "rehype-stringify";
 import { visit } from "unist-util-visit";
+import { glossaryPatterns } from "@/data/glossary";
+import type { Locale } from "@/i18n/config";
 
 /**
  * Table captions are written after the table ("*Table 1 — ...*"). Move that
@@ -97,6 +99,104 @@ function rehypeWrapTables() {
   };
 }
 
+const SKIP_GLOSSARY_TAGS = new Set([
+  "pre",
+  "code",
+  "a",
+  "button",
+  "script",
+  "style",
+  "textarea",
+  "h1",
+  "h2",
+  "h3",
+  "h4",
+  "h5",
+  "h6",
+]);
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Wrap the first occurrence of each glossary term in prose in a
+ * `<button class="glossary-term" data-glossary="…">`, so
+ * `GlossaryArticle` can show a Wikipedia-style definition popover on
+ * hover/focus/tap. Code, links, headings and buttons are left untouched,
+ * and only the first occurrence per term per article is wrapped.
+ * Patterns are longest-first with Unicode-aware boundaries so Vietnamese
+ * surface forms (e.g. "độ nhạy") match correctly.
+ */
+function rehypeGlossary(locale: Locale) {
+  const patterns = glossaryPatterns(locale);
+  const byPattern = new Map(patterns.map((p) => [p.pattern.toLocaleLowerCase(locale), p.id]));
+  const alternation = patterns.map((p) => escapeRegExp(p.pattern)).join("|");
+  const regex = new RegExp(
+    `(?<![\\p{L}\\p{N}_])(${alternation})(?![\\p{L}\\p{N}_])`,
+    "giu",
+  );
+
+  return (tree: any) => {
+    const wrappedIds = new Set<string>();
+
+    const wrapText = (value: string): any[] | null => {
+      regex.lastIndex = 0;
+      const nodes: any[] = [];
+      let last = 0;
+      let match: RegExpExecArray | null;
+      let changed = false;
+      while ((match = regex.exec(value)) !== null) {
+        const id = byPattern.get(match[0].toLocaleLowerCase(locale));
+        if (!id || wrappedIds.has(id)) continue;
+        wrappedIds.add(id);
+        changed = true;
+        if (match.index > last) {
+          nodes.push({ type: "text", value: value.slice(last, match.index) });
+        }
+        nodes.push({
+          type: "element",
+          tagName: "button",
+          properties: {
+            className: ["glossary-term"],
+            dataGlossary: id,
+            type: "button",
+            ariaHaspopup: "dialog",
+            ariaExpanded: "false",
+          },
+          children: [{ type: "text", value: match[0] }],
+        });
+        last = match.index + match[0].length;
+      }
+      if (!changed) return null;
+      if (last < value.length) {
+        nodes.push({ type: "text", value: value.slice(last) });
+      }
+      return nodes;
+    };
+
+    const walk = (node: any) => {
+      if (!node || !Array.isArray(node.children)) return;
+      if (node.tagName && SKIP_GLOSSARY_TAGS.has(node.tagName)) return;
+
+      for (let index = 0; index < node.children.length; index += 1) {
+        const child = node.children[index];
+        if (child?.type === "text") {
+          const replacement = wrapText(child.value ?? "");
+          if (replacement) {
+            node.children.splice(index, 1, ...replacement);
+            index += replacement.length - 1;
+          }
+        } else {
+          walk(child);
+        }
+      }
+    };
+
+    walk(tree);
+  };
+}
+
 /**
  * `remark-directive` also parses *text* directives (`:name`), which ordinary
  * prose hits constantly: "doi:10.1093/…", "20:257", "CPU: cho cụm". Those
@@ -172,7 +272,8 @@ const expressiveCodeOptions: RehypeExpressiveCodeOptions = {
   },
 };
 
-const processor = (unified() as any)
+function createProcessor(locale: Locale) {
+  return (unified() as any)
   .use(remarkParse, { allowHTML: true })
   .use(remarkGfm)
   .use(remarkDirective)
@@ -200,7 +301,20 @@ const processor = (unified() as any)
   // back to plain text without failing the build.
   .use(rehypeExpressiveCode, expressiveCodeOptions)
   .use(rehypeWrapTables)
+  .use(() => rehypeGlossary(locale))
   .use(rehypeStringify, { allowDangerousHtml: true });
+}
+
+const processors = new Map<Locale, ReturnType<typeof createProcessor>>();
+
+function getProcessor(locale: Locale) {
+  let processor = processors.get(locale);
+  if (!processor) {
+    processor = createProcessor(locale);
+    processors.set(locale, processor);
+  }
+  return processor;
+}
 
 function addLinkUnderline(html: string): string {
   return html.replace(
@@ -235,7 +349,8 @@ function moveTableCaptions(html: string): string {
 
 export default async function markdownToHtml(
   markdown: string,
+  locale: Locale = "vi",
 ): Promise<string> {
-  const result = await processor.process(markdown);
+  const result = await getProcessor(locale).process(markdown);
   return addLinkUnderline(moveTableCaptions(result.toString()));
 }
