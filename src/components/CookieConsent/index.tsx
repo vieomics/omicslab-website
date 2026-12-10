@@ -9,6 +9,27 @@ const GA_ID = "G-H4DR9KS6SL";
 let analyticsLoaded = false;
 
 /**
+ * Analytics must never run outside production: this covers the Next dev
+ * server, `next start`/static preview on any port, 127.0.0.0/8,
+ * `*.localhost`, `*.local` mDNS names, and `file://` pages. The hostname
+ * check matters because a production build previewed locally still has
+ * `NODE_ENV=production`.
+ */
+function isAnalyticsEnabledEnvironment(): boolean {
+  if (process.env.NODE_ENV !== "production") return false;
+  const hostname = window.location.hostname.toLowerCase();
+  return !(
+    hostname === "" ||
+    hostname === "localhost" ||
+    hostname.endsWith(".localhost") ||
+    hostname.endsWith(".local") ||
+    hostname.startsWith("127.") ||
+    hostname === "::1" ||
+    hostname === "0.0.0.0"
+  );
+}
+
+/**
  * `localStorage` throws when storage is blocked (privacy settings, embedded
  * browsers, quota). Consent is a preference, not a requirement, so a failure
  * must not take the page down with it.
@@ -36,6 +57,7 @@ function storeConsent(value: "accepted" | "declined"): void {
  */
 function enableAnalytics() {
   if (analyticsLoaded || typeof window === "undefined") return;
+  if (!isAnalyticsEnabledEnvironment()) return;
   analyticsLoaded = true;
 
   const w = window as typeof window & { dataLayer?: unknown[]; gtag?: unknown };
@@ -72,6 +94,8 @@ const CookieConsent = ({ dict }: { dict: Dictionary }) => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    // Local/non-production: no banner and no tag — nothing to consent to.
+    if (!isAnalyticsEnabledEnvironment()) return;
     const stored = readStoredConsent();
     if (stored === "accepted") {
       enableAnalytics();
