@@ -3,7 +3,7 @@ import Image from "next/image";
 import Script from "next/script";
 import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
-import { localizeHref } from "@/i18n/paths";
+import { localizeHref, routeHref } from "@/i18n/paths";
 
 const Footer = ({ dict, locale }: { dict: Dictionary; locale: Locale }) => {
   return (
@@ -100,7 +100,7 @@ const Footer = ({ dict, locale }: { dict: Dictionary; locale: Locale }) => {
           className="micro-label flex flex-wrap items-center gap-x-7 gap-y-3 text-white/70"
         >
           <Link
-            href={localizeHref("/dich-vu-tin-sinh-hoc", locale)}
+            href={routeHref("/dich-vu-tin-sinh-hoc", locale)}
             className="transition-opacity hover:opacity-70"
           >
             {dict.nav.bioinformaticsServices}

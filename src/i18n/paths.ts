@@ -33,6 +33,30 @@ export function localizePath(path: string, locale: Locale): string {
 }
 
 /**
+ * SEO landing pages whose slug differs between locales, so English pages do
+ * not carry a Vietnamese URL. The Vietnamese path is the `x-default`.
+ * Keep this as the single source of truth: routes, metadata alternates, the
+ * sitemap, internal links and the language switcher all read from here.
+ */
+export const localizedRoutePaths = {
+  bioinformaticsServices: {
+    vi: "/dich-vu-tin-sinh-hoc",
+    en: "/bioinformatics-services",
+  },
+  bioinformaticsGuide: {
+    vi: "/tin-sinh-hoc",
+    en: "/bioinformatics",
+  },
+} as const;
+
+export type LocalizedRouteId = keyof typeof localizedRoutePaths;
+
+/** Locale-prefixed href for a route that has a different slug per locale. */
+export function routePath(id: LocalizedRouteId, locale: Locale): string {
+  return localizePath(localizedRoutePaths[id][locale], locale);
+}
+
+/**
  * Prefix internal links with the locale, leaving external URLs untouched.
  */
 export function localizeHref(href: string, locale: Locale): string {
@@ -44,6 +68,23 @@ export function localizeHref(href: string, locale: Locale): string {
     return href;
   }
   return localizePath(href, locale);
+}
+
+/**
+ * Prefix internal links with the locale, resolving routes that have a
+ * different slug per locale (see `localizedRoutePaths`).
+ */
+export function routeHref(href: string, locale: Locale): string {
+  if (href.startsWith("http") || href.startsWith("#") || href.startsWith("mailto:")) {
+    return href;
+  }
+  const match = Object.entries(localizedRoutePaths).find(
+    ([, variants]) => variants.vi === href || variants.en === href,
+  );
+  if (match) {
+    return routePath(match[0] as LocalizedRouteId, locale);
+  }
+  return localizeHref(href, locale);
 }
 
 /**
@@ -92,6 +133,14 @@ export function switchLocalePath(
       return localizePath("/blogs", target);
     }
     return localizePath(`/blogs/${slug}`, target);
+  }
+
+  // Pages with a different slug per locale keep their counterpart, not the
+  // same path under the other prefix.
+  for (const variants of Object.values(localizedRoutePaths)) {
+    if (path === variants.vi || path === variants.en) {
+      return localizePath(variants[target], target);
+    }
   }
 
   return localizePath(path, target);

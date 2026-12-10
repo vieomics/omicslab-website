@@ -1,29 +1,31 @@
+import ClientRedirect from "@/components/Common/ClientRedirect";
 import { getDictionary } from "@/i18n";
-import { localizePath } from "@/i18n/paths";
+import { routePath } from "@/i18n/paths";
 import { siteUrl } from "@/i18n/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 // "Giải pháp tùy chỉnh" has been folded into the Dịch vụ tin sinh học
-// landing page. This route is kept only as a redirect stub for existing
-// bookmarks/indexed URLs; it is noindex and out of the sitemap/nav.
+// landing page. This route is kept only for existing bookmarks and indexed
+// URLs: noindex, canonical to the landing page, meta-refresh fallback plus
+// a client-side redirect, and a visible link if both are blocked.
 const dict = getDictionary("vi");
-const LANDING_PATH = "/dich-vu-tin-sinh-hoc";
 
 export const metadata: Metadata = {
   title: dict.nav.bioinformaticsServices,
   description: dict.bioinformaticsServices.metadataDescription,
   robots: { index: false, follow: true },
   alternates: {
-    canonical: `${siteUrl}${localizePath(LANDING_PATH, "vi")}`,
+    canonical: `${siteUrl}${routePath("bioinformaticsServices", "vi")}`,
   },
 };
 
 export default function CustomSolutionsRedirectPage() {
-  const target = localizePath(LANDING_PATH, "vi");
+  const target = routePath("bioinformaticsServices", "vi");
   return (
     <main className="section-pad">
       <meta httpEquiv="refresh" content={`0; url=${target}`} />
+      <ClientRedirect to={target} />
       <div className="page-width">
         <h1 className="display-md text-ink">
           {dict.nav.bioinformaticsServices}

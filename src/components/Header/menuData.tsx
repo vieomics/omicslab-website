@@ -42,6 +42,13 @@ export default function getMenuData(dict: Dictionary): Menu[] {
           svg: TABLER_ICONS["brand-youtube"],
           newTab: false,
         },
+        {
+          id: 513,
+          title: dict.nav.bioinformaticsGuide,
+          path: "/tin-sinh-hoc",
+          svg: TABLER_ICONS["book-2"],
+          newTab: false,
+        },
       ],
     },
     {

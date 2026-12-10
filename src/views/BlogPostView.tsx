@@ -8,7 +8,7 @@ import { Blog } from "@/types/blog";
 import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
 import { formatDate } from "@/i18n/date";
-import { localizePath } from "@/i18n/paths";
+import { localizePath, routePath } from "@/i18n/paths";
 import { tagLabel } from "@/utils/tagLabel";
 import { siteUrl } from "@/i18n/site";
 import { TocItem } from "@/utils/toc";
@@ -66,6 +66,11 @@ export default function BlogPostView({
   headings,
   relatedPosts,
 }: BlogPostViewProps) {
+  // The service cross-link belongs on editorial posts, not on every how-to.
+  const showServiceBox = tags.some((tag) =>
+    ["article", "custom-solutions", "product"].includes(tag),
+  );
+
   const postingJsonLd = blogPostingJsonLd({
     locale,
     slug,
@@ -280,6 +285,7 @@ export default function BlogPostView({
                   />
                 </div>
 
+                {showServiceBox && (
                 <div className="rule-top pt-8">
                   <h2 className="micro-label text-muted">
                     {dict.blogPage.serviceBox.title}
@@ -288,12 +294,13 @@ export default function BlogPostView({
                     {dict.blogPage.serviceBox.text}
                   </p>
                   <Link
-                    href={localizePath("/dich-vu-tin-sinh-hoc", locale)}
+                    href={routePath("bioinformaticsServices", locale)}
                     className="micro-label mt-4 inline-block text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
                   >
                     {dict.blogPage.serviceBox.linkLabel}
                   </Link>
                 </div>
+                )}
 
                 <TableOfContents
                   headings={headings}

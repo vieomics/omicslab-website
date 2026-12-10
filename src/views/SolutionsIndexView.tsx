@@ -1,6 +1,6 @@
 import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
-import { localizePath } from "@/i18n/paths";
+import { routeHref } from "@/i18n/paths";
 import Link from "next/link";
 
 export default function SolutionsIndexView({
@@ -64,7 +64,7 @@ export default function SolutionsIndexView({
             {solutions.map((solution) => (
               <Link
                 key={solution.href}
-                href={localizePath(solution.href, locale)}
+                href={routeHref(solution.href, locale)}
                 className="group bg-paper-light p-8 transition-colors hover:bg-paper"
               >
                 <h2 className="display-md text-ink">{solution.title}</h2>

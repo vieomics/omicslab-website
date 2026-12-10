@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
-import { localizeHref, stripLocale } from "@/i18n/paths";
+import { localizeHref, routeHref, stripLocale } from "@/i18n/paths";
 import getMenuData from "./menuData";
 import LanguageSwitcher from "./LanguageSwitcher";
 
@@ -176,7 +176,7 @@ const Header = ({ dict, locale, translatedSlugs }: HeaderProps) => {
                             <Link
                               href={
                                 submenuItem.path
-                                  ? localizeHref(submenuItem.path, locale)
+                                  ? routeHref(submenuItem.path, locale)
                                   : "#"
                               }
                               onClick={closeMenus}
@@ -204,7 +204,7 @@ const Header = ({ dict, locale, translatedSlugs }: HeaderProps) => {
                                     key={j}
                                     href={
                                       nested.path
-                                        ? localizeHref(nested.path, locale)
+                                        ? routeHref(nested.path, locale)
                                         : "#"
                                     }
                                     onClick={closeMenus}

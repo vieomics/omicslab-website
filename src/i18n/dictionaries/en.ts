@@ -173,6 +173,7 @@ export const en = {
     guideVideos: "Video tutorials",
     solutions: "Solutions",
     bioinformaticsServices: "Bioinformatics Services",
+    bioinformaticsGuide: "What is bioinformatics?",
     dataPlatform: "Omicslab Platform",
     metagenomics: "Metagenomics",
     methylation: "DNA methylation",
@@ -958,6 +959,10 @@ export const en = {
       "From raw sequencing reads to a reported, reproducible result — analysis services, and the Omicslab platform to run them on your own infrastructure.",
     intro:
       "Bioinformatics (tin sinh học) applies computing and statistics to large biological datasets — in practice, mostly sequencing reads from NGS platforms. Turning reads into a defensible result involves quality control, alignment, variant or abundance calling, annotation, and reporting, with software versions and parameters recorded so the result can be rerun and checked.\n\nOmicslab is developed by Vieomics in Vietnam. The offering combines a managed platform — users, data, tools and compute in one workspace — with project-based analysis services around it. The public, platform-managed service is intended for non-human data (microorganisms, plants, animals, environmental samples), simulated or benchmark data, and lawfully published or properly de-identified public data. Human genomic or health data belongs in a separate, contracted self-hosted deployment on the customer's own infrastructure; see the Privacy Policy for the full scope.",
+    guideLink: {
+      label: "New to the field? Read “Tin sinh học là gì?”",
+      href: "/tin-sinh-hoc",
+    },
     services: {
       title: "What the service covers",
       subtitle:
@@ -1085,6 +1090,120 @@ export const en = {
       primaryHref: "https://platform.omicslab.io",
       secondaryLabel: "Contact us",
       secondaryHref: "/contact",
+    },
+  },
+  bioinformaticsGuide: {
+    metadataTitle: "Tin sinh học là gì? Bioinformatics, explained",
+    metadataDescription:
+      "Tin sinh học (bioinformatics) là gì: định nghĩa, các bước của một phân tích NGS điển hình, ứng dụng trong lâm sàng, nông nghiệp và môi trường, kỹ năng và công cụ cần có, và những giới hạn thường gặp.",
+    title: "Tin sinh học là gì?",
+    subtitle:
+      "Bioinformatics in plain terms: what the work actually involves, what it can and cannot answer, and how a sequencing dataset becomes a result someone else can check.",
+    intro:
+      "Tin sinh học (bioinformatics) is the use of computation and statistics to analyse biological data. In practice it usually means sequencing reads: millions of short or long fragments of DNA or RNA that have to be quality-checked, placed, counted and interpreted before anything biological can be claimed.\n\nThe term covers both the software and the reasoning around it — which reference to use, how to split samples that come from the same patient, what a threshold means at a given prevalence, and which steps have to be repeated inside each cross-validation fold. The computing is the easy part to describe; the decisions are what make a result defensible.",
+    sections: [
+      {
+        title: "What a sequencing analysis involves",
+        paragraphs: [
+          "A typical NGS analysis runs through a fixed sequence of steps. Reads are quality-controlled and trimmed, then aligned to a reference genome (or assembled de novo when no suitable reference exists). Variant or abundance calling follows: SNPs, indels and structural variants for genome data, counts and differential expression for RNA, taxonomic composition and functional potential for metagenomics.",
+          "Annotation puts those calls in context — gene models, population frequencies, clinical assertions, pathway databases. Finally the result is summarised, with the software versions, parameters and random seeds recorded so the analysis can be rerun. A result that cannot be rerun is a claim, not evidence.",
+        ],
+      },
+      {
+        title: "Where it is used",
+        paragraphs: [
+          "Clinical and cancer genomics: germline and somatic variant interpretation for rare disease and oncology, with ACMG/AMP classification and ClinVar/COSMIC evidence. Agriculture and aquaculture: breeding-value estimation, marker-assisted selection, pathogen and antimicrobial-resistance surveillance. Environment and microbiology: community profiling, isolate genomes, functional annotation. Research: cohort-scale reanalysis, method comparison, and reproducible pipelines for publication.",
+          "The same tools appear across these fields; what changes is the label, the acceptable error cost, and the regulatory setting. A classifier with a good AUC in a case–control cohort is not automatically a screening test — prevalence changes predictive values, and a screening programme confirms positives with a diagnostic assay.",
+        ],
+      },
+      {
+        title: "Skills and tools",
+        paragraphs: [
+          "Day to day, the work needs a Linux environment, a job scheduler (Slurm on HPC, or a cloud equivalent), workflow managers such as Nextflow/nf-core or WDL/Cromwell, and enough Python or R to inspect tabular output and make figures. Domain knowledge matters at least as much: knowing which reference build is current, why batch effects can look like biology, and when a variant is a technical artefact.",
+          "Most established analyses are already packaged as community pipelines. The judgement is in choosing one, configuring it correctly for the question, and reading the output critically — not in writing a new aligner.",
+        ],
+      },
+      {
+        title: "Common limits",
+        paragraphs: [
+          "Several failure modes recur. Treating many correlated features as independent evidence leads to overfitting on small cohorts. Selecting features or normalising on the whole dataset before splitting leaks validation information into training. Reading assembly statistics (N50, contig counts) as accuracy. And accepting a machine-learning result without calibration, external validation or a baseline comparison.",
+          "None of these are exotic; they appear in published work regularly. Reporting the negative controls, the split design and the exact configuration is what separates a usable analysis from an optimistic one.",
+        ],
+      },
+    ],
+    checklist: {
+      title: "Questions worth answering before starting",
+      subtitle: "Each of these changes the pipeline, the statistics, or both.",
+      items: [
+        {
+          title: "What is the question, precisely?",
+          text: "Case–control, triage vs screening, differential expression, or assembly quality each imply different labels, metrics and validation designs.",
+        },
+        {
+          title: "Which reference and annotation version?",
+          text: "Results are only comparable within a stated genome build and annotation release; record both.",
+        },
+        {
+          title: "How are samples related?",
+          text: "Repeated patients, batches and collection sites must not sit on both sides of a train/validation boundary.",
+        },
+        {
+          title: "What will be reported, and to whom?",
+          text: "A research figure, a clinical report and a regulatory submission need different levels of evidence and audit trail.",
+        },
+      ],
+    },
+    faq: {
+      title: "Tin sinh học — frequently asked questions",
+      subtitle:
+        "Short answers for readers comparing options; the services page describes how a project runs.",
+      items: [
+        {
+          question: "Is bioinformatics the same as computational biology?",
+          answer:
+            "They overlap heavily and are often used interchangeably. In common usage, bioinformatics tends to mean the methods and software that process biological data, while computational biology leans toward modelling biological systems. The boundary is not strict.",
+        },
+        {
+          question: "Do I need to know how to program?",
+          answer:
+            "For standard pipelines, no: platforms such as Omicslab let you choose a pipeline, fill in parameters and follow the logs in a browser. Custom analyses, HPC setup and method development do need scripting.",
+        },
+        {
+          question: "What data do I need to provide?",
+          answer:
+            "Usually raw reads (FASTQ) with sample metadata: which sample belongs to which patient, group or condition, plus collection and preparation details. Metadata problems are a more common blocker than file size.",
+        },
+        {
+          question: "How long does an analysis take?",
+          answer:
+            "Runtime depends on assay, depth and cohort size: a bacterial genome can finish in minutes, while a large cohort or a de novo assembly can take hours. Scoping, checking and interpretation usually take longer than the compute.",
+        },
+        {
+          question: "Can I trust a result without validating it?",
+          answer:
+            "Internal cross-validation is a stability check, not an external test. Claims about performance in a new population need an independent cohort, and clinical claims need prospective evaluation.",
+        },
+      ],
+    },
+    related: {
+      title: "Where to go next",
+      subtitle: "The landing pages and example analyses that follow from this overview.",
+      links: [
+        { label: "Dịch vụ tin sinh học", href: "/dich-vu-tin-sinh-hoc" },
+        { label: "Omicslab Platform", href: "/solutions/data-platform" },
+        { label: "Variant analysis", href: "/solutions/variants" },
+        { label: "Metagenomics", href: "/solutions/metagenomics" },
+        { label: "Read the blog", href: "/blogs" },
+      ],
+    },
+    cta: {
+      title: "Start from a real dataset",
+      paragraph:
+        "Pick a small public dataset and run it end to end, or contact us with your own data and question.",
+      primaryLabel: "Open the platform",
+      primaryHref: "https://platform.omicslab.io",
+      secondaryLabel: "Bioinformatics services",
+      secondaryHref: "/dich-vu-tin-sinh-hoc",
     },
   },
   errorPage: {

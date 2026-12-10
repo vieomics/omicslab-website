@@ -1,6 +1,7 @@
 import JsonLd from "@/components/Seo/JsonLd";
 import { getDictionary } from "@/i18n";
 import { pageMetadata } from "@/i18n/metadata";
+import { localizedRoutePaths } from "@/i18n/paths";
 import { getAllPosts } from "@/utils/markdown";
 import { faqJsonLd, serviceJsonLd } from "@/utils/structuredData";
 import BioinformaticsServicesView from "@/views/BioinformaticsServicesView";
@@ -8,10 +9,11 @@ import type { Metadata } from "next";
 
 const dict = getDictionary("en");
 const content = dict.bioinformaticsServices;
+const paths = localizedRoutePaths.bioinformaticsServices;
 
 export const metadata: Metadata = pageMetadata({
   locale: "en",
-  path: "/dich-vu-tin-sinh-hoc",
+  path: paths.en,
   title: content.metadataTitle,
   description: content.metadataDescription,
 });
@@ -32,7 +34,7 @@ export default function BioinformaticsServicesPage() {
       <JsonLd
         data={serviceJsonLd({
           locale: "en",
-          path: "/dich-vu-tin-sinh-hoc",
+          path: paths.en,
           name: content.title,
           description: content.metadataDescription,
           serviceType: content.serviceType,

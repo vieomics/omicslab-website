@@ -3,7 +3,7 @@ import SingleBlog from "@/components/Blog/SingleBlog";
 import SingleFaq from "@/components/Faq/SingleFaq";
 import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
-import { localizeHref } from "@/i18n/paths";
+import { routeHref } from "@/i18n/paths";
 import { getAuthorByKey } from "@/utils/authors";
 import Link from "next/link";
 
@@ -16,6 +16,7 @@ type BioinformaticsServicesContent = {
     subtitle: string;
     items: Array<{ title: string; description: string; href: string }>;
   };
+  guideLink: { label: string; href: string };
   process: {
     title: string;
     subtitle: string;
@@ -95,6 +96,12 @@ export default function BioinformaticsServicesView({
               </p>
             ))}
           </div>
+          <Link
+            href={routeHref(content.guideLink.href, locale)}
+            className="micro-label mt-6 inline-block text-ink decoration-accent underline decoration-2 underline-offset-4 transition-opacity hover:opacity-70"
+          >
+            {content.guideLink.label} →
+          </Link>
         </div>
       </section>
 
@@ -109,7 +116,7 @@ export default function BioinformaticsServicesView({
             {content.services.items.map((item) => (
               <Link
                 key={item.href}
-                href={localizeHref(item.href, locale)}
+                href={routeHref(item.href, locale)}
                 className="group bg-paper-light p-6 transition-colors hover:bg-white sm:p-8"
               >
                 <h3 className="text-lg font-bold text-ink group-hover:underline group-hover:decoration-accent group-hover:decoration-2 group-hover:underline-offset-4">
@@ -213,7 +220,7 @@ export default function BioinformaticsServicesView({
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href={localizeHref(content.cta.primaryHref, locale)}
+                href={routeHref(content.cta.primaryHref, locale)}
                 target={
                   content.cta.primaryHref.startsWith("http")
                     ? "_blank"
@@ -229,7 +236,7 @@ export default function BioinformaticsServicesView({
                 {content.cta.primaryLabel}
               </Link>
               <Link
-                href={localizeHref(content.cta.secondaryHref, locale)}
+                href={routeHref(content.cta.secondaryHref, locale)}
                 className="btn-editorial border-white/40 bg-transparent text-white hover:border-white hover:bg-white hover:text-ink"
               >
                 {content.cta.secondaryLabel}
