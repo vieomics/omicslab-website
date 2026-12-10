@@ -1093,14 +1093,14 @@ export const en = {
     },
   },
   bioinformaticsGuide: {
-    metadataTitle: "Tin sinh học là gì? Bioinformatics, explained",
+    metadataTitle: "What is bioinformatics?",
     metadataDescription:
-      "Tin sinh học (bioinformatics) là gì: định nghĩa, các bước của một phân tích NGS điển hình, ứng dụng trong lâm sàng, nông nghiệp và môi trường, kỹ năng và công cụ cần có, và những giới hạn thường gặp.",
-    title: "Tin sinh học là gì?",
+      "What bioinformatics is: a definition, the steps of a typical NGS analysis, applications in clinical genomics, agriculture and the environment, the skills and tools involved, and the limits that come up in practice.",
+    title: "What is bioinformatics?",
     subtitle:
       "Bioinformatics in plain terms: what the work actually involves, what it can and cannot answer, and how a sequencing dataset becomes a result someone else can check.",
     intro:
-      "Tin sinh học (bioinformatics) is the use of computation and statistics to analyse biological data. In practice it usually means sequencing reads: millions of short or long fragments of DNA or RNA that have to be quality-checked, placed, counted and interpreted before anything biological can be claimed.\n\nThe term covers both the software and the reasoning around it — which reference to use, how to split samples that come from the same patient, what a threshold means at a given prevalence, and which steps have to be repeated inside each cross-validation fold. The computing is the easy part to describe; the decisions are what make a result defensible.",
+      "Bioinformatics (tin sinh học in Vietnamese) is the use of computation and statistics to analyse biological data. In practice it usually means sequencing reads: millions of short or long fragments of DNA or RNA that have to be quality-checked, placed, counted and interpreted before anything biological can be claimed.\n\nThe term covers both the software and the reasoning around it — which reference to use, how to split samples that come from the same patient, what a threshold means at a given prevalence, and which steps have to be repeated inside each cross-validation fold. The computing is the easy part to describe; the decisions are what make a result defensible.",
     sections: [
       {
         title: "What a sequencing analysis involves",
@@ -1154,7 +1154,7 @@ export const en = {
       ],
     },
     faq: {
-      title: "Tin sinh học — frequently asked questions",
+      title: "Bioinformatics — frequently asked questions",
       subtitle:
         "Short answers for readers comparing options; the services page describes how a project runs.",
       items: [
@@ -1189,7 +1189,7 @@ export const en = {
       title: "Where to go next",
       subtitle: "The landing pages and example analyses that follow from this overview.",
       links: [
-        { label: "Dịch vụ tin sinh học", href: "/dich-vu-tin-sinh-hoc" },
+        { label: "Bioinformatics services", href: "/dich-vu-tin-sinh-hoc" },
         { label: "Omicslab Platform", href: "/solutions/data-platform" },
         { label: "Variant analysis", href: "/solutions/variants" },
         { label: "Metagenomics", href: "/solutions/metagenomics" },
