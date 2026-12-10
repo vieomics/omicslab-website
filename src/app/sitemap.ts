@@ -30,7 +30,6 @@ const staticPaths = [
   "/dich-vu-tin-sinh-hoc",
   "/solutions",
   "/solutions/data-platform",
-  "/solutions/custom-solutions",
   "/solutions/metagenomics",
   "/solutions/methylation",
   "/solutions/variants",

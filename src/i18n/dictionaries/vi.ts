@@ -174,7 +174,6 @@ export const vi: Dictionary = {
     solutions: "Giải pháp",
     bioinformaticsServices: "Dịch vụ tin sinh học",
     dataPlatform: "Nền tảng Omicslab",
-    pipelinesSoftwares: "Giải pháp tùy chỉnh",
     metagenomics: "Metagenomics",
     methylation: "DNA methylation",
     variants: "Biến thể",
@@ -475,8 +474,8 @@ export const vi: Dictionary = {
       links: [
         { label: "Tìm hiểu nền tảng", href: "/solutions/data-platform" },
         {
-          label: "Tìm hiểu giải pháp tùy chỉnh",
-          href: "/solutions/custom-solutions",
+          label: "Tìm hiểu dịch vụ tin sinh học",
+          href: "/dich-vu-tin-sinh-hoc",
         },
         { label: "Đọc hướng dẫn sử dụng", href: "/guide" },
       ],
@@ -783,8 +782,8 @@ export const vi: Dictionary = {
           },
           {
             link: {
-              href: "/solutions/custom-solutions",
-              text: "Giải pháp tùy chỉnh",
+              href: "/dich-vu-tin-sinh-hoc",
+              text: "Dịch vụ tin sinh học",
             },
           },
           { text: ". Dùng thử hoặc cần hỗ trợ, liên hệ " },
@@ -950,59 +949,6 @@ export const vi: Dictionary = {
           "Sáu video ghi lại các bước trong phần bắt đầu nhanh. Video tổng quan phía trên trình bày toàn bộ quy trình; chọn một video bên dưới để phát ngay tại đây.",
       },
     },
-    pipelines: {
-      metadataTitle: "Giải pháp tùy chỉnh",
-      metadataDescription:
-        "Dịch vụ tin sinh học và nền tảng theo yêu cầu: xây dựng HPC và tích hợp với nền tảng, triển khai nền tảng riêng, phát triển và tích hợp quy trình.",
-      serviceType: "Dịch vụ tin sinh học và nền tảng theo yêu cầu",
-      title: "Giải pháp tùy chỉnh",
-      subtitle:
-        "Giải pháp Omicslab tùy chỉnh đáp ứng chính xác mọi yêu cầu tin sinh học đặc thù.",
-      intro:
-        "Bạn chỉ cần mô tả bài toán và mục tiêu, chúng tôi sẽ cùng thiết kế, phát triển và bàn giao hệ thống hoàn chỉnh.",
-      searchPlaceholder: "Tìm kiếm giải pháp tùy chỉnh...",
-      available: {
-        title: "Tùy theo nhu cầu, bạn có thể chọn:",
-        categories: [
-          {
-            title: "Phát triển quy trình (pipeline)",
-            paragraph:
-              "Lập trình và tích hợp các công cụ phân tích mới vào hệ thống hiện có.",
-          },
-          {
-            title: "Triển khai & Tối ưu hạ tầng",
-            paragraph:
-              "Dựng cụm HPC, cấu hình lưu trữ đối tượng tương thích S3 chuyên dụng cho dữ liệu Omics, hoặc thiết lập hạ tầng Cloud riêng.",
-          },
-          {
-            title: "Nền tảng riêng",
-            paragraph:
-              "Triển khai phiên bản Omicslab độc lập dành riêng cho người dùng của bạn.",
-          },
-        ],
-      },
-      software: {
-        title: "Các khối xây dựng mã nguồn mở",
-        paragraph:
-          "Công việc tùy chỉnh ở trên được xây trên những công cụ chúng tôi duy trì công khai. Đó là điểm khởi đầu của hầu hết hợp tác thay vì làm từ đầu, và chúng vẫn thuộc về đội của bạn sau bàn giao.",
-        packages: [
-          {
-            name: "omicslab-kit",
-            description:
-              "Bộ công cụ toàn diện để tích hợp nhiều công cụ tin sinh học nhằm thiết lập các quy trình phân tích có khả năng mở rộng. Bao gồm hướng dẫn thực hành tin sinh học ở quy mô lớn với nhiều cấu hình công cụ khác nhau.",
-            linkText: "Xem trên GitHub →",
-            href: "https://github.com/vieomics/omicslab-kit",
-          },
-          {
-            name: "pyomicslab",
-            description:
-              "Gói Python cho chuẩn hóa và phân tích dữ liệu đa omics ở quy mô lớn. Tích hợp với nhiều nguồn dữ liệu bao gồm dữ liệu TCGA (viết lại từ TCGABiolinks) và cung cấp các giải pháp Python gốc cho phân tích và trực quan hóa như heatmap, phân tích sống còn, oncoplot và nhiều hơn nữa.",
-            linkText: "Xem trên GitHub →",
-            href: "https://github.com/vieomics/pyomicslab",
-          },
-        ],
-      },
-    },
   },
   bioinformaticsServices: {
     metadataTitle: "Dịch vụ tin sinh học",
@@ -1013,7 +959,7 @@ export const vi: Dictionary = {
     subtitle:
       "Từ dữ liệu giải trình tự thô đến kết quả được báo cáo và tái lập được — dịch vụ phân tích tin sinh học, và nền tảng Omicslab để tự vận hành phân tích trên hạ tầng của bạn.",
     intro:
-      "Tin sinh học (bioinformatics) là việc dùng tính toán và thống kê để phân tích dữ liệu sinh học lớn — trong thực tế chủ yếu là dữ liệu đọc (reads) từ các nền tảng giải trình tự NGS. Biến dữ liệu thô thành một kết quả tin cậy gồm các bước kiểm soát chất lượng, căn chỉnh, gọi biến thể hoặc định lượng, chú giải và báo cáo, với phiên bản phần mềm và tham số được ghi lại để kết quả có thể chạy lại và kiểm chứng.\\n\\nOmicslab được phát triển bởi Công ty TNHH Vieomics tại Việt Nam. Dịch vụ kết hợp nền tảng được quản lý — người dùng, dữ liệu, công cụ và tính toán trong một workspace — với dịch vụ phân tích theo dự án xoay quanh nền tảng. Dịch vụ công cộng do nền tảng quản lý chỉ dành cho dữ liệu không phải người (vi sinh vật, thực vật, động vật, mẫu môi trường), dữ liệu mô phỏng/benchmark và dữ liệu công khai hợp pháp hoặc đã ẩn danh đúng quy định. Dữ liệu hệ gen hoặc sức khỏe con người thuộc triển khai self-hosted theo hợp đồng riêng trên hạ tầng của khách hàng; xem Chính sách quyền riêng tư để biết phạm vi đầy đủ.",
+      "Tin sinh học (bioinformatics) là việc dùng tính toán và thống kê để phân tích dữ liệu sinh học lớn — trong thực tế chủ yếu là dữ liệu đọc (reads) từ các nền tảng giải trình tự NGS. Biến dữ liệu thô thành một kết quả tin cậy gồm các bước kiểm soát chất lượng, căn chỉnh, gọi biến thể hoặc định lượng, chú giải và báo cáo, với phiên bản phần mềm và tham số được ghi lại để kết quả có thể chạy lại và kiểm chứng.\n\nOmicslab được phát triển bởi Công ty TNHH Vieomics tại Việt Nam. Dịch vụ kết hợp nền tảng được quản lý — người dùng, dữ liệu, công cụ và tính toán trong một workspace — với dịch vụ phân tích theo dự án xoay quanh nền tảng. Dịch vụ công cộng do nền tảng quản lý chỉ dành cho dữ liệu không phải người (vi sinh vật, thực vật, động vật, mẫu môi trường), dữ liệu mô phỏng/benchmark và dữ liệu công khai hợp pháp hoặc đã ẩn danh đúng quy định. Dữ liệu hệ gen hoặc sức khỏe con người thuộc triển khai self-hosted theo hợp đồng riêng trên hạ tầng của khách hàng; xem Chính sách quyền riêng tư để biết phạm vi đầy đủ.",
     services: {
       title: "Dịch vụ tin sinh học gồm những gì",
       subtitle:
@@ -1047,7 +993,7 @@ export const vi: Dictionary = {
           title: "Pipeline tùy chỉnh và tự động hóa",
           description:
             "Phát triển và tích hợp pipeline theo dự án — bao gồm theo dõi thí nghiệm và triển khai mô hình học máy với MLflow.",
-          href: "/solutions/custom-solutions",
+          href: "/contact",
         },
         {
           title: "Tất cả giải pháp",

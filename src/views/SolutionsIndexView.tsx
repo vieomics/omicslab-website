@@ -18,9 +18,9 @@ export default function SolutionsIndexView({
       href: "/solutions/data-platform",
     },
     {
-      title: dict.solutions.pipelines.title,
-      description: dict.solutions.pipelines.subtitle,
-      href: "/solutions/custom-solutions",
+      title: dict.bioinformaticsServices.title,
+      description: dict.bioinformaticsServices.subtitle,
+      href: "/dich-vu-tin-sinh-hoc",
     },
     {
       title: dict.solutions.metagenomics.title,

@@ -65,13 +65,6 @@ export default function getMenuData(dict: Dictionary): Menu[] {
           newTab: false,
         },
         {
-          id: 63,
-          title: dict.nav.pipelinesSoftwares,
-          path: "/solutions/custom-solutions",
-          svg: TABLER_ICONS["rocket"],
-          newTab: false,
-        },
-        {
           id: 64,
           title: dict.nav.metagenomics,
           path: "/solutions/metagenomics",

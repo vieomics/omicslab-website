@@ -174,7 +174,6 @@ export const en = {
     solutions: "Solutions",
     bioinformaticsServices: "Bioinformatics Services",
     dataPlatform: "Omicslab Platform",
-    pipelinesSoftwares: "Custom Solutions",
     metagenomics: "Metagenomics",
     methylation: "DNA methylation",
     variants: "Variants",
@@ -473,8 +472,8 @@ export const en = {
       links: [
         { label: "Explore the platform", href: "/solutions/data-platform" },
         {
-          label: "Explore custom solutions",
-          href: "/solutions/custom-solutions",
+          label: "Explore bioinformatics services",
+          href: "/dich-vu-tin-sinh-hoc",
         },
         { label: "Read the user guide", href: "/guide" },
       ],
@@ -781,8 +780,8 @@ export const en = {
           },
           {
             link: {
-              href: "/solutions/custom-solutions",
-              text: "Custom Solutions",
+              href: "/dich-vu-tin-sinh-hoc",
+              text: "Bioinformatics Services",
             },
           },
           { text: ". For a trial or support, reach us at " },
@@ -948,59 +947,6 @@ export const en = {
           "Six recordings that follow the quick-start steps. The overview above shows the complete flow; select a video below to play it here.",
       },
     },
-    pipelines: {
-      metadataTitle: "Custom Solutions",
-      metadataDescription:
-        "Custom bioinformatics and platform services: HPC built and integrated with the platform, private platform deployments, and pipeline development and integration.",
-      serviceType: "Custom bioinformatics and platform services",
-      title: "Custom Solutions",
-      subtitle:
-        "Custom Omicslab solutions that fit exactly what your specific bioinformatics work requires.",
-      intro:
-        "Describe the problem and the goal — we design, develop and deliver the complete system together with you.",
-      searchPlaceholder: "Search custom solutions...",
-      available: {
-        title: "Choose what you need:",
-        categories: [
-          {
-            title: "Pipeline development",
-            paragraph:
-              "Programming and integration of new analysis tools into your existing system.",
-          },
-          {
-            title: "Infrastructure deployment & optimization",
-            paragraph:
-              "Build HPC clusters, configure S3-compatible object storage dedicated to omics data, or set up your own private cloud infrastructure.",
-          },
-          {
-            title: "Private platform",
-            paragraph:
-              "Deploy a standalone Omicslab instance dedicated to your own users.",
-          },
-        ],
-      },
-      software: {
-        title: "Open-source building blocks",
-        paragraph:
-          "The custom work above is built on tools we maintain in the open. They are where most engagements start instead of starting from scratch, and they stay available to your team after handover.",
-        packages: [
-          {
-            name: "omicslab-kit",
-            description:
-              "Comprehensive toolkit for integrating multiple bioinformatics tools to set up scalable analysis pipelines. Includes tutorials for performing bioinformatics at scale using different tool configurations.",
-            linkText: "View on GitHub →",
-            href: "https://github.com/vieomics/omicslab-kit",
-          },
-          {
-            name: "pyomicslab",
-            description:
-              "Python package for multi-omics data harmonization and analysis at scale. Integrates with multiple data sources including TCGA data (rewritten from TCGABiolinks) and provides Python-native solutions for analysis and visualization including heatmaps, survival analysis, oncoplots, and more.",
-            linkText: "View on GitHub →",
-            href: "https://github.com/vieomics/pyomicslab",
-          },
-        ],
-      },
-    },
   },
   bioinformaticsServices: {
     metadataTitle: "Bioinformatics Services",
@@ -1045,7 +991,7 @@ export const en = {
           title: "Custom pipelines and automation",
           description:
             "Project-based pipeline development and integration — including MLflow experiment tracking and model deployment for machine-learning classifiers.",
-          href: "/solutions/custom-solutions",
+          href: "/contact",
         },
         {
           title: "All solutions",
