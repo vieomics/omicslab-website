@@ -172,8 +172,9 @@ export const en = {
     guideWritten: "Written guide",
     guideVideos: "Video tutorials",
     solutions: "Solutions",
+    bioinformaticsServices: "Bioinformatics Services",
+    bioinformaticsGuide: "What is bioinformatics?",
     dataPlatform: "Omicslab Platform",
-    pipelinesSoftwares: "Custom Solutions",
     metagenomics: "Metagenomics",
     methylation: "DNA methylation",
     variants: "Variants",
@@ -472,8 +473,8 @@ export const en = {
       links: [
         { label: "Explore the platform", href: "/solutions/data-platform" },
         {
-          label: "Explore custom solutions",
-          href: "/solutions/custom-solutions",
+          label: "Explore bioinformatics services",
+          href: "/dich-vu-tin-sinh-hoc",
         },
         { label: "Read the user guide", href: "/guide" },
       ],
@@ -548,6 +549,12 @@ export const en = {
       postsSuffix: "posts",
       browseAll: "Browse all posts",
       browseTopics: "Browse by topic",
+    },
+    serviceBox: {
+      title: "Bioinformatics services",
+      text:
+        "Omicslab analyses NGS data and deploys its platform on your HPC or cloud. See how the service works.",
+      linkLabel: "Bioinformatics services →",
     },
   },
   solutions: {
@@ -774,8 +781,8 @@ export const en = {
           },
           {
             link: {
-              href: "/solutions/custom-solutions",
-              text: "Custom Solutions",
+              href: "/dich-vu-tin-sinh-hoc",
+              text: "Bioinformatics Services",
             },
           },
           { text: ". For a trial or support, reach us at " },
@@ -941,58 +948,262 @@ export const en = {
           "Six recordings that follow the quick-start steps. The overview above shows the complete flow; select a video below to play it here.",
       },
     },
-    pipelines: {
-      metadataTitle: "Custom Solutions",
-      metadataDescription:
-        "Custom bioinformatics and platform services: HPC built and integrated with the platform, private platform deployments, and pipeline development and integration.",
-      serviceType: "Custom bioinformatics and platform services",
-      title: "Custom Solutions",
+  },
+  bioinformaticsServices: {
+    metadataTitle: "Bioinformatics Services",
+    metadataDescription:
+      "Bioinformatics services in Vietnam: NGS data analysis (genomics, transcriptomics, metagenomics, variant analysis), deployment of the Omicslab platform on your HPC or cloud, and reproducible pipelines.",
+    serviceType: "Bioinformatics analysis services and platform deployment",
+    title: "Bioinformatics services",
+    subtitle:
+      "From raw sequencing reads to a reported, reproducible result — analysis services, and the Omicslab platform to run them on your own infrastructure.",
+    intro:
+      "Bioinformatics (tin sinh học) applies computing and statistics to large biological datasets — in practice, mostly sequencing reads from NGS platforms. Turning reads into a defensible result involves quality control, alignment, variant or abundance calling, annotation, and reporting, with software versions and parameters recorded so the result can be rerun and checked.\n\nOmicslab is developed by Vieomics in Vietnam. The offering combines a managed platform — users, data, tools and compute in one workspace — with project-based analysis services around it. The public, platform-managed service is intended for non-human data (microorganisms, plants, animals, environmental samples), simulated or benchmark data, and lawfully published or properly de-identified public data. Human genomic or health data belongs in a separate, contracted self-hosted deployment on the customer's own infrastructure; see the Privacy Policy for the full scope.",
+    guideLink: {
+      label: "New to the field? Read “Tin sinh học là gì?”",
+      href: "/tin-sinh-hoc",
+    },
+    services: {
+      title: "What the service covers",
       subtitle:
-        "Custom Omicslab solutions that fit exactly what your specific bioinformatics work requires.",
-      intro:
-        "Describe the problem and the goal — we design, develop and deliver the complete system together with you.",
-      searchPlaceholder: "Search custom solutions...",
-      available: {
-        title: "Choose what you need:",
-        categories: [
-          {
-            title: "Pipeline development",
-            paragraph:
-              "Programming and integration of new analysis tools into your existing system.",
-          },
-          {
-            title: "Infrastructure deployment & optimization",
-            paragraph:
-              "Build HPC clusters, configure S3-compatible object storage dedicated to omics data, or set up your own private cloud infrastructure.",
-          },
-          {
-            title: "Private platform",
-            paragraph:
-              "Deploy a standalone Omicslab instance dedicated to your own users.",
-          },
+        "Each area links to a worked solution with example analyses on public data.",
+      items: [
+        {
+          title: "Genome and variant analysis",
+          description:
+            "WGS, WES and targeted panels: germline and somatic variant calling, ACMG/ClinVar annotation, and cohort-scale reanalysis with recorded versions.",
+          href: "/solutions/variants",
+        },
+        {
+          title: "Metagenomics and microbial analysis",
+          description:
+            "Shotgun metagenomics, 16S/ITS amplicon, bacterial genome assembly, antimicrobial-resistance screening and functional profiling.",
+          href: "/solutions/metagenomics",
+        },
+        {
+          title: "Methylation and epigenomics",
+          description:
+            "Bisulfite/WGBS analysis with nf-core/methylseq: alignment, per-cytosine methylation, differentially methylated regions and group comparisons.",
+          href: "/solutions/methylation",
+        },
+        {
+          title: "Data platform, HPC and cloud",
+          description:
+            "Deployment of the Omicslab platform on your cluster or cloud tenancy, with workspace roles, storage, audit and job scheduling managed in one place.",
+          href: "/solutions/data-platform",
+        },
+        {
+          title: "Custom pipelines and automation",
+          description:
+            "Project-based pipeline development and integration — including MLflow experiment tracking and model deployment for machine-learning classifiers.",
+          href: "/contact",
+        },
+        {
+          title: "All solutions",
+          description:
+            "The full solution catalogue, including worked examples run on public datasets with guides for each analysis.",
+          href: "/solutions",
+        },
+      ],
+    },
+    process: {
+      title: "How a project runs",
+      subtitle:
+        "The steps below are the ones used for the worked examples linked from this site.",
+      steps: [
+        {
+          title: "Discuss the question and inspect the data",
+          text: "We first fix the clinical or research question, the label or target, and the input data format, then check sample metadata and read quality before any pipeline is chosen.",
+        },
+        {
+          title: "Design the pipeline and try it on sample data",
+          text: "A reproducible pipeline (typically Nextflow/nf-core) is configured and run on a small public or sample dataset, so output format and runtime can be checked before the full cohort.",
+        },
+        {
+          title: "Run the analysis on Omicslab",
+          text: "Jobs run in a workspace with fixed software versions, parameters and seeds recorded — on our managed infrastructure, or on your HPC/cloud in a self-hosted deployment.",
+        },
+        {
+          title: "Deliverables and interpretation support",
+          text: "You receive the result tables and figures, the exact pipeline configuration that produced them, and support reading the results — including their limits.",
+        },
+      ],
+    },
+    blog: {
+      title: "Worked examples from the blog",
+      subtitle:
+        "More than 200 articles and guides on this site document the pipelines end to end, on public data.",
+      slugs: [
+        "pa-st1971-genome-amr-analysis",
+        "shotgun-metagenomics-taxprofiler",
+        "bacterial-genome-assembly-without-coding",
+        "how-to-run-nf-core-pipelines-on-omicslab",
+        "nanopore-gpu-dorado-basecalling",
+        "ai-model-breast-cancer-workflow-part1",
+      ],
+    },
+    faq: {
+      title: "Bioinformatics services — frequently asked questions",
+      subtitle: "Short answers; the linked solution pages show each workflow in more detail.",
+      items: [
+        {
+          question: "What is bioinformatics?",
+          answer:
+            "Bioinformatics is the computational analysis of biological data — most commonly sequencing reads — covering quality control, alignment or assembly, variant and abundance estimation, annotation, and statistics. The goal is a result that another researcher can rerun and verify.",
+        },
+        {
+          question: "What does a bioinformatics service include?",
+          answer:
+            "Typically: assessment of the input data, a reproducible pipeline run on suitable infrastructure, result tables and figures, the exact configuration used, and support interpreting the output. Omicslab offers this both as a self-serve platform you operate yourself and as project-based analysis services.",
+        },
+        {
+          question: "What is the difference between the platform and a project service?",
+          answer:
+            "With the platform, your team runs standard pipelines itself in a workspace (you control data, versions and compute). With a project service, we run the analysis for a defined question and deliver the results and configuration. Many customers use the platform after an initial project.",
+        },
+        {
+          question: "Can human genomic data be uploaded to the public platform?",
+          answer:
+            "The public, platform-managed service is intended only for non-human data, simulated or benchmark data, and lawfully published or properly de-identified public data. Human genomic or health data is handled through a separate, contracted self-hosted deployment on the customer's own infrastructure. See the Privacy Policy for details.",
+        },
+        {
+          question: "How is pricing structured?",
+          answer:
+            "The platform uses prepaid plans and top-ups based on actual use; project services are scoped per analysis. Because scope varies widely (data volume, pipelines, support), contact us with your dataset size and target outputs for a concrete estimate.",
+        },
+        {
+          question: "Do I need to write code?",
+          answer:
+            "Not for standard pipelines: in Studio you select a pipeline, fill in parameters, and monitor logs in the browser. Custom development, HPC setup, and unusual analyses are handled as project services.",
+        },
+      ],
+    },
+    note: {
+      label: "Scope of use",
+      text: "Analyses on the public, platform-managed service are intended for research use with non-human, simulated/benchmark, or lawfully published/de-identified data. Human genomic or health data requires a separate self-hosted deployment on the customer's infrastructure. See the Privacy Policy and Terms of Service.",
+    },
+    cta: {
+      title: "Discuss your dataset",
+      paragraph:
+        "Tell us the assay, sample count and question you want answered. We will outline a pipeline and the data format needed for a first run.",
+      primaryLabel: "Open the platform",
+      primaryHref: "https://platform.omicslab.io",
+      secondaryLabel: "Contact us",
+      secondaryHref: "/contact",
+    },
+  },
+  bioinformaticsGuide: {
+    metadataTitle: "Tin sinh học là gì? Bioinformatics, explained",
+    metadataDescription:
+      "Tin sinh học (bioinformatics) là gì: định nghĩa, các bước của một phân tích NGS điển hình, ứng dụng trong lâm sàng, nông nghiệp và môi trường, kỹ năng và công cụ cần có, và những giới hạn thường gặp.",
+    title: "Tin sinh học là gì?",
+    subtitle:
+      "Bioinformatics in plain terms: what the work actually involves, what it can and cannot answer, and how a sequencing dataset becomes a result someone else can check.",
+    intro:
+      "Tin sinh học (bioinformatics) is the use of computation and statistics to analyse biological data. In practice it usually means sequencing reads: millions of short or long fragments of DNA or RNA that have to be quality-checked, placed, counted and interpreted before anything biological can be claimed.\n\nThe term covers both the software and the reasoning around it — which reference to use, how to split samples that come from the same patient, what a threshold means at a given prevalence, and which steps have to be repeated inside each cross-validation fold. The computing is the easy part to describe; the decisions are what make a result defensible.",
+    sections: [
+      {
+        title: "What a sequencing analysis involves",
+        paragraphs: [
+          "A typical NGS analysis runs through a fixed sequence of steps. Reads are quality-controlled and trimmed, then aligned to a reference genome (or assembled de novo when no suitable reference exists). Variant or abundance calling follows: SNPs, indels and structural variants for genome data, counts and differential expression for RNA, taxonomic composition and functional potential for metagenomics.",
+          "Annotation puts those calls in context — gene models, population frequencies, clinical assertions, pathway databases. Finally the result is summarised, with the software versions, parameters and random seeds recorded so the analysis can be rerun. A result that cannot be rerun is a claim, not evidence.",
         ],
       },
-      software: {
-        title: "Open-source building blocks",
-        paragraph:
-          "The custom work above is built on tools we maintain in the open. They are where most engagements start instead of starting from scratch, and they stay available to your team after handover.",
-        packages: [
-          {
-            name: "omicslab-kit",
-            description:
-              "Comprehensive toolkit for integrating multiple bioinformatics tools to set up scalable analysis pipelines. Includes tutorials for performing bioinformatics at scale using different tool configurations.",
-            linkText: "View on GitHub →",
-            href: "https://github.com/vieomics/omicslab-kit",
-          },
-          {
-            name: "pyomicslab",
-            description:
-              "Python package for multi-omics data harmonization and analysis at scale. Integrates with multiple data sources including TCGA data (rewritten from TCGABiolinks) and provides Python-native solutions for analysis and visualization including heatmaps, survival analysis, oncoplots, and more.",
-            linkText: "View on GitHub →",
-            href: "https://github.com/vieomics/pyomicslab",
-          },
+      {
+        title: "Where it is used",
+        paragraphs: [
+          "Clinical and cancer genomics: germline and somatic variant interpretation for rare disease and oncology, with ACMG/AMP classification and ClinVar/COSMIC evidence. Agriculture and aquaculture: breeding-value estimation, marker-assisted selection, pathogen and antimicrobial-resistance surveillance. Environment and microbiology: community profiling, isolate genomes, functional annotation. Research: cohort-scale reanalysis, method comparison, and reproducible pipelines for publication.",
+          "The same tools appear across these fields; what changes is the label, the acceptable error cost, and the regulatory setting. A classifier with a good AUC in a case–control cohort is not automatically a screening test — prevalence changes predictive values, and a screening programme confirms positives with a diagnostic assay.",
         ],
       },
+      {
+        title: "Skills and tools",
+        paragraphs: [
+          "Day to day, the work needs a Linux environment, a job scheduler (Slurm on HPC, or a cloud equivalent), workflow managers such as Nextflow/nf-core or WDL/Cromwell, and enough Python or R to inspect tabular output and make figures. Domain knowledge matters at least as much: knowing which reference build is current, why batch effects can look like biology, and when a variant is a technical artefact.",
+          "Most established analyses are already packaged as community pipelines. The judgement is in choosing one, configuring it correctly for the question, and reading the output critically — not in writing a new aligner.",
+        ],
+      },
+      {
+        title: "Common limits",
+        paragraphs: [
+          "Several failure modes recur. Treating many correlated features as independent evidence leads to overfitting on small cohorts. Selecting features or normalising on the whole dataset before splitting leaks validation information into training. Reading assembly statistics (N50, contig counts) as accuracy. And accepting a machine-learning result without calibration, external validation or a baseline comparison.",
+          "None of these are exotic; they appear in published work regularly. Reporting the negative controls, the split design and the exact configuration is what separates a usable analysis from an optimistic one.",
+        ],
+      },
+    ],
+    checklist: {
+      title: "Questions worth answering before starting",
+      subtitle: "Each of these changes the pipeline, the statistics, or both.",
+      items: [
+        {
+          title: "What is the question, precisely?",
+          text: "Case–control, triage vs screening, differential expression, or assembly quality each imply different labels, metrics and validation designs.",
+        },
+        {
+          title: "Which reference and annotation version?",
+          text: "Results are only comparable within a stated genome build and annotation release; record both.",
+        },
+        {
+          title: "How are samples related?",
+          text: "Repeated patients, batches and collection sites must not sit on both sides of a train/validation boundary.",
+        },
+        {
+          title: "What will be reported, and to whom?",
+          text: "A research figure, a clinical report and a regulatory submission need different levels of evidence and audit trail.",
+        },
+      ],
+    },
+    faq: {
+      title: "Tin sinh học — frequently asked questions",
+      subtitle:
+        "Short answers for readers comparing options; the services page describes how a project runs.",
+      items: [
+        {
+          question: "Is bioinformatics the same as computational biology?",
+          answer:
+            "They overlap heavily and are often used interchangeably. In common usage, bioinformatics tends to mean the methods and software that process biological data, while computational biology leans toward modelling biological systems. The boundary is not strict.",
+        },
+        {
+          question: "Do I need to know how to program?",
+          answer:
+            "For standard pipelines, no: platforms such as Omicslab let you choose a pipeline, fill in parameters and follow the logs in a browser. Custom analyses, HPC setup and method development do need scripting.",
+        },
+        {
+          question: "What data do I need to provide?",
+          answer:
+            "Usually raw reads (FASTQ) with sample metadata: which sample belongs to which patient, group or condition, plus collection and preparation details. Metadata problems are a more common blocker than file size.",
+        },
+        {
+          question: "How long does an analysis take?",
+          answer:
+            "Runtime depends on assay, depth and cohort size: a bacterial genome can finish in minutes, while a large cohort or a de novo assembly can take hours. Scoping, checking and interpretation usually take longer than the compute.",
+        },
+        {
+          question: "Can I trust a result without validating it?",
+          answer:
+            "Internal cross-validation is a stability check, not an external test. Claims about performance in a new population need an independent cohort, and clinical claims need prospective evaluation.",
+        },
+      ],
+    },
+    related: {
+      title: "Where to go next",
+      subtitle: "The landing pages and example analyses that follow from this overview.",
+      links: [
+        { label: "Dịch vụ tin sinh học", href: "/dich-vu-tin-sinh-hoc" },
+        { label: "Omicslab Platform", href: "/solutions/data-platform" },
+        { label: "Variant analysis", href: "/solutions/variants" },
+        { label: "Metagenomics", href: "/solutions/metagenomics" },
+        { label: "Read the blog", href: "/blogs" },
+      ],
+    },
+    cta: {
+      title: "Start from a real dataset",
+      paragraph:
+        "Pick a small public dataset and run it end to end, or contact us with your own data and question.",
+      primaryLabel: "Open the platform",
+      primaryHref: "https://platform.omicslab.io",
+      secondaryLabel: "Bioinformatics services",
+      secondaryHref: "/dich-vu-tin-sinh-hoc",
     },
   },
   errorPage: {

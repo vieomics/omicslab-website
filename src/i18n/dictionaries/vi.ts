@@ -172,8 +172,9 @@ export const vi: Dictionary = {
     guideWritten: "Tài liệu hướng dẫn",
     guideVideos: "Video hướng dẫn",
     solutions: "Giải pháp",
+    bioinformaticsServices: "Dịch vụ tin sinh học",
+    bioinformaticsGuide: "Tin sinh học là gì?",
     dataPlatform: "Nền tảng Omicslab",
-    pipelinesSoftwares: "Giải pháp tùy chỉnh",
     metagenomics: "Metagenomics",
     methylation: "DNA methylation",
     variants: "Biến thể",
@@ -474,8 +475,8 @@ export const vi: Dictionary = {
       links: [
         { label: "Tìm hiểu nền tảng", href: "/solutions/data-platform" },
         {
-          label: "Tìm hiểu giải pháp tùy chỉnh",
-          href: "/solutions/custom-solutions",
+          label: "Tìm hiểu dịch vụ tin sinh học",
+          href: "/dich-vu-tin-sinh-hoc",
         },
         { label: "Đọc hướng dẫn sử dụng", href: "/guide" },
       ],
@@ -550,6 +551,12 @@ export const vi: Dictionary = {
       postsSuffix: "bài",
       browseAll: "Xem tất cả bài viết",
       browseTopics: "Xem theo chủ đề",
+    },
+    serviceBox: {
+      title: "Dịch vụ tin sinh học",
+      text:
+        "Omicslab phân tích dữ liệu NGS và triển khai nền tảng trên HPC/cloud của bạn. Xem cách dịch vụ vận hành.",
+      linkLabel: "Xem dịch vụ tin sinh học →",
     },
   },
   solutions: {
@@ -776,8 +783,8 @@ export const vi: Dictionary = {
           },
           {
             link: {
-              href: "/solutions/custom-solutions",
-              text: "Giải pháp tùy chỉnh",
+              href: "/dich-vu-tin-sinh-hoc",
+              text: "Dịch vụ tin sinh học",
             },
           },
           { text: ". Dùng thử hoặc cần hỗ trợ, liên hệ " },
@@ -943,58 +950,262 @@ export const vi: Dictionary = {
           "Sáu video ghi lại các bước trong phần bắt đầu nhanh. Video tổng quan phía trên trình bày toàn bộ quy trình; chọn một video bên dưới để phát ngay tại đây.",
       },
     },
-    pipelines: {
-      metadataTitle: "Giải pháp tùy chỉnh",
-      metadataDescription:
-        "Dịch vụ tin sinh học và nền tảng theo yêu cầu: xây dựng HPC và tích hợp với nền tảng, triển khai nền tảng riêng, phát triển và tích hợp quy trình.",
-      serviceType: "Dịch vụ tin sinh học và nền tảng theo yêu cầu",
-      title: "Giải pháp tùy chỉnh",
+  },
+  bioinformaticsServices: {
+    metadataTitle: "Dịch vụ tin sinh học",
+    metadataDescription:
+      "Dịch vụ tin sinh học tại Việt Nam: phân tích dữ liệu NGS (hệ gen, hệ phiên mã, metagenomics, biến thể), triển khai nền tảng Omicslab trên HPC/cloud của bạn và pipeline tái lập được.",
+    serviceType: "Dịch vụ phân tích tin sinh học và triển khai nền tảng",
+    title: "Dịch vụ tin sinh học",
+    subtitle:
+      "Từ dữ liệu giải trình tự thô đến kết quả được báo cáo và tái lập được — dịch vụ phân tích tin sinh học, và nền tảng Omicslab để tự vận hành phân tích trên hạ tầng của bạn.",
+    intro:
+      "Tin sinh học (bioinformatics) là việc dùng tính toán và thống kê để phân tích dữ liệu sinh học lớn — trong thực tế chủ yếu là dữ liệu đọc (reads) từ các nền tảng giải trình tự NGS. Biến dữ liệu thô thành một kết quả tin cậy gồm các bước kiểm soát chất lượng, căn chỉnh, gọi biến thể hoặc định lượng, chú giải và báo cáo, với phiên bản phần mềm và tham số được ghi lại để kết quả có thể chạy lại và kiểm chứng.\n\nOmicslab được phát triển bởi Công ty TNHH Vieomics tại Việt Nam. Dịch vụ kết hợp nền tảng được quản lý — người dùng, dữ liệu, công cụ và tính toán trong một workspace — với dịch vụ phân tích theo dự án xoay quanh nền tảng. Dịch vụ công cộng do nền tảng quản lý chỉ dành cho dữ liệu không phải người (vi sinh vật, thực vật, động vật, mẫu môi trường), dữ liệu mô phỏng/benchmark và dữ liệu công khai hợp pháp hoặc đã ẩn danh đúng quy định. Dữ liệu hệ gen hoặc sức khỏe con người thuộc triển khai self-hosted theo hợp đồng riêng trên hạ tầng của khách hàng; xem Chính sách quyền riêng tư để biết phạm vi đầy đủ.",
+    guideLink: {
+      label: "Mới bắt đầu? Đọc “Tin sinh học là gì?”",
+      href: "/tin-sinh-hoc",
+    },
+    services: {
+      title: "Dịch vụ tin sinh học gồm những gì",
       subtitle:
-        "Giải pháp Omicslab tùy chỉnh đáp ứng chính xác mọi yêu cầu tin sinh học đặc thù.",
-      intro:
-        "Bạn chỉ cần mô tả bài toán và mục tiêu, chúng tôi sẽ cùng thiết kế, phát triển và bàn giao hệ thống hoàn chỉnh.",
-      searchPlaceholder: "Tìm kiếm giải pháp tùy chỉnh...",
-      available: {
-        title: "Tùy theo nhu cầu, bạn có thể chọn:",
-        categories: [
-          {
-            title: "Phát triển quy trình (pipeline)",
-            paragraph:
-              "Lập trình và tích hợp các công cụ phân tích mới vào hệ thống hiện có.",
-          },
-          {
-            title: "Triển khai & Tối ưu hạ tầng",
-            paragraph:
-              "Dựng cụm HPC, cấu hình lưu trữ đối tượng tương thích S3 chuyên dụng cho dữ liệu Omics, hoặc thiết lập hạ tầng Cloud riêng.",
-          },
-          {
-            title: "Nền tảng riêng",
-            paragraph:
-              "Triển khai phiên bản Omicslab độc lập dành riêng cho người dùng của bạn.",
-          },
+        "Mỗi mảng dưới đây liên kết tới một giải pháp kèm phân tích mẫu trên dữ liệu công khai.",
+      items: [
+        {
+          title: "Phân tích hệ gen và biến thể",
+          description:
+            "WGS, WES và panel đích: gọi biến thể germline và somatic, chú giải theo ACMG/ClinVar và phân tích lại ở quy mô cohort với phiên bản được ghi lại.",
+          href: "/solutions/variants",
+        },
+        {
+          title: "Metagenomics và phân tích vi sinh",
+          description:
+            "Shotgun metagenomics, amplicon 16S/ITS, lắp ráp hệ gen vi khuẩn, sàng lọc kháng kháng sinh và lập hồ sơ chức năng.",
+          href: "/solutions/metagenomics",
+        },
+        {
+          title: "Methylation và epigenomics",
+          description:
+            "Phân tích bisulfite/WGBS bằng nf-core/methylseq: căn chỉnh, methylation theo cytosine, vùng vi phân methylation (DMR) và so sánh nhóm.",
+          href: "/solutions/methylation",
+        },
+        {
+          title: "Nền tảng dữ liệu, HPC và cloud",
+          description:
+            "Triển khai nền tảng Omicslab trên cụm máy hoặc cloud của bạn, với phân quyền workspace, lưu trữ, audit và lập lịch job trong một nơi.",
+          href: "/solutions/data-platform",
+        },
+        {
+          title: "Pipeline tùy chỉnh và tự động hóa",
+          description:
+            "Phát triển và tích hợp pipeline theo dự án — bao gồm theo dõi thí nghiệm và triển khai mô hình học máy với MLflow.",
+          href: "/contact",
+        },
+        {
+          title: "Tất cả giải pháp",
+          description:
+            "Danh mục giải pháp đầy đủ, gồm các phân tích mẫu đã chạy trên dữ liệu công khai kèm hướng dẫn từng bước.",
+          href: "/solutions",
+        },
+      ],
+    },
+    process: {
+      title: "Một dự án dịch vụ tin sinh học diễn ra thế nào",
+      subtitle:
+        "Các bước dưới đây là quy trình dùng cho các phân tích mẫu được liên kết từ trang này.",
+      steps: [
+        {
+          title: "Trao đổi yêu cầu và đánh giá dữ liệu",
+          text: "Trước tiên chốt câu hỏi nghiên cứu/lâm sàng, nhãn hoặc đích cần trả lời và định dạng dữ liệu đầu vào, sau đó kiểm tra metadata mẫu và chất lượng read trước khi chọn pipeline.",
+        },
+        {
+          title: "Thiết kế quy trình và chạy thử",
+          text: "Một pipeline tái lập được (thường là Nextflow/nf-core) được cấu hình và chạy trên bộ dữ liệu mẫu nhỏ hoặc công khai, để kiểm tra định dạng đầu ra và thời gian chạy trước khi vào toàn bộ cohort.",
+        },
+        {
+          title: "Chạy phân tích trên Omicslab",
+          text: "Job chạy trong workspace với phiên bản phần mềm, tham số và seed cố định được ghi lại — trên hạ tầng do chúng tôi quản lý, hoặc trên HPC/cloud của bạn trong triển khai self-hosted.",
+        },
+        {
+          title: "Bàn giao kết quả và hỗ trợ diễn giải",
+          text: "Bạn nhận bảng và hình kết quả, cấu hình pipeline chính xác đã tạo ra chúng, cùng hỗ trợ đọc hiểu kết quả — bao gồm cả giới hạn của phân tích.",
+        },
+      ],
+    },
+    blog: {
+      title: "Phân tích mẫu từ blog",
+      subtitle:
+        "Hơn 200 bài viết và hướng dẫn trên trang này ghi lại toàn bộ quy trình, trên dữ liệu công khai.",
+      slugs: [
+        "pa-st1971-genome-amr-analysis",
+        "shotgun-metagenomics-taxprofiler",
+        "bacterial-genome-assembly-without-coding",
+        "how-to-run-nf-core-pipelines-on-omicslab",
+        "nanopore-gpu-dorado-basecalling",
+        "ai-model-breast-cancer-workflow-part1",
+      ],
+    },
+    faq: {
+      title: "Dịch vụ tin sinh học — câu hỏi thường gặp",
+      subtitle: "Các câu trả lời ngắn; từng workflow được nêu chi tiết ở các trang giải pháp liên kết.",
+      items: [
+        {
+          question: "Tin sinh học là gì?",
+          answer:
+            "Tin sinh học là phân tích tính toán dữ liệu sinh học — phổ biến nhất là dữ liệu đọc giải trình tự — bao gồm kiểm soát chất lượng, căn chỉnh hoặc lắp ráp, ước lượng biến thể/độ phong phú, chú giải và thống kê. Mục tiêu là kết quả mà nghiên cứu viên khác có thể chạy lại và kiểm chứng.",
+        },
+        {
+          question: "Dịch vụ tin sinh học gồm những gì?",
+          answer:
+            "Thông thường gồm: đánh giá dữ liệu đầu vào, chạy một pipeline tái lập được trên hạ tầng phù hợp, bảng và hình kết quả, cấu hình chính xác đã dùng, cùng hỗ trợ diễn giải đầu ra. Omicslab cung cấp cả hai hình thức: nền tảng tự vận hành và dịch vụ phân tích theo dự án.",
+        },
+        {
+          question: "Khác gì giữa dùng nền tảng tự chạy và thuê dịch vụ theo dự án?",
+          answer:
+            "Với nền tảng, đội của bạn tự chạy các pipeline chuẩn trong workspace (bạn kiểm soát dữ liệu, phiên bản và tính toán). Với dịch vụ dự án, chúng tôi chạy phân tích cho một câu hỏi cụ thể và bàn giao kết quả kèm cấu hình. Nhiều khách hàng dùng nền tảng sau dự án đầu tiên.",
+        },
+        {
+          question: "Dữ liệu hệ gen người có đưa lên nền tảng công cộng được không?",
+          answer:
+            "Dịch vụ công cộng do nền tảng quản lý chỉ dành cho dữ liệu không phải người, dữ liệu mô phỏng/benchmark và dữ liệu công khai hợp pháp hoặc đã ẩn danh đúng quy định. Dữ liệu hệ gen hoặc sức khỏe con người được xử lý qua triển khai self-hosted theo hợp đồng riêng trên hạ tầng của khách hàng. Xem Chính sách quyền riêng tư để biết chi tiết.",
+        },
+        {
+          question: "Chi phí dịch vụ tin sinh học được tính thế nào?",
+          answer:
+            "Nền tảng dùng gói trả trước và nạp thêm (top-up) theo mức sử dụng thực tế; dịch vụ dự án được xác định theo phạm vi phân tích. Vì phạm vi khác nhau nhiều (lượng dữ liệu, pipeline, hỗ trợ), hãy liên hệ với quy mô dữ liệu và đầu ra mong muốn để có ước tính cụ thể.",
+        },
+        {
+          question: "Tôi không biết lập trình có dùng được không?",
+          answer:
+            "Với pipeline chuẩn thì không cần: trong Studio bạn chọn pipeline, điền tham số và theo dõi nhật ký ngay trên trình duyệt. Phát triển tùy chỉnh, thiết lập HPC và các phân tích đặc thù được xử lý qua dịch vụ dự án.",
+        },
+      ],
+    },
+    note: {
+      label: "Phạm vi sử dụng",
+      text: "Phân tích trên dịch vụ công cộng do nền tảng quản lý dành cho mục đích nghiên cứu với dữ liệu không phải người, dữ liệu mô phỏng/benchmark hoặc dữ liệu công khai/đã ẩn danh hợp pháp. Dữ liệu hệ gen hoặc sức khỏe con người yêu cầu triển khai self-hosted riêng trên hạ tầng của khách hàng. Xem Chính sách quyền riêng tư và Điều khoản dịch vụ.",
+    },
+    cta: {
+      title: "Trao đổi về dữ liệu của bạn",
+      paragraph:
+        "Cho chúng tôi biết loại xét nghiệm, số lượng mẫu và câu hỏi cần trả lời. Chúng tôi sẽ phác thảo pipeline và định dạng dữ liệu cần thiết cho lần chạy đầu tiên.",
+      primaryLabel: "Mở nền tảng",
+      primaryHref: "https://platform.omicslab.io",
+      secondaryLabel: "Liên hệ",
+      secondaryHref: "/contact",
+    },
+  },
+  bioinformaticsGuide: {
+    metadataTitle: "Tin sinh học là gì?",
+    metadataDescription:
+      "Tin sinh học (bioinformatics) là gì: định nghĩa, các bước của một phân tích NGS điển hình, ứng dụng trong lâm sàng, nông nghiệp và môi trường, kỹ năng và công cụ cần có, cùng những giới hạn thường gặp.",
+    title: "Tin sinh học là gì?",
+    subtitle:
+      "Giải thích tin sinh học bằng ngôn ngữ dễ hiểu: công việc thực sự gồm những gì, có thể và không thể trả lời điều gì, và một bộ dữ liệu giải trình tự trở thành kết quả mà người khác kiểm chứng được như thế nào.",
+    intro:
+      "Tin sinh học (bioinformatics) là việc dùng tính toán và thống kê để phân tích dữ liệu sinh học. Trong thực tế, đây thường là dữ liệu giải trình tự: hàng triệu đoạn DNA hoặc RNA ngắn hoặc dài cần được kiểm soát chất lượng, định vị, đếm và diễn giải trước khi có thể đưa ra bất kỳ kết luận sinh học nào.\n\nThuật ngữ bao gồm cả phần mềm lẫn cách lập luận xung quanh nó — dùng hệ gen tham chiếu nào, chia các mẫu cùng một bệnh nhân ra sao, một ngưỡng có ý nghĩa gì ở tỷ lệ hiện mắc cụ thể, và bước nào phải lặp lại bên trong mỗi fold kiểm định chéo. Phần tính toán là phần dễ mô tả nhất; chính các quyết định mới làm nên một kết quả đứng vững được.",
+    sections: [
+      {
+        title: "Một phân tích giải trình tự gồm những bước nào",
+        paragraphs: [
+          "Một phân tích NGS điển hình đi qua một chuỗi bước cố định. Read được kiểm soát chất lượng và cắt bỏ adapter, sau đó căn chỉnh lên hệ gen tham chiếu (hoặc lắp ráp de novo khi không có hệ gen tham chiếu phù hợp). Tiếp theo là gọi biến thể hoặc định lượng: SNP, indel và biến thể cấu trúc với dữ liệu hệ gen; số đếm và biểu hiện vi phân với RNA; thành phần phân loại và tiềm năng chức năng với metagenomics.",
+          "Chú giải đặt các kết quả đó vào bối cảnh — mô hình gen, tần suất quần thể, bằng chứng lâm sàng, cơ sở dữ liệu con đường chuyển hóa. Cuối cùng kết quả được tóm tắt, kèm phiên bản phần mềm, tham số và seed ngẫu nhiên được ghi lại để có thể chạy lại. Một kết quả không chạy lại được là một khẳng định, không phải bằng chứng.",
         ],
       },
-      software: {
-        title: "Các khối xây dựng mã nguồn mở",
-        paragraph:
-          "Công việc tùy chỉnh ở trên được xây trên những công cụ chúng tôi duy trì công khai. Đó là điểm khởi đầu của hầu hết hợp tác thay vì làm từ đầu, và chúng vẫn thuộc về đội của bạn sau bàn giao.",
-        packages: [
-          {
-            name: "omicslab-kit",
-            description:
-              "Bộ công cụ toàn diện để tích hợp nhiều công cụ tin sinh học nhằm thiết lập các quy trình phân tích có khả năng mở rộng. Bao gồm hướng dẫn thực hành tin sinh học ở quy mô lớn với nhiều cấu hình công cụ khác nhau.",
-            linkText: "Xem trên GitHub →",
-            href: "https://github.com/vieomics/omicslab-kit",
-          },
-          {
-            name: "pyomicslab",
-            description:
-              "Gói Python cho chuẩn hóa và phân tích dữ liệu đa omics ở quy mô lớn. Tích hợp với nhiều nguồn dữ liệu bao gồm dữ liệu TCGA (viết lại từ TCGABiolinks) và cung cấp các giải pháp Python gốc cho phân tích và trực quan hóa như heatmap, phân tích sống còn, oncoplot và nhiều hơn nữa.",
-            linkText: "Xem trên GitHub →",
-            href: "https://github.com/vieomics/pyomicslab",
-          },
+      {
+        title: "Được dùng ở đâu",
+        paragraphs: [
+          "Hệ gen lâm sàng và ung thư: diễn giải biến thể germline và somatic cho bệnh hiếm và ung thư, với phân loại ACMG/AMP và bằng chứng ClinVar/COSMIC. Nông nghiệp và nuôi trồng thủy sản: ước tính giá trị giống, chọn lọc có trợ giúp chỉ thị, giám sát tác nhân gây bệnh và kháng kháng sinh. Môi trường và vi sinh: lập hồ sơ quần xã, hệ gen phân lập, chú giải chức năng. Nghiên cứu: phân tích lại ở quy mô cohort, so sánh phương pháp và pipeline tái lập được cho công bố.",
+          "Cùng một bộ công cụ xuất hiện ở các lĩnh vực này; điều thay đổi là nhãn, chi phí sai số chấp nhận được và bối cảnh pháp lý. Một bộ phân loại có AUC tốt trên cohort case–control không tự động là xét nghiệm sàng lọc — tỷ lệ hiện mắc làm thay đổi giá trị tiên đoán, và chương trình sàng lọc xác nhận kết quả dương bằng một xét nghiệm chẩn đoán.",
         ],
       },
+      {
+        title: "Kỹ năng và công cụ",
+        paragraphs: [
+          "Công việc hằng ngày cần môi trường Linux, bộ lập lịch job (Slurm trên HPC hoặc tương đương trên cloud), workflow manager như Nextflow/nf-core hoặc WDL/Cromwell, và đủ Python hoặc R để kiểm tra bảng kết quả và vẽ hình. Kiến thức chuyên ngành quan trọng không kém: biết phiên bản hệ gen tham chiếu nào đang hiện hành, vì sao hiệu ứng lô có thể trông như tín hiệu sinh học, và khi nào một biến thể là lỗi kỹ thuật.",
+          "Phần lớn phân tích phổ biến đã được đóng gói thành pipeline của cộng đồng. Giá trị nằm ở việc chọn đúng pipeline, cấu hình đúng cho câu hỏi, và đọc đầu ra một cách phản biện — không phải viết aligner mới.",
+        ],
+      },
+      {
+        title: "Các giới hạn thường gặp",
+        paragraphs: [
+          "Một số kiểu sai sót lặp lại. Coi nhiều đặc trưng tương quan là bằng chứng độc lập dẫn đến overfitting trên cohort nhỏ. Chọn đặc trưng hoặc chuẩn hóa trên toàn bộ dữ liệu trước khi chia tập làm rò rỉ thông tin kiểm định vào huấn luyện. Đọc thống kê lắp ráp (N50, số contig) như thước đo độ chính xác. Và chấp nhận kết quả học máy mà không có hiệu chuẩn, kiểm định ngoại vi hay so sánh với baseline.",
+          "Đây không phải các lỗi hiếm; chúng xuất hiện trong công bố thường xuyên. Báo cáo đối chứng âm, thiết kế chia tập và cấu hình chính xác là điều phân biệt một phân tích dùng được với một phân tích quá lạc quan.",
+        ],
+      },
+    ],
+    checklist: {
+      title: "Những câu hỏi nên trả lời trước khi bắt đầu",
+      subtitle: "Mỗi câu trả lời đều thay đổi pipeline, phần thống kê, hoặc cả hai.",
+      items: [
+        {
+          title: "Câu hỏi chính xác là gì?",
+          text: "Case–control, triage so với sàng lọc, biểu hiện vi phân hay chất lượng lắp ráp mỗi loại hàm ý nhãn, độ đo và thiết kế kiểm định khác nhau.",
+        },
+        {
+          title: "Dùng hệ gen tham chiếu và chú giải phiên bản nào?",
+          text: "Kết quả chỉ so sánh được trong cùng một phiên bản hệ gen và bản chú giải; cần ghi lại cả hai.",
+        },
+        {
+          title: "Các mẫu liên quan đến nhau thế nào?",
+          text: "Mẫu trùng bệnh nhân, đợt xử lý và cơ sở thu mẫu không được nằm ở cả hai phía của ranh giới huấn luyện/kiểm định.",
+        },
+        {
+          title: "Sẽ báo cáo kết quả gì, cho ai?",
+          text: "Một hình cho bài báo, một báo cáo lâm sàng và một hồ sơ pháp lý cần mức bằng chứng và nhật ký audit khác nhau.",
+        },
+      ],
+    },
+    faq: {
+      title: "Tin sinh học — câu hỏi thường gặp",
+      subtitle:
+        "Câu trả lời ngắn cho người đang so sánh các lựa chọn; trang dịch vụ mô tả cách một dự án diễn ra.",
+      items: [
+        {
+          question: "Tin sinh học có phải là sinh học tính toán?",
+          answer:
+            "Hai khái niệm chồng lấn và thường được dùng thay thế nhau. Trong cách dùng phổ biến, tin sinh học thiên về phương pháp và phần mềm xử lý dữ liệu sinh học, còn sinh học tính toán thiên về mô hình hóa hệ thống sinh học. Ranh giới không tuyệt đối.",
+        },
+        {
+          question: "Có cần biết lập trình không?",
+          answer:
+            "Với pipeline chuẩn thì không: các nền tảng như Omicslab cho phép chọn pipeline, điền tham số và theo dõi nhật ký trên trình duyệt. Phân tích tùy chỉnh, thiết lập HPC và phát triển phương pháp thì cần viết script.",
+        },
+        {
+          question: "Cần cung cấp dữ liệu gì?",
+          answer:
+            "Thường là read thô (FASTQ) kèm metadata mẫu: mẫu nào thuộc bệnh nhân, nhóm hay điều kiện nào, cùng thông tin thu mẫu và chuẩn bị mẫu. Vấn đề metadata là rào cản phổ biến hơn kích thước file.",
+        },
+        {
+          question: "Một phân tích mất bao lâu?",
+          answer:
+            "Thời gian chạy phụ thuộc loại xét nghiệm, độ sâu và quy mô cohort: một hệ gen vi khuẩn có thể xong trong vài phút, trong khi cohort lớn hoặc lắp ráp de novo có thể mất nhiều giờ. Bước xác định phạm vi, kiểm tra và diễn giải thường lâu hơn phần tính toán.",
+        },
+        {
+          question: "Có thể tin kết quả mà không kiểm định không?",
+          answer:
+            "Kiểm định chéo nội bộ là kiểm tra độ ổn định, không phải kiểm định ngoại vi. Các tuyên bố về hiệu năng trên quần thể mới cần một cohort độc lập, và tuyên bố lâm sàng cần đánh giá tiền cứu.",
+        },
+      ],
+    },
+    related: {
+      title: "Đọc tiếp",
+      subtitle: "Các trang liên quan và phân tích mẫu tiếp nối phần tổng quan này.",
+      links: [
+        { label: "Dịch vụ tin sinh học", href: "/dich-vu-tin-sinh-hoc" },
+        { label: "Nền tảng Omicslab", href: "/solutions/data-platform" },
+        { label: "Phân tích biến thể", href: "/solutions/variants" },
+        { label: "Metagenomics", href: "/solutions/metagenomics" },
+        { label: "Đọc blog", href: "/blogs" },
+      ],
+    },
+    cta: {
+      title: "Bắt đầu từ một bộ dữ liệu thật",
+      paragraph:
+        "Chọn một bộ dữ liệu công khai nhỏ và chạy trọn quy trình, hoặc liên hệ với chúng tôi về dữ liệu và câu hỏi của bạn.",
+      primaryLabel: "Mở nền tảng",
+      primaryHref: "https://platform.omicslab.io",
+      secondaryLabel: "Dịch vụ tin sinh học",
+      secondaryHref: "/dich-vu-tin-sinh-hoc",
     },
   },
   errorPage: {

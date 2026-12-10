@@ -42,6 +42,13 @@ export default function getMenuData(dict: Dictionary): Menu[] {
           svg: TABLER_ICONS["brand-youtube"],
           newTab: false,
         },
+        {
+          id: 513,
+          title: dict.nav.bioinformaticsGuide,
+          path: "/tin-sinh-hoc",
+          svg: TABLER_ICONS["book-2"],
+          newTab: false,
+        },
       ],
     },
     {
@@ -58,10 +65,10 @@ export default function getMenuData(dict: Dictionary): Menu[] {
           newTab: false,
         },
         {
-          id: 63,
-          title: dict.nav.pipelinesSoftwares,
-          path: "/solutions/custom-solutions",
-          svg: TABLER_ICONS["rocket"],
+          id: 61,
+          title: dict.nav.bioinformaticsServices,
+          path: "/dich-vu-tin-sinh-hoc",
+          svg: TABLER_ICONS["dna-2"],
           newTab: false,
         },
         {

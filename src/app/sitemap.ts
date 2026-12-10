@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { Locale, defaultLocale } from "@/i18n/config";
-import { localizePath } from "@/i18n/paths";
+import { localizePath, localizedRoutePaths } from "@/i18n/paths";
 import { siteUrl } from "@/i18n/site";
 import { getAllPosts, getPostTranslation } from "@/utils/markdown";
 
@@ -29,11 +29,26 @@ const staticPaths = [
   "/policies/support",
   "/solutions",
   "/solutions/data-platform",
-  "/solutions/custom-solutions",
   "/solutions/metagenomics",
   "/solutions/methylation",
   "/solutions/variants",
 ];
+
+/** Routes whose slug differs per locale (see `localizedRoutePaths`). */
+const localizedPaths = Object.values(localizedRoutePaths);
+
+function localizedAlternates(paths: { vi: string; en: string }): Record<
+  string,
+  string
+> {
+  const vi = `${siteUrl}${localizePath(paths.vi, "vi")}`;
+  const en = `${siteUrl}${localizePath(paths.en, "en")}`;
+  return {
+    vi,
+    en,
+    "x-default": vi,
+  };
+}
 
 function staticAlternates(path: string): Record<string, string> {
   const vi = `${siteUrl}${localizePath(path, "vi")}`;
@@ -60,6 +75,19 @@ function toLastModified(value: unknown): Date | undefined {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
+
+  for (const paths of localizedPaths) {
+    for (const locale of localeList) {
+      entries.push({
+        url: `${siteUrl}${localizePath(paths[locale], locale)}`,
+        changeFrequency: "weekly",
+        priority: 0.9,
+        alternates: {
+          languages: localizedAlternates(paths),
+        },
+      });
+    }
+  }
 
   for (const path of staticPaths) {
     for (const locale of localeList) {

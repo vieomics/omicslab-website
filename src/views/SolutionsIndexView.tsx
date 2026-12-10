@@ -1,6 +1,6 @@
 import { Dictionary } from "@/i18n";
 import { Locale } from "@/i18n/config";
-import { localizePath } from "@/i18n/paths";
+import { routeHref } from "@/i18n/paths";
 import Link from "next/link";
 
 export default function SolutionsIndexView({
@@ -18,9 +18,9 @@ export default function SolutionsIndexView({
       href: "/solutions/data-platform",
     },
     {
-      title: dict.solutions.pipelines.title,
-      description: dict.solutions.pipelines.subtitle,
-      href: "/solutions/custom-solutions",
+      title: dict.bioinformaticsServices.title,
+      description: dict.bioinformaticsServices.subtitle,
+      href: "/dich-vu-tin-sinh-hoc",
     },
     {
       title: dict.solutions.metagenomics.title,
@@ -64,7 +64,7 @@ export default function SolutionsIndexView({
             {solutions.map((solution) => (
               <Link
                 key={solution.href}
-                href={localizePath(solution.href, locale)}
+                href={routeHref(solution.href, locale)}
                 className="group bg-paper-light p-8 transition-colors hover:bg-paper"
               >
                 <h2 className="display-md text-ink">{solution.title}</h2>

@@ -10,6 +10,11 @@ interface PageMetadataOptions {
   path: string;
   title: string;
   description?: string;
+  /**
+   * For pages whose slug differs between locales (see `localizedRoutePaths`):
+   * the locale-independent path to use for each locale.
+   */
+  pathByLocale?: Record<Locale, string>;
 }
 
 interface BlogMetadataOptions {
@@ -34,9 +39,10 @@ export function pageMetadata({
   path,
   title,
   description,
+  pathByLocale,
 }: PageMetadataOptions): Metadata {
-  const viPath = absoluteUrl(localizePath(path, "vi"));
-  const enPath = absoluteUrl(localizePath(path, "en"));
+  const viPath = absoluteUrl(localizePath(pathByLocale?.vi ?? path, "vi"));
+  const enPath = absoluteUrl(localizePath(pathByLocale?.en ?? path, "en"));
   const canonical = locale === "vi" ? viPath : enPath;
 
   return {
