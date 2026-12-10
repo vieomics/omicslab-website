@@ -1005,7 +1005,7 @@ export const vi: Dictionary = {
     },
   },
   bioinformaticsServices: {
-    metadataTitle: "Dịch vụ tin sinh học | Omicslab",
+    metadataTitle: "Dịch vụ tin sinh học",
     metadataDescription:
       "Dịch vụ tin sinh học tại Việt Nam: phân tích dữ liệu NGS (hệ gen, hệ phiên mã, metagenomics, biến thể), triển khai nền tảng Omicslab trên HPC/cloud của bạn và pipeline tái lập được.",
     serviceType: "Dịch vụ phân tích tin sinh học và triển khai nền tảng",

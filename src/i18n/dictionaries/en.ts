@@ -1003,7 +1003,7 @@ export const en = {
     },
   },
   bioinformaticsServices: {
-    metadataTitle: "Bioinformatics Services | Omicslab",
+    metadataTitle: "Bioinformatics Services",
     metadataDescription:
       "Bioinformatics services in Vietnam: NGS data analysis (genomics, transcriptomics, metagenomics, variant analysis), deployment of the Omicslab platform on your HPC or cloud, and reproducible pipelines.",
     serviceType: "Bioinformatics analysis services and platform deployment",
