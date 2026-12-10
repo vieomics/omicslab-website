@@ -1,9 +1,13 @@
 import type { Locale } from "@/i18n/config";
 
 /**
- * Shared glossary for blog articles. Terms are wrapped at build time by the
- * `rehypeGlossary` plugin in `src/utils/markdownToHtml.ts` (first occurrence
- * per article only) and their definitions are shown by
+ * Shared glossary for ALL blog articles — the single source of truth.
+ * Add a term once here and every post (existing and future, EN and VI)
+ * reuses it automatically: there is no per-blog copy and blog markdown
+ * is never edited. Terms are wrapped at build time by the
+ * `rehypeGlossary` plugin in `src/utils/markdownToHtml.ts` (first
+ * occurrence per article only; the button carries just the term `id`)
+ * and their definitions are shown by
  * `src/components/Blog/GlossaryArticle.tsx`. Definitions are short,
  * scoped explanations — not clinical or statistical authority.
  */
