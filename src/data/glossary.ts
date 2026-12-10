@@ -479,10 +479,400 @@ export const glossary: GlossaryTerm[] = [
   {
     id: "qc",
     label: { en: "QC (quality control)", vi: "QC (kiểm soát chất lượng)" },
-    aliases: { vi: ["kiểm soát chất lượng"] },
+    aliases: { en: ["quality control"], vi: ["kiểm soát chất lượng"] },
     definition: {
       en: "Checks on data quality before and during analysis — read counts, base qualities, duplication rates, contamination, and similar metrics. QC failures are usually investigated before any biological interpretation.",
       vi: "Các phép kiểm tra chất lượng dữ liệu trước và trong phân tích — số lượng read, chất lượng base, tỷ lệ trùng lặp, nhiễm chéo và các chỉ số tương tự. Lỗi QC thường được điều tra trước khi diễn giải sinh học.",
+    },
+  },
+  {
+    id: "dna",
+    label: { en: "DNA (deoxyribonucleic acid)", vi: "DNA (axit deoxyribonucleic)" },
+    definition: {
+      en: "The molecule that stores genetic instructions in cells: two strands of nucleotide bases (A, T, C, G) wound together. Sequencing reads this base order from a sample.",
+      vi: "Phân tử lưu trữ hướng dẫn di truyền trong tế bào: hai sợi nucleotide (A, T, C, G) xoắn vào nhau. Giải trình tự đọc thứ tự các base này từ một mẫu.",
+    },
+  },
+  {
+    id: "rna",
+    label: { en: "RNA (ribonucleic acid)", vi: "RNA (axit ribonucleic)" },
+    definition: {
+      en: "A single-stranded cousin of DNA that carries messages from genes and, in many viruses, the genome itself. RNA sequencing profiles which genes are transcribed and at what level.",
+      vi: "Một họ hàng sợi đơn của DNA, mang thông điệp từ gen và — ở nhiều virus — chính là hệ gen. Giải trình tự RNA lập hồ sơ gen nào được phiên mã và ở mức độ nào.",
+    },
+  },
+  {
+    id: "pcr",
+    label: { en: "PCR (polymerase chain reaction)", vi: "PCR (phản ứng chuỗi polymerase)" },
+    definition: {
+      en: "A laboratory method that repeatedly copies a chosen DNA region, amplifying it millions of times so it can be detected or sequenced. Library preparation for most sequencing starts with PCR or a related amplification step.",
+      vi: "Phương pháp phòng thí nghiệm nhân bản lặp lại một vùng DNA được chọn, khuếch đại lên hàng triệu lần để có thể phát hiện hoặc giải trình tự. Chuẩn bị thư viện cho hầu hết giải trình tự bắt đầu bằng PCR hoặc bước khuếch đại tương tự.",
+    },
+  },
+  {
+    id: "ngs",
+    label: { en: "NGS (next-generation sequencing)", vi: "NGS (giải trình tự thế hệ mới)" },
+    aliases: { en: ["next-generation sequencing"] },
+    definition: {
+      en: "High-throughput sequencing technologies that read millions of short (or, for long-read platforms, long) DNA fragments in parallel. NGS is the umbrella term covering the platforms used across this site.",
+      vi: "Thuật ngữ chung cho các công nghệ giải trình tự thông lượng cao, đọc hàng triệu đoạn DNA ngắn (hoặc dài, với nền tảng long-read) song song. NGS bao quát các nền tảng được dùng trên trang này.",
+    },
+  },
+  {
+    id: "slurm",
+    label: { en: "Slurm", vi: "Slurm" },
+    definition: {
+      en: "A workload manager for HPC clusters: users submit jobs with resource requests (CPUs, memory, time), and Slurm schedules them onto cluster nodes and accounts for usage.",
+      vi: "Bộ quản lý khối lượng công việc cho cụm HPC: người dùng gửi job kèm yêu cầu tài nguyên (CPU, bộ nhớ, thời gian), Slurm xếp lịch chạy trên các nút cụm và ghi nhận mức sử dụng.",
+    },
+  },
+  {
+    id: "wdl",
+    label: { en: "WDL (Workflow Description Language)", vi: "WDL (Workflow Description Language)" },
+    definition: {
+      en: "A language for describing data-processing workflows as tasks and calls, designed to run portably across local machines, HPC schedulers, and cloud engines such as Cromwell.",
+      vi: "Ngôn ngữ mô tả workflow xử lý dữ liệu dưới dạng task và call, thiết kế để chạy linh hoạt trên máy cục bộ, bộ lập lịch HPC và các engine đám mây như Cromwell.",
+    },
+  },
+  {
+    id: "gc-content",
+    label: { en: "GC content", vi: "Hàm lượng GC" },
+    aliases: { en: ["GC"], vi: ["GC"] },
+    definition: {
+      en: "The fraction of bases in a sequence that are guanine (G) or cytosine (C). Extreme GC content can bias amplification and sequencing coverage in some protocols.",
+      vi: "Tỷ lệ các base thuộc nhóm guanine (G) hoặc cytosine (C) trong một trình tự. Hàm lượng GC cực đoan có thể làm lệch khuếch đại và độ bao phủ giải trình tự ở một số quy trình.",
+    },
+  },
+  {
+    id: "ram",
+    label: { en: "RAM (random-access memory)", vi: "RAM (bộ nhớ truy cập ngẫu nhiên)" },
+    definition: {
+      en: "The fast working memory a running program uses. Memory limits are a common cause of pipeline job failures — tools often need several times the input file size in RAM.",
+      vi: "Bộ nhớ làm việc tốc độ cao mà chương trình đang chạy sử dụng. Giới hạn bộ nhớ là nguyên nhân phổ biến khiến job pipeline thất bại — nhiều công cụ cần RAM gấp nhiều lần kích thước file đầu vào.",
+    },
+  },
+  {
+    id: "md5",
+    label: { en: "MD5 (checksum)", vi: "MD5 (mã kiểm tra)" },
+    definition: {
+      en: "A short fingerprint computed from a file's contents. Comparing checksums after transfer or download shows whether the file arrived unchanged; a single changed byte produces a completely different value.",
+      vi: "Dấu vân tay ngắn được tính từ nội dung file. So sánh mã kiểm tra sau khi chuyển hoặc tải file cho thấy file có toàn vẹn hay không; chỉ một byte thay đổi cũng cho giá trị hoàn toàn khác.",
+    },
+  },
+  {
+    id: "aws",
+    label: { en: "AWS (Amazon Web Services)", vi: "AWS (Amazon Web Services)" },
+    definition: {
+      en: "Amazon's cloud platform: on-demand compute, storage, and managed services accessed over the internet. In these posts AWS appears as one option for hosting pipelines and data, alongside on-premise HPC.",
+      vi: "Nền tảng đám mây của Amazon: compute, lưu trữ và dịch vụ quản trị theo nhu cầu qua internet. Trong các bài này, AWS xuất hiện như một lựa chọn lưu trữ pipeline và dữ liệu bên cạnh HPC tại chỗ.",
+    },
+  },
+  {
+    id: "ssh",
+    label: { en: "SSH (Secure Shell)", vi: "SSH (Secure Shell)" },
+    definition: {
+      en: "An encrypted protocol for logging into a remote machine and running commands there, and for forwarding other traffic through that encrypted connection. It is the usual way into HPC login nodes.",
+      vi: "Giao thức mã hóa để đăng nhập máy từ xa, chạy lệnh ở đó và chuyển tiếp lưu lượng khác qua kết nối đã mã hóa. Đây là cách thông thường để vào nút đăng nhập của HPC.",
+    },
+  },
+  {
+    id: "ncbi",
+    label: { en: "NCBI (National Center for Biotechnology Information)", vi: "NCBI (Trung tâm Thông tin Công nghệ sinh học Quốc gia)" },
+    definition: {
+      en: "A US institute that hosts major public biology databases — including GenBank sequences, PubMed literature records, and the datasets many pipelines download as references.",
+      vi: "Viện của Hoa Kỳ quản lý các cơ sở dữ liệu sinh học công cộng lớn — bao gồm trình tự GenBank, bản ghi PubMed và các bộ dữ liệu mà nhiều pipeline tải về làm tham chiếu.",
+    },
+  },
+  {
+    id: "ena",
+    label: { en: "ENA (European Nucleotide Archive)", vi: "ENA (European Nucleotide Archive)" },
+    definition: {
+      en: "Europe's public archive for nucleotide sequencing data, operated by EMBL-EBI. Raw reads from many published studies — the ones reused in these posts — are deposited there under stable accession numbers.",
+      vi: "Kho lưu dữ liệu giải trình tự nucleotide công cộng của châu Âu, vận hành bởi EMBL-EBI. Read thô từ nhiều nghiên cứu đã công bố — những bộ được dùng lại trong các bài này — được lưu tại đây dưới mã truy cập ổn định.",
+    },
+  },
+  {
+    id: "cosmic",
+    label: { en: "COSMIC", vi: "COSMIC" },
+    definition: {
+      en: "The Catalogue of Somatic Mutations in Cancer: a curated database of cancer-associated somatic mutations, used to check whether a tumour variant has been seen before and how often.",
+      vi: "Catalogue of Somatic Mutations in Cancer: cơ sở dữ liệu chọn lọc các đột biến somatic liên quan ung thư, dùng để kiểm tra biến thể khối u đã từng xuất hiện chưa và tần suất ra sao.",
+    },
+  },
+  {
+    id: "vfdb",
+    label: { en: "VFDB (Virulence Factor Database)", vi: "VFDB (Virulence Factor Database)" },
+    definition: {
+      en: "A database of bacterial virulence factors — genes that help pathogens colonise hosts and cause disease. Screening a genome against VFDB is a standard step in pathogen analyses.",
+      vi: "Cơ sở dữ liệu các yếu tố độc lực của vi khuẩn — các gen giúp tác nhân gây bệnh xâm nhập vật chủ và gây bệnh. Sàng lọc hệ gen so với VFDB là bước chuẩn trong phân tích tác nhân gây bệnh.",
+    },
+  },
+  {
+    id: "silva",
+    label: { en: "SILVA", vi: "SILVA" },
+    definition: {
+      en: "A curated database of small- and large-subunit ribosomal RNA sequences (16S/18S and 23S/28S), used as the reference for classifying bacteria and archaea in amplicon studies.",
+      vi: "Cơ sở dữ liệu chọn lọc các trình tự RNA ribosome tiểu đơn vị nhỏ và lớn (16S/18S và 23S/28S), dùng làm tham chiếu phân loại vi khuẩn và cổ khuẩn trong nghiên cứu amplicon.",
+    },
+  },
+  {
+    id: "ffpe",
+    label: { en: "FFPE (formalin-fixed, paraffin-embedded)", vi: "FFPE (cố định formalin, vùi paraffin)" },
+    definition: {
+      en: "The standard way hospital pathology samples are preserved: fixed in formalin and embedded in paraffin wax blocks. FFPE DNA is fragmented and chemically damaged, which complicates sequencing.",
+      vi: "Cách bảo quản mẫu bệnh học chuẩn trong bệnh viện: cố định bằng formalin và vùi trong khối sáp paraffin. DNA từ FFPE bị phân mảnh và hư hại hóa học, gây khó khăn cho giải trình tự.",
+    },
+  },
+  {
+    id: "hla",
+    label: { en: "HLA (human leukocyte antigen)", vi: "HLA (kháng nguyên bạch cầu người)" },
+    definition: {
+      en: "A highly variable set of genes encoding cell-surface proteins that present peptides to the immune system. HLA typing matters for transplantation matching and for disease-association studies.",
+      vi: "Nhóm gen biến thiên cao mã hóa các protein bề mặt tế bào trình diện peptide cho hệ miễn dịch. Xác định kiểu HLA quan trọng trong ghép tạng và nghiên cứu liên quan bệnh.",
+    },
+  },
+  {
+    id: "gwas",
+    label: { en: "GWAS (genome-wide association study)", vi: "GWAS (nghiên cứu liên kết toàn hệ gen)" },
+    definition: {
+      en: "A study design that tests millions of common variants across many people for association with a trait or disease. GWAS hits are statistical associations that need follow-up to find causal variants.",
+      vi: "Thiết kế nghiên cứu kiểm định hàng triệu biến thể phổ biến trên nhiều người về liên kết với một tính trạng hoặc bệnh. Các tín hiệu GWAS là liên kết thống kê, cần nghiên cứu tiếp để tìm biến thể nhân quả.",
+    },
+  },
+  {
+    id: "wes",
+    label: { en: "WES (whole-exome sequencing)", vi: "WES (giải trình tự toàn exome)" },
+    aliases: { en: ["whole-exome sequencing", "whole exome sequencing"] },
+    definition: {
+      en: "Sequencing only the exome — the roughly 1–2% of the genome that codes for proteins. It captures most disease-causing coding variants at a fraction of whole-genome cost and data volume.",
+      vi: "Giải trình tự chỉ exome — khoảng 1–2% hệ gen mã hóa protein. WES bao phủ hầu hết biến thể mã hóa gây bệnh với chi phí và lượng dữ liệu chỉ bằng một phần của toàn hệ gen.",
+    },
+  },
+  {
+    id: "nipt",
+    label: { en: "NIPT (non-invasive prenatal testing)", vi: "NIPT (xét nghiệm tiền sản không xâm lấn)" },
+    definition: {
+      en: "A prenatal screening test that analyses cell-free fetal DNA in maternal blood, usually for common trisomies. NIPT is screening, not diagnosis: positive results are confirmed with a diagnostic test.",
+      vi: "Xét nghiệm sàng lọc tiền sản phân tích cfDNA của thai trong máu mẹ, thường để tầm soát các trisomy phổ biến. NIPT là sàng lọc, không phải chẩn đoán: kết quả dương được xác nhận bằng xét nghiệm chẩn đoán.",
+    },
+  },
+  {
+    id: "brca",
+    label: { en: "BRCA (breast cancer genes)", vi: "BRCA (gen ung thư vú)" },
+    definition: {
+      en: "Short names for the BRCA1 and BRCA2 genes, which normally help repair DNA damage. Inherited pathogenic variants in these genes substantially raise breast and ovarian cancer risk.",
+      vi: "Tên ngắn của hai gen BRCA1 và BRCA2, vốn giúp sửa chữa tổn thương DNA. Các biến thể gây bệnh di truyền ở hai gen này làm tăng đáng kể nguy cơ ung thư vú và buồng trứng.",
+    },
+  },
+  {
+    id: "quast",
+    label: { en: "QUAST", vi: "QUAST" },
+    definition: {
+      en: "A tool for evaluating genome assemblies: contig counts and lengths, N50, GC content, and — when a reference is given — misassemblies and missed regions.",
+      vi: "Công cụ đánh giá bộ lắp ráp hệ gen: số lượng và độ dài contig, N50, hàm lượng GC và — khi có hệ gen tham chiếu — các lỗi lắp ráp và vùng bị bỏ sót.",
+    },
+  },
+  {
+    id: "busco",
+    label: { en: "BUSCO", vi: "BUSCO" },
+    definition: {
+      en: "An assessment of assembly or annotation completeness based on expected single-copy genes for a lineage: how many are found intact, fragmented, or missing.",
+      vi: "Đánh giá độ hoàn chỉnh của bộ lắp ráp hoặc chú thích dựa trên các gen đơn bản sao kỳ vọng theo một dòng tiến hóa: có bao nhiêu gen được tìm thấy nguyên vẹn, đứt gãy hoặc thiếu.",
+    },
+  },
+  {
+    id: "igv",
+    label: { en: "IGV (Integrative Genomics Viewer)", vi: "IGV (Integrative Genomics Viewer)" },
+    definition: {
+      en: "An interactive genome browser for visually inspecting alignments, variant calls, and coverage tracks against a reference genome — a common way to sanity-check a call before trusting it.",
+      vi: "Trình duyệt hệ gen tương tác để quan sát trực tiếp các alignment, biến thể được gọi và đường bao phủ so với hệ gen tham chiếu — cách phổ biến để kiểm tra nhanh một kết quả gọi trước khi tin cậy.",
+    },
+  },
+  {
+    id: "dragen",
+    label: { en: "DRAGEN", vi: "DRAGEN" },
+    definition: {
+      en: "Illumina's hardware-accelerated secondary-analysis platform, covering mapping, variant calling, and related steps. Its speed comes from dedicated FPGA hardware, with accuracy trade-offs that depend on the configuration.",
+      vi: "Nền tảng phân tích thứ cấp tăng tốc bằng phần cứng của Illumina, bao gồm căn chỉnh, gọi biến thể và các bước liên quan. Tốc độ đến từ phần cứng FPGA chuyên dụng, với đánh đổi độ chính xác tùy cấu hình.",
+    },
+  },
+  {
+    id: "bed",
+    label: { en: "BED (Browser Extensible Data)", vi: "BED (định dạng khoảng/genomic)" },
+    definition: {
+      en: "A simple tab-delimited format for genomic intervals — chromosome, start, end, and optional name or score. BED files are used for target regions, peaks, and annotation tracks.",
+      vi: "Định dạng phân cách bằng tab đơn giản cho các khoảng hệ gen — nhiễm sắc thể, vị trí bắt đầu, kết thúc và tên/điểm tùy chọn. File BED được dùng cho vùng đích, đỉnh tín hiệu và rãnh chú thích.",
+    },
+  },
+  {
+    id: "q30",
+    label: { en: "Q30", vi: "Q30" },
+    definition: {
+      en: "A Phred quality score of 30 for a base call, meaning an estimated error probability of 1 in 1,000. Sequencing runs are commonly summarised by the percentage of bases reaching Q30 or better.",
+      vi: "Điểm chất lượng Phred bằng 30 cho một lần gọi base, nghĩa là xác suất sai ước tính 1/1.000. Các lượt giải trình tự thường được tóm tắt bằng tỷ lệ phần trăm base đạt Q30 trở lên.",
+    },
+  },
+  {
+    id: "umi",
+    label: { en: "UMI (unique molecular identifier)", vi: "UMI (định danh phân tử duy nhất)" },
+    definition: {
+      en: "A short random barcode attached to each original DNA molecule before PCR. Reads sharing a UMI come from the same molecule, so they can be collapsed to remove PCR duplicates and correct copying errors.",
+      vi: "Barcode ngẫu nhiên ngắn gắn vào mỗi phân tử DNA gốc trước PCR. Các read cùng UMI xuất phát từ cùng một phân tử, nên có thể gộp lại để loại trùng lặp PCR và sửa lỗi sao chép.",
+    },
+  },
+  {
+    id: "cds",
+    label: { en: "CDS (coding sequence)", vi: "CDS (trình tự mã hóa)" },
+    definition: {
+      en: "The part of a transcript that is translated into protein, from the start codon to the stop codon. Variant-effect tools report CDS changes separately from untranslated-region changes.",
+      vi: "Phần của transcript được dịch thành protein, từ codon mở đầu đến codon kết thúc. Các công cụ dự đoán hậu quả biến thể báo cáo thay đổi CDS tách riêng với thay đổi vùng không dịch mã.",
+    },
+  },
+  {
+    id: "llm",
+    label: { en: "LLM (large language model)", vi: "LLM (mô hình ngôn ngữ lớn)" },
+    definition: {
+      en: "A neural language model trained on very large text corpora, used here for drafting, summarising, and code assistance. Outputs can be fluent yet wrong, so factual claims still need checking against sources.",
+      vi: "Mô hình ngôn ngữ mạng nơ-ron được huấn luyện trên kho văn bản rất lớn, dùng ở đây để soạn thảo, tóm tắt và hỗ trợ viết mã. Đầu ra có thể trôi chảy nhưng sai, nên các khẳng định thực tế vẫn cần kiểm tra với nguồn.",
+    },
+  },
+  {
+    id: "ai",
+    label: { en: "AI (artificial intelligence)", vi: "AI (trí tuệ nhân tạo)" },
+    definition: {
+      en: "Systems that learn patterns from data rather than following only hand-written rules. In these posts, AI usually means machine-learning classifiers trained on omics measurements.",
+      vi: "Các hệ thống học mẫu từ dữ liệu thay vì chỉ theo quy tắc viết sẵn. Trong các bài này, AI thường chỉ bộ phân loại học máy được huấn luyện trên dữ liệu omics.",
+    },
+  },
+  {
+    id: "long-read",
+    label: { en: "Long-read sequencing", vi: "Giải trình tự long-read" },
+    aliases: { en: ["long-read", "long reads"], vi: ["long-read"] },
+    definition: {
+      en: "Sequencing that produces reads tens to hundreds of kilobases long, able to span repetitive regions and structural variants whole. The trade-off is typically higher per-base error than short-read platforms.",
+      vi: "Giải trình tự tạo ra các read dài hàng chục đến hàng trăm kilobase, có thể bao trọn vùng lặp lại và biến thể cấu trúc. Đánh đổi thường là lỗi theo base cao hơn nền tảng short-read.",
+    },
+  },
+  {
+    id: "short-read",
+    label: { en: "Short-read sequencing", vi: "Giải trình tự short-read" },
+    aliases: { en: ["short-read", "short reads"], vi: ["short-read"] },
+    definition: {
+      en: "Sequencing that produces reads of roughly 100–300 bases, as on Illumina platforms. Short reads are accurate and cheap per base, but must be assembled or mapped to reconstruct longer context.",
+      vi: "Giải trình tự tạo ra các read khoảng 100–300 base, như trên nền tảng Illumina. Short-read chính xác và rẻ theo base, nhưng cần lắp ráp hoặc căn chỉnh để tái cấu trúc bối cảnh dài hơn.",
+    },
+  },
+  {
+    id: "single-cell",
+    label: { en: "Single-cell analysis", vi: "Phân tích đơn tế bào" },
+    aliases: { en: ["single-cell"], vi: ["single-cell"] },
+    definition: {
+      en: "Measuring molecular profiles (usually RNA) cell by cell instead of from a pooled sample, revealing differences between individual cells that bulk measurements average away.",
+      vi: "Đo hồ sơ phân tử (thường là RNA) theo từng tế bào thay vì mẫu gộp, làm lộ ra khác biệt giữa các tế bào riêng lẻ mà phép đo khối (bulk) làm trung bình mất đi.",
+    },
+  },
+  {
+    id: "rna-seq",
+    label: { en: "RNA-seq", vi: "RNA-seq" },
+    definition: {
+      en: "Sequencing of RNA molecules in a sample, used to quantify gene expression, detect splice junctions, and find fusion transcripts. Counts per gene are the usual starting point for differential-expression analysis.",
+      vi: "Giải trình tự các phân tử RNA trong mẫu, dùng để định lượng biểu hiện gen, phát hiện điểm nối cắt và tìm transcript dung hợp. Số đếm theo gen là điểm khởi đầu thông thường cho phân tích biểu hiện vi phân.",
+    },
+  },
+  {
+    id: "variant-calling",
+    label: { en: "Variant calling", vi: "Gọi biến thể (variant calling)" },
+    aliases: { vi: ["variant calling"] },
+    definition: {
+      en: "The computational step that inspects aligned reads and decides which positions differ from the reference, with what genotype and confidence. Errors here propagate into every downstream interpretation.",
+      vi: "Bước tính toán kiểm tra các read đã căn chỉnh và quyết định vị trí nào khác hệ gen tham chiếu, với genotype và độ tin cậy bao nhiêu. Sai sót ở đây lan truyền vào mọi diễn giải phía sau.",
+    },
+  },
+  {
+    id: "paired-end",
+    label: { en: "Paired-end sequencing", vi: "Giải trình tự paired-end" },
+    aliases: { en: ["paired-end"], vi: ["paired-end"] },
+    definition: {
+      en: "Sequencing both ends of a DNA fragment, producing two reads that point toward each other. The pair's spacing helps alignment and structural-variant detection beyond what either read alone could do.",
+      vi: "Giải trình tự cả hai đầu của một đoạn DNA, tạo ra hai read hướng vào nhau. Khoảng cách cặp read hỗ trợ căn chỉnh và phát hiện biến thể cấu trúc vượt khả năng của từng read đơn lẻ.",
+    },
+  },
+  {
+    id: "genome-wide",
+    label: { en: "Genome-wide", vi: "Toàn hệ gen" },
+    definition: {
+      en: "Covering effectively the whole genome rather than selected regions. The term is used for both assay scope (whole-genome sequencing) and analysis scope (genome-wide association studies).",
+      vi: "Bao phủ gần như toàn bộ hệ gen thay vì các vùng chọn lọc. Thuật ngữ này dùng cho cả phạm vi xét nghiệm (giải trình tự toàn hệ gen) lẫn phạm vi phân tích (nghiên cứu liên kết toàn hệ gen).",
+    },
+  },
+  {
+    id: "multi-omics",
+    label: { en: "Multi-omics", vi: "Đa omics (multi-omics)" },
+    aliases: { en: ["multiomics", "multimodal"], vi: ["multiomics"] },
+    definition: {
+      en: "Combining measurements from several molecular layers — for example DNA copy number, methylation, and fragment patterns from the same cfDNA sample — into one analysis. Each layer carries partially independent signal.",
+      vi: "Kết hợp số đo từ nhiều lớp phân tử — ví dụ số bản sao DNA, methylation và mô hình đoạn từ cùng một mẫu cfDNA — vào một phân tích chung. Mỗi lớp mang tín hiệu bán độc lập.",
+    },
+  },
+  {
+    id: "basecalling",
+    label: { en: "Basecalling", vi: "Basecalling (gọi base)" },
+    definition: {
+      en: "Converting the raw signal recorded during sequencing (for nanopore, electrical current traces) into DNA base sequences with quality scores. Model choice and hardware here directly affect downstream accuracy.",
+      vi: "Chuyển tín hiệu thô ghi lại trong giải trình tự (với nanopore là dòng điện qua lỗ) thành trình tự base kèm điểm chất lượng. Lựa chọn mô hình và phần cứng ở bước này ảnh hưởng trực tiếp độ chính xác phía sau.",
+    },
+  },
+  {
+    id: "germline",
+    label: { en: "Germline variant", vi: "Biến thể germline (hệ gen di truyền)" },
+    aliases: { en: ["germline"], vi: ["germline"] },
+    definition: {
+      en: "A variant present in the egg or sperm — and therefore in (nearly) every cell of the person who inherits it. Germline variants are contrasted with somatic variants acquired during life, typically in tumours.",
+      vi: "Biến thể có trong trứng hoặc tinh trùng — và do đó trong (gần như) mọi tế bào của người thừa hưởng. Biến thể germline đối lập với biến thể somatic tích lũy trong đời sống, điển hình ở khối u.",
+    },
+  },
+  {
+    id: "somatic",
+    label: { en: "Somatic variant", vi: "Biến thể somatic (nhiễm phải)" },
+    aliases: { en: ["somatic"], vi: ["somatic"] },
+    definition: {
+      en: "A variant acquired during life in some cells, most notably in tumours, and not passed to offspring. Somatic calling compares tumour against matched normal tissue to separate acquired changes from germline ones.",
+      vi: "Biến thể tích lũy trong đời sống ở một số tế bào, nổi bật nhất trong khối u, và không truyền cho thế hệ sau. Gọi biến thể somatic so sánh khối u với mô lành đối chứng để tách thay đổi tích lũy khỏi biến thể germline.",
+    },
+  },
+  {
+    id: "allele",
+    label: { en: "Allele", vi: "Allele (alen)" },
+    definition: {
+      en: "One version of a genomic position: at a variant site, the reference allele is the genome's base and the alternate allele is the differing one carried by the sample.",
+      vi: "Một phiên bản của một vị trí hệ gen: tại vị trí biến thể, allele tham chiếu là base của hệ gen tham chiếu, còn allele thay thế là bản khác mà mẫu mang theo.",
+    },
+  },
+  {
+    id: "genotype",
+    label: { en: "Genotype", vi: "Genotype (kiểu gen)" },
+    aliases: { en: ["genotypes"], vi: ["genotype"] },
+    definition: {
+      en: "The pair of alleles a sample carries at a position (for diploid genomes): homozygous reference, heterozygous, or homozygous alternate. Variant calling infers genotypes from read evidence.",
+      vi: "Cặp allele mà mẫu mang tại một vị trí (với hệ gen lưỡng bội): đồng hợp tham chiếu, dị hợp hoặc đồng hợp thay thế. Gọi biến thể suy luận genotype từ bằng chứng read.",
+    },
+  },
+  {
+    id: "haplotype",
+    label: { en: "Haplotype", vi: "Haplotype (kiểu haplotype)" },
+    aliases: { en: ["haplotypes"], vi: ["haplotype"] },
+    definition: {
+      en: "The set of alleles inherited together on one chromosome copy. Phasing assigns variants to the maternal or paternal haplotype, which matters when two variants may interact.",
+      vi: "Tập hợp allele được thừa hưởng cùng nhau trên một bản sao nhiễm sắc thể. Pha haplotype gán biến thể về haplotype của mẹ hoặc cha, quan trọng khi hai biến thể có thể tương tác.",
+    },
+  },
+  {
+    id: "reference-genome",
+    label: { en: "Reference genome", vi: "Hệ gen tham chiếu" },
+    aliases: { en: ["reference genomes"], vi: ["hệ gen tham chiếu"] },
+    definition: {
+      en: "A standard, extensively characterised genome sequence (such as GRCh38) used as the coordinate system every sample is aligned and compared against. Results are only meaningful relative to a stated reference build.",
+      vi: "Trình tự hệ gen chuẩn, được đặc trưng kỹ (như GRCh38), dùng làm hệ tọa độ để căn chỉnh và so sánh mọi mẫu. Kết quả chỉ có ý nghĩa khi gắn với một phiên bản tham chiếu cụ thể.",
     },
   },
 ];
