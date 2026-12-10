@@ -293,6 +293,194 @@ export const glossary: GlossaryTerm[] = [
       vi: "Chiến lược release thận trọng: chuyển một phần nhỏ lưu lượng sang phiên bản mới (canary), hoặc chạy song song mà không dùng đầu ra của nó (shadow), trước khi đưa lên production. Với chấm điểm theo lô, cách tương đương là chấm một cohort đánh giá cố định trước.",
     },
   },
+  {
+    id: "hpc",
+    label: { en: "HPC (high-performance computing)", vi: "HPC (điện toán hiệu năng cao)" },
+    aliases: { en: ["high-performance computing"] },
+    definition: {
+      en: "Computing on clusters built for large workloads: many machines or cores working together, usually coordinated by a job scheduler. Used when a single workstation is too slow or too small for the data.",
+      vi: "Điện toán hiệu năng cao: tính toán trên cụm máy được xây dựng cho khối lượng công việc lớn, thường được điều phối bởi bộ lập lịch job. Dùng khi một máy trạm đơn lẻ quá chậm hoặc quá nhỏ so với dữ liệu.",
+    },
+  },
+  {
+    id: "fastq",
+    label: { en: "FASTQ", vi: "FASTQ" },
+    definition: {
+      en: "A text format for sequencing reads, storing each read's base sequence together with its per-base quality scores. It is typically the starting point of an analysis pipeline.",
+      vi: "Định dạng văn bản cho các read giải trình tự, lưu trình tự base của mỗi read cùng điểm chất lượng theo từng base. Đây thường là điểm khởi đầu của pipeline phân tích.",
+    },
+  },
+  {
+    id: "bam",
+    label: { en: "BAM", vi: "BAM" },
+    definition: {
+      en: "A compressed binary format for read alignments: where each read maps on the reference genome, and with what quality. BAM files are the usual input to variant calling.",
+      vi: "Định dạng nhị phân đã nén cho các alignment của read: vị trí mỗi read gắn lên hệ gen tham chiếu và mức chất lượng. File BAM thường là đầu vào của bước gọi biến thể (variant calling).",
+    },
+  },
+  {
+    id: "cram",
+    label: { en: "CRAM", vi: "CRAM" },
+    definition: {
+      en: "A reference-based compressed successor to BAM: it stores only the differences from the reference sequence, so files are typically much smaller, at the cost of also needing the matching reference.",
+      vi: "Định dạng nén hướng tham chiếu, kế thừa của BAM: chỉ lưu phần khác biệt so với trình tự tham chiếu nên file thường nhỏ hơn nhiều, đổi lại cần có đúng file tham chiếu tương ứng.",
+    },
+  },
+  {
+    id: "vcf",
+    label: { en: "VCF (Variant Call Format)", vi: "VCF (định dạng gọi biến thể)" },
+    definition: {
+      en: "The standard tabular text format for describing variants found in a sample: position, reference and alternate alleles, and per-sample genotypes and quality fields in columns.",
+      vi: "Định dạng văn bản dạng bảng chuẩn để mô tả các biến thể tìm thấy trong mẫu: vị trí, allele tham chiếu và allele thay thế, cùng các trường genotype và chất lượng theo mẫu ở các cột.",
+    },
+  },
+  {
+    id: "gatk",
+    label: { en: "GATK", vi: "GATK" },
+    definition: {
+      en: "The Genome Analysis Toolkit from the Broad Institute: a widely used set of tools for variant discovery and genotyping from sequencing reads, including the HaplotypeCaller best-practice workflows.",
+      vi: "Genome Analysis Toolkit của Viện Broad: bộ công cụ được dùng rộng rãi để phát hiện biến thể và xác định genotype từ read giải trình tự, bao gồm các workflow HaplotypeCaller theo best practice.",
+    },
+  },
+  {
+    id: "acmg",
+    label: { en: "ACMG", vi: "ACMG" },
+    definition: {
+      en: "The American College of Medical Genetics and Genomics. Its best-practice guidelines classify variants into five categories, from benign to pathogenic, using a combination of evidence types.",
+      vi: "American College of Medical Genetics and Genomics. Hướng dẫn thực hành của ACMG phân loại biến thể thành năm nhóm, từ lành tính đến gây bệnh, dựa trên tổng hợp nhiều loại bằng chứng.",
+    },
+  },
+  {
+    id: "snp",
+    label: { en: "SNP (single-nucleotide polymorphism)", vi: "SNP (đa hình đơn nucleotide)" },
+    definition: {
+      en: "A position in the genome where the reference and a sample differ by a single base, and the variant is common enough in populations to be called a polymorphism rather than a rare mutation.",
+      vi: "Một vị trí trong hệ gen mà mẫu khác hệ gen tham chiếu đúng một base, và biến thể đủ phổ biến trong quần thể để được gọi là đa hình thay vì đột biến hiếm.",
+    },
+  },
+  {
+    id: "wgs",
+    label: { en: "WGS (whole-genome sequencing)", vi: "WGS (giải trình tự toàn hệ gen)" },
+    definition: {
+      en: "Sequencing essentially the entire genome rather than selected regions (as in a targeted panel or exome). It gives broader coverage, but produces far more data and more incidental findings to handle.",
+      vi: "Giải trình tự gần như toàn bộ hệ gen thay vì các vùng được chọn (như panel đích hoặc exome). WGS cho độ bao phủ rộng hơn, nhưng tạo ra nhiều dữ liệu hơn và nhiều phát hiện ngoài ý muốn cần xử lý hơn.",
+    },
+  },
+  {
+    id: "ont",
+    label: { en: "ONT (Oxford Nanopore Technologies)", vi: "ONT (Oxford Nanopore Technologies)" },
+    commonAliases: ["Oxford Nanopore"],
+    definition: {
+      en: "A long-read sequencing platform that reads DNA strands as they pass through nanopores, producing reads that can span tens to hundreds of kilobases. In these posts it is the platform compared for on-device basecalling.",
+      vi: "Nền tảng giải trình tự long-read đọc sợi DNA khi đi qua các nanopore, tạo ra các read có thể dài hàng chục đến hàng trăm kilobase. Trong loạt bài này, ONT là nền tảng được so sánh về basecalling tại thiết bị (on-device).",
+    },
+  },
+  {
+    id: "gpu",
+    label: { en: "GPU (graphics processing unit)", vi: "GPU (bộ xử lý đồ họa)" },
+    definition: {
+      en: "A processor originally built for graphics, now also used for highly parallel numeric work such as basecalling and alignment. Many independent reads can be processed at once, which suits these embarrassingly parallel steps.",
+      vi: "Bộ xử lý vốn xây dựng cho đồ họa, nay cũng dùng cho các phép tính song song cao như basecalling và alignment. Nhiều read độc lập có thể được xử lý cùng lúc, phù hợp với các bước song song tự nhiên này.",
+    },
+  },
+  {
+    id: "cpu",
+    label: { en: "CPU (central processing unit)", vi: "CPU (bộ xử lý trung tâm)" },
+    definition: {
+      en: "The general-purpose processor that runs the operating system and most pipeline steps. In benchmarks here, CPU time is reported alongside wall-clock time so parallel speed-ups are visible.",
+      vi: "Bộ xử lý đa dụng chạy hệ điều hành và hầu hết các bước trong pipeline. Trong các benchmark ở đây, thời gian CPU được báo cáo cùng thời gian thực (wall-clock) để thấy mức tăng tốc từ song song hóa.",
+    },
+  },
+  {
+    id: "sv",
+    label: { en: "SV (structural variant)", vi: "SV (biến thể cấu trúc)" },
+    definition: {
+      en: "In variant-analysis contexts: a larger genomic change — a deletion, duplication, inversion, insertion or translocation affecting a long stretch of DNA, typically longer than a single-nucleotide variant.",
+      vi: "Trong bối cảnh phân tích biến thể: một thay đổi hệ gen lớn — xóa đoạn, lặp đoạn, đảo đoạn, chèn đoạn hoặc chuyển đoạn ảnh hưởng một đoạn DNA dài, thường dài hơn biến thể đơn nucleotide.",
+    },
+  },
+  {
+    id: "indel",
+    label: { en: "Indel (insertion/deletion)", vi: "Indel (chèn/xóa đoạn)" },
+    aliases: { en: ["indels"], vi: ["indels"] },
+    definition: {
+      en: "A small insertion or deletion of bases relative to the reference genome. Indels are harder to align and call than single-base substitutions because the read sequence shifts around them.",
+      vi: "Một đoạn base được chèn vào hoặc xóa đi so với hệ gen tham chiếu. Indel khó căn chỉnh và gọi hơn thay thế đơn base vì trình tự read bị dịch chuyển xung quanh vị trí này.",
+    },
+  },
+  {
+    id: "vus",
+    label: { en: "VUS (variant of uncertain significance)", vi: "VUS (biến thể ý nghĩa chưa rõ)" },
+    definition: {
+      en: "An ACMG category for variants whose evidence is conflicting or insufficient to classify as benign or pathogenic. A VUS result is not a diagnosis, and reclassification can occur as more evidence accumulates.",
+      vi: "Nhóm phân loại ACMG cho các biến thể có bằng chứng mâu thuẫn hoặc chưa đủ để xếp loại lành tính hay gây bệnh. Kết quả VUS không phải chẩn đoán, và phân loại có thể thay đổi khi có thêm bằng chứng.",
+    },
+  },
+  {
+    id: "vaf",
+    label: { en: "VAF (variant allele fraction)", vi: "VAF (tỷ lệ allele biến thể)" },
+    definition: {
+      en: "The fraction of reads (or cells) carrying the alternate allele at a variant site: ALT depth divided by total depth. In a diploid sample, a heterozygous germline variant sits near 0.5.",
+      vi: "Tỷ lệ read (hoặc tế bào) mang allele thay thế tại một vị trí biến thể: độ sâu ALT chia tổng độ sâu. Trong mẫu lưỡng bội, biến thể germline dị hợp thường nằm gần 0,5.",
+    },
+  },
+  {
+    id: "gq",
+    label: { en: "GQ (genotype quality)", vi: "GQ (chất lượng genotype)" },
+    definition: {
+      en: "In VCF files: a Phred-scaled confidence that the called genotype is correct. Higher GQ means the read evidence supports the genotype more strongly; thresholds vary by study design.",
+      vi: "Trong file VCF: độ tin cậy theo thang Phred rằng genotype được gọi là đúng. GQ cao hơn nghĩa là bằng chứng từ read ủng hộ genotype mạnh hơn; ngưỡng áp dụng tùy thiết kế nghiên cứu.",
+    },
+  },
+  {
+    id: "mapq",
+    label: { en: "MAPQ (mapping quality)", vi: "MAPQ (chất lượng căn chỉnh)" },
+    definition: {
+      en: "How confidently a read's reported alignment position is correct rather than one of several equivalent placements. Low-MAPQ reads often come from repetitive regions where the true origin is ambiguous.",
+      vi: "Mức độ tin cậy rằng vị trí căn chỉnh được báo cáo của một read là đúng, thay vì một trong nhiều vị trí tương đương. Read có MAPQ thấp thường đến từ vùng lặp lại, nơi nguồn gốc thật không rõ ràng.",
+    },
+  },
+  {
+    id: "n50",
+    label: { en: "N50", vi: "N50" },
+    definition: {
+      en: "A contiguity statistic for assemblies or read sets: the length at which half of the total sequence sits in pieces of that length or longer. Higher N50 generally means longer, less fragmented pieces — but it says nothing about correctness.",
+      vi: "Chỉ số tính liên tục của bộ lắp ráp hoặc bộ read: độ dài mà tại đó một nửa tổng trình tự nằm trong các mảnh có độ dài bằng hoặc lớn hơn. N50 cao hơn thường nghĩa là các mảnh dài và ít đứt gãy hơn — nhưng không nói gì về độ chính xác.",
+    },
+  },
+  {
+    id: "giab",
+    label: { en: "GIAB (Genome in a Bottle)", vi: "GIAB (Genome in a Bottle)" },
+    definition: {
+      en: "A NIST-led effort that publishes deeply characterised reference genomes (such as HG002) with high-confidence variant truth sets, used as benchmarks for comparing pipelines and callers.",
+      vi: "Chương trình do NIST dẫn dắt công bố các hệ gen tham chiếu được đặc trưng sâu (như HG002) kèm bộ biến thể chuẩn có độ tin cậy cao, dùng làm mốc benchmark để so sánh pipeline và bộ gọi biến thể.",
+    },
+  },
+  {
+    id: "vep",
+    label: { en: "VEP (Variant Effect Predictor)", vi: "VEP (Variant Effect Predictor)" },
+    definition: {
+      en: "Ensembl's annotation tool: given a variant, it reports the predicted consequence for each affected transcript (missense, synonymous, splice-region, …) plus population and clinical annotations.",
+      vi: "Công cụ chú thích của Ensembl: với một biến thể, VEP báo cáo hậu quả dự đoán cho từng transcript bị ảnh hưởng (missense, synonymous, vùng cắt nối,…) cùng chú thích quần thể và lâm sàng.",
+    },
+  },
+  {
+    id: "bwa",
+    label: { en: "BWA (Burrows–Wheeler Aligner)", vi: "BWA (Burrows–Wheeler Aligner)" },
+    definition: {
+      en: "A widely used read aligner based on the Burrows–Wheeler transform, which indexes the reference genome compactly so reads can be placed quickly. BWA-MEM is the variant most pipelines use for DNA reads.",
+      vi: "Bộ công cụ căn chỉnh read được dùng rộng rãi, dựa trên biến đổi Burrows–Wheeler giúp lập chỉ mục hệ gen tham chiếu gọn để đặt read nhanh. BWA-MEM là biến thể mà hầu hết pipeline dùng cho read DNA.",
+    },
+  },
+  {
+    id: "qc",
+    label: { en: "QC (quality control)", vi: "QC (kiểm soát chất lượng)" },
+    aliases: { vi: ["kiểm soát chất lượng"] },
+    definition: {
+      en: "Checks on data quality before and during analysis — read counts, base qualities, duplication rates, contamination, and similar metrics. QC failures are usually investigated before any biological interpretation.",
+      vi: "Các phép kiểm tra chất lượng dữ liệu trước và trong phân tích — số lượng read, chất lượng base, tỷ lệ trùng lặp, nhiễm chéo và các chỉ số tương tự. Lỗi QC thường được điều tra trước khi diễn giải sinh học.",
+    },
+  },
 ];
 
 export const glossaryById: Record<string, GlossaryTerm> = Object.fromEntries(
