@@ -483,10 +483,66 @@ export const vi: Dictionary = {
     },
     team: {
       title: "Đội ngũ của chúng tôi",
+      publicationsTitle: "Công bố khoa học",
       members: [
         {
           designation:
             "Founder @ Vieomics | Ex-DNAnexus | Scaling Multi-Omics Infrastructure & AI",
+          quote: [
+            "Tôi thành lập Vieomics với mong muốn đưa nghiên cứu khoa học vượt ra ngoài khuôn khổ các công bố học thuật, trở thành những công nghệ, sản phẩm và giải pháp có giá trị ứng dụng thực tiễn.",
+            "Từng làm việc trong lĩnh vực tin sinh học tại DNAnexus – công ty công nghệ sinh học tính toán hàng đầu thế giới, tôi nhận ra rằng nghiên cứu và phát triển sản phẩm không phải hai con đường tách biệt. Tôi muốn xây dựng tại Việt Nam một hệ sinh thái R&D thực chất, nơi các nhà nghiên cứu và doanh nghiệp có thể tập trung vào chuyên môn, thay vì tiêu tốn thời gian và nguồn lực cho những khâu trung gian như đầu tư hạ tầng, quản trị và vận hành công nghệ.",
+            "Quan trọng hơn, những kết quả nghiên cứu không dừng lại ở phòng thí nghiệm hay các công bố khoa học, mà có thể tiếp tục được phát triển, kiểm chứng và triển khai thành sản phẩm ngay trên chính hệ sinh thái Vieomics. Tôi tin rằng công nghệ nên phục vụ nghiên cứu và phát triển sản phẩm, chứ không nên trở thành rào cản của chúng.",
+          ],
+          quoteAttribution: "Giang Nguyen, Nhà sáng lập Vieomics",
+          publications: [
+            {
+              title:
+                "Biogenic fabrication of a gold nanoparticle sensor for detection of Fe³⁺ ions using a smartphone and machine learning",
+              authors: "Dang, K.-P. T., Nguyen, T. T.-G., Cao, T.-D., et al.",
+              venue: "RSC Advances",
+              details: "14(29), 20466–20478",
+              year: "2024",
+              href: "https://doi.org/10.1039/d4ra03265a",
+            },
+            {
+              title:
+                "A novel signature predicts recurrence risk and therapeutic response in breast cancer patients",
+              authors: "Tran, Q. H., Than, V. T., Luu, P. L., et al.",
+              venue: "International Journal of Cancer",
+              details: "148(11), 2848–2856",
+              year: "2021",
+              href: "https://doi.org/10.1002/ijc.33512",
+            },
+            {
+              title:
+                "Predicting the severity of COVID-19 patients using the CD24-CSF1R index in whole blood samples",
+              authors: "Thanh, D. N., Nguyen, T. G. T., Le, T. V., et al.",
+              venue: "Heliyon",
+              details: "9(3), e13945",
+              year: "2023",
+              href: "https://doi.org/10.1016/j.heliyon.2023.e13945",
+            },
+            {
+              title:
+                "Colorimetric detection of ampicillin using a gold nanoparticle–aptamer sensor: Integrating portable readout and smartphone-based online machine learning",
+              authors:
+                "Nguyen, L.-K.-T., Nguyen, T.-T.-G., Cao, T.-D., et al.",
+              venue: "Journal of Environmental Chemical Engineering",
+              details: "120935",
+              year: "2025",
+              href: "https://doi.org/10.1016/j.jece.2025.120935",
+            },
+            {
+              title:
+                "Identification of GRB10 Expression as a Novel Blood Biomarker for Prognosis of COVID-19 Severity",
+              authors: "Truong, N. M., Nguyen, T. T. G., Vo, U., et al.",
+              venue:
+                "International Conference on the Development of Biomedical Engineering in Vietnam (BME9)",
+              details: "IFMBE Proceedings, 917–929",
+              year: "2022",
+              href: "https://doi.org/10.1007/978-3-031-44630-6_73",
+            },
+          ],
         },
       ],
     },
