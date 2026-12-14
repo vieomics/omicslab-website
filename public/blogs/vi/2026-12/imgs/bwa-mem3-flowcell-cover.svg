@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a0a0a" stop-opacity="0.98"/>
+      <stop offset="42%" stop-color="#0a0a0a" stop-opacity="0.86"/>
+      <stop offset="68%" stop-color="#0a0a0a" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="bottom" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a0a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="#0a0a0a"/>
+  <image x="0" y="0" width="1600" height="900" opacity="0.62" xlink:href="bwa-mem3-flowcell-base.png"/>
+  <rect width="1600" height="900" fill="url(#fade)"/>
+  <rect y="560" width="1600" height="340" fill="url(#bottom)"/>
+
+  <text x="110" y="118" fill="#8f8f8f" font-family="Inter" font-size="18" font-weight="700" letter-spacing="4">OMICSLAB / SHORT-READ ALIGNMENT</text>
+
+  <text x="104" y="330" fill="#fafafa" font-family="Barlow Condensed" font-size="196" font-weight="700" letter-spacing="-3">bwa-mem3</text>
+
+  <rect x="110" y="368" width="760" height="2" fill="#2a2a2a"/>
+
+  <text x="110" y="452" fill="#e6e6e6" font-family="Barlow Condensed" font-size="58" font-weight="700" letter-spacing="1">THE SAME RECORDS,</text>
+  <text x="110" y="520" fill="#e6e6e6" font-family="Barlow Condensed" font-size="58" font-weight="700" letter-spacing="1">IN FEWER MINUTES</text>
+
+  <text x="110" y="646" fill="#fafafa" font-family="Barlow Condensed" font-size="54" font-weight="700">5.7×</text>
+  <text x="110" y="678" fill="#8f8f8f" font-family="Inter" font-size="16" font-weight="500" letter-spacing="1">vs bwa-mem2</text>
+
+  <text x="400" y="646" fill="#fafafa" font-family="Barlow Condensed" font-size="54" font-weight="700">9.9×</text>
+  <text x="400" y="678" fill="#8f8f8f" font-family="Inter" font-size="16" font-weight="500" letter-spacing="1">with --fast</text>
+
+  <text x="690" y="646" fill="#fafafa" font-family="Barlow Condensed" font-size="54" font-weight="700">1 binary</text>
+  <text x="690" y="678" fill="#8f8f8f" font-family="Inter" font-size="16" font-weight="500" letter-spacing="1">for methylation</text>
+
+  <rect x="110" y="790" width="1380" height="1" fill="#2a2a2a"/>
+  <text x="110" y="836" fill="#fafafa" font-family="Inter" font-size="20" font-weight="700" letter-spacing="2">OMICSLAB.IO</text>
+  <text x="1490" y="836" fill="#8f8f8f" font-family="Inter" font-size="18" font-weight="500" letter-spacing="2" text-anchor="end">DECEMBER 2026</text>
+
+  <text x="110" y="870" fill="#6f6f6f" font-family="Inter" font-size="13" font-weight="400" letter-spacing="0.5">Background: DNA nanoball flow cell · Wikimedia Commons · CC0</text>
+</svg>
