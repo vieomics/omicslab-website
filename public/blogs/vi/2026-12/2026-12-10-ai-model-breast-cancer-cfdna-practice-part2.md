@@ -1,9 +1,7 @@
 ---
 slug: ai-model-breast-cancer-cfdna-practice-part2
-title: "Xây dựng mô hình AI trong phân loại ung thư vú (Phần 2): thực hành trên dữ liệu cfDNA đa phương thức"
-description: "Quy trình ở Phần 1 được áp dụng trên một bộ dữ liệu cfDNA đa phương thức công khai: 515 mẫu discovery, 3.927 đặc trưng thuộc năm họ xét nghiệm, kiểm định chéo lặp lại có phân tầng với lựa chọn đặc trưng trong từng fold, và so sánh mô hình theo cặp. Ở toàn bộ đặc trưng, panel đầy đủ đạt 0,952 và tốt hơn ME21 (0,910) có ý nghĩa, còn tổ hợp không-CNA tương đương ME21 về AUC nhưng có điểm vận hành tốt hơn. Bài cũng bàn về đánh đổi hiệu năng–chi phí–số đặc trưng: bỏ cột không làm giảm chi phí xét nghiệm cfDNA, nên đòn bẩy chi phí là thiết kế xét nghiệm. XGBoost, LightGBM và HistGradientBoosting không khác biệt trong sai số. Đây là mốc cơ sở nghiên cứu, không phải kiểm định lâm sàng."
-series: AI trong phân loại ung thư vú
-seriesOrder: 2
+title: "Xây dựng mô hình AI trong phân loại ung thư vú: thực hành trên dữ liệu cfDNA đa phương thức"
+description: "Một quy trình đánh giá có kiểm soát được áp dụng trên một bộ dữ liệu cfDNA đa phương thức công khai: 515 mẫu discovery, 3.927 đặc trưng thuộc năm họ xét nghiệm, kiểm định chéo lặp lại có phân tầng với lựa chọn đặc trưng trong từng fold, và so sánh mô hình theo cặp. Ở toàn bộ đặc trưng, panel đầy đủ đạt 0,952 và tốt hơn ME21 (0,910) có ý nghĩa, còn tổ hợp không-CNA tương đương ME21 về AUC nhưng có điểm vận hành tốt hơn. Bài cũng bàn về đánh đổi hiệu năng–chi phí–số đặc trưng: bỏ cột không làm giảm chi phí xét nghiệm cfDNA, nên đòn bẩy chi phí là thiết kế xét nghiệm. XGBoost, LightGBM và HistGradientBoosting không khác biệt trong sai số. Đây là mốc cơ sở nghiên cứu, không phải kiểm định lâm sàng."
 authors: [vieomics]
 tags: [cancer-genomics, machine-learning, AI, article, custom-solutions]
 image: ./imgs/cfdna-liquid-biopsy-cover.jpg
@@ -15,10 +13,10 @@ citations:
 ---
 
 :::info
-[Phần 1](/blogs/ai-model-breast-cancer-workflow-part1) đã trình bày quy trình đánh giá gồm: định nghĩa nhãn, kiểm tra dữ liệu và nhiễu kỹ thuật, thiết kế kiểm định, fit baseline với chọn đặc trưng trong fold, chọn chỉ số phù hợp bối cảnh sử dụng và tái lập kết quả.
+Bài viết áp dụng một quy trình đánh giá có kiểm soát trên một bộ dữ liệu cfDNA đa phương thức công khai: định nghĩa nhãn, kiểm tra dữ liệu và nhiễu kỹ thuật, thiết kế kiểm định với lựa chọn đặc trưng trong fold, chọn chỉ số phù hợp bối cảnh sử dụng và tái lập kết quả.
 :::
 
-Trong Phần 2 này, chúng tôi làm việc với một bộ dữ liệu thực tế. Dữ liệu thô đã được nhóm tác giả xử lý qua các pipeline tin sinh để tạo ra các đặc trưng mà kỹ sư AI/ML có thể dùng để xây dựng mô hình. Bộ dữ liệu cfDNA được sử dụng ở đây đến từ Van et al. (2025), công bố trên *BMC Biology*. Chúng tôi không tạo ra dữ liệu giải trình tự; đóng góp ở đây là xây dựng mô hình theo quy trình chuẩn ở Phần 1, đối chiếu kết quả ở mức họ xét nghiệm và hành vi mô hình với panel 439 đặc trưng đã công bố, và rút ra nhận xét cho việc áp dụng thực tế như một mốc cơ sở.
+Bài viết làm việc với một bộ dữ liệu thực tế. Dữ liệu thô đã được nhóm tác giả xử lý qua các pipeline tin sinh để tạo ra các đặc trưng mà kỹ sư AI/ML có thể dùng để xây dựng mô hình. Bộ dữ liệu cfDNA được sử dụng ở đây đến từ Van et al. (2025), công bố trên *BMC Biology*. Nhóm tác giả không tạo ra dữ liệu giải trình tự; phần việc ở đây là xây dựng mô hình theo quy trình chuẩn, đối chiếu kết quả ở mức họ xét nghiệm và hành vi mô hình với panel 439 đặc trưng đã công bố, và rút ra nhận xét cho việc áp dụng thực tế như một mốc cơ sở.
 
 ![Minh họa ctDNA được giải phóng vào tuần hoàn](./imgs/cfdna-liquid-biopsy-cover.jpg)
 
@@ -39,7 +37,7 @@ Cần phân biệt hai bộ dữ liệu độc lập:
 
 *Cohort discovery là một bộ dữ liệu: 260 mẫu train và 255 mẫu test là hai phần của cùng một cohort, không phải hai bộ dữ liệu độc lập. Cohort ngoại vi mới là bộ kiểm định độc lập.*
 
-Trong bảng discovery đã công bố, 260 mẫu được đánh dấu là train và 255 là test. Trong bài này, chúng tôi không dùng một lần chia train/test cố định làm đánh giá chính; thay vào đó, chúng tôi dùng kiểm định chéo lặp lại trên toàn bộ 515 mẫu để so sánh các tập đặc trưng và mô hình. Vì vậy, “train/test” trong bảng công bố là một phép chia bên trong cohort discovery, không phải một bộ dữ liệu thứ ba.
+Trong bảng discovery đã công bố, 260 mẫu được đánh dấu là train và 255 là test. Trong bài này, một lần chia train/test cố định không được dùng làm đánh giá chính; thay vào đó, kiểm định chéo lặp lại trên toàn bộ 515 mẫu được dùng để so sánh các tập đặc trưng và mô hình. Vì vậy, “train/test” trong bảng công bố là một phép chia bên trong cohort discovery, không phải một bộ dữ liệu thứ ba.
 
 Cohort ngoại vi 119 mẫu là một bộ dữ liệu hoàn toàn độc lập, không nằm trong 515 mẫu discovery. Nó không được dùng để chọn mô hình. Tuy nhiên, cohort này chỉ có BC và lành tính, không có nhóm khỏe mạnh, nên nó có thể kiểm định quyết định BC so với lành tính, nhưng không kiểm định trực tiếp nhãn BC so với không ung thư (gồm cả khỏe mạnh).
 
@@ -97,7 +95,7 @@ Ba bảng có cùng cấu trúc: mỗi hàng là một mẫu, một ma trận đ
 
 ## 2. Áp dụng quy trình
 
-Đánh giá tuân theo các bước ở Phần 1:
+Đánh giá tuân theo các bước:
 
 | Quyết định | Cách thực hiện |
 | --- | --- |
@@ -224,17 +222,18 @@ Chọn lọc đơn biến và gain đa biến trả lời hai câu hỏi khác n
 
 ## 7. Tái lập kết quả
 
-Benchmark được đóng gói gọn trong một [repository độc lập](https://github.com/vieomics/solutions/tree/main/cfdna-breast-cancer-multimodal) kèm bảng đặc trưng đã công bố, mã chạy và script vẽ hình:
+Benchmark được đóng gói gọn trong một [repository độc lập](https://github.com/vieomics/solutions/tree/main/cfdna-breast-cancer-multimodal) kèm script tải bảng đặc trưng đã công bố, mã chạy và script vẽ hình:
 
 ```bash
 pixi install
+pixi run fetch              # tải bảng đặc trưng đã công bố vào data/
 pixi run blog               # khảo sát họ xét nghiệm/top-k và so sánh mô hình
 pixi run blog-fair          # so sánh với toàn bộ đặc trưng của mỗi họ
 pixi run blog-model-paired  # so sánh mô hình theo cặp
 pixi run blog-figures       # tạo hình
 ```
 
-Toàn bộ quá trình chạy mất khoảng **30 phút** trên một máy laptop; riêng benchmark gốc khoảng 15 phút, xuất kết quả ra `results/` và `docs/figures/`. Repository cũng có nhánh tái lập mô hình gốc của tác giả, tách biệt với nhánh benchmark báo cáo ở đây. Nguồn dữ liệu và thiết kế nghiên cứu gốc tham chiếu Van et al. (2025) cùng các trích dẫn bảng công bố trong `data/README.md`.
+Toàn bộ quá trình chạy mất khoảng **30 phút** trên một máy laptop; riêng benchmark gốc khoảng 15 phút, xuất kết quả ra `results/` và `docs/figures/`. Repository cũng có nhánh tái lập mô hình gốc của tác giả, tách biệt với nhánh benchmark báo cáo ở đây. Nguồn dữ liệu và thiết kế nghiên cứu gốc tham chiếu Van et al. (2025) cùng các trích dẫn bảng công bố trong `docs/data.md`.
 
 ## 8. Ý nghĩa thực tiễn của ví dụ
 

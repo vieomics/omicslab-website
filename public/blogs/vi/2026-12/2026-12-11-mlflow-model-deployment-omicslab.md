@@ -1,11 +1,9 @@
 ---
-slug: ai-model-breast-cancer-deployment-part3
-title: "Xây dựng mô hình AI trong phân loại ung thư vú (Phần 3): từ thí nghiệm đến triển khai với MLflow trên Omicslab"
-description: "Triển khai không chỉ là một file mô hình. Bài này mô tả cách chạy thí nghiệm trong Studio, theo dõi run và đăng ký mô hình với MLflow, rồi đưa bộ phân loại cfDNA qua các bước submit, review, release, monitoring và rollback trên Omicslab. MLflow là dịch vụ vòng đời chuyên dụng; Omicslab kiểm soát xác thực, phân quyền, lưu trữ và audit. Chỉ dùng cho nghiên cứu."
-series: AI trong phân loại ung thư vú
-seriesOrder: 3
+slug: mlflow-model-deployment-omicslab
+title: "Từ thí nghiệm đến triển khai mô hình với MLflow trên Omicslab"
+description: "Triển khai không chỉ là một file mô hình. Bài này mô tả cách chạy thí nghiệm trong Studio, theo dõi run và đăng ký mô hình với MLflow, rồi đưa một phiên bản mô hình qua các bước submit, review, release, monitoring và rollback trên Omicslab. MLflow là dịch vụ vòng đời chuyên dụng; Omicslab kiểm soát xác thực, phân quyền, lưu trữ và audit. Chỉ dùng cho nghiên cứu."
 authors: [vieomics]
-tags: [machine-learning, platform, cancer-genomics, AI, article, custom-solutions]
+tags: [machine-learning, platform, AI, article, custom-solutions]
 image: ./imgs/mlflow-deployment-cover.jpg
 citations:
   - https://mlflow.org/docs/latest/
@@ -16,7 +14,7 @@ citations:
 :::info
 Một mô hình nằm trong notebook chưa phải là một triển khai. Giữa một mô hình đã huấn luyện và một dịch vụ mà người khác có thể dùng có một khoảng cách: artifact được đánh version, schema đầu vào, kiểm soát truy cập, bước phê duyệt, bản ghi release và một đường rollback.
 
-Bài này mô tả khoảng cách đó trên Omicslab. MLflow là dịch vụ vòng đời chuyên dụng: theo dõi thí nghiệm và quản lý model registry. Omicslab vẫn là lớp định danh và quản trị: xác thực, phân quyền theo workspace, lưu trữ, compute và audit. Bộ phân loại cfDNA ở [Phần 2](/blogs/ai-model-breast-cancer-cfdna-practice-part2) là ví dụ. Triển khai ở đây dành cho nghiên cứu; không phải kiểm định lâm sàng.
+Bài này mô tả khoảng cách đó trên Omicslab. MLflow là dịch vụ vòng đời chuyên dụng: theo dõi thí nghiệm và quản lý model registry. Omicslab vẫn là lớp định danh và quản trị: xác thực, phân quyền theo workspace, lưu trữ, compute và audit. Vòng đời này áp dụng cho một mô hình phân loại hoặc hồi quy bất kỳ; triển khai ở đây dành cho nghiên cứu, không phải kiểm định lâm sàng.
 :::
 
 ## 1. Vì sao triển khai là một bài toán riêng
@@ -63,18 +61,18 @@ Một kỹ sư dữ liệu mở Studio trong workspace, khởi động môi trư
 
 Một run ghi lại bốn loại bằng chứng:
 
-- **Tham số:** họ mô hình, ngân sách đặc trưng k, seed, chính sách ngưỡng.
+- **Tham số:** họ mô hình, siêu tham số, seed, chính sách ngưỡng.
 - **Độ đo:** AUC, độ nhạy tại độ đặc hiệu đã chọn, sai số calibration, và khoảng tin cậy qua các lần lặp.
 - **Artifact:** mô hình, ma trận nhầm lẫn, đường calibration, danh sách đặc trưng và báo cáo đánh giá.
 - **Tag:** phiên bản hoặc hash dữ liệu, commit code, lock môi trường, owner và mục đích sử dụng.
 
-Giao diện so sánh là nơi MLflow phát huy tác dụng. Các run có thể sắp xếp theo AUC, lọc theo họ xét nghiệm hoặc so sánh qua các seed. Parallel coordinates cho thấy rõ sự đánh đổi giữa ngân sách đặc trưng và độ nhạy. Mục tiêu không phải tìm một run tốt nhất duy nhất; mục tiêu là giữ bằng chứng cho việc vì sao một phiên bản được chọn.
+Giao diện so sánh là nơi MLflow phát huy tác dụng. Các run có thể sắp xếp theo AUC, lọc theo cấu hình hoặc theo tập đặc trưng, hoặc so sánh qua các seed. Parallel coordinates cho thấy rõ sự đánh đổi giữa siêu tham số và độ nhạy. Mục tiêu không phải tìm một run tốt nhất duy nhất; mục tiêu là giữ bằng chứng cho việc vì sao một phiên bản được chọn.
 
 Cuối thí nghiệm, một run được đưa lên thành phiên bản mô hình đã đăng ký. Các run còn lại vẫn là lịch sử.
 
 ## 4. Model registry
 
-Một registered model là một thực thể có tên, ví dụ `cfdna-bc-classifier`. Mỗi phiên bản là bất biến: version 1, version 2, và tiếp tục. Registry lưu:
+Một registered model là một thực thể có tên, ví dụ `risk-classifier`. Mỗi phiên bản là bất biến: version 1, version 2, và tiếp tục. Registry lưu:
 
 - artifact của mô hình và môi trường;
 - signature đầu vào/đầu ra;
@@ -120,16 +118,16 @@ Nền tảng không chỉ là proxy đứng trước MLflow. Nó sở hữu nh�
 - **Cost attribution.** Compute và storage được quy về workspace và run, nên chi phí vận hành của mô hình là nhìn thấy được.
 - **Quản trị dữ liệu.** Nền tảng công khai dành cho dữ liệu không phải người, dữ liệu mô phỏng hoặc dữ liệu đã công bố/de-identified hợp pháp. Dữ liệu hệ gen người nhạy cảm thuộc triển khai self-hosted, nơi cùng mô hình MLflow chạy trong môi trường của khách hàng.
 
-## 7. Ví dụ với bộ phân loại cfDNA
+## 7. Một ví dụ tổng quát
 
-Mô hình ở Phần 2 là ví dụ hữu ích vì đánh giá của nó được ghi lại từ đầu đến cuối. Tập đặc trưng được chọn được huấn luyện trong một job trên nền tảng; run ghi lại ngân sách đặc trưng, seed, AUC, độ nhạy tại độ đặc hiệu đã chọn và đường calibration; mô hình được đăng ký thành `cfdna-bc-classifier` version 1.
+Một mô hình phân loại bảng được huấn luyện trong một job trên nền tảng minh họa vòng đời này. Tập đặc trưng được chọn được huấn luyện trong job; run ghi lại cấu hình, seed, AUC, độ nhạy tại độ đặc hiệu đã chọn và đường calibration; mô hình được đăng ký thành `risk-classifier` version 1.
 
 Bước review không hỏi “AUC có cao không?”. Nó hỏi:
 
-- Cohort nào và định nghĩa nhãn nào?
+- Dữ liệu huấn luyện là cohort nào và định nghĩa nhãn là gì?
 - Lựa chọn đặc trưng có được fit trong fold huấn luyện không?
 - Điểm vận hành là gì, và ổn định đến đâu qua các lần lặp?
-- Có cohort ngoại vi không, và cohort đó chứa gì?
+- Có tập kiểm định ngoại vi không, và tập đó chứa gì?
 - Mục đích sử dụng là gì, và mô hình không tuyên bố điều gì?
 
 Chỉ sau đó phiên bản mới nhận alias `candidate`. Một lần batch scoring trên tập đánh giá cố định kiểm tra rằng mô hình đã đóng gói tái lập được đánh giá. Nếu đúng, phiên bản chuyển sang `production` cho mục đích nghiên cứu. Nếu một phiên bản sau có calibration kém hơn hoặc có cảnh báo drift, alias quay về version 1 và lý do được ghi lại.
@@ -140,7 +138,7 @@ Chỉ sau đó phiên bản mới nhận alias `candidate`. Một lần batch sc
 
 MLflow là công cụ vòng đời, không phải khung kiểm định. Nó không chứng minh mô hình hữu ích trên lâm sàng và không thay thế một nghiên cứu tiền cứu, hệ thống quản lý chất lượng hay đánh giá pháp lý.
 
-Nó cũng không giải quyết vấn đề dữ liệu. Nếu dữ liệu huấn luyện có nhiễu batch, cách chia tập không hoán đổi được hoặc định nghĩa nhãn không khớp mục đích sử dụng, MLflow sẽ trung thành đánh version một mô hình không nên release. Phần đánh giá ở Phần 1 và Phần 2 vẫn là cổng kiểm soát.
+Nó cũng không giải quyết vấn đề dữ liệu. Nếu dữ liệu huấn luyện có nhiễu batch, cách chia tập không hoán đổi được hoặc định nghĩa nhãn không khớp mục đích sử dụng, MLflow sẽ trung thành đánh version một mô hình không nên release. Thiết kế đánh giá và kiểm định dữ liệu trước khi đăng ký vẫn là cổng kiểm soát.
 
 Monitoring là một giới hạn khác. Trong omics, nhãn có thể đến sau nhiều tháng, nên monitoring hiệu năng bị trễ. Drift đầu vào, phân bố dự đoán và kiểm tra chất lượng dữ liệu có thể theo dõi sớm hơn, nhưng chúng là proxy, không phải bằng chứng. Một mô hình ổn định trong registry vẫn có thể sai trong một quần thể mới.
 

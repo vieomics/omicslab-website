@@ -1095,7 +1095,7 @@ export const en = {
         "bacterial-genome-assembly-without-coding",
         "how-to-run-nf-core-pipelines-on-omicslab",
         "nanopore-gpu-dorado-basecalling",
-        "ai-model-breast-cancer-workflow-part1",
+        "mlflow-model-deployment-omicslab",
       ],
     },
     faq: {
