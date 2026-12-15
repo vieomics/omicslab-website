@@ -1,11 +1,9 @@
 ---
-slug: ai-model-breast-cancer-deployment-part3
-title: "Building an AI model for breast cancer classification (Part 3): from experiment to deployment with MLflow on Omicslab"
-description: "A deployment is more than a saved model. This post describes how we run experiments in Studio, track runs and register models with MLflow, and move a cfDNA classifier through submit, review, release, monitoring and rollback on Omicslab. MLflow is a dedicated lifecycle service; Omicslab controls authentication, roles, storage and audit. Research use only."
-series: AI for breast-cancer classification
-seriesOrder: 3
+slug: mlflow-model-deployment-omicslab
+title: "From experiment to model deployment with MLflow on Omicslab"
+description: "A deployment is more than a saved model. This post describes how to run experiments in Studio, track runs and register models with MLflow, and move a model version through submit, review, release, monitoring and rollback on Omicslab. MLflow is a dedicated lifecycle service; Omicslab controls authentication, roles, storage and audit. Research use only."
 authors: [vieomics]
-tags: [machine-learning, platform, cancer-genomics, AI, article, custom-solutions]
+tags: [machine-learning, platform, AI, article, custom-solutions]
 image: ./imgs/mlflow-deployment-cover.jpg
 citations:
   - https://mlflow.org/docs/latest/
@@ -16,7 +14,7 @@ citations:
 :::info
 A model that stays in a notebook is not a deployment. Between a trained model and a service that another person can use, there are versioned artifacts, an input schema, access control, an approval step, a release record and a way to roll back.
 
-This post covers that path on Omicslab. MLflow is the dedicated model-lifecycle service: it tracks experiments and runs the model registry. Omicslab remains the identity and governance layer: authentication, workspace roles, storage, compute and audit. The cfDNA classifier from [Part 2](/en/blogs/ai-model-breast-cancer-cfdna-practice-part2) is the example. The deployment is for research use; it is not a clinical validation.
+This post covers that path on Omicslab. MLflow is the dedicated model-lifecycle service: it tracks experiments and runs the model registry. Omicslab remains the identity and governance layer: authentication, workspace roles, storage, compute and audit. The lifecycle applies to any classification or regression model; the deployment is for research use and is not a clinical validation.
 :::
 
 ## 1. Why deployment is a separate problem
@@ -63,18 +61,18 @@ A data scientist opens Studio in a workspace, starts an environment, and runs an
 
 A run logs four kinds of evidence:
 
-- **Parameters:** model family, feature budget k, random seed, threshold policy.
+- **Parameters:** model family, hyperparameters, random seed, threshold policy.
 - **Metrics:** AUC, sensitivity at the chosen specificity, calibration error, and the metric interval across repeats.
 - **Artifacts:** the model, the confusion matrix, the calibration plot, the feature list and the evaluation report.
 - **Tags:** dataset version or hash, code commit, environment lock, owner and intended use.
 
-The comparison view is where MLflow earns its place. Runs can be sorted by AUC, filtered by feature family, or compared across seeds. The parallel-coordinates view makes the trade-off between feature budget and sensitivity visible. The point is not to find the single best run; it is to keep the evidence for why a version was chosen.
+The comparison view is where MLflow earns its place. Runs can be sorted by AUC, filtered by configuration or feature set, or compared across seeds. The parallel-coordinates view makes the trade-off between hyperparameters and sensitivity visible. The point is not to find the single best run; it is to keep the evidence for why a version was chosen.
 
 At the end of the experiment, one run is promoted to a registered model version. The rest remain as history.
 
 ## 4. The model registry
 
-A registered model is a named entity, such as `cfdna-bc-classifier`. Each version is immutable: version 1, version 2, and so on. The registry stores:
+A registered model is a named entity, such as `risk-classifier`. Each version is immutable: version 1, version 2, and so on. The registry stores:
 
 - the model artifact and its environment;
 - the input/output signature;
@@ -120,16 +118,16 @@ The platform is not just a proxy in front of MLflow. It owns the controls that m
 - **Cost attribution.** Compute and storage are attributed to the workspace and the run, so a model’s operating cost is visible.
 - **Data governance.** The public platform is intended for non-human, simulated or lawfully published/de-identified data. Sensitive human genomic data belongs in a self-hosted deployment, where the same MLflow pattern runs inside the customer’s environment.
 
-## 7. A worked example: the cfDNA classifier
+## 7. A generic worked example
 
-The model from Part 2 is a useful example because its evaluation is documented end to end. The selected feature set is trained in a platform job, the run logs the feature budget, the random seed, the AUC, the sensitivity at the chosen specificity and the calibration plot, and the model is registered as `cfdna-bc-classifier` version 1.
+A tabular classifier trained in a platform job illustrates the lifecycle. The selected feature set is trained in the job; the run logs the configuration, seed, AUC, sensitivity at the chosen specificity and the calibration plot; and the model is registered as `risk-classifier` version 1.
 
 The review does not ask “is the AUC high?” It asks:
 
 - Which cohort and which label definition?
 - Was the feature selection fitted inside the training fold?
 - What is the operating point, and how stable is it across repeats?
-- Is there an external cohort, and what does it contain?
+- Is there an external validation set, and what does it contain?
 - What is the intended use, and what does the model not claim?
 
 Only then does the version receive the `candidate` alias. A batch scoring run on a fixed evaluation set checks that the packaged model reproduces the evaluation. If it does, the version moves to `production` for research use. If a later version has worse calibration or a drift alert, the alias moves back to version 1 and the reason is recorded.
@@ -140,7 +138,7 @@ This is the part that matters: the deployment preserves the evidence. The model 
 
 MLflow is a lifecycle tool, not a validation framework. It does not prove that a model is clinically useful, and it does not replace a prospective study, a quality-management system or regulatory review.
 
-It also does not solve data problems. If the training data has batch confounding, a non-exchangeable split or a label definition that does not match the intended use, MLflow will faithfully version a model that should not be released. The evaluation work in Parts 1 and 2 remains the gate.
+It also does not solve data problems. If the training data has batch confounding, a non-exchangeable split or a label definition that does not match the intended use, MLflow will faithfully version a model that should not be released. The evaluation design and data validation before registration remain the gate.
 
 Monitoring is another limit. In omics, labels may arrive months later, so performance monitoring lags. Input drift, prediction distribution and data-quality checks can be monitored earlier, but they are proxies, not proof. A model that is stable in the registry can still be wrong in a new population.
 

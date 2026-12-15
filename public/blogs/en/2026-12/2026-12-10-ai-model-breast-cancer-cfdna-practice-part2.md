@@ -1,9 +1,7 @@
 ---
 slug: ai-model-breast-cancer-cfdna-practice-part2
-title: "Building an AI model for breast cancer classification (Part 2): a worked example on multimodal cfDNA"
-description: "The workflow from Part 1 applied to a public multimodal cfDNA cohort: 515 discovery samples, 3,927 features in five assay families, repeated stratified cross-validation with in-fold selection, and paired model comparisons. At full feature sets, the full panel reaches 0.952 and is significantly better than ME21 (0.910), while the non-CNA combination matches ME21 on AUC but has a better operating point. The post also discusses the performance–cost–feature trade-off: dropping columns does not reduce cfDNA assay cost, so the cost lever is the assay design. XGBoost, LightGBM and HistGradientBoosting are tied within uncertainty. The example is a research baseline, not a clinical validation."
-series: AI for breast-cancer classification
-seriesOrder: 2
+title: "Building an AI model for breast cancer classification: a worked example on multimodal cfDNA"
+description: "A controlled evaluation workflow applied to a public multimodal cfDNA cohort: 515 discovery samples, 3,927 features in five assay families, repeated stratified cross-validation with in-fold selection, and paired model comparisons. At full feature sets, the full panel reaches 0.952 and is significantly better than ME21 (0.910), while the non-CNA combination matches ME21 on AUC but has a better operating point. The post also discusses the performance–cost–feature trade-off: dropping columns does not reduce cfDNA assay cost, so the cost lever is the assay design. XGBoost, LightGBM and HistGradientBoosting are tied within uncertainty. The example is a research baseline, not a clinical validation."
 authors: [vieomics]
 tags: [cancer-genomics, machine-learning, AI, article, custom-solutions]
 image: ./imgs/cfdna-liquid-biopsy-cover.jpg
@@ -15,10 +13,10 @@ citations:
 ---
 
 :::info
-[Part 1](/en/blogs/ai-model-breast-cancer-workflow-part1) set out the workflow: define the label, audit the data for technical noise, choose a validation design, fit a baseline with in-fold feature selection, choose evaluation metrics that fit the use case, and make the result reproducible.
+This post applies a controlled evaluation workflow to a public multimodal cfDNA cohort: define the label, audit the data for technical noise, choose a validation design with in-fold feature selection, choose evaluation metrics that fit the use case, and make the result reproducible.
 :::
 
-In Part 2, we work with a real dataset. The raw data was processed by the original authors through bioinformatics pipelines to produce the features that an AI/ML engineer can use to build a model. The cfDNA data used here comes from Van et al. (2025), published in *BMC Biology*. We did not generate the sequencing data; our contribution is to build a model following the standard workflow from Part 1, compare the feature-family and model behaviour with the published 439-feature panel, and draw remarks for practical application as a baseline.
+This post works with a real dataset. The raw data was processed by the original authors through bioinformatics pipelines to produce the features that an AI/ML engineer can use to build a model. The cfDNA data used here comes from Van et al. (2025), published in *BMC Biology*. The original authors generated the sequencing data; the contribution here is to build a model following the standard workflow, compare the feature-family and model behaviour with the published 439-feature panel, and draw remarks for practical application as a baseline.
 
 ## 1. The data and the task
 
@@ -35,7 +33,7 @@ It helps to separate two independent datasets:
 
 *The discovery cohort is one dataset: the 260 training and 255 test samples are two parts of it, not two independent datasets. The external cohort is the only independent validation set.*
 
-In the released discovery table, 260 samples are marked as training and 255 as test. In this post, we do not use a single fixed train/test split as the primary evaluation; we use repeated cross-validation on all 515 samples to compare feature sets and models. The train/test split is therefore a split inside the discovery cohort, not a third dataset.
+In the released discovery table, 260 samples are marked as training and 255 as test. This post does not use a single fixed train/test split as the primary evaluation; repeated cross-validation on all 515 samples is used to compare feature sets and models. The train/test split is therefore a split inside the discovery cohort, not a third dataset.
 
 The 119-sample external cohort is a completely independent dataset, outside the 515 discovery samples. It is not used for model selection. It contains only BC and benign samples and no healthy group, so it can validate a BC-versus-benign decision, but not the BC-versus-non-cancer label directly.
 
@@ -95,7 +93,7 @@ The three tables have the same structure: one row per sample, a numeric feature 
 
 ## 2. How the workflow was applied
 
-The evaluation follows the sequence in Part 1:
+The evaluation follows this sequence:
 
 | Decision | Implementation in this example |
 |---|---|
@@ -107,7 +105,7 @@ The evaluation follows the sequence in Part 1:
 | Uncertainty | SD across repeats for AUC; 95% CI for paired AUC differences |
 | Interpretation | XGBoost gain, summarised by assay family |
 
-*Table 2 — The workflow from Part 1 mapped to this cohort.*
+*Table 2 — The workflow mapped to this cohort.*
 
 The primary metric is AUC. The secondary metric is sensitivity at 95% specificity, with the threshold chosen from the out-of-fold predictions. AUC answers a ranking question; sensitivity at a fixed specificity answers an operating-point question. Both are reported because they do not always rank the feature sets in the same order.
 
@@ -228,10 +226,11 @@ This is descriptive, not causal. Gain is computed on the full discovery cohort a
 
 ## 7. Reproducibility
 
-The benchmark is implemented as a small, self-contained analysis. The [repository](https://github.com/vieomics/solutions/tree/main/cfdna-breast-cancer-multimodal) contains the released feature tables, the scripts and the generated figures:
+The benchmark is implemented as a small, self-contained analysis. The [repository](https://github.com/vieomics/solutions/tree/main/cfdna-breast-cancer-multimodal) downloads the released feature tables and contains the scripts that generate the figures:
 
 ```bash
 pixi install
+pixi run fetch              # download the released feature tables into data/
 pixi run blog               # family/top-k ablation and model comparison
 pixi run blog-fair          # full-feature assay comparison
 pixi run blog-model-paired  # paired model comparisons
@@ -240,7 +239,7 @@ pixi run blog-figures       # figures
 
 The full benchmark takes roughly 30 minutes on a laptop-class machine; the original benchmark alone is about 15 minutes. Outputs are written to `results/` and `docs/figures/`. The repository also contains the reproduction of the released model; this post reports the benchmark track, which is separate.
 
-The source study is Van et al. (2025), and the released tables are cited in the repository's `data/README.md`.
+The source study is Van et al. (2025), and the released tables are cited in the repository's `docs/data.md`.
 
 ## 8. What this example demonstrates
 
