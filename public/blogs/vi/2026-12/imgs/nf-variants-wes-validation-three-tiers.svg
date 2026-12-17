@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f7f5f0"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#1c1c1c"/>
+  <text x="64" y="72" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="26" letter-spacing="4" fill="#6b6b6b">OMICSLAB · KIỂM CHỨNG NF-VARIANTS · PHẦN 1</text>
+  <text x="64" y="128" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="50" fill="#111111">Thiết kế kiểm định ba tầng</text>
+  <text x="64" y="174" font-family="Inter, Arial, sans-serif" font-size="21" fill="#333333">Ba bộ dữ liệu công khai · một quy trình · một bản dựng hệ gen tham chiếu</text>
+  <line x1="64" y1="204" x2="1136" y2="204" stroke="#c9c4b8" stroke-width="2"/>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="64" y="240" width="336" height="252" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="64" y="240" width="336" height="8" fill="#1c1c1c"/>
+    <text x="92" y="286" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="42" font-weight="700" fill="#a33a2b">01</text>
+    <text x="146" y="284" font-size="20" font-weight="700" fill="#111111">Bộ chuẩn vàng GIAB</text>
+    <text x="92" y="320" font-size="16" letter-spacing="1" fill="#6b6b6b">TẦNG 1 · TRUTH SET KHẮT KHE</text>
+    <line x1="92" y1="336" x2="372" y2="336" stroke="#e2ddd0"/>
+    <text x="92" y="370" font-size="19" fill="#222222">HG001 / NA12878</text>
+    <text x="92" y="398" font-size="17" fill="#444444">Độ chính xác gọi biến thể so với</text>
+    <text x="92" y="422" font-size="17" fill="#444444">GIAB v4.2.1 trong vùng tin cậy cao</text>
+    <text x="92" y="446" font-size="17" fill="#444444"> </text>
+    <text x="92" y="474" font-size="15" fill="#6b6b6b">precision · recall · F-score</text>
+
+    <rect x="432" y="240" width="336" height="252" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="432" y="240" width="336" height="8" fill="#1c1c1c"/>
+    <text x="460" y="286" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="42" font-weight="700" fill="#a33a2b">02</text>
+    <text x="514" y="284" font-size="17" font-weight="700" fill="#111111">Đồng thuận giữa các nền tảng</text>
+    <text x="460" y="320" font-size="16" letter-spacing="1" fill="#6b6b6b">TẦNG 2 · ILLUMINA LÀM MỐC</text>
+    <line x1="460" y1="336" x2="740" y2="336" stroke="#e2ddd0"/>
+    <text x="460" y="370" font-size="19" fill="#222222">Illumina · MGI · GeneMind</text>
+    <text x="460" y="398" font-size="17" fill="#444444">So sánh cùng một mẫu để xem MGI</text>
+    <text x="460" y="422" font-size="17" fill="#444444">và GeneMind có cho tập biến thể</text>
+    <text x="460" y="446" font-size="17" fill="#444444">tương đồng hay không</text>
+    <text x="460" y="474" font-size="14" fill="#6b6b6b">tính nhất quán khi chuyển nền tảng</text>
+
+    <rect x="800" y="240" width="336" height="252" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="800" y="240" width="336" height="8" fill="#a33a2b"/>
+    <text x="828" y="286" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="42" font-weight="700" fill="#a33a2b">03</text>
+    <text x="882" y="284" font-size="18" font-weight="700" fill="#111111">Mẫu khó &amp; QC đầu cuối</text>
+    <text x="828" y="320" font-size="16" letter-spacing="1" fill="#6b6b6b">TẦNG 3 · MẪU THAM CHIẾU HD832</text>
+    <line x1="828" y1="336" x2="1108" y2="336" stroke="#e2ddd0"/>
+    <text x="828" y="370" font-size="19" fill="#222222">HD832 · FFPE · VAF thấp</text>
+    <text x="828" y="398" font-size="17" fill="#444444">Xử lý FFPE, biến thể tần suất allele</text>
+    <text x="828" y="422" font-size="17" fill="#444444">thấp và biến thiên giữa các lần lặp;</text>
+    <text x="828" y="446" font-size="17" fill="#444444">QC từ đầu vào đến danh sách cuối</text>
+    <text x="828" y="474" font-size="14" fill="#6b6b6b">chất lượng mẫu · độ phủ · độ tin cậy</text>
+  </g>
+
+  <line x1="64" y1="530" x2="1136" y2="530" stroke="#c9c4b8" stroke-width="2"/>
+  <g font-family="'Barlow Condensed', 'Arial Narrow', sans-serif">
+    <text x="64" y="576" font-size="24" letter-spacing="2" fill="#6b6b6b">MỘT QUY TRÌNH</text>
+    <text x="64" y="620" font-size="34" font-weight="700" fill="#111111">Đọc thô</text>
+    <text x="186" y="620" font-size="30" fill="#a33a2b">→</text>
+    <text x="234" y="620" font-size="34" font-weight="700" fill="#111111">Gióng hàng</text>
+    <text x="392" y="620" font-size="30" fill="#a33a2b">→</text>
+    <text x="440" y="620" font-size="34" font-weight="700" fill="#111111">Gọi biến thể</text>
+    <text x="640" y="620" font-size="30" fill="#a33a2b">→</text>
+    <text x="688" y="620" font-size="34" font-weight="700" fill="#111111">Chú giải ACMG/AMP</text>
+    <text x="1002" y="620" font-size="30" fill="#a33a2b">→</text>
+    <text x="1050" y="620" font-size="34" font-weight="700" fill="#111111">Báo cáo</text>
+  </g>
+</svg>

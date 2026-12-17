@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f7f5f0"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#1c1c1c"/>
+  <text x="64" y="86" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="30" letter-spacing="4" fill="#6b6b6b">OMICSLAB · KIỂM CHỨNG NF-VARIANTS · PHẦN 1</text>
+  <text x="64" y="150" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="58" fill="#111111">Bộ dữ liệu giải trình tự toàn exome</text>
+  <text x="64" y="206" font-family="Inter, Arial, sans-serif" font-size="24" fill="#333333">Illumina · MGI · GeneMind — đối chiếu với bộ chuẩn vàng GIAB</text>
+  <line x1="64" y1="240" x2="1136" y2="240" stroke="#c9c4b8" stroke-width="2"/>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="64" y="276" width="336" height="236" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="64" y="276" width="10" height="236" fill="#1c1c1c"/>
+    <text x="96" y="318" font-size="18" letter-spacing="2" fill="#6b6b6b">CÙNG THƯ VIỆN · GIAB</text>
+    <text x="96" y="354" font-size="27" font-weight="700" fill="#111111">CNP0005581</text>
+    <text x="96" y="388" font-size="20" fill="#222222">HG001 / NA12878</text>
+    <text x="96" y="420" font-size="17" fill="#444444">Một thư viện SureSelect V6</text>
+    <text x="96" y="444" font-size="17" fill="#444444">chia sang 5 nền tảng</text>
+    <text x="96" y="480" font-size="17" fill="#444444">GeneMind ×3 · Illumina ×2</text>
+
+    <rect x="432" y="276" width="336" height="236" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="432" y="276" width="10" height="236" fill="#1c1c1c"/>
+    <text x="464" y="318" font-size="18" letter-spacing="2" fill="#6b6b6b">ĐỘ SÂU CAO · GIAB · MGI</text>
+    <text x="464" y="354" font-size="27" font-weight="700" fill="#111111">PRJNA1506792</text>
+    <text x="464" y="388" font-size="20" fill="#222222">HG001 / NA12878</text>
+    <text x="464" y="420" font-size="17" fill="#444444">627–742× trên vùng đích;</text>
+    <text x="464" y="444" font-size="17" fill="#444444">3 nền tảng, thư viện riêng</text>
+    <text x="464" y="480" font-size="17" fill="#444444">Illumina · MGI · GeneMind</text>
+
+    <rect x="800" y="276" width="336" height="236" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="800" y="276" width="10" height="236" fill="#a33a2b"/>
+    <text x="832" y="318" font-size="18" letter-spacing="2" fill="#6b6b6b">FFPE · KHỐI U · LẶP LẠI</text>
+    <text x="832" y="354" font-size="27" font-weight="700" fill="#111111">CNP0003701</text>
+    <text x="832" y="388" font-size="20" fill="#222222">HD832 OncoSpan</text>
+    <text x="832" y="420" font-size="17" fill="#444444">Mẫu chuẩn u FFPE,</text>
+    <text x="832" y="444" font-size="17" fill="#444444">lặp sinh học và lặp kỹ thuật</text>
+    <text x="832" y="480" font-size="17" fill="#444444">GeneMind · Illumina</text>
+  </g>
+
+  <line x1="64" y1="558" x2="1136" y2="558" stroke="#c9c4b8" stroke-width="2"/>
+  <text x="64" y="612" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="30" font-weight="700" letter-spacing="1" fill="#111111">2 mẫu tham chiếu · 3 dự án công khai · 17 lượt chạy · 6 thiết bị</text>
+  <text x="1136" y="612" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" fill="#6b6b6b">GIAB v4.2.1 · Horizon ddPCR</text>
+</svg>
