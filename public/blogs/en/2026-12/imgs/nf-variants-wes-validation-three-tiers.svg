@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f7f5f0"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#1c1c1c"/>
+  <text x="64" y="72" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="26" letter-spacing="4" fill="#6b6b6b">OMICSLAB · NF-VARIANTS VALIDATION SERIES · PART 1</text>
+  <text x="64" y="128" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="50" fill="#111111">A three-tier validation design</text>
+  <text x="64" y="174" font-family="Inter, Arial, sans-serif" font-size="21" fill="#333333">Three public datasets · one workflow · one stated reference build</text>
+  <line x1="64" y1="204" x2="1136" y2="204" stroke="#c9c4b8" stroke-width="2"/>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="64" y="240" width="336" height="252" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="64" y="240" width="336" height="8" fill="#1c1c1c"/>
+    <text x="92" y="286" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="42" font-weight="700" fill="#a33a2b">01</text>
+    <text x="146" y="284" font-size="20" font-weight="700" fill="#111111">GIAB truth set</text>
+    <text x="92" y="320" font-size="16" letter-spacing="1" fill="#6b6b6b">TIER 1 · STRINGENT GOLD STANDARD</text>
+    <line x1="92" y1="336" x2="372" y2="336" stroke="#e2ddd0"/>
+    <text x="92" y="370" font-size="19" fill="#222222">HG001 / NA12878</text>
+    <text x="92" y="398" font-size="17" fill="#444444">Variant-calling accuracy against</text>
+    <text x="92" y="422" font-size="17" fill="#444444">GIAB v4.2.1 in high-confidence</text>
+    <text x="92" y="446" font-size="17" fill="#444444">regions</text>
+    <text x="92" y="474" font-size="15" fill="#6b6b6b">precision · recall · F-score</text>
+
+    <rect x="432" y="240" width="336" height="252" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="432" y="240" width="336" height="8" fill="#1c1c1c"/>
+    <text x="460" y="286" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="42" font-weight="700" fill="#a33a2b">02</text>
+    <text x="514" y="284" font-size="18" font-weight="700" fill="#111111">Cross-platform concordance</text>
+    <text x="460" y="320" font-size="16" letter-spacing="1" fill="#6b6b6b">TIER 2 · ILLUMINA AS REFERENCE</text>
+    <line x1="460" y1="336" x2="740" y2="336" stroke="#e2ddd0"/>
+    <text x="460" y="370" font-size="19" fill="#222222">Illumina · MGI · GeneMind</text>
+    <text x="460" y="398" font-size="17" fill="#444444">Compare the same sample to see</text>
+    <text x="460" y="422" font-size="17" fill="#444444">whether MGI and GeneMind yield</text>
+    <text x="460" y="446" font-size="17" fill="#444444">a similar variant set</text>
+    <text x="460" y="474" font-size="14" fill="#6b6b6b">consistency when switching platform</text>
+
+    <rect x="800" y="240" width="336" height="252" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="800" y="240" width="336" height="8" fill="#a33a2b"/>
+    <text x="828" y="286" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="42" font-weight="700" fill="#a33a2b">03</text>
+    <text x="882" y="284" font-size="18" font-weight="700" fill="#111111">Difficult samples &amp; QC</text>
+    <text x="828" y="320" font-size="16" letter-spacing="1" fill="#6b6b6b">TIER 3 · HD832 FFPE REFERENCE</text>
+    <line x1="828" y1="336" x2="1108" y2="336" stroke="#e2ddd0"/>
+    <text x="828" y="370" font-size="19" fill="#222222">HD832 · FFPE · low VAF</text>
+    <text x="828" y="398" font-size="17" fill="#444444">FFPE handling, low allele-frequency</text>
+    <text x="828" y="422" font-size="17" fill="#444444">variants and replicate variability;</text>
+    <text x="828" y="446" font-size="17" fill="#444444">QC from input to final call list</text>
+    <text x="828" y="474" font-size="14" fill="#6b6b6b">sample quality · target coverage · confidence</text>
+  </g>
+
+  <line x1="64" y1="530" x2="1136" y2="530" stroke="#c9c4b8" stroke-width="2"/>
+  <g font-family="'Barlow Condensed', 'Arial Narrow', sans-serif">
+    <text x="64" y="576" font-size="24" letter-spacing="2" fill="#6b6b6b">ONE WORKFLOW</text>
+    <text x="64" y="620" font-size="34" font-weight="700" fill="#111111">Raw reads</text>
+    <text x="222" y="620" font-size="30" fill="#a33a2b">→</text>
+    <text x="270" y="620" font-size="34" font-weight="700" fill="#111111">Alignment</text>
+    <text x="404" y="620" font-size="30" fill="#a33a2b">→</text>
+    <text x="452" y="620" font-size="34" font-weight="700" fill="#111111">Variant calling</text>
+    <text x="620" y="620" font-size="30" fill="#a33a2b">→</text>
+    <text x="668" y="620" font-size="34" font-weight="700" fill="#111111">ACMG/AMP annotation</text>
+    <text x="944" y="620" font-size="30" fill="#a33a2b">→</text>
+    <text x="992" y="620" font-size="34" font-weight="700" fill="#111111">Report</text>
+  </g>
+</svg>
