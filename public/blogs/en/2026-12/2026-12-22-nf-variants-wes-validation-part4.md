@@ -1,0 +1,117 @@
+---
+slug: nf-variants-wes-validation-part4
+title: "Validating nf-variants on whole exome sequencing (P4): HD832 FFPE — tumour-only panel sensitivity and replicate concordance (hg19)"
+description: "Part 4 of the nf-variants WES validation series: the HD832 Horizon OncoSpan FFPE reference across nine Illumina and GeneMind runs, tumour-only analysis on hg19 following Sun et al. (2024), evaluation against the Horizon/ddPCR truth set, and biological versus technical replicate comparisons."
+tags: [variant, sequencing, article, clinical-genomics]
+authors: [vieomics]
+image: ./imgs/nf-variants-wes-validation-part4-cover.png
+updated: 2026-12-25
+citations:
+  - https://doi.org/10.3389/fgene.2024.1334075
+  - https://db.cngb.org/search/project/CNP0003701/
+---
+
+:::info
+Within the nf-variants WES validation series across the three main short-read platforms in Vietnam (Illumina, MGI and GeneMind), Part 4 validates `nf-variants` on the **HD832 Horizon OncoSpan FFPE** reference material from project CNP0003701. This is a tumour FFPE reference, not a germline sample, and its truth set covers only a small part of the exome: **234 SNPs and 23 InDels** within the V8 target, plus **24 variants confirmed by ddPCR** with allele fractions from 1% to 100%.
+
+The analysis keeps **hg19/GRCh37** and the SureSelect V8 hg19 target, as in the original study by Sun et al. (2024), and runs the FFPE/tumour-only path of `nf-variants` on nine runs across three platforms.
+:::
+
+## 1. Dataset and design
+
+| Sample group | Platform | Number of runs |
+|---|---|---:|
+| `GenoLab_M` | GeneMind GenoLab M | 4: `R1`, `R2_1`, `R2_2`, `R2_3` |
+| `Novaseq_6000` | Illumina NovaSeq 6000 | 4: `R1`, `R2_1`, `R2_2`, `R2_3` |
+| `NextSeq_550` | Illumina NextSeq 550 | 1: `R1` |
+
+- **Sample:** HD832 Horizon Discovery OncoSpan FFPE
+- **Reference:** Broad hg19 (GRCh37)
+- **Target:** Agilent SureSelect Human All Exome V8 hg19 target regions
+- **Input:** public hg19 data from CNP0003701
+- **Design:** two biological replicates (`R1` and `R2`) plus technical replicates of the `R2` library (`R2_1`, `R2_2`, `R2_3`) on GeneMind GenoLab M and Illumina NovaSeq 6000
+
+## 2. Methods
+
+The analysis uses the FFPE/tumour-only path of `nf-variants`, a standard Nextflow pipeline following Nextflow best practices, on hg19:
+
+- **Variant calling:** GATK-HC, GATK Mutect2, DeepSomatic, FreeBayes and omxvar (somatic; Omicslab's internal variant caller, short for omicslab-variant-caller). Contact Omicslab for workflow configuration details.
+- **Evaluation:** comparison against the 257 truth variants in the V8 regions and the 24 ddPCR variants. Because the truth set is a targeted panel, calls outside the 257 variants are not equivalent to genome-wide false positives; the metrics below are **detection sensitivity on the panel**, not genome-wide precision.
+
+## 3. GATK-HC V8 results
+
+| Sample | SNP (ours / paper) | InDel (ours / paper) | ddPCR (ours / paper) |
+|---|---:|---:|---:|
+| GenoLab_M_R1 | 227/234 / 230/234 | 19/23 / 19/23 | 15/24 / 18/24 |
+| GenoLab_M_R2_1 | 222/234 / 226/234 | 20/23 / 20/23 | 14/24 / 16/24 |
+| GenoLab_M_R2_2 | 221/234 / 223/234 | 18/23 / 20/23 | 13/24 / 16/24 |
+| GenoLab_M_R2_3 | 226/234 / 228/234 | 21/23 / 20/23 | 16/24 / 17/24 |
+| NextSeq_550_R1 | 227/234 / 228/234 | 21/23 / 20/23 | 17/24 / 17/24 |
+| Novaseq_6000_R1 | 228/234 / 230/234 | 20/23 / 19/23 | 15/24 / 17/24 |
+| Novaseq_6000_R2_1 | 230/234 / 230/234 | 22/23 / 22/23 | 20/24 / 20/24 |
+| Novaseq_6000_R2_2 | 228/234 / 227/234 | 21/23 / 21/23 | 17/24 / 16/24 |
+| Novaseq_6000_R2_3 | 227/234 / 228/234 | 21/23 / 22/23 | 17/24 / 19/24 |
+
+- **Nine-sample mean:** SNP **0.9668** (paper 0.9734); InDel **0.8841** (paper 0.8841); ddPCR **16.0/24 = 0.6667** (paper 17.33/24 = 0.7222).
+- `Novaseq_6000_R2_1` matches the paper exactly for SNP, InDel and ddPCR.
+- GATK-HC V8 is reported mainly for sensitivity comparison on the truth panel and should not be read as genome-wide precision.
+
+## 4. omxvar somatic V8
+
+### 4.1 Individual callers and omxvar (nine-sample mean)
+
+| Caller / tool | SNP recall | InDel recall | ddPCR | Mean PASS calls/sample |
+|---|---:|---:|---:|---:|
+| omxvar (somatic) | 0.9777 | 0.8599 | 0.8194 | 56,293 |
+| GATK-HC V8 (for reference) | 0.9668 | 0.8841 | 0.6667 | 111,891 |
+| GATK Mutect2 | 0.9378 | 0.6957 | 0.7870 | 46,325 |
+| FreeBayes | 0.8770 | 0.7246 | 0.3750 | 32,420 |
+| DeepSomatic | 0.7460 | 0.2464 | 0.6435 | 36,324 |
+
+omxvar (somatic) reaches SNP recall 0.9777, InDel recall 0.8599 and ddPCR 0.8194 with about 56,293 PASS calls per sample. A broader configuration raises recall to SNP **0.9839**, InDel **0.9324** and ddPCR **0.8287**, but more than doubles the call count to **121,411** per sample. In this evaluation omxvar therefore remains the best-balanced option; broader configurations would require stricter filtering first.
+
+### 4.2 omxvar per sample
+
+At the individual-sample level, omxvar achieves:
+
+- **SNP:** 224–232/234 (0.957–0.991)
+- **InDel:** 19–21/23 (0.826–0.913)
+- **ddPCR:** 18–22/24 (0.750–0.917)
+
+## 5. Replicate concordance
+
+Direct comparison of PASS records between the omxvar VCFs of each replicate, using the `chrom, pos, ref, alt` key after the pipeline's normalization step. `Site F1` is computed over all PASS variants; `truth-hit F1` is computed only over the intersection of truth variants detected in both runs:
+
+| Platform | Pair | Type | Site F1 | Truth-hit F1 | Shared truth |
+|---|---|---|---:|---:|---:|
+| GeneMind GenoLab M | R1 vs R2_1 | biological | 0.8287 | 0.9819 | 244/257 |
+| GeneMind GenoLab M | R2_1 vs R2_2 | technical | 0.8277 | 0.9754 | 238/257 |
+| GeneMind GenoLab M | R2_2 vs R2_3 | technical | 0.8423 | 0.9817 | 241/257 |
+| GeneMind GenoLab M | R2_1 vs R2_3 | technical | 0.8245 | 0.9817 | 242/257 |
+| Illumina NovaSeq 6000 | R1 vs R2_1 | biological | 0.8834 | 0.9901 | 249/257 |
+| Illumina NovaSeq 6000 | R2_1 vs R2_2 | technical | 0.8841 | 0.9940 | 249/257 |
+| Illumina NovaSeq 6000 | R2_2 vs R2_3 | technical | 0.8853 | 0.9920 | 247/257 |
+| Illumina NovaSeq 6000 | R2_1 vs R2_3 | technical | 0.8816 | 0.9900 | 247/257 |
+
+Both platforms have 238–249/257 truth variants detected in both runs of a pair. On NovaSeq 6000, technical pairs have `truth-hit F1` 0.9900–0.9940 versus 0.9901 for the biological pair; on GenoLab M, technical pairs reach 0.9754–0.9819 versus 0.9819. The differences are very small and not consistently directional: the current data do not clearly reproduce the claim that technical replicates perform better than biological replicates, and more replicates would be needed to test it. NextSeq 550 has only one run, so no replicate comparison was possible.
+
+## 6. Limitations
+
+- **Partial truth set:** the 257 truth variants + 24 ddPCR variants cover only a small fraction of the exome; precision is not genome-wide precision.
+- **FFPE/tumour-only, no matched normal:** results are subject to FFPE context, low allele fractions and the absence of germline control from a matched normal sample.
+- **GATK-HC comparison:** the V8 GATK-HC results are not equivalent to the paper's filtered GATK-HC VCF.
+- **Input:** the analysis used the public hg19 input data from the original study.
+- **Unbalanced platform design:** only one NextSeq 550 run; the dataset contains no MGI data.
+- Old V7 results were removed; this is the retained V8 result set.
+
+## 7. Conclusion
+
+HD832 shows that `nf-variants` operates on a challenging FFPE sample, with high truth-variant and ddPCR detection sensitivity when using omxvar somatic. On hg19 with the V8 target, GATK-HC V8 matches the paper's InDel sensitivity and comes close for SNP/ddPCR; omxvar somatic reaches higher ddPCR recall but trades off a larger call count. This is the final validation step showing that the pipeline can handle both germline and FFPE tumour data.
+
+## References
+
+- Sun Y, Zhao X, Fan X, Wang M, Li C, Liu Y, Wu P, Yan Q, Sun L. Assessing the impact of sequencing platforms and analytical pipelines on whole-exome sequencing. *Frontiers in Genetics.* 2024;15:1334075. [doi:10.3389/fgene.2024.1334075](https://doi.org/10.3389/fgene.2024.1334075)
+- China National GeneBank DataBase (CNGBdb). [CNP0003701](https://db.cngb.org/search/project/CNP0003701/)
+- Part 1 of this series: [Validating nf-variants on WES (P1)](/en/blogs/nf-variants-wes-validation-part1/)
+- Part 2 of this series: [Validating nf-variants on WES (P2)](/en/blogs/nf-variants-wes-validation-part2/)
+- Part 3 of this series: [Validating nf-variants on WES (P3)](/en/blogs/nf-variants-wes-validation-part3/)
