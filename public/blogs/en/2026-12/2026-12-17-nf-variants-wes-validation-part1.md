@@ -5,7 +5,7 @@ description: "Part 1 of the nf-variants WES validation series: two reference sam
 tags: [variant, sequencing, article, clinical-genomics]
 authors: [vieomics]
 image: ./imgs/nf-variants-wes-validation-part1-cover.png
-updated: 2026-12-17
+updated: 2026-12-25
 citations:
   - https://doi.org/10.3389/fgene.2024.1334075
   - https://db.cngb.org/search/project/CNP0005581/
@@ -24,7 +24,7 @@ When input data meet quality requirements and an analysis has already been publi
 
 Part 1 focuses on three points:
 
-1. **How Omicslab approaches validation:** from raw reads to the final variant list, under one workflow and one reference build.
+1. **How Omicslab approaches validation:** from raw reads to the final variant list, under one workflow with the reference build matched to each original dataset (GRCh38 for PRJNA1506792; hg19/GRCh37 for CNP0005581 and HD832).
 2. **Validation datasets aligned with international practice:** public data with accession numbers, the GIAB v4.2.1 benchmark and internationally used comparison criteria.
 3. **Scope and limitations:** what each dataset can and cannot establish; detailed accuracy and concordance results are reserved for Part 2 onward.
 :::
@@ -33,7 +33,7 @@ Part 1 focuses on three points:
 
 A pipeline validation is only as strong as the data behind it and the measures that connect the input data to the final variant list. For `nf-variants`, a credible validation needs public data with accession numbers that a reader can inspect independently, truth sets at several levels of stringency, and quantitative metrics that track reliability from raw reads through alignment and variant calling to annotation.
 
-No single project compares all three platforms — Illumina, MGI and GeneMind — on the same library. The series therefore uses three datasets that complement one another under one workflow and one clearly stated reference genome build, while noting the limits each dataset places on the conclusions that can be drawn. The approach has three validation tiers, shown below and in Figure 1.
+No single project compares all three platforms — Illumina, MGI and GeneMind — on the same library. The series therefore uses three datasets that complement one another under one workflow, with the reference genome build matched to each original dataset: GRCh38 for PRJNA1506792 and hg19/GRCh37 for CNP0005581 and HD832 to stay faithful to the original studies, while noting the limits each dataset places on the conclusions that can be drawn. The approach has three validation tiers, shown below and in Figure 1.
 
 ![Three-tier validation design: GIAB truth set, cross-platform concordance, and difficult samples with end-to-end QC](./imgs/nf-variants-wes-validation-three-tiers.png)
 
@@ -61,7 +61,7 @@ For background on WES and regions that capture can miss, see [WGS vs WES](/en/bl
 
 ### 2.1 What GIAB v4.2.1 gives us
 
-The Genome in a Bottle Consortium defines high-confidence regions of the HG001/NA12878 genome where multiple technologies and call sets agree. The v4.2.1 benchmark, distributed for GRCh38, provides the truth variants and the callable regions needed to compute precision, recall and F-score for small variants. It is the reason HG001 is the anchor for this series: a variant call can be scored against a defined standard rather than against another caller's output.
+The Genome in a Bottle Consortium defines high-confidence regions of the HG001/NA12878 genome where multiple technologies and call sets agree. The v4.2.1 benchmark is distributed for both GRCh38 and GRCh37/hg19, providing the truth variants and the callable regions needed to compute precision, recall and F-score for small variants. It is the reason HG001 is the anchor for this series: a variant call can be scored against a defined standard rather than against another caller's output.
 
 The construction of these benchmarks is reviewed in [The GIAB pilot study](/en/blogs/giab-pilot-study-benchmark-development); the general logic of comparing a pipeline with a truth set is covered in [Benchmarking pipelines](/en/blogs/benchmarking-pipelines).
 
@@ -69,7 +69,7 @@ The construction of these benchmarks is reviewed in [The GIAB pilot study](/en/b
 
 **What the public record reports.** This NCBI SRA project holds three HG001 runs prepared with Agilent SureSelect V6 and PE150 sequencing: Illumina NovaSeq 6000 (SRR39986369, 110.4 Gb), MGI DNBSEQ-T7 (SRR39986368, 121.8 Gb) and GeneMind SURFSeq 5000 (SRR39986367, 127.3 Gb). The study abstract reports a mean on-target depth of 627–742× across the three runs, 359.5 Gb in total, and a BioSample shared by the three runs (SAMN62149305). An associated public benchmark release on GitHub and Zenodo (v1.1.0, DOI 10.5281/zenodo.23984550) evaluates 450 runs across depth, caller, CPU/GPU implementation and reference build against GIAB v4.2.1. To the best of our knowledge at the time of writing, that release has not been accompanied by a peer-reviewed journal article; the accession and the release should be cited on their own terms.
 
-**What this series will reproduce and extend.** This is the benchmark dataset used first in the series, and the only source of MGI data. Because the runs are ultra-deep, the series will subset them to matched target depths — about **100× for normal/germline analysis** and **200× for mosaic and low-allele-fraction somatic variants** — before making cross-platform comparisons. The full-depth runs will be kept for depth-titration and for concordance checks on difficult sites. Omicslab will run `nf-variants` across all three platform runs and report both agreement with GIAB and agreement between platforms. Later parts will test whether the behaviour seen on these subsets holds in real, non-ultra-deep datasets.
+**What this series will reproduce and extend.** This is the benchmark dataset used first in the series, and the only source of MGI data. Because the runs are ultra-deep, the series will subset them to matched target depths — about **100× and 200× for germline benchmarking, depth checks and difficult sites** — before making cross-platform comparisons. Because HG001 is a normal germline reference, the germline benchmark uses GIAB v4.2.1; low-allele-fraction/somatic assessment belongs to the HD832 FFPE dataset in Part 4 (or a controlled spike-in experiment), not to pure HG001. The full-depth runs will be kept for depth-titration and for concordance checks on difficult sites. Omicslab will run `nf-variants` across all three platform runs and report both agreement with GIAB and agreement between platforms. Later parts will test whether the behaviour seen on these subsets holds in real, non-ultra-deep datasets.
 
 **Limitation.** The three libraries were prepared separately from the same DNA stock at different times by Novogene, with mean insert sizes of 240–255 bp recorded in the SRA metadata. Platform differences in this dataset therefore include library-preparation and storage-history effects and cannot be read as platform effects alone. There is one run per platform and no replicate library.
 
@@ -77,7 +77,7 @@ The construction of these benchmarks is reviewed in [The GIAB pilot study](/en/b
 
 **What Sun et al. reported.** Sun et al. (2024, *Frontiers in Genetics*) constructed one Agilent SureSelect V6 library from HG001 and split it across five platforms: GeneMind GenoLab M, SURFSeq 5000 and FASTASeq 300, and Illumina NovaSeq 6000 and NextSeq 550. The accession CNP0005581 holds ten FASTQ files (about 30.58 GB), with mean depth reported as approximately 115–118×. The authors aligned the reads to hg19 and evaluated five callers against GIAB v4.2.1 with hap.py. They reported that the analysis pipeline had a larger influence on the results than the sequencing platform; SNP F-scores across platforms were close (bcftools-mpileup ranged from 0.8738 to 0.8856), while indel F-scores varied more by caller (an average of about 40% for SNVer against about 76% for Strelka2).
 
-**What this series will reproduce and extend.** This is the real clinical-depth dataset (not ultra-deep) used to validate the platform behaviour seen in the ultra-deep subset benchmark. It also gives the cleanest platform comparison in the series, because the same library was split across the instruments. Omicslab will reprocess the raw FASTQ through `nf-variants` on GRCh38 and compare the calls with GIAB v4.2.1, rather than using the published hg19-derived calls. The series will report per-platform accuracy and cross-platform concordance for `nf-variants`, and will include the end-to-end ACMG/AMP annotation and report output that the original analysis did not assess.
+**What this series will reproduce and extend.** This is the real clinical-depth dataset (not ultra-deep) used to validate the platform behaviour seen in the ultra-deep subset benchmark. It also gives the cleanest platform comparison in the series, because the same library was split across the instruments. Omicslab will reprocess the public reads (raw FASTQ or CRAM backups) through `nf-variants` on hg19/GRCh37 as in the original paper and compare calls with GIAB v4.2.1 (GRCh37), rather than only using the published calls. The series will report per-platform accuracy and cross-platform concordance for `nf-variants`, and will include the end-to-end ACMG/AMP annotation and report output that the original analysis did not assess.
 
 **Limitation.** The dataset has a single library and no biological or technical replicates, and it contains no MGI data.
 
@@ -89,7 +89,7 @@ The second accession from Sun et al., CNP0003701, contains nine WES runs from th
 
 ### 3.2 What this series will reproduce and extend
 
-HD832 is an extension beyond GIAB rather than a second germline benchmark. It is also a real FFPE dataset at clinical depth, not an ultra-deep dataset: the ultra-deep HG001 subset benchmark runs first, and HD832 then validates how the pipeline behaves on real FFPE material. Omicslab will run the `nf-variants` FFPE/tumour-only path on the raw reads and evaluate its calls against the Horizon and ddPCR sets, and will repeat the biological-versus-technical replicate comparison on the GeneMind and Illumina runs. The low-VAF and FFPE context is the reason to include the dataset: it exercises conditions closer to clinical tumour testing than HG001 does.
+HD832 is an extension beyond GIAB rather than a second germline benchmark. It is also a real FFPE dataset at clinical depth, not an ultra-deep dataset: the ultra-deep HG001 subset benchmark runs first, and HD832 then validates how the pipeline behaves on real FFPE material. Omicslab will run the `nf-variants` FFPE/tumour-only path on the raw reads (or CRAM backups) using the hg19/GRCh37 reference and SureSelect V8 hg19 target (`S33266436_Regions.hg19.bed`, padding 1) as in the original paper, evaluate its calls against the Horizon and ddPCR sets, and repeat the biological-versus-technical replicate comparison on the GeneMind and Illumina runs. The low-VAF and FFPE context is the reason to include the dataset: it exercises conditions closer to clinical tumour testing than HG001 does.
 
 **Limitation.** HD832 is a tumour FFPE reference, not a germline sample, and its truth set covers only a small fraction of the exome. Results from it are not pooled with the GIAB results. The platform design is also unbalanced, with only one NextSeq 550 run.
 
@@ -97,11 +97,11 @@ HD832 is an extension beyond GIAB rather than a second germline benchmark. It is
 
 ### 4.1 Datasets at a glance
 
-| Dataset | Sample and design | Platforms | Depth | Truth set and role | Main caveat |
-|---|---|---|---|---|---|
-| [PRJNA1506792 / SRP723789](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1506792) | HG001/NA12878; three separate libraries from one DNA stock | Illumina NovaSeq 6000; MGI DNBSEQ-T7; GeneMind SURFSeq 5000 | 627–742× mean on-target | GIAB v4.2.1; benchmark first — subset to 100×/200× across three platforms | Libraries prepared at different times; no replicates |
-| [CNP0005581](https://db.cngb.org/search/project/CNP0005581/) | HG001/NA12878; one SureSelect V6 library split across platforms | GeneMind GenoLab M, SURFSeq 5000, FASTASeq 300; Illumina NovaSeq 6000, NextSeq 550 | ~115–118× | GIAB v4.2.1; real clinical-depth validation (same library, GeneMind vs Illumina) | Single library; no replicates; no MGI |
-| [CNP0003701](https://db.cngb.org/search/project/CNP0003701/) | HD832 OncoSpan FFPE; one library with biological and technical replicates | GeneMind GenoLab M ×4; Illumina NovaSeq 6000 ×4; Illumina NextSeq 550 ×1 | ~118–143× | Horizon OncoSpan + ddPCR (partial); real FFPE/tumour-only and replicate validation | Tumour FFPE; partial truth set; no MGI |
+| Dataset | Sample and design | Platforms | Reference | Depth | Truth set and role | Main caveat |
+|---|---|---|---|---|---|---|
+| [PRJNA1506792 / SRP723789](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1506792) | HG001/NA12878; three separate libraries from one DNA stock | Illumina NovaSeq 6000; MGI DNBSEQ-T7; GeneMind SURFSeq 5000 | GRCh38 | 627–742× mean on-target | GIAB v4.2.1 (GRCh38); benchmark first — subset to 100×/200× across three platforms | Libraries prepared at different times; no replicates |
+| [CNP0005581](https://db.cngb.org/search/project/CNP0005581/) | HG001/NA12878; one SureSelect V6 library split across platforms | GeneMind GenoLab M, SURFSeq 5000, FASTASeq 300; Illumina NovaSeq 6000, NextSeq 550 | hg19/GRCh37 | ~115–118× | GIAB v4.2.1 (GRCh37); real clinical-depth validation (same library, GeneMind vs Illumina) | Single library; no replicates; no MGI |
+| [CNP0003701](https://db.cngb.org/search/project/CNP0003701/) | HD832 OncoSpan FFPE; one library with biological and technical replicates | GeneMind GenoLab M ×4; Illumina NovaSeq 6000 ×4; Illumina NextSeq 550 ×1 | hg19/GRCh37 | ~118–143× | Horizon OncoSpan + ddPCR (partial); real FFPE/tumour-only and replicate validation | Tumour FFPE; partial truth set; no MGI |
 
 *Table 1 — Summary of the three datasets used in the validation series.*
 
@@ -117,21 +117,21 @@ The published analyses support three observations that frame this work:
 
 | Aspect | Reported result | What this series will test |
 |---|---|---|
-| Pipeline versus platform (Sun et al.) | **Pipeline had a larger effect than platform**; SNP F-scores were close, indels were more sensitive to the caller | Does one harmonised GRCh38 workflow give similar concordance across GeneMind, Illumina and MGI? |
+| Pipeline versus platform (Sun et al.) | **Pipeline had a larger effect than platform**; SNP F-scores were close, indels were more sensitive to the caller | Does one harmonised `nf-variants` workflow (with reference build matched to each source dataset) give similar concordance across GeneMind, Illumina and MGI? |
 | Replicates (HD832) | **Technical replicates agreed better than biological replicates** | Does `nf-variants` preserve this ordering on the FFPE/tumour-only path? |
 | Depth and implementation (HG001 benchmark release) | **Depth, caller and CPU/GPU affected results** against GIAB v4.2.1; there is a **library and storage caveat** | At matched depths (100×/200×), what does `nf-variants` report with annotation and reporting included? |
 | Final output | The studies stop at variant lists and F-scores | `nf-variants` adds ACMG/AMP classification and a report within the same workflow |
 
 *Table 2 — Summary of the published findings and the gaps this series addresses.*
 
-What remains open is how `nf-variants` performs on these raw data under one harmonised workflow: on GRCh38 with GIAB v4.2.1, across all three platform vendors including MGI, at matched clinical depths, and with the annotation and reporting steps included. The following parts of the series will report those measurements.
+What remains open is how `nf-variants` performs on these raw data under one harmonised workflow, with the appropriate reference build for each dataset (GRCh38 for PRJNA1506792; hg19/GRCh37 for CNP0005581 and HD832), across all three platform vendors including MGI, at matched clinical depths, and with the annotation and reporting steps included where applicable. The following parts of the series will report those measurements.
 
 ### 4.3 How Omicslab will reproduce and extend the work
 
-- **Input:** reprocess the raw FASTQ from the public accessions instead of relying on published calls from hg19-aligned data (Sun et al.).
-- **Reference build:** harmonise on GRCh38 against GIAB v4.2.1, rather than mixing hg19 (Sun et al.) with GRCh38 and b37 (the SRA benchmark).
+- **Input:** reprocess the public reads (raw FASTQ or CRAM backups) with `nf-variants`; keep the hg19/GRCh37 design of the original paper for CNP0005581 and HD832, and use GRCh38 for PRJNA1506792 per the public benchmark release.
+- **Reference build:** use the reference build matching each original dataset — GRCh38 for PRJNA1506792, and hg19/GRCh37 for CNP0005581 and HD832 — rather than imposing one build; benchmark against the corresponding GIAB v4.2.1 (GRCh38 or GRCh37) and the Horizon set for HD832.
 - **Pipeline:** one `nf-variants` workflow from alignment through annotation and report, in place of several independent callers per study.
-- **Cross-platform:** add the MGI DNBSEQ-T7 arm and compare at matched depths — 100× for germline and 200× for mosaic and low-allele-fraction somatic analysis.
+- **Cross-platform:** add the MGI DNBSEQ-T7 arm and compare at matched depths — 100× and 200× for germline benchmarking, depth checks and difficult sites; low-allele-fraction/somatic validation is performed on HD832 FFPE (or a controlled spike-in experiment).
 - **Replicates:** repeat the biological-versus-technical replicate comparison on HD832 with `nf-variants`.
 - **Output:** add ACMG/AMP classification and report output where applicable, alongside variant-call accuracy and F-scores.
 
@@ -139,7 +139,7 @@ What remains open is how `nf-variants` performs on these raw data under one harm
 
 This series is limited to short-read WES small-variant analysis. It introduces no new wet-lab data, and the raw reads were generated by other groups. Any comparison of platforms from the CNP datasets is confounded by the design limits noted above, and the ultra-deep dataset confounds platform with library preparation and storage history. Results will be reported with those limits attached.
 
-The next parts follow this sequence: **Part 2** benchmarks the ultra-deep HG001 subset at 100×/200× across Illumina, MGI and GeneMind; **Part 3** validates the same-library HG001 split across GeneMind and Illumina at real clinical depth; and **Part 4** validates on the real FFPE HD832 dataset and replicate concordance.
+The next parts follow this sequence: **Part 2** benchmarks the ultra-deep HG001 subset on GRCh38 at 100×/200× across Illumina, MGI and GeneMind; **Part 3** validates the same-library HG001 split across GeneMind and Illumina on hg19/GRCh37 at real clinical depth; and **Part 4** validates on the real FFPE HD832 dataset on hg19/GRCh37 and replicate concordance.
 
 :::info
 **Evaluate nf-variants on your panel.** `nf-variants` is available for evaluation and deployment. [Contact us](/en/contact) to discuss the panel target, reference genome and validation set. For the pipeline overview, see [nf-variants](/en/blogs/nf-variants).
