@@ -56,6 +56,20 @@ The analysis uses the FFPE/tumour-only path of `nf-variants`, a standard Nextflo
 - `Novaseq_6000_R2_1` matches the paper exactly for SNP, InDel and ddPCR.
 - GATK-HC V8 is reported mainly for sensitivity comparison on the truth panel and should not be read as genome-wide precision.
 
+### 3.1 GATK-HC metric summary
+
+| Metric | Our nine-sample mean | Paper nine-sample mean | Δ (ours − paper) | Our range | Paper range |
+|---|---:|---:|---:|---:|---:|
+| SNP sensitivity | 0.9668 | 0.9734 | **−0.0066** | 0.9444–0.9829 | 0.9530–0.9829 |
+| InDel sensitivity | 0.8841 | 0.8841 | **0.0000** | 0.7826–0.9565 | 0.8261–0.9565 |
+| ddPCR sensitivity | 0.6667 | 0.7222 | **−0.0556** | 0.5417–0.8333 | 0.6667–0.8333 |
+
+| Platform | Runs | SNP (ours / paper) | InDel (ours / paper) | ddPCR (ours / paper) |
+|---|---:|---:|---:|---:|
+| GeneMind GenoLab M | 4 | 0.9573 / 0.9690 | 0.8478 / 0.8587 | 0.6042 / 0.6979 |
+| Illumina NovaSeq 6000 | 4 | 0.9754 / 0.9776 | 0.9130 / 0.9130 | 0.7188 / 0.7500 |
+| Illumina NextSeq 550 | 1 | 0.9701 / 0.9744 | 0.9130 / 0.8696 | 0.7083 / 0.7083 |
+
 ## 4. omxvar somatic V8
 
 ### 4.1 Individual callers and omxvar (nine-sample mean)
@@ -74,9 +88,9 @@ omxvar (somatic) reaches SNP recall 0.9777, InDel recall 0.8599 and ddPCR 0.8194
 
 At the individual-sample level, omxvar achieves:
 
-- **SNP:** 224–232/234 (0.957–0.991)
-- **InDel:** 19–21/23 (0.826–0.913)
-- **ddPCR:** 18–22/24 (0.750–0.917)
+- **SNP:** 224–232/234 (0.957–0.991; mean 0.9777)
+- **InDel:** 19–21/23 (0.826–0.913; mean 0.8599)
+- **ddPCR:** 18–22/24 (0.750–0.917; mean 0.8194)
 
 ## 5. Replicate concordance
 
@@ -93,6 +107,13 @@ Direct comparison of PASS records between the omxvar VCFs of each replicate, usi
 | Illumina NovaSeq 6000 | R2_2 vs R2_3 | technical | 0.8853 | 0.9920 | 247/257 |
 | Illumina NovaSeq 6000 | R2_1 vs R2_3 | technical | 0.8816 | 0.9900 | 247/257 |
 
+Summary by platform:
+
+| Platform | Pairs | Site F1 mean (range) | Truth-hit F1 mean (range) | Shared truth |
+|---|---:|---:|---:|---:|
+| GeneMind GenoLab M | 4 | 0.8308 (0.8245–0.8423) | 0.9802 (0.9754–0.9819) | 238–244/257 |
+| Illumina NovaSeq 6000 | 4 | 0.8836 (0.8816–0.8853) | 0.9915 (0.9900–0.9940) | 247–249/257 |
+
 Both platforms have 238–249/257 truth variants detected in both runs of a pair. On NovaSeq 6000, technical pairs have `truth-hit F1` 0.9900–0.9940 versus 0.9901 for the biological pair; on GenoLab M, technical pairs reach 0.9754–0.9819 versus 0.9819. The differences are very small and not consistently directional: the current data do not clearly reproduce the claim that technical replicates perform better than biological replicates, and more replicates would be needed to test it. NextSeq 550 has only one run, so no replicate comparison was possible.
 
 ## 6. Limitations
@@ -107,6 +128,8 @@ Both platforms have 238–249/257 truth variants detected in both runs of a pair
 ## 7. Conclusion
 
 HD832 shows that `nf-variants` operates on a challenging FFPE sample, with high truth-variant and ddPCR detection sensitivity when using omxvar somatic. On hg19 with the V8 target, GATK-HC V8 matches the paper's InDel sensitivity and comes close for SNP/ddPCR; omxvar somatic reaches higher ddPCR recall but trades off a larger call count. This is the final validation step showing that the pipeline can handle both germline and FFPE tumour data.
+
+For GeneMind specifically, GATK-HC V8 on this HD832 FFPE dataset shows slightly lower sensitivity than Illumina NovaSeq 6000 — SNP 0.9573 vs 0.9754, InDel 0.8478 vs 0.9130 and ddPCR 0.6042 vs 0.7188 — consistent with the direction reported in the original paper. With omxvar somatic, GeneMind retains high truth-hit F1 (0.9802) but lower site-level replicate concordance than NovaSeq (0.8308 vs 0.8836). GeneMind therefore remains a viable option for WES in this series, while these FFPE results support validating it on the intended assay — especially for InDel and low-allele-fraction/ddPCR targets — rather than assuming equivalence with Illumina in every context.
 
 ## References
 

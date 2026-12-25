@@ -43,7 +43,7 @@ CNP0005581 gồm năm mẫu HG001 từ cùng một thư viện SureSelect V6:
 - **Gọi biến thể:** GATK, FreeBayes, DeepVariant và omxvar (bộ gọi biến thể nội bộ của Omicslab, viết tắt của omicslab-variant-caller). Liên hệ Omicslab để biết chi tiết cấu hình quy trình.
 - **Kiểm chuẩn:** đối chiếu với GIAB HG001 GRCh37 v4.2.1 trên vùng đích SureSelect V6 GRCh37.
 
-Lưu ý: bài báo gốc dùng cấu hình gọi biến thể khác và so sánh năm bộ gọi; phân tích này dùng GATK, FreeBayes, DeepVariant và omxvar. Phần so sánh trực tiếp với bài báo chỉ áp dụng cho nhánh GATK-HC. Tất cả số liệu trong Phần 3 đến từ lần chạy hg19/GRCh37 với vùng đích SureSelect V6 GRCh37 nêu trên.
+Lưu ý: bài báo gốc dùng cấu hình gọi biến thể khác và so sánh năm bộ gọi; phân tích này dùng GATK, FreeBayes, DeepVariant và omxvar. So sánh ở Mục 3.2 mang tính tham khảo, không phải so sánh cùng cấu hình; bộ gọi tốt nhất trong phân tích này là DeepVariant. Tất cả số liệu trong Phần 3 đến từ lần chạy hg19/GRCh37 với vùng đích SureSelect V6 GRCh37 nêu trên.
 
 ## 3. Kết quả so với GIAB HG001 GRCh37 v4.2.1
 
@@ -59,17 +59,22 @@ Lưu ý: bài báo gốc dùng cấu hình gọi biến thể khác và so sánh
 
 DeepVariant dẫn đầu trên cả SNP (F1 **0.9367–0.9399**) và InDel (**0.8052–0.8523**). omxvar đạt SNP F1 **0.9248–0.9285** và InDel **0.7883–0.8449**; GATK đạt SNP **0.9186–0.9226** và InDel **0.7206–0.7319**. NextSeq 550 có InDel F1 thấp hơn các nền tảng khác (0.8052 cho DeepVariant so với ~0.85), trong khi SNP vẫn tương đương.
 
-### 3.2 So sánh nhánh GATK-HC với bài báo gốc
+### 3.2 Các bộ gọi trong bài báo so với DeepVariant
 
-| Nền tảng (mẫu) | SNP F1 của chúng tôi | SNP F1 bài báo | InDel F1 của chúng tôi | InDel F1 bài báo |
-|---|---:|---:|---:|---:|
-| NS — NovaSeq 6000 | 0.9214 | 0.9145 | 0.7318 | 0.6832 |
-| NX — NextSeq 550 | 0.9196 | 0.9093 | 0.7319 | 0.6988 |
-| FA — FASTASeq 300 | 0.9226 | 0.9182 | 0.7250 | 0.6765 |
-| GL — GenoLab M | 0.9224 | 0.9184 | 0.7206 | 0.6723 |
-| SF — SURFSeq 5000 | 0.9186 | 0.9107 | 0.7313 | 0.6823 |
+| Bộ gọi | Nguồn | SNP F1 (trung bình) | Δ SNP (DeepVariant − bài báo) | InDel F1 (trung bình) | Δ InDel (DeepVariant − bài báo) |
+|---|---|---:|---:|---:|---:|
+| **DeepVariant** | Phân tích này | **0.9390** | — | **0.8406** | — |
+| GATK-HaplotypeCaller | Sun et al. (2024) | 0.9142 | **+0.0248** | 0.6826 | **+0.1580** |
+| VarScan2 | Sun et al. (2024) | 0.9090 | **+0.0300** | 0.6777 | **+0.1630** |
+| Strelka2 | Sun et al. (2024) | 0.9080 | **+0.0310** | 0.7635 | **+0.0771** |
+| SNVer | Sun et al. (2024) | 0.9019 | **+0.0371** | 0.4077 | **+0.4329** |
+| bcftools-mpileup | Sun et al. (2024) | 0.8824 | **+0.0566** | 0.7389 | **+0.1017** |
 
-Trung bình SNP F1 của chúng tôi khoảng **0.9209** so với **0.9142** của bài báo; InDel trung bình **0.7281** so với **0.6826**. Mức chênh không có nghĩa là một bộ gọi vượt trội tuyệt đối vì cấu hình khác nhau; liên hệ Omicslab để biết chi tiết cấu hình quy trình. Điều quan trọng là chênh lệch giữa các nền tảng trong cùng điều kiện rất nhỏ: SNP F1 chênh ~0.004, InDel ~0.011.
+F1 trung bình trên năm nền tảng. Giá trị của các bộ gọi trong bài báo lấy từ Sun et al. (2024), Bảng bổ sung S4; giá trị DeepVariant lấy từ Mục 3.1. Chênh lệch = DeepVariant trừ bộ gọi trong bài báo; giá trị dương nghĩa là F1 cao hơn bộ gọi trong bài báo. Vì danh sách bộ gọi và cấu hình khác nhau, so sánh này mang tính tham khảo, không phải kiểm chuẩn cùng cấu hình.
+
+:::info
+**Kết luận.** Trên cả năm nền tảng, DeepVariant có SNP F1 và InDel F1 cao nhất trong các bộ gọi được so sánh trên bộ dữ liệu này, bao gồm năm bộ gọi được báo cáo trong Sun et al. (2024). Khoảng cách lớn nhất ở InDel, đặc biệt so với SNVer. Do cấu hình khác nhau, kết quả này ủng hộ DeepVariant là bộ gọi có hiệu năng tốt nhất trong phân tích này, không phải kiểm chuẩn cùng cấu hình với từng bộ gọi trong bài báo.
+:::
 
 ## 4. Mức đồng thuận giữa các nền tảng
 
@@ -88,7 +93,7 @@ Ba nền tảng GeneMind có mức đồng thuận SNP rất cao với Illumina 
 
 - **Một thư viện, không lặp:** không thể tách hoàn toàn ảnh hưởng của nền tảng khỏi biến thiên của một lần chuẩn bị thư viện; không có lặp sinh học hay lặp kỹ thuật.
 - **Không có MGI:** CNP0005581 không bao gồm nền tảng MGI; nguồn MGI duy nhất của loạt bài là PRJNA1506792 ở Phần 2.
-- **Khác cấu hình so với bài báo:** chỉ nhánh GATK-HC được đặt cạnh bài báo; bài báo so sánh năm bộ gọi bằng cấu hình riêng, còn phân tích này dùng GATK, FreeBayes, DeepVariant và omxvar.
+- **Khác bộ gọi/cấu hình so với bài báo:** bài báo so sánh năm bộ gọi khác; phân tích này dùng GATK, FreeBayes, DeepVariant và omxvar, nên so sánh ở Mục 3.2 mang tính tham khảo, không phải kiểm chuẩn cùng cấu hình.
 - **Phạm vi đầu ra:** phần này tập trung vào độ chính xác gọi biến thể và đồng thuận nền tảng; chú giải ACMG/AMP và báo cáo đầu-cuối chưa nằm trong bộ kết quả hg19 hiện có.
 
 ## 6. Kết luận

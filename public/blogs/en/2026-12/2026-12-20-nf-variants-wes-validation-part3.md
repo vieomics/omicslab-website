@@ -43,7 +43,7 @@ CNP0005581 contains five HG001 samples from the same SureSelect V6 library:
 - **Variant calling:** GATK, FreeBayes, DeepVariant and omxvar (Omicslab's internal variant caller; short for omicslab-variant-caller). Contact Omicslab for workflow configuration details.
 - **Benchmarking:** against GIAB HG001 GRCh37 v4.2.1 over the SureSelect V6 GRCh37 target regions.
 
-Note: the original paper used a different variant-calling configuration and compared five callers; this analysis uses GATK, FreeBayes, DeepVariant and omxvar. The direct comparison with the paper therefore applies to the GATK-HC arm only. All figures in Part 3 come from the hg19/GRCh37 run with the SureSelect V6 GRCh37 target above.
+Note: the original paper used a different variant-calling configuration and compared five callers; this analysis uses GATK, FreeBayes, DeepVariant and omxvar. The comparison in section 3.2 is contextual rather than a same-configuration benchmark; the best caller in this analysis is DeepVariant. All figures in Part 3 come from the hg19/GRCh37 run with the SureSelect V6 GRCh37 target above.
 
 ## 3. Results against GIAB HG001 GRCh37 v4.2.1
 
@@ -59,17 +59,22 @@ Note: the original paper used a different variant-calling configuration and comp
 
 DeepVariant leads on both SNP (F1 **0.9367–0.9399**) and InDel (**0.8052–0.8523**). omxvar achieves SNP F1 **0.9248–0.9285** and InDel **0.7883–0.8449**; GATK achieves SNP **0.9186–0.9226** and InDel **0.7206–0.7319**. NextSeq 550 has a lower InDel F1 than the other platforms (0.8052 for DeepVariant versus ~0.85), while SNP performance is similar.
 
-### 3.2 GATK-HC arm compared with the original paper
+### 3.2 Paper callers compared with DeepVariant
 
-| Platform (sample) | Our SNP F1 | Paper SNP F1 | Our InDel F1 | Paper InDel F1 |
-|---|---:|---:|---:|---:|
-| NS — NovaSeq 6000 | 0.9214 | 0.9145 | 0.7318 | 0.6832 |
-| NX — NextSeq 550 | 0.9196 | 0.9093 | 0.7319 | 0.6988 |
-| FA — FASTASeq 300 | 0.9226 | 0.9182 | 0.7250 | 0.6765 |
-| GL — GenoLab M | 0.9224 | 0.9184 | 0.7206 | 0.6723 |
-| SF — SURFSeq 5000 | 0.9186 | 0.9107 | 0.7313 | 0.6823 |
+| Caller | Source | SNP F1 (mean) | Δ SNP (DeepVariant − paper) | InDel F1 (mean) | Δ InDel (DeepVariant − paper) |
+|---|---|---:|---:|---:|---:|
+| **DeepVariant** | This analysis | **0.9390** | — | **0.8406** | — |
+| GATK-HaplotypeCaller | Sun et al. (2024) | 0.9142 | **+0.0248** | 0.6826 | **+0.1580** |
+| VarScan2 | Sun et al. (2024) | 0.9090 | **+0.0300** | 0.6777 | **+0.1630** |
+| Strelka2 | Sun et al. (2024) | 0.9080 | **+0.0310** | 0.7635 | **+0.0771** |
+| SNVer | Sun et al. (2024) | 0.9019 | **+0.0371** | 0.4077 | **+0.4329** |
+| bcftools-mpileup | Sun et al. (2024) | 0.8824 | **+0.0566** | 0.7389 | **+0.1017** |
 
-Our mean SNP F1 is ~**0.9209** versus **0.9142** in the paper; mean InDel F1 is **0.7281** versus **0.6826**. This difference does not imply that one caller is intrinsically superior, because the configurations differ; contact Omicslab for workflow configuration details. The key observation is that the spread across platforms under the same workflow is very small: ~0.004 for SNP F1 and ~0.011 for InDel F1.
+Mean F1 across the five platforms. Paper caller values are from Sun et al. (2024), Supplementary Table S4; DeepVariant values are from section 3.1. Difference = DeepVariant minus paper caller; positive values indicate higher F1 than the paper caller. Because caller sets and configurations differ, this comparison is contextual rather than a controlled same-configuration benchmark.
+
+:::info
+**Conclusion.** Across the five platforms, DeepVariant has the highest SNP and InDel F1 among the callers compared in this dataset, including the five callers reported by Sun et al. (2024). The gap is largest for InDel, particularly against SNVer. Given the different configurations, this supports DeepVariant as the best-performing caller in this analysis rather than a same-configuration benchmark against each paper caller.
+:::
 
 ## 4. Cross-platform concordance
 
@@ -88,7 +93,7 @@ The three GeneMind platforms show very high SNP concordance with Illumina NovaSe
 
 - **One library, no replicates:** platform effects cannot be fully separated from single-library preparation variability; there are no biological or technical replicates.
 - **No MGI:** CNP0005581 contains no MGI platform; PRJNA1506792 in Part 2 is the only MGI source in the series.
-- **Different configuration from the paper:** only the GATK-HC arm is compared with the paper; the paper compared five callers using its own configuration, whereas this analysis uses GATK, FreeBayes, DeepVariant and omxvar.
+- **Different callers/configuration from the paper:** the paper compared five different callers; this analysis uses GATK, FreeBayes, DeepVariant and omxvar, so the comparison in section 3.2 is contextual rather than a same-configuration benchmark.
 - **Output scope:** this part focuses on variant-calling accuracy and cross-platform concordance; ACMG/AMP annotation and end-to-end reporting are not part of the current hg19 result set.
 
 ## 6. Conclusion

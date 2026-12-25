@@ -56,6 +56,20 @@ Phân tích sử dụng nhánh xử lý FFPE/tumour-only của `nf-variants`, pi
 - `Novaseq_6000_R2_1` khớp chính xác bài báo trên cả SNP, InDel và ddPCR.
 - GATK-HC V8 chủ yếu được báo cáo để so sánh độ nhạy trên panel truth; không nên đọc như precision toàn exome.
 
+### 3.1 Tóm tắt chỉ số GATK-HC
+
+| Chỉ số | Trung bình 9 mẫu của chúng tôi | Trung bình 9 mẫu của bài báo | Δ (của chúng tôi − bài báo) | Khoảng của chúng tôi | Khoảng của bài báo |
+|---|---:|---:|---:|---:|---:|
+| Độ nhạy SNP | 0.9668 | 0.9734 | **−0.0066** | 0.9444–0.9829 | 0.9530–0.9829 |
+| Độ nhạy InDel | 0.8841 | 0.8841 | **0.0000** | 0.7826–0.9565 | 0.8261–0.9565 |
+| Độ nhạy ddPCR | 0.6667 | 0.7222 | **−0.0556** | 0.5417–0.8333 | 0.6667–0.8333 |
+
+| Nền tảng | Số lượt chạy | SNP (của chúng tôi / bài báo) | InDel (của chúng tôi / bài báo) | ddPCR (của chúng tôi / bài báo) |
+|---|---:|---:|---:|---:|
+| GeneMind GenoLab M | 4 | 0.9573 / 0.9690 | 0.8478 / 0.8587 | 0.6042 / 0.6979 |
+| Illumina NovaSeq 6000 | 4 | 0.9754 / 0.9776 | 0.9130 / 0.9130 | 0.7188 / 0.7500 |
+| Illumina NextSeq 550 | 1 | 0.9701 / 0.9744 | 0.9130 / 0.8696 | 0.7083 / 0.7083 |
+
 ## 4. omxvar somatic V8
 
 ### 4.1 Các bộ gọi riêng lẻ và omxvar (trung bình 9 mẫu)
@@ -74,9 +88,9 @@ omxvar (somatic) đạt recall SNP 0.9777, InDel 0.8599 và ddPCR 0.8194, với 
 
 Ở cấp từng mẫu, omxvar đạt:
 
-- **SNP:** 224–232/234 (0.957–0.991)
-- **InDel:** 19–21/23 (0.826–0.913)
-- **ddPCR:** 18–22/24 (0.750–0.917)
+- **SNP:** 224–232/234 (0.957–0.991; trung bình 0.9777)
+- **InDel:** 19–21/23 (0.826–0.913; trung bình 0.8599)
+- **ddPCR:** 18–22/24 (0.750–0.917; trung bình 0.8194)
 
 ## 5. Tái lập giữa các lần lặp
 
@@ -93,6 +107,13 @@ omxvar (somatic) đạt recall SNP 0.9777, InDel 0.8599 và ddPCR 0.8194, với 
 | Illumina NovaSeq 6000 | R2_2 vs R2_3 | kỹ thuật | 0.8853 | 0.9920 | 247/257 |
 | Illumina NovaSeq 6000 | R2_1 vs R2_3 | kỹ thuật | 0.8816 | 0.9900 | 247/257 |
 
+Tóm tắt theo nền tảng:
+
+| Nền tảng | Số cặp | Site F1 trung bình (khoảng) | Truth-hit F1 trung bình (khoảng) | Truth chung |
+|---|---:|---:|---:|---:|
+| GeneMind GenoLab M | 4 | 0.8308 (0.8245–0.8423) | 0.9802 (0.9754–0.9819) | 238–244/257 |
+| Illumina NovaSeq 6000 | 4 | 0.8836 (0.8816–0.8853) | 0.9915 (0.9900–0.9940) | 247–249/257 |
+
 Cả hai nền tảng đều có 238–249/257 biến thể truth được cả hai lần trong cặp cùng phát hiện. Trên NovaSeq 6000, các cặp kỹ thuật có `truth-hit F1` 0.9900–0.9940 so với 0.9901 ở cặp sinh học; trên GenoLab M, kỹ thuật đạt 0.9754–0.9819 so với 0.9819. Chênh lệch rất nhỏ và không theo một chiều nhất quán: dữ liệu hiện có chưa tái lập rõ nhận định lặp kỹ thuật tốt hơn lặp sinh học, và cần thêm lặp để kiểm chứng. NextSeq 550 chỉ có một lượt chạy nên không đánh giá lặp.
 
 ## 6. Giới hạn
@@ -107,6 +128,8 @@ Cả hai nền tảng đều có 238–249/257 biến thể truth được cả 
 ## 7. Kết luận
 
 HD832 cho thấy `nf-variants` vận hành được trên mẫu FFPE khó, với độ nhạy phát hiện biến thể truth và ddPCR cao khi dùng omxvar somatic. Trên hg19 với vùng đích V8, GATK-HC V8 đạt độ nhạy tương đương bài báo về InDel và gần bằng về SNP/ddPCR; omxvar somatic đạt recall ddPCR cao hơn nhưng phải đánh đổi số lượng call. Đây là bước kiểm chứng cuối cùng cho thấy pipeline xử lý được cả dữ liệu dòng mầm và khối u FFPE.
+
+Riêng với GeneMind, trên bộ HD832 FFPE này GATK-HC V8 có độ nhạy thấp hơn Illumina NovaSeq 6000 một chút — SNP 0.9573 so với 0.9754, InDel 0.8478 so với 0.9130 và ddPCR 0.6042 so với 0.7188 — cùng chiều với xu hướng được báo cáo trong bài báo gốc. Với omxvar somatic, GeneMind vẫn duy trì truth-hit F1 cao (0.9802) nhưng mức đồng thuận site-level giữa các lần lặp thấp hơn NovaSeq (0.8308 so với 0.8836). Vì vậy GeneMind vẫn là lựa chọn khả thi cho WES trong loạt bài này, nhưng kết quả FFPE ủng hộ việc kiểm định trên xét nghiệm dự kiến — đặc biệt với InDel và các đích tần suất allele thấp/ddPCR — thay vì giả định tương đương với Illumina trong mọi bối cảnh.
 
 ## Tài liệu tham khảo
 
