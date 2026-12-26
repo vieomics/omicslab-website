@@ -18,7 +18,7 @@ citations:
 ---
 
 :::info
-`nf-variants` là pipeline của Omicslab chạy phân tích biến thể từ gióng hàng, gọi biến thể, chú giải ACMG/AMP đến báo cáo kết quả trên dữ liệu WES công khai, nhằm cho thấy dữ liệu từ MGI, GeneMind và Illumina có tính tương đồng cao và có thể dùng thay thế cho nhau.
+`nf-variants` là pipeline của Omicslab chạy phân tích biến thể từ gióng hàng, gọi biến thể, chú giải ACMG/AMP đến báo cáo kết quả trên dữ liệu WES công khai. Pipeline được xây dựng như một pipeline Nextflow tiêu chuẩn, tuân theo các thực hành tốt nhất của Nextflow. Loạt bài tập trung vào whole exome sequencing trên ba nền tảng giải trình tự đoạn ngắn chính đang được dùng phổ biến tại Việt Nam — Illumina, MGI và GeneMind (một lựa chọn mới hơn trên thị trường Việt Nam) — nhằm cho thấy dữ liệu từ các nền tảng này có tính tương đồng cao dưới cùng một quy trình và có thể dùng thay thế cho nhau khi đáp ứng yêu cầu chất lượng.
 
 Khi dữ liệu đầu vào đạt chất lượng và đã có bài báo công bố phân tích, `nf-variants` cũng tái lập được kết quả tương đồng, qua đó thể hiện khả năng kiểm định độc lập đáng tin cậy.
 
@@ -77,7 +77,7 @@ Cách xây dựng các bộ chuẩn này được điểm lại trong [Nghiên c
 
 **Những gì Sun et al. đã báo cáo.** Sun et al. (2024, *Frontiers in Genetics*) tạo một thư viện Agilent SureSelect V6 từ HG001 rồi chia sang năm nền tảng: GeneMind GenoLab M, SURFSeq 5000 và FASTASeq 300, cùng Illumina NovaSeq 6000 và NextSeq 550. Mã truy cập CNP0005581 gồm mười tệp FASTQ (khoảng 30,58 GB), với độ sâu trung bình được báo cáo khoảng 115–118×. Nhóm tác giả gióng hàng các đoạn đọc lên hg19 và đánh giá năm bộ gọi biến thể so với GIAB v4.2.1 bằng hap.py. Họ báo cáo rằng pipeline phân tích ảnh hưởng đến kết quả nhiều hơn nền tảng giải trình tự; F-score của SNP giữa các nền tảng khá gần nhau (bcftools-mpileup từ 0,8738 đến 0,8856), trong khi F-score của indel thay đổi theo bộ gọi biến thể nhiều hơn (trung bình khoảng 40% với SNVer so với khoảng 76% với Strelka2).
 
-**Loạt bài này sẽ tái lập và mở rộng những gì.** Đây là bộ dữ liệu thực ở độ sâu lâm sàng (không quá sâu) được dùng để kiểm chứng hành vi nền tảng quan sát được trên tập con của bộ dữ liệu độ sâu cao. Đây cũng là so sánh nền tảng sạch nhất trong loạt bài, vì cùng một thư viện được chia sang các thiết bị. Omicslab sẽ xử lý lại dữ liệu đọc công khai (FASTQ gốc hoặc CRAM backup) qua `nf-variants` trên hg19/GRCh37 như bài báo gốc và đối chiếu lệnh gọi biến thể với GIAB v4.2.1 (GRCh37), thay vì chỉ dùng các lệnh gọi đã công bố. Loạt bài sẽ báo cáo độ chính xác theo từng nền tảng và mức đồng thuận giữa các nền tảng cho `nf-variants`, đồng thời bổ sung bước chú giải ACMG/AMP và đầu ra báo cáo đầu-cuối mà phân tích gốc chưa đánh giá.
+**Loạt bài này sẽ tái lập và mở rộng những gì.** Đây là bộ dữ liệu thực ở độ sâu lâm sàng (không quá sâu) được dùng để kiểm chứng hành vi nền tảng quan sát được trên tập con của bộ dữ liệu độ sâu cao. Đây cũng là so sánh nền tảng sạch nhất trong loạt bài, vì cùng một thư viện được chia sang các thiết bị. Omicslab sẽ xử lý dữ liệu đọc công khai qua `nf-variants` trên hg19/GRCh37 như bài báo gốc và đối chiếu lệnh gọi biến thể với GIAB v4.2.1 (GRCh37), thay vì chỉ dùng các lệnh gọi đã công bố. Loạt bài sẽ báo cáo độ chính xác theo từng nền tảng và mức đồng thuận giữa các nền tảng cho `nf-variants`, đồng thời bổ sung bước chú giải ACMG/AMP và đầu ra báo cáo đầu-cuối mà phân tích gốc chưa đánh giá.
 
 **Giới hạn.** Bộ dữ liệu chỉ có một thư viện, không có lặp sinh học hay lặp kỹ thuật, và không có dữ liệu MGI.
 
@@ -89,7 +89,7 @@ Mã truy cập thứ hai của Sun et al., CNP0003701, chứa chín lượt ch�
 
 ### 3.2 Loạt bài này sẽ tái lập và mở rộng những gì
 
-HD832 là phần mở rộng nằm ngoài GIAB chứ không phải một bộ chuẩn dòng mầm thứ hai. Đây cũng là bộ dữ liệu FFPE thực ở độ sâu lâm sàng, không phải bộ dữ liệu quá sâu: phần kiểm chuẩn trên tập con của HG001 độ sâu cao được thực hiện trước, sau đó HD832 kiểm chứng cách pipeline hoạt động trên vật liệu FFPE thực. Omicslab sẽ chạy nhánh FFPE/tumour-only của `nf-variants` trên dữ liệu đọc gốc (hoặc CRAM backup) với tham chiếu hg19/GRCh37 và vùng đích SureSelect V8 hg19 (`S33266436_Regions.hg19.bed`, padding 1) như bài báo gốc, đối chiếu lệnh gọi biến thể với bộ chuẩn Horizon và ddPCR, và lặp lại phép so sánh giữa lặp sinh học với lặp kỹ thuật trên các lượt chạy GeneMind và Illumina. Tần suất allele thấp và bối cảnh FFPE là lý do đưa bộ dữ liệu này vào: nó đưa pipeline vào các điều kiện gần với xét nghiệm khối u lâm sàng hơn HG001.
+HD832 là phần mở rộng nằm ngoài GIAB chứ không phải một bộ chuẩn dòng mầm thứ hai. Đây cũng là bộ dữ liệu FFPE thực ở độ sâu lâm sàng, không phải bộ dữ liệu quá sâu: phần kiểm chuẩn trên tập con của HG001 độ sâu cao được thực hiện trước, sau đó HD832 kiểm chứng cách pipeline hoạt động trên vật liệu FFPE thực. Omicslab sẽ chạy nhánh FFPE/tumour-only của `nf-variants` trên dữ liệu đọc công khai với tham chiếu hg19/GRCh37 và vùng đích SureSelect V8 hg19 như bài báo gốc, đối chiếu lệnh gọi biến thể với bộ chuẩn Horizon và ddPCR, và lặp lại phép so sánh giữa lặp sinh học với lặp kỹ thuật trên các lượt chạy GeneMind và Illumina. Tần suất allele thấp và bối cảnh FFPE là lý do đưa bộ dữ liệu này vào: nó đưa pipeline vào các điều kiện gần với xét nghiệm khối u lâm sàng hơn HG001.
 
 **Giới hạn.** HD832 là mẫu chuẩn u FFPE, không phải mẫu dòng mầm, và bộ chuẩn của nó chỉ phủ một phần nhỏ của exome. Kết quả từ bộ dữ liệu này không được gộp chung với kết quả GIAB. Thiết kế nền tảng cũng không cân bằng, khi chỉ có một lượt chạy NextSeq 550.
 
@@ -128,7 +128,7 @@ Các phân tích đã công bố gợi ra ba quan sát làm khung cho công vi�
 
 ### 4.3 Cách Omicslab sẽ tái lập và mở rộng công việc
 
-- **Đầu vào:** xử lý lại dữ liệu đọc công khai (FASTQ gốc hoặc CRAM backup) bằng `nf-variants`; với CNP0005581 và HD832 giữ thiết kế hg19/GRCh37 của bài báo gốc, với PRJNA1506792 dùng GRCh38 theo bản kiểm chuẩn công khai.
+- **Đầu vào:** xử lý dữ liệu đọc công khai bằng `nf-variants`; với CNP0005581 và HD832 giữ thiết kế hg19/GRCh37 của bài báo gốc, với PRJNA1506792 dùng GRCh38 theo bản kiểm chuẩn công khai.
 - **Bản dựng tham chiếu:** dùng bản dựng phù hợp với từng bộ dữ liệu gốc — GRCh38 cho PRJNA1506792; hg19/GRCh37 cho CNP0005581 và HD832 — thay vì áp đặt một bản dựng duy nhất; đối chiếu với GIAB v4.2.1 tương ứng (GRCh38 hoặc GRCh37) và bộ chuẩn Horizon cho HD832.
 - **Pipeline:** một quy trình `nf-variants` từ gióng hàng đến chú giải và báo cáo, thay cho nhiều bộ gọi biến thể độc lập trong mỗi nghiên cứu.
 - **Giữa các nền tảng:** bổ sung nhánh MGI DNBSEQ-T7 và so sánh ở các độ sâu tương đương — 100× và 200× cho kiểm chuẩn dòng mầm, khảo sát độ sâu và vị trí khó; kiểm chuẩn biến thể tần suất allele thấp/soma thực hiện trên HD832 FFPE (hoặc thí nghiệm spike-in có kiểm soát).

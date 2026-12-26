@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#f7f5f0"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#1c1c1c"/>
+  <text x="64" y="86" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="30" letter-spacing="4" fill="#6b6b6b">OMICSLAB · NF-VARIANTS VALIDATION SERIES · PART 3</text>
+  <text x="64" y="150" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-weight="700" font-size="58" fill="#111111">CNP0005581 · hg19</text>
+  <text x="64" y="206" font-family="Inter, Arial, sans-serif" font-size="24" fill="#333333">One HG001 library split across five Illumina and GeneMind platforms</text>
+  <line x1="64" y1="240" x2="1136" y2="240" stroke="#c9c4b8" stroke-width="2"/>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <rect x="64" y="276" width="336" height="236" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="64" y="276" width="10" height="236" fill="#1c1c1c"/>
+    <text x="96" y="318" font-size="18" letter-spacing="2" fill="#6b6b6b">ONE LIBRARY</text>
+    <text x="96" y="354" font-size="27" font-weight="700" fill="#111111">Five platforms</text>
+    <text x="96" y="388" font-size="20" fill="#222222">NovaSeq 6000 · NextSeq 550</text>
+    <text x="96" y="420" font-size="17" fill="#444444">FASTASeq 300 · GenoLab M</text>
+    <text x="96" y="444" font-size="17" fill="#444444">SURFSeq 5000</text>
+
+    <rect x="432" y="276" width="336" height="236" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="432" y="276" width="10" height="236" fill="#1c1c1c"/>
+    <text x="464" y="318" font-size="18" letter-spacing="2" fill="#6b6b6b">BENCHMARK</text>
+    <text x="464" y="354" font-size="27" font-weight="700" fill="#111111">GIAB GRCh37 v4.2.1</text>
+    <text x="464" y="388" font-size="20" fill="#222222">GATK SNP F1 0.919–0.923</text>
+    <text x="464" y="420" font-size="17" fill="#444444">DeepVariant SNP 0.937–0.940</text>
+    <text x="464" y="444" font-size="17" fill="#444444">Clinical-depth reads</text>
+
+    <rect x="800" y="276" width="336" height="236" fill="#ffffff" stroke="#d8d3c6"/>
+    <rect x="800" y="276" width="10" height="236" fill="#1c1c1c"/>
+    <text x="832" y="318" font-size="18" letter-spacing="2" fill="#6b6b6b">CONCORDANCE</text>
+    <text x="832" y="354" font-size="27" font-weight="700" fill="#111111">vs Illumina NovaSeq</text>
+    <text x="832" y="388" font-size="20" fill="#222222">GeneMind SNP F1 0.984–0.985</text>
+    <text x="832" y="420" font-size="17" fill="#444444">InDel F1 0.921–0.930</text>
+    <text x="832" y="444" font-size="17" fill="#444444">One shared library</text>
+  </g>
+
+  <line x1="64" y1="558" x2="1136" y2="558" stroke="#c9c4b8" stroke-width="2"/>
+  <text x="64" y="612" font-family="'Barlow Condensed', 'Arial Narrow', sans-serif" font-size="30" font-weight="700" letter-spacing="1" fill="#111111">SureSelect V6 GRCh37</text>
+  <text x="1136" y="612" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="20" fill="#6b6b6b">182–187× raw depth</text>
+</svg>
