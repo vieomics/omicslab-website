@@ -111,8 +111,6 @@ Mức đồng thuận SNP giữa ba nền tảng rất cao ở cả hai độ s�
 
 So sánh x100 với x200, F1 trung bình tăng ở mọi bộ gọi. Với SNP, mức tăng là +0.0014 cho GATK, +0.0018 cho DeepVariant, +0.0085 cho FreeBayes và +0.0017 cho omxvar. Với InDel, mức tăng lớn hơn: +0.0090 cho GATK, +0.0049 cho DeepVariant, +0.0102 cho FreeBayes và +0.0070 cho omxvar. Mức đồng thuận site-level giữa các nền tảng cũng tăng nhẹ từ x100 lên x200, chủ yếu ở InDel: so với Illumina, InDel F1 của MGI tăng +0.0210 cho GATK, +0.0080 cho DeepVariant và +0.0208 cho omxvar, còn GeneMind tăng +0.0180, +0.0115 và +0.0169. Mức đồng thuận SNP thay đổi không đáng kể (+0.0015 đến +0.0026). Bảng đồng thuận nền tảng ghi các bộ gọi có số liệu site-level tương ứng trong so sánh này.
 
-Trên Illumina, MGI và GeneMind, DeepVariant (Google) đạt SNP F1 trung bình **0.9893–0.9911** và InDel F1 **0.9699–0.9748** ở x100/x200, còn omxvar (Vieomics) đạt SNP F1 **0.9830–0.9847** và InDel F1 **0.8928–0.8998**. Chênh lệch giữa ba nền tảng nhỏ với cả hai bộ gọi, đặc biệt ở SNP (khoảng biến thiên của DeepVariant 0.9875–0.9923; của omxvar 0.9817–0.9855 xét trên cả hai độ sâu và ba nền tảng), trong khi InDel biến thiên nhiều hơn. Nói cách khác, trong bộ dữ liệu này lựa chọn nền tảng (GeneMind, MGI hay Illumina) thay đổi kết quả ít hơn lựa chọn bộ gọi; DeepVariant giữ lợi thế nhỏ ở SNP so với omxvar và khoảng cách lớn hơn ở InDel. Các quan sát này ủng hộ việc cân nhắc hiệu quả chi phí song song với hiệu năng phân tích, đồng thời vẫn cần kiểm định trên xét nghiệm dự kiến với nền tảng được chọn.
-
 ## 4. Giới hạn
 
 - **Chỉ dòng mầm:** đây là mẫu HG001 bình thường; không có tumor/matched normal hay truth set cho biến thể soma/khảm. Các tập con 100×/200× không dùng để tuyên bố độ nhạy soma tần suất allele thấp.
