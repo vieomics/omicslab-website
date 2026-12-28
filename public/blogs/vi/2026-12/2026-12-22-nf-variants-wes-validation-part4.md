@@ -12,7 +12,7 @@ citations:
 ---
 
 :::info
-Nằm trong loạt bài kiểm chứng nf-variants trên WES ở ba nền tảng giải trình tự đoạn ngắn chính tại Việt Nam (Illumina, MGI và GeneMind), Phần 4 kiểm chứng `nf-variants` trên **HD832 Horizon OncoSpan FFPE** thuộc dự án CNP0003701. Đây là mẫu chuẩn khối u FFPE, không phải mẫu dòng mầm, và bộ chuẩn của nó chỉ bao phủ một phần nhỏ exome: **234 SNP, 23 InDel** trong vùng đích V8, cùng **24 biến thể được xác nhận bằng ddPCR** với tần suất allele từ 1% đến 100%.
+Nằm trong loạt bài kiểm chứng nf-variants trên WES ở ba nền tảng giải trình tự đoạn ngắn chính tại Việt Nam (Illumina, MGI và GeneMind), Phần 4 kiểm chứng `nf-variants` trên **HD832 Horizon OncoSpan FFPE** thuộc dự án CNP0003701. Đây là mẫu chuẩn khối u FFPE, không phải mẫu dòng mầm, và bộ chuẩn của nó chỉ bao phủ một phần nhỏ exome: **234 SNP, 23 InDel** trong vùng đích SureSelect V8, cùng **24 biến thể được xác nhận bằng ddPCR** với tần suất allele từ 1% đến 100%.
 
 Phân tích giữ **hg19/GRCh37** và vùng đích SureSelect V8 hg19 như bài báo gốc Sun et al. (2024), chạy nhánh FFPE/tumour-only của `nf-variants` trên chín lượt chạy của ba nền tảng.
 :::
@@ -27,7 +27,7 @@ Phân tích giữ **hg19/GRCh37** và vùng đích SureSelect V8 hg19 như bài 
 
 - **Mẫu:** HD832 Horizon Discovery OncoSpan FFPE
 - **Tham chiếu:** Broad hg19 (GRCh37)
-- **Vùng đích:** vùng đích Agilent SureSelect Human All Exome V8 hg19
+- **Vùng đích:** vùng đích Agilent SureSelect Human All Exome V8 hg19 (V8 là tên kit bắt giữ SureSelect V8 của Agilent, không phải phiên bản bộ gọi biến thể)
 - **Dữ liệu vào:** dữ liệu công khai hg19 từ CNP0003701
 - **Thiết kế:** hai lần lặp sinh học (`R1` và `R2`) cùng các lần lặp kỹ thuật của thư viện `R2` (`R2_1`, `R2_2`, `R2_3`) trên GeneMind GenoLab M và Illumina NovaSeq 6000
 
@@ -36,25 +36,27 @@ Phân tích giữ **hg19/GRCh37** và vùng đích SureSelect V8 hg19 như bài 
 Phân tích sử dụng nhánh xử lý FFPE/tumour-only của `nf-variants`, pipeline Nextflow tiêu chuẩn tuân theo các thực hành tốt nhất của Nextflow, trên hg19:
 
 - **Gọi biến thể:** GATK-HC, GATK Mutect2, DeepSomatic, FreeBayes và omxvar (nhánh somatic; bộ gọi biến thể nội bộ của Omicslab, viết tắt của omicslab-variant-caller). Liên hệ Omicslab để biết chi tiết cấu hình quy trình.
-- **Đánh giá:** đối chiếu với 257 biến thể truth trong vùng V8 và 24 biến thể ddPCR. Vì bộ chuẩn chỉ là panel đích, các biến thể gọi ra ngoài 257 biến thể truth không đồng nghĩa false positive toàn exome; các chỉ số dưới đây là **độ nhạy phát hiện trên panel**, không phải precision toàn hệ gen.
+- **Đánh giá:** dữ liệu đầu vào là WES; bộ chuẩn là một panel đích nằm trong vùng SureSelect V8. Phân tích đối chiếu với 257 biến thể truth (234 SNP, 23 InDel) trong các vùng đó và 24 biến thể ddPCR. Vì bộ chuẩn chỉ là panel đích, các biến thể gọi ra ngoài 257 biến thể truth không đồng nghĩa false positive toàn exome; các chỉ số dưới đây là **độ nhạy phát hiện trên panel**, không phải precision toàn hệ gen, và độ nhạy InDel chỉ dựa trên 23 InDel truth. DeepVariant không nằm trong so sánh FFPE này; DeepSomatic là bộ gọi somatic của Google được đưa vào đây.
 
-## 3. Kết quả GATK-HC V8
+## 3. Kết quả GATK-HC (vùng đích SureSelect V8)
 
-| Mẫu | SNP (của chúng tôi / bài báo) | InDel (của chúng tôi / bài báo) | ddPCR (của chúng tôi / bài báo) |
-|---|---:|---:|---:|
-| GenoLab_M_R1 | 227/234 / 230/234 | 19/23 / 19/23 | 15/24 / 18/24 |
-| GenoLab_M_R2_1 | 222/234 / 226/234 | 20/23 / 20/23 | 14/24 / 16/24 |
-| GenoLab_M_R2_2 | 221/234 / 223/234 | 18/23 / 20/23 | 13/24 / 16/24 |
-| GenoLab_M_R2_3 | 226/234 / 228/234 | 21/23 / 20/23 | 16/24 / 17/24 |
-| NextSeq_550_R1 | 227/234 / 228/234 | 21/23 / 20/23 | 17/24 / 17/24 |
-| Novaseq_6000_R1 | 228/234 / 230/234 | 20/23 / 19/23 | 15/24 / 17/24 |
-| Novaseq_6000_R2_1 | 230/234 / 230/234 | 22/23 / 22/23 | 20/24 / 20/24 |
-| Novaseq_6000_R2_2 | 228/234 / 227/234 | 21/23 / 21/23 | 17/24 / 16/24 |
-| Novaseq_6000_R2_3 | 227/234 / 228/234 | 21/23 / 22/23 | 17/24 / 19/24 |
+| Mẫu | SNP /234 (của chúng tôi) | SNP /234 (bài báo) | InDel /23 (của chúng tôi) | InDel /23 (bài báo) | ddPCR /24 (của chúng tôi) | ddPCR /24 (bài báo) |
+|---|---:|---:|---:|---:|---:|---:|
+| GenoLab_M_R1 | 227 (0.9701) | 230 (0.9829) | 19 (0.8261) | 19 (0.8261) | 15 (0.6250) | 18 (0.7500) |
+| GenoLab_M_R2_1 | 222 (0.9487) | 226 (0.9658) | 20 (0.8696) | 20 (0.8696) | 14 (0.5833) | 16 (0.6667) |
+| GenoLab_M_R2_2 | 221 (0.9444) | 223 (0.9530) | 18 (0.7826) | 20 (0.8696) | 13 (0.5417) | 16 (0.6667) |
+| GenoLab_M_R2_3 | 226 (0.9658) | 228 (0.9744) | 21 (0.9130) | 20 (0.8696) | 16 (0.6667) | 17 (0.7083) |
+| NextSeq_550_R1 | 227 (0.9701) | 228 (0.9744) | 21 (0.9130) | 20 (0.8696) | 17 (0.7083) | 17 (0.7083) |
+| Novaseq_6000_R1 | 228 (0.9744) | 230 (0.9829) | 20 (0.8696) | 19 (0.8261) | 15 (0.6250) | 17 (0.7083) |
+| Novaseq_6000_R2_1 | 230 (0.9829) | 230 (0.9829) | 22 (0.9565) | 22 (0.9565) | 20 (0.8333) | 20 (0.8333) |
+| Novaseq_6000_R2_2 | 228 (0.9744) | 227 (0.9701) | 21 (0.9130) | 21 (0.9130) | 17 (0.7083) | 16 (0.6667) |
+| Novaseq_6000_R2_3 | 227 (0.9701) | 228 (0.9744) | 21 (0.9130) | 22 (0.9565) | 17 (0.7083) | 19 (0.7917) |
+
+Mỗi ô ghi số biến thể truth phát hiện được và độ nhạy trong ngoặc; mẫu số được ghi ở tiêu đề cột.
 
 - **Trung bình 9 mẫu:** SNP **0.9668** (bài báo 0.9734); InDel **0.8841** (bài báo 0.8841); ddPCR **16.0/24 = 0.6667** (bài báo 17.33/24 = 0.7222).
 - `Novaseq_6000_R2_1` khớp chính xác bài báo trên cả SNP, InDel và ddPCR.
-- GATK-HC V8 chủ yếu được báo cáo để so sánh độ nhạy trên panel truth; không nên đọc như precision toàn exome.
+- GATK-HC chủ yếu được báo cáo để so sánh độ nhạy trên panel truth; không nên đọc như precision toàn exome.
 
 ### 3.1 Tóm tắt chỉ số GATK-HC
 
@@ -70,17 +72,21 @@ Phân tích sử dụng nhánh xử lý FFPE/tumour-only của `nf-variants`, pi
 | Illumina NovaSeq 6000 | 4 | 0.9754 / 0.9776 | 0.9130 / 0.9130 | 0.7188 / 0.7500 |
 | Illumina NextSeq 550 | 1 | 0.9701 / 0.9744 | 0.9130 / 0.8696 | 0.7083 / 0.7083 |
 
-## 4. omxvar somatic V8
+## 4. Kết quả omxvar somatic (vùng đích SureSelect V8)
 
 ### 4.1 Các bộ gọi riêng lẻ và omxvar (trung bình 9 mẫu)
 
 | Bộ gọi / công cụ | SNP recall | InDel recall | ddPCR | PASS call trung bình/mẫu |
 |---|---:|---:|---:|---:|
 | omxvar (somatic) | 0.9777 | 0.8599 | 0.8194 | 56.293 |
-| GATK-HC V8 (tham khảo) | 0.9668 | 0.8841 | 0.6667 | 111.891 |
+| GATK-HC (tham khảo) | 0.9668 | 0.8841 | 0.6667 | 111.891 |
 | GATK Mutect2 | 0.9378 | 0.6957 | 0.7870 | 46.325 |
 | FreeBayes | 0.8770 | 0.7246 | 0.3750 | 32.420 |
-| DeepSomatic | 0.7460 | 0.2464 | 0.6435 | 36.324 |
+| DeepSomatic (Google) | 0.7460 | 0.2464 | 0.6435 | 36.324 |
+
+:info:
+**Cách đọc so sánh FFPE.** Các giá trị này là độ nhạy phát hiện trên panel của dữ liệu WES HD832 FFPE, không phải so sánh xếp hạng toàn exome hay so sánh trực tiếp giữa các công cụ. Bộ chuẩn chỉ gồm 234 SNP, 23 InDel và 24 biến thể ddPCR; độ nhạy InDel dựa trên mẫu số rất nhỏ, và các biến thể FFPE/tumour-only tần suất allele thấp vốn khó gọi. Các bộ gọi cũng khác nhau về mục đích và cấu hình — ví dụ DeepSomatic là bộ gọi somatic tổng quát, còn omxvar đang được phát triển chủ yếu cho dữ liệu FFPE/tumour-only — và phân tích này không tinh chỉnh từng công cụ theo cùng một cách. Vì vậy bảng này cần được đọc theo đúng tiêu chí đánh giá trên panel, không dùng để phóng đại hoặc khái quát hiệu năng của bất kỳ công cụ nào trên toàn WES hay các bộ dữ liệu khác.
+:::
 
 omxvar (somatic) đạt recall SNP 0.9777, InDel 0.8599 và ddPCR 0.8194, với khoảng 56.293 PASS call mỗi mẫu. Một cấu hình mở rộng đưa recall lên SNP **0.9839**, InDel **0.9324**, ddPCR **0.8287**, nhưng số call tăng hơn gấp đôi lên **121.411** mỗi mẫu. Vì vậy omxvar vẫn là lựa chọn cân bằng nhất trong đánh giá này; cấu hình mở rộng cần lọc chặt hơn trước.
 
@@ -120,16 +126,15 @@ Cả hai nền tảng đều có 238–249/257 biến thể truth được cả 
 
 - **Bộ chuẩn một phần:** 257 biến thể truth + 24 ddPCR chỉ bao phủ một phần nhỏ exome; precision không phải precision toàn hệ gen.
 - **FFPE/tumour-only, không có matched normal:** kết quả chịu ảnh hưởng của bối cảnh FFPE, tần suất allele thấp và không có kiểm soát germline từ mẫu bình thường.
-- **So sánh GATK-HC:** kết quả GATK-HC V8 không tương đương VCF GATK-HC đã lọc của bài báo.
+- **So sánh GATK-HC:** kết quả GATK-HC không tương đương VCF GATK-HC đã lọc của bài báo.
 - **Đầu vào:** phân tích dùng dữ liệu đầu vào hg19 công khai từ nghiên cứu gốc.
 - **Thiết kế nền tảng không cân bằng:** chỉ một lượt NextSeq 550; bộ dữ liệu không có MGI.
-- Các kết quả V7 cũ đã được loại bỏ; đây là bộ kết quả V8 được giữ lại.
 
 ## 7. Kết luận
 
-HD832 cho thấy `nf-variants` vận hành được trên mẫu FFPE khó, với độ nhạy phát hiện biến thể truth và ddPCR cao khi dùng omxvar somatic. Trên hg19 với vùng đích V8, GATK-HC V8 đạt độ nhạy tương đương bài báo về InDel và gần bằng về SNP/ddPCR; omxvar somatic đạt recall ddPCR cao hơn nhưng phải đánh đổi số lượng call. Đây là bước kiểm chứng cuối cùng cho thấy pipeline xử lý được cả dữ liệu dòng mầm và khối u FFPE.
+HD832 cho thấy `nf-variants` vận hành được trên mẫu FFPE khó, với độ nhạy phát hiện biến thể truth và ddPCR cao khi dùng omxvar somatic. Trên hg19 với vùng đích SureSelect V8, GATK-HC đạt độ nhạy tương đương bài báo về InDel và gần bằng về SNP/ddPCR; omxvar somatic đạt recall ddPCR cao hơn nhưng phải đánh đổi số lượng call. Đây là bước kiểm chứng cuối cùng cho thấy pipeline xử lý được cả dữ liệu dòng mầm và khối u FFPE.
 
-Riêng với GeneMind, trên bộ HD832 FFPE này GATK-HC V8 có độ nhạy thấp hơn Illumina NovaSeq 6000 một chút — SNP 0.9573 so với 0.9754, InDel 0.8478 so với 0.9130 và ddPCR 0.6042 so với 0.7188 — cùng chiều với xu hướng được báo cáo trong bài báo gốc. Với omxvar somatic, GeneMind vẫn duy trì truth-hit F1 cao (0.9802) nhưng mức đồng thuận site-level giữa các lần lặp thấp hơn NovaSeq (0.8308 so với 0.8836). Vì vậy GeneMind vẫn là lựa chọn khả thi cho WES trong loạt bài này, nhưng kết quả FFPE ủng hộ việc kiểm định trên xét nghiệm dự kiến — đặc biệt với InDel và các đích tần suất allele thấp/ddPCR — thay vì giả định tương đương với Illumina trong mọi bối cảnh.
+Riêng với GeneMind, trên bộ HD832 FFPE này GATK-HC có độ nhạy thấp hơn Illumina NovaSeq 6000 một chút — SNP 0.9573 so với 0.9754, InDel 0.8478 so với 0.9130 và ddPCR 0.6042 so với 0.7188 — cùng chiều với xu hướng được báo cáo trong bài báo gốc. Với omxvar somatic, GeneMind vẫn duy trì truth-hit F1 cao (0.9802) nhưng mức đồng thuận site-level giữa các lần lặp thấp hơn NovaSeq (0.8308 so với 0.8836). Vì vậy GeneMind vẫn là lựa chọn khả thi cho WES trong loạt bài này, nhưng kết quả FFPE ủng hộ việc kiểm định trên xét nghiệm dự kiến — đặc biệt với InDel và các đích tần suất allele thấp/ddPCR — thay vì giả định tương đương với Illumina trong mọi bối cảnh.
 
 ## Tài liệu tham khảo
 
