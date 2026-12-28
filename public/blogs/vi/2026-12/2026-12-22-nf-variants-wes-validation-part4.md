@@ -84,6 +84,10 @@ Mỗi ô ghi số biến thể truth phát hiện được và độ nhạy tron
 | FreeBayes | 0.8770 | 0.7246 | 0.3750 | 32.420 |
 | DeepSomatic (Google) | 0.7460 | 0.2464 | 0.6435 | 36.324 |
 
+:info:
+**Cách đọc so sánh FFPE.** Các giá trị này là độ nhạy phát hiện trên panel của dữ liệu WES HD832 FFPE, không phải so sánh xếp hạng toàn exome hay so sánh trực tiếp giữa các công cụ. Bộ chuẩn chỉ gồm 234 SNP, 23 InDel và 24 biến thể ddPCR; độ nhạy InDel dựa trên mẫu số rất nhỏ, và các biến thể FFPE/tumour-only tần suất allele thấp vốn khó gọi. Các bộ gọi cũng khác nhau về mục đích và cấu hình — ví dụ DeepSomatic là bộ gọi somatic tổng quát, còn omxvar đang được phát triển chủ yếu cho dữ liệu FFPE/tumour-only — và phân tích này không tinh chỉnh từng công cụ theo cùng một cách. Vì vậy bảng này cần được đọc theo đúng tiêu chí đánh giá trên panel, không dùng để phóng đại hoặc khái quát hiệu năng của bất kỳ công cụ nào trên toàn WES hay các bộ dữ liệu khác.
+:::
+
 omxvar (somatic) đạt recall SNP 0.9777, InDel 0.8599 và ddPCR 0.8194, với khoảng 56.293 PASS call mỗi mẫu. Một cấu hình mở rộng đưa recall lên SNP **0.9839**, InDel **0.9324**, ddPCR **0.8287**, nhưng số call tăng hơn gấp đôi lên **121.411** mỗi mẫu. Vì vậy omxvar vẫn là lựa chọn cân bằng nhất trong đánh giá này; cấu hình mở rộng cần lọc chặt hơn trước.
 
 ### 4.2 omxvar theo từng mẫu

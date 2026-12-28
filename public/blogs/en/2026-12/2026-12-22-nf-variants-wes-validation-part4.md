@@ -84,6 +84,10 @@ Each cell shows the number of detected truth variants and sensitivity in parenth
 | FreeBayes | 0.8770 | 0.7246 | 0.3750 | 32,420 |
 | DeepSomatic (Google) | 0.7460 | 0.2464 | 0.6435 | 36,324 |
 
+:info:
+**Reading the FFPE comparison.** These numbers are panel-based detection sensitivity on HD832 FFPE WES data, not a whole-exome or head-to-head ranking of tools. The truth set contains only 234 SNPs, 23 InDels and 24 ddPCR variants; InDel recall is based on a very small denominator, and FFPE/tumour-only low-allele-fraction variants are difficult to call. Callers also differ in purpose and configuration — for example, DeepSomatic is a general somatic caller, whereas omxvar is being developed mainly for FFPE/tumour-only data — and this analysis did not tune each tool identically. The table should therefore be read under these evaluation criteria and not used to overstate or generalize any tool's performance on full WES or other datasets.
+:::
+
 omxvar (somatic) reaches SNP recall 0.9777, InDel recall 0.8599 and ddPCR 0.8194 with about 56,293 PASS calls per sample. A broader configuration raises recall to SNP **0.9839**, InDel **0.9324** and ddPCR **0.8287**, but more than doubles the call count to **121,411** per sample. In this evaluation omxvar therefore remains the best-balanced option; broader configurations would require stricter filtering first.
 
 ### 4.2 omxvar per sample
