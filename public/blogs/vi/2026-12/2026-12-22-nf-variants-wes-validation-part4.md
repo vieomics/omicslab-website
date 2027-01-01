@@ -143,3 +143,4 @@ Riêng với GeneMind, trên bộ HD832 FFPE này GATK-HC có độ nhạy thấ
 - Phần 1 của loạt bài: [Kiểm chứng nf-variants trên WES (P1)](/blogs/nf-variants-wes-validation-part1/)
 - Phần 2 của loạt bài: [Kiểm chứng nf-variants trên WES (P2)](/blogs/nf-variants-wes-validation-part2/)
 - Phần 3 của loạt bài: [Kiểm chứng nf-variants trên WES (P3)](/blogs/nf-variants-wes-validation-part3/)
+- Phần 5 của loạt bài: [Kiểm chứng nf-variants trên WES (P5)](/blogs/nf-variants-wes-validation-part5/)

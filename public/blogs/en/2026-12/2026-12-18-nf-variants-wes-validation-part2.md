@@ -132,3 +132,4 @@ Comparing x100 with x200, mean F1 improves for every caller. For SNP, the gain i
 - Part 1 of this series: [Validating nf-variants on WES (P1)](/en/blogs/nf-variants-wes-validation-part1/)
 - Part 3 of this series: [Validating nf-variants on WES (P3)](/en/blogs/nf-variants-wes-validation-part3/)
 - Part 4 of this series: [Validating nf-variants on WES (P4)](/en/blogs/nf-variants-wes-validation-part4/)
+- Part 5 of this series: [Validating nf-variants on WES (P5)](/en/blogs/nf-variants-wes-validation-part5/)

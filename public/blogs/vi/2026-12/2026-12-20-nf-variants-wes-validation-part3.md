@@ -108,3 +108,4 @@ Trên hg19 với vùng đích SureSelect V6 GRCh37, `nf-variants` cho kết qu�
 - Phần 1 của loạt bài: [Kiểm chứng nf-variants trên WES (P1)](/blogs/nf-variants-wes-validation-part1/)
 - Phần 2 của loạt bài: [Kiểm chứng nf-variants trên WES (P2)](/blogs/nf-variants-wes-validation-part2/)
 - Phần 4 của loạt bài: [Kiểm chứng nf-variants trên WES (P4)](/blogs/nf-variants-wes-validation-part4/)
+- Phần 5 của loạt bài: [Kiểm chứng nf-variants trên WES (P5)](/blogs/nf-variants-wes-validation-part5/)
