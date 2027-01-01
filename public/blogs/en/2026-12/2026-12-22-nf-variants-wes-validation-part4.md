@@ -143,3 +143,4 @@ For GeneMind specifically, GATK-HC on this HD832 FFPE dataset shows slightly low
 - Part 1 of this series: [Validating nf-variants on WES (P1)](/en/blogs/nf-variants-wes-validation-part1/)
 - Part 2 of this series: [Validating nf-variants on WES (P2)](/en/blogs/nf-variants-wes-validation-part2/)
 - Part 3 of this series: [Validating nf-variants on WES (P3)](/en/blogs/nf-variants-wes-validation-part3/)
+- Part 5 of this series: [Validating nf-variants on WES (P5)](/en/blogs/nf-variants-wes-validation-part5/)

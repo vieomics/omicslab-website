@@ -108,3 +108,4 @@ On hg19 with the SureSelect V6 GRCh37 target, `nf-variants` gives stable perform
 - Part 1 of this series: [Validating nf-variants on WES (P1)](/en/blogs/nf-variants-wes-validation-part1/)
 - Part 2 of this series: [Validating nf-variants on WES (P2)](/en/blogs/nf-variants-wes-validation-part2/)
 - Part 4 of this series: [Validating nf-variants on WES (P4)](/en/blogs/nf-variants-wes-validation-part4/)
+- Part 5 of this series: [Validating nf-variants on WES (P5)](/en/blogs/nf-variants-wes-validation-part5/)

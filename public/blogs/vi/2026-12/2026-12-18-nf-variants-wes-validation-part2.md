@@ -132,3 +132,4 @@ So sánh x100 với x200, F1 trung bình tăng ở mọi bộ gọi. Với SNP, 
 - Phần 1 của loạt bài: [Kiểm chứng nf-variants trên WES (P1)](/blogs/nf-variants-wes-validation-part1/)
 - Phần 3 của loạt bài: [Kiểm chứng nf-variants trên WES (P3)](/blogs/nf-variants-wes-validation-part3/)
 - Phần 4 của loạt bài: [Kiểm chứng nf-variants trên WES (P4)](/blogs/nf-variants-wes-validation-part4/)
+- Phần 5 của loạt bài: [Kiểm chứng nf-variants trên WES (P5)](/blogs/nf-variants-wes-validation-part5/)
